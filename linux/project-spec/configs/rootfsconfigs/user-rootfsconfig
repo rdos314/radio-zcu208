@@ -1,0 +1,12 @@
+#Note: Mention Each package in individual line
+#These packages will get added into rootfs menu entry
+
+CONFIG_gpio-demo
+CONFIG_peekpoke
+CONFIG_mariadb
+CONFIG_apache2
+CONFIG_php
+CONFIG_phpmyadmin
+
+CONFIG_gdbserver-service
+CONFIG_axidma
