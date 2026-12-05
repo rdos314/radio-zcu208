@@ -55,7 +55,6 @@
         "S00_AXI_awcache": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "3" } ],
         "S00_AXI_awprot": [ { "direction": "in", "size_left": "2", "size_right": "0", "driver_value": "0" } ],
         "S00_AXI_awqos": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
-        "S00_AXI_awuser": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
         "S00_AXI_awvalid": [ { "direction": "in", "driver_value": "0" } ],
         "S00_AXI_awready": [ { "direction": "out", "driver_value": "0" } ],
         "S00_AXI_wdata": [ { "direction": "in", "size_left": "127", "size_right": "0", "driver_value": "0" } ],
@@ -74,7 +73,6 @@
         "M00_AXI_awcache": [ { "direction": "out", "size_left": "3", "size_right": "0", "driver_value": "3" } ],
         "M00_AXI_awprot": [ { "direction": "out", "size_left": "2", "size_right": "0", "driver_value": "0" } ],
         "M00_AXI_awqos": [ { "direction": "out", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
-        "M00_AXI_awuser": [ { "direction": "out", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
         "M00_AXI_awvalid": [ { "direction": "out", "driver_value": "0" } ],
         "M00_AXI_awready": [ { "direction": "in", "driver_value": "0" } ],
         "M00_AXI_wdata": [ { "direction": "out", "size_left": "127", "size_right": "0", "driver_value": "0" } ],
@@ -84,7 +82,9 @@
         "M00_AXI_wready": [ { "direction": "in", "driver_value": "0" } ],
         "M00_AXI_bresp": [ { "direction": "in", "size_left": "1", "size_right": "0", "driver_value": "0" } ],
         "M00_AXI_bvalid": [ { "direction": "in", "driver_value": "0" } ],
-        "M00_AXI_bready": [ { "direction": "out", "driver_value": "0" } ]
+        "M00_AXI_bready": [ { "direction": "out", "driver_value": "0" } ],
+        "S00_AXI_awuser": [ { "direction": "in", "size_left": "3", "size_right": "0", "driver_value": "0" } ],
+        "M00_AXI_awuser": [ { "direction": "out", "size_left": "3", "size_right": "0", "driver_value": "0" } ]
       },
       "interfaces": {
         "CLK.aclk": {
@@ -164,7 +164,6 @@
             "AWCACHE": [ { "physical_name": "S00_AXI_awcache" } ],
             "AWPROT": [ { "physical_name": "S00_AXI_awprot" } ],
             "AWQOS": [ { "physical_name": "S00_AXI_awqos" } ],
-            "AWUSER": [ { "physical_name": "S00_AXI_awuser" } ],
             "AWVALID": [ { "physical_name": "S00_AXI_awvalid" } ],
             "AWREADY": [ { "physical_name": "S00_AXI_awready" } ],
             "WDATA": [ { "physical_name": "S00_AXI_wdata" } ],
@@ -174,7 +173,8 @@
             "WREADY": [ { "physical_name": "S00_AXI_wready" } ],
             "BRESP": [ { "physical_name": "S00_AXI_bresp" } ],
             "BVALID": [ { "physical_name": "S00_AXI_bvalid" } ],
-            "BREADY": [ { "physical_name": "S00_AXI_bready" } ]
+            "BREADY": [ { "physical_name": "S00_AXI_bready" } ],
+            "AWUSER": [ { "physical_name": "S00_AXI_awuser" } ]
           }
         },
         "M00_AXI": {
@@ -223,7 +223,6 @@
             "AWCACHE": [ { "physical_name": "M00_AXI_awcache" } ],
             "AWPROT": [ { "physical_name": "M00_AXI_awprot" } ],
             "AWQOS": [ { "physical_name": "M00_AXI_awqos" } ],
-            "AWUSER": [ { "physical_name": "M00_AXI_awuser" } ],
             "AWVALID": [ { "physical_name": "M00_AXI_awvalid" } ],
             "AWREADY": [ { "physical_name": "M00_AXI_awready" } ],
             "WDATA": [ { "physical_name": "M00_AXI_wdata" } ],
@@ -233,7 +232,8 @@
             "WREADY": [ { "physical_name": "M00_AXI_wready" } ],
             "BRESP": [ { "physical_name": "M00_AXI_bresp" } ],
             "BVALID": [ { "physical_name": "M00_AXI_bvalid" } ],
-            "BREADY": [ { "physical_name": "M00_AXI_bready" } ]
+            "BREADY": [ { "physical_name": "M00_AXI_bready" } ],
+            "AWUSER": [ { "physical_name": "M00_AXI_awuser" } ]
           }
         }
       }
