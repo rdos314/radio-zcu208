@@ -10,8 +10,8 @@ This repository contains the Vivado FPGA hardware design, Vitis 2025.1 Cortex-R5
 ├── linux/           # PetaLinux project configuration, device tree, and rootfs (SQLite)
 ├── rel/             # Local staging directory for build deliverables & GitHub Release assets (git-ignored)
 ├── sysroot/         # Extracted ARM64 target sysroot for Windows CLion cross-compilation (git-ignored)
-├── get_vivado.sh  # Copies Vivado bitstream (.bit) and hardware handoff (.xsa) into rel/
-├── get_vitis.sh   # Copies Vitis ELFs into rel/ and packages rel/BOOT.BIN via bootgen
+├── get_vivado.sh    # Copies Vivado bitstream (.bit) and hardware handoff (.xsa) into rel/
+├── get_vitis.sh     # Copies Vitis ELFs into rel/ and packages rel/BOOT.BIN via bootgen
 ├── build_linux.sh   # Updates PetaLinux from Vitis SDT, builds Linux images, and stages them in rel/
 ├── build_sysroot.sh # Builds PetaLinux SDK and archives a Windows-safe sysroot-YYYY-MM-DD.tar.gz
 ├── deploy_boot.sh   # Copies BOOT.BIN and Linux boot files from rel/ to a mounted SD card BOOT partition
