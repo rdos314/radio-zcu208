@@ -1,0 +1,11 @@
+//arch = zynqmp; split = false; format = BIN
+the_ROM_image:
+{
+	[bootloader, destination_cpu = a53-0]../rel/zynqmp_fsbl.elf
+	[pmufw_image]../rel/zynqmp_pmufw.elf
+	[destination_device = pl]../rel//ps_wrapper.bit
+	[destination_cpu = r5-0]../rel/control.elf
+	[destination_cpu = a53-0, exception_level = el-3, trustzone]../rel/bl31.elf
+	[load = 0x100000, destination_cpu = a53-0]../rel/system.dtb
+	[destination_cpu = a53-0, exception_level = el-2]../rel/u-boot.elf
+}

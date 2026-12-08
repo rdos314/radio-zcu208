@@ -1,0 +1,17 @@
+{
+  "name": "zynqmp_fsbl",
+  "type": "HOST",
+  "platform": "platform",
+  "domain": "psu_cortexa53_0",
+  "cpuInstance": "psu_cortexa53_0",
+  "cpuType": "cortex-a53",
+  "os": "standalone",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": []
+  },
+  "domainRealName": "psu_cortexa53_0",
+  "useSysrootToolchain": false,
+  "applicationFlow": "EMBEDDED",
+  "template": "zynqmp_fsbl"
+}

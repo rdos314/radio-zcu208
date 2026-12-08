@@ -1,0 +1,14 @@
+22:11:06 INFO  : updated workspace path: /media/ubuntu/large/radio-zcu208
+22:11:06 INFO  : Marking the target connection as default Local
+22:11:06 INFO  : Marking the target connection as default Linux Agent
+22:11:06 INFO  : Marking the target connection as default XRTServer
+22:11:06 INFO  : Marking the target connection as default LinuxEmulation
+22:11:06 INFO  : Marking the target connection as default QEMU
+22:11:06 INFO  : bash, -c, empyro repo -st   /media/ubuntu/large/2025.1/Vitis/data/embeddedsw
+22:11:07 INFO  : [INFO]: Initializing repositories
+22:11:07 INFO  : [INFO]: Successfully set the EmbeddedSW path, refer .repo.yaml for more details.
+22:11:07 INFO  : Successfully created repository data at /media/ubuntu/large/radio-zcu208/_ide/.wsdata
+22:11:07 INFO  : bash, -c, empyro get_template_data -d /tmp/rigel_lopper_ubuntu3442841751919428242 -r /media/ubuntu/large/radio-zcu208/_ide/.wsdata/.repo.yaml
+22:11:07 INFO  : Embedded Template List generated successfully
+22:11:14 INFO  : bash, -c, empyro get_template_data -d /tmp/rigel_lopper_ubuntu12878482843236682155 -r /media/ubuntu/large/radio-zcu208/_ide/.wsdata/.repo.yaml
+22:11:14 INFO  : created .gitignore file for the project /media/ubuntu/large/radio-zcu208/vitis

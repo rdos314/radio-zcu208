@@ -1,0 +1,8 @@
+
+16F18875 Memory Summary:
+    Program space        used  1C52h (  7250) of  2000h words   ( 88.5%)
+    Data space           used   2EBh (   747) of   400h bytes   ( 72.9%)
+    EEPROM space         used     0h (     0) of   100h bytes   (  0.0%)
+    Configuration bits   used     4h (     4) of     5h words   ( 80.0%)
+    ID Location space    used     0h (     0) of     4h bytes   (  0.0%)
+

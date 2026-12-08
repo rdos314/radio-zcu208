@@ -1,0 +1,5 @@
+**/export/
+**/bsp/lib/
+**/libsrc/build_configs/
+hw/sdt/
+

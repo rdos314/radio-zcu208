@@ -1,0 +1,15 @@
+
+*/*/config.old
+*/*/rootfs_config.old
+build/
+**/.Xil/
+images/linux/
+pre-built/linux/
+.petalinux/*
+!.petalinux/metadata
+*.o
+*.jou
+*.log
+*.bit
+components/plnx_workspace
+components/yocto
