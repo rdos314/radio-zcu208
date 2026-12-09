@@ -1,7 +1,7 @@
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_PROCESSOR aarch64)
 
-set(SYSROOT "C:/radio-zcu208/sysroot/sysroots/cortexa72-cortexa53-amd-linux")
+set(SYSROOT "C:/radio-zcu208/sysroot")
 
 set(CMAKE_SYSROOT "${SYSROOT}")
 
