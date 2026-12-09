@@ -2070,7 +2070,7 @@ CONFIG_libdfx=y
 #
 # sqlite3 
 #
-# CONFIG_sqlite3 is not set
+CONFIG_sqlite3=y
 # CONFIG_libsqlite3 is not set
 # CONFIG_libsqlite3-dev is not set
 # CONFIG_sqlite3-dbg is not set
@@ -4002,11 +4002,8 @@ CONFIG_Init-manager-systemd=y
 #
 CONFIG_axidma=y
 CONFIG_gdbserver-service=y
-# CONFIG_gpio-demo is not set
-CONFIG_mariadb=y
 # CONFIG_peekpoke is not set
-CONFIG_php=y
-CONFIG_phpmyadmin=y
+CONFIG_sqlite3-dev=y
 
 #
 # PetaLinux RootFS Settings
