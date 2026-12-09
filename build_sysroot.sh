@@ -41,8 +41,6 @@ if [ -d "$SDK_TMP_DIR" ]; then
     rm -rf "$SDK_TMP_DIR"
 fi
 ./images/linux/sdk.sh -d "$SDK_TMP_DIR" -y
-
-# Add user read+write permissions everywhere (fixes execute-only 04111 files like usr/bin/sudo)
 chmod -R u+rwX "$SDK_TMP_DIR"
 
 TARGET_SYSROOT="$(find "$SDK_TMP_DIR/sysroots" -maxdepth 1 -type d -name "cortexa*" | head -n 1 || true)"
@@ -52,27 +50,27 @@ if [ -z "$TARGET_SYSROOT" ] || [ ! -d "$TARGET_SYSROOT" ]; then
     exit 1
 fi
 
-echo "=== 3. Updating $SYSROOT_OUT (headers & libraries for cross-compilation) ==="
+if [ ! -d "$TARGET_SYSROOT/usr/include" ]; then
+    echo "ERROR: $TARGET_SYSROOT/usr/include is missing! Add 'SDKIMAGE_FEATURES:append = \" dev-pkgs\"' to linux/project-spec/meta-user/conf/petalinuxbsp.conf."
+    rm -rf "$SDK_TMP_DIR"
+    exit 1
+fi
+
+echo "=== 3. Extracting ONLY usr/include and usr/lib into $SYSROOT_OUT ==="
 if [ -d "$SYSROOT_OUT" ]; then
     chmod -R u+rwX "$SYSROOT_OUT" 2>/dev/null || true
     rm -rf "$SYSROOT_OUT"
 fi
-mkdir -p "$SYSROOT_OUT"
+mkdir -p "$SYSROOT_OUT/usr"
 
-# Copy without preserving restrictive target modes (fixes setuid/read-only permission issues)
-cp -r --no-preserve=mode "$TARGET_SYSROOT"/. "$SYSROOT_OUT"/
+cp -r --no-preserve=mode "$TARGET_SYSROOT/usr/include" "$SYSROOT_OUT/usr/"
+cp -r --no-preserve=mode "$TARGET_SYSROOT/usr/lib" "$SYSROOT_OUT/usr/"
 chmod -R u+rwX "$SYSROOT_OUT"
 
 echo "=== 4. Creating Windows-safe archive at $ARCHIVE_FILE ==="
 rm -f "$ARCHIVE_FILE"
-# Exclude target ARM64 executables (bin/sbin) since Windows CLion only needs headers & libraries
-tar -czhf "$ARCHIVE_FILE" \
-    --exclude="sysroot/bin" \
-    --exclude="sysroot/sbin" \
-    --exclude="sysroot/usr/bin" \
-    --exclude="sysroot/usr/sbin" \
-    -C "$REPO_ROOT" sysroot
+tar -czhf "$ARCHIVE_FILE" -C "$REPO_ROOT" sysroot
 
-chmod -R u+rwX "$SDK_TMP_DIR" 2>/dev/null || true
 rm -rf "$SDK_TMP_DIR"
-echo "SUCCESS: Sysroot updated at $SYSROOT_OUT and archived at $ARCHIVE_FILE"
+echo "SUCCESS: Clean sysroot (usr/include + usr/lib) ready at $ARCHIVE_FILE ($(du -h "$ARCHIVE_FILE" | cut -f1))"
+
