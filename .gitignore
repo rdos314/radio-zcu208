@@ -2,4 +2,5 @@
 /rel
 /sysroot
 *.xsa
+sysroot.tar.gz
 
