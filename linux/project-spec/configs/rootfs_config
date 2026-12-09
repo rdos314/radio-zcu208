@@ -4003,7 +4003,7 @@ CONFIG_Init-manager-systemd=y
 CONFIG_axidma=y
 CONFIG_gdbserver-service=y
 # CONFIG_peekpoke is not set
-CONFIG_sqlite3-dev=y
+# CONFIG_sqlite3-dev is not set
 
 #
 # PetaLinux RootFS Settings
