@@ -5,17 +5,23 @@ This repository contains the Vivado FPGA hardware design, Vitis 2025.1 Cortex-R5
 ## Repository Structure
 
 ```text
-├── vivado/          # Vivado FPGA project, Block Design, RTL, and XDC constraints
-├── vitis/           # Vitis 2025.1 platform, R5 control firmware, test utilities, and boot.bif
-├── linux/           # PetaLinux project configuration, device tree, and rootfs (SQLite)
-├── rel/             # Local staging directory for build deliverables & GitHub Release assets (git-ignored)
-├── sysroot/         # Extracted ARM64 target sysroot for Windows CLion cross-compilation (git-ignored)
-├── get_vivado.sh    # Copies Vivado bitstream (.bit) and hardware handoff (.xsa) into rel/
-├── get_vitis.sh     # Copies Vitis ELFs into rel/ and packages rel/BOOT.BIN via bootgen
-├── build_linux.sh   # Updates PetaLinux from Vitis SDT, builds Linux images, and stages them in rel/
-├── build_sysroot.sh # Builds PetaLinux SDK and archives a Windows-safe sysroot-YYYY-MM-DD.tar.gz
-├── deploy_boot.sh   # Copies BOOT.BIN and Linux boot files from rel/ to a mounted SD card BOOT partition
-└── flash_sdcard.sh  # Partitions and formats a new SD card (FAT32 BOOT + Ext4 rootfs)
+├── vivado/           # Vivado FPGA project, Block Design, RTL, and XDC constraints
+├── vitis/            # Vitis 2025.1 platform, R5 control firmware, test utilities, and boot.bif
+├── linux/            # PetaLinux project configuration, device tree, and rootfs (SQLite)
+├── analyze/          # Linux analysis app
+├── pcb/              # PCBs needed for the analyzer
+├── sim/              # RF filter analysis qith QUCS
+├── pic/              # Microcontroller firmware for the monitor PCB
+├── rel/              # Local staging directory for build deliverables & GitHub Release assets (git-ignored)
+├── sysroot/          # Extracted ARM64 target sysroot for Windows CLion cross-compilation (git-ignored)
+├── get_vivado.sh     # Copies Vivado bitstream (.bit) and hardware handoff (.xsa) into rel/
+├── get_vitis.sh      # Copies Vitis ELFs into rel/ and packages rel/BOOT.BIN via bootgen
+├── build_linux.sh    # Updates PetaLinux from Vitis SDT, builds Linux images, and stages them in rel/
+├── build_sysroot.sh  # Builds PetaLinux SDK and archives a Windows-safe sysroot-YYYY-MM-DD.tar.gz
+├── copy_boot.sh      # Copies BOOT.BIN and Linux boot files from rel/ to a mounted SD card BOOT partition
+└── create_sd.sh      # Partitions and formats a new SD card (FAT32 BOOT + Ext4 rootfs)
+└── upload_release.sh # Upload rel/ as a GitHub release
+└── upload_sysroot.sh # Upload sysroot as a GitHub release
 ```
 
 ## PetaLinux install
@@ -76,11 +82,11 @@ Run the Vitis staging script to copy `zynqmp_fsbl.elf`, `zynqmp_pmufw.elf`, and 
 
 * **Quick boot update (existing SD card):**
   ```bash
-  ./deploy_boot.sh /media/\$USER/BOOT
+  ./copy_boot.sh /media/\$USER/BOOT
   ```
 * **Full SD card provisioning (new SD card):**
   ```bash
-  sudo ./flash_sdcard.sh /dev/sdX
+  sudo ./create_sd.sh /dev/sdX
   ```
 
 ## GitHub Releases & Windows CLion Cross-Compilation
@@ -92,7 +98,7 @@ Large binary artifacts and the cross-compilation sysroot are excluded from Git a
    ```bash
    ./build_sysroot.sh
    ```
-   Upload `sysroot-YYYY-MM-DD.tar.gz` to a GitHub Release, download it on Windows, and extract it into `sysroot/` for CLion cross-compilation.
+   Upload `sysroot.tar.gz` to a GitHub Release, download it on Windows, and extract it into `sysroot/` for CLion cross-compilation.
 
 ## Antennas and preamplifiers
 
