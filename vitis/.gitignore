@@ -1,2 +1,3 @@
-_ide/
+**/_ide/*
+!**/_ide/launch.json
 
