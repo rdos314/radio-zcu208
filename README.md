@@ -1,9 +1,24 @@
-<h3>Source tree</h3>
-vivado - Vivado Verilog source<br>
-vitis - Vitis platform and control software<br>
-linux - Peta-linux source<br>
+# ZCU208 RFSoC Radio Firmware & Linux System
 
-<h3>PetaLinux build</h3>
+This repository contains the Vivado FPGA hardware design, Vitis 2025.1 Cortex-R5 real-time control firmware, and PetaLinux (System Device Tree) configuration for the AMD/Xilinx ZCU208 RFSoC platform.
+
+## Repository Structure
+
+```text
+├── vivado/          # Vivado FPGA project, Block Design, RTL, and XDC constraints
+├── vitis/           # Vitis 2025.1 platform, R5 control firmware, test utilities, and boot.bif
+├── linux/           # PetaLinux project configuration, device tree, and rootfs (SQLite)
+├── rel/             # Local staging directory for build deliverables & GitHub Release assets (git-ignored)
+├── sysroot/         # Extracted ARM64 target sysroot for Windows CLion cross-compilation (git-ignored)
+├── get_vivado.sh    # Copies Vivado bitstream (.bit) and hardware handoff (.xsa) into rel/
+├── get_vitis.sh     # Copies Vitis ELFs into rel/ and packages rel/BOOT.BIN via bootgen
+├── build_linux.sh   # Updates PetaLinux from Vitis SDT, builds Linux images, and stages them in rel/
+├── build_sysroot.sh # Builds PetaLinux SDK and archives a Windows-safe sysroot-YYYY-MM-DD.tar.gz
+├── deploy_boot.sh   # Copies BOOT.BIN and Linux boot files from rel/ to a mounted SD card BOOT partition
+└── flash_sdcard.sh  # Partitions and formats a new SD card (FAT32 BOOT + Ext4 rootfs)
+```
+
+## PetaLinux install
 Ubuntu 22.04.5 must be used to build PetaLinux. Link: https://releases.ubuntu.com/jammy/<br><br>
 
 Create a user "ubuntu" since full paths are used in the source.
@@ -18,50 +33,7 @@ Install PetaLinux like this:<br>
 chmod 755 ./petalinux-v2025.1-final-installer.run<br>
 ./petalinux-v2025.1-final-installer.run --dir /home/ubuntu/petalinux --platform "arm aarch64"<br>
 
-Source PetaLinux before running commands:<br>
-source /home/ubuntu/petalinux/settings.sh<br><br>
-
-Create the project:<br>
-mkdir radio-zcu208<br>
-cd radio-zcu208<br><br>
-
-petalinux-create -t project -s zcu208-v2025.1.bsp -n linux<br>
-cd linux<br><br>
-
-petalinux-config --get-hw-description ../platform/export/platform/hw/sdt<br><br>
-
-Subsystem Hardware Settings -→ Memory settings -→ Set Memory size to 0x70000000<br>
-Subsystem Hardware Settings -→ Ethernet settings -→ Disable obtain IP address automatically<br>
-Subsystem Hardware Settings -→ Ethernet settings -→ Set Static IP address to 192.168.1.90<br>
-Subsystem Hardware Settings -→ Ethernet settings -→ Set Static IP gateway to 192.168.1.1<br>
-Image Packaging Configuration  -→  Set Root file system type to EXT4 (SD/eMMC/SATA/USB)<br>
-
-Exit menuconfig and save configuration settings.<br><br>
-
-petalinux-config -c rootfs.<br>
-
-Filesystem Packages -→ console -→ network -→ OpenSSH -→ set openssh-sftp-server to enabled<br>
-Filesystem Packages -→ misc -→ set tcf-agent to enabled<br>
-Filesystem Packages -→ misc -→ set apache2 to enabled<br><br>
-
-Exit menuconfig and save configuration settings.<br><br>
-
-petalinux-build<br>
-petalinux-package boot --uboot --force<br>
-petalinux-build --sdk<br>
-petalinux-package sysroot<br><br>
-
-Copy linux/images/linux/b31.bin to project roo<br>
-Copy linux/images/linux/system.dtb to project root<br>
-Copy linux/images/linux/u-boot.elf to project root<br>
-Copy linux/images/linux/sdk/sysroots/cortexa72-cotexa53-amd-linux/usr/include to project platform/usr/include<br>
-Copy linux/images/linux/sdk/sysroots/cortexa72-cotexa53-amd-linux/usr/lib to project platform/usr/lib<br><br>
-
-cp linux/images/linux/image.ub /media/ubuntu/boot<br>
-cp linux/images/linux/boot.scr /media/ubuntu/boot<br>
-sudo dd if=linux/images/linux/rootfs.ext4 of=/dev/sdb2<br><br>
-
-<h3>Embedded Vitis</h3>
+## Embedded Vitis install
 
 Embedded Vitis and Vivado can be installed either on Windows or on Linux. Link: https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html<br><br>
 
@@ -69,17 +41,66 @@ For Linux, download and install to /home/user/xilinx and then install the libs l
 cd /home/user/xilinx/2025.1/Vitis/scripts<br>
 sudo ./installLibs.sh<br><br>
 
-<h3>XRT and ZOCL</h3>
+## Build & Staging Workflow
 
-https://adaptivesupport.amd.com/s/article/1138667?language=en_US
+All build stages exchange binaries through the git-ignored `rel/` directory. You can either build every stage from source or download prebuilt release artifacts into `rel/` to rebuild only a single component (such as the R5 firmware).
 
-<h3>Antennas and preamplifiers</h3>
+### 1. Vivado Hardware Build
+1. Open `vivado/adc.xpr` in Vivado.
+2. Run **Synthesis**, **Implementation** (`impl_1`), and **Generate Bitstream** (`ps_wrapper.bit`).
+3. Export hardware via **File -> Export -> Export Hardware...** (with **Include bitstream** checked) to `vivado/ps_wrapper.xsa`.
+4. Stage the hardware deliverables into `rel/`:
+   ```bash
+   ./get_vivado.sh
+   ```
+
+### 2. Vitis 2025.1 Platform & R5 Firmware
+1. Open `vitis/` as your workspace in Vitis 2025.1.
+2. Open `platform/vitis-comp.json`, select **Switch XSA**, and point it to `rel/ps_wrapper.xsa` (this regenerates the System Device Tree under `vitis/platform/hw/sdt/`).
+3. Build the `platform` component, the R5 `control` application, and any test utilities.
+
+### 3. PetaLinux Build (from Vitis SDT)
+Run the root build script on Ubuntu to synchronize PetaLinux with `vitis/platform/hw/sdt/`, compile the kernel/rootfs/U-Boot/DTB, and stage `bl31.elf`, `u-boot.elf`, `system.dtb`, and `image.ub` into `rel/`:
+```bash
+./build_linux.sh
+```
+*(Optional: Set `PETALINUX_SETTINGS=/path/to/settings.sh` if PetaLinux is installed in a custom path.)*
+
+### 4. Package `BOOT.BIN`
+Run the Vitis staging script to copy `zynqmp_fsbl.elf`, `zynqmp_pmufw.elf`, and `control.elf` into `rel/` and generate `rel/BOOT.BIN` using `vitis/boot.bif`:
+```bash
+./get_vitis.sh
+```
+
+## SD Card Deployment
+
+* **Quick boot update (existing SD card):**
+  ```bash
+  ./deploy_boot.sh /media/\$USER/BOOT
+  ```
+* **Full SD card provisioning (new SD card):**
+  ```bash
+  sudo ./flash_sdcard.sh /dev/sdX
+  ```
+
+## GitHub Releases & Windows CLion Cross-Compilation
+
+Large binary artifacts and the cross-compilation sysroot are excluded from Git and distributed via date-stamped **GitHub Releases**:
+
+1. **Firmware & Hardware Releases (`fw-YYYY-MM-DD`):** Upload the contents of `rel/` (`BOOT.BIN`, `image.ub`, `ps_wrapper.bit`, `ps_wrapper.xsa`, `system.dtb`, `boot.scr`).
+2. **Sysroot SDK Releases (`sysroot-YYYY-MM-DD`):** Generate a Windows-compatible archive (with dereferenced symlinks) on Ubuntu:
+   ```bash
+   ./build_sysroot.sh
+   ```
+   Upload `sysroot-YYYY-MM-DD.tar.gz` to a GitHub Release, download it on Windows, and extract it into `sysroot/` for CLion cross-compilation.
+
+## Antennas and preamplifiers
 
 Isolator: https://www.herostechnology.co.uk/pages/RF_Galvanic_Isolators.html                            3 MHz - 2.5 GHz<br>
 LNA: https://www.pasternack.com/1.5-db-1.3-ghz-low-noise-amplifier-35-db-gain-sma-pe15a1054-p.aspx      10MHz - 1.3GHz, 35dB, 1.5 NF<br>
 LNA: https://www.pasternack.com/1.7-db-550-mhz-low-noise-amplifier-29.7-db-gain-sma-pe15a1044-p.aspx    10MHz - 550 MHz, 30dB, 1.7 NF<br><br>
 
-<h3>Example design</h3>
+## Example design
 
 doc: https://docs.amd.com/r/en-US/ug1309-rf-data-converter-interface<br>
 source: https://account.amd.com/en/forms/downloads/design-license-xef.html?filename=RF_Analyzer_2024_2.zip<br><br>
@@ -87,7 +108,7 @@ source: https://account.amd.com/en/forms/downloads/design-license-xef.html?filen
 doc: https://www.xilinx.com/publications/products/board-kits/zcu208-dds-ila-2020p2.pdf<br>
 source: https://account.amd.com/en/forms/downloads/design-license-xef.html?filename=ZCU208_dds_ila_2020p2.zip<br>
 
-<h3>Important links</h3>
+## Important links
 https://www.amd.com/en/products/adaptive-socs-and-fpgas/evaluation-boards/zcu208.html<br>
 https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841823/Booting+via+Serial+ATA+SATA+on+ZCU102+Evaluation+Platform<br>
 https://adaptivesupport.amd.com/s/article/000037805?language=en_US<br>
@@ -103,4 +124,6 @@ https://github.com/Xilinx/embeddedsw/tree/master/XilinxProcessorIPLib/drivers/bo
 https://layers.openembedded.org/layerindex/branch/master/layers/<br>
 https://www.analog.com/en/products/adl5569.html<br>
 https://ez.analog.com/rf/f/q-a/115814/adl5569-single-ended-input<br>
+
+
 
