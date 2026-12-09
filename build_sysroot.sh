@@ -37,11 +37,13 @@ fi
 
 echo "=== 2. Installing SDK to temporary directory ==="
 if [ -d "$SDK_TMP_DIR" ]; then
-    chmod -R u+w "$SDK_TMP_DIR" 2>/dev/null || true
+    chmod -R u+rwX "$SDK_TMP_DIR" 2>/dev/null || true
     rm -rf "$SDK_TMP_DIR"
 fi
 ./images/linux/sdk.sh -d "$SDK_TMP_DIR" -y
-chmod -R u+w "$SDK_TMP_DIR"
+
+# Add user read+write permissions everywhere (fixes execute-only 04111 files like usr/bin/sudo)
+chmod -R u+rwX "$SDK_TMP_DIR"
 
 TARGET_SYSROOT="$(find "$SDK_TMP_DIR/sysroots" -maxdepth 1 -type d -name "cortexa*" | head -n 1 || true)"
 if [ -z "$TARGET_SYSROOT" ] || [ ! -d "$TARGET_SYSROOT" ]; then
@@ -50,18 +52,27 @@ if [ -z "$TARGET_SYSROOT" ] || [ ! -d "$TARGET_SYSROOT" ]; then
     exit 1
 fi
 
-echo "=== 3. Updating $SYSROOT_OUT ==="
+echo "=== 3. Updating $SYSROOT_OUT (headers & libraries for cross-compilation) ==="
 if [ -d "$SYSROOT_OUT" ]; then
-    chmod -R u+w "$SYSROOT_OUT" 2>/dev/null || true
+    chmod -R u+rwX "$SYSROOT_OUT" 2>/dev/null || true
     rm -rf "$SYSROOT_OUT"
 fi
 mkdir -p "$SYSROOT_OUT"
-cp -a "$TARGET_SYSROOT"/. "$SYSROOT_OUT"/
-chmod -R u+w "$SYSROOT_OUT"
+
+# Copy without preserving restrictive target modes (fixes setuid/read-only permission issues)
+cp -r --no-preserve=mode "$TARGET_SYSROOT"/. "$SYSROOT_OUT"/
+chmod -R u+rwX "$SYSROOT_OUT"
 
 echo "=== 4. Creating Windows-safe archive at $ARCHIVE_FILE ==="
 rm -f "$ARCHIVE_FILE"
-tar -czhf "$ARCHIVE_FILE" -C "$REPO_ROOT" sysroot
+# Exclude target ARM64 executables (bin/sbin) since Windows CLion only needs headers & libraries
+tar -czhf "$ARCHIVE_FILE" \
+    --exclude="sysroot/bin" \
+    --exclude="sysroot/sbin" \
+    --exclude="sysroot/usr/bin" \
+    --exclude="sysroot/usr/sbin" \
+    -C "$REPO_ROOT" sysroot
 
+chmod -R u+rwX "$SDK_TMP_DIR" 2>/dev/null || true
 rm -rf "$SDK_TMP_DIR"
 echo "SUCCESS: Sysroot updated at $SYSROOT_OUT and archived at $ARCHIVE_FILE"
