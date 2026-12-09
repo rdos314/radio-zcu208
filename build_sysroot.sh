@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LINUX_DIR="$REPO_ROOT/linux"
-SDK_TMP_DIR="/tmp/zcu208-sdk-install"
+SDK_TMP_DIR="$LINUX_DIR/build/sdk-install"
 SYSROOT_OUT="$REPO_ROOT/sysroot"
 ARCHIVE_FILE="$REPO_ROOT/sysroot.tar.gz"
 
@@ -36,8 +36,12 @@ if [ ! -f "images/linux/sdk.sh" ]; then
 fi
 
 echo "=== 2. Installing SDK to temporary directory ==="
-rm -rf "$SDK_TMP_DIR"
+if [ -d "$SDK_TMP_DIR" ]; then
+    chmod -R u+w "$SDK_TMP_DIR" 2>/dev/null || true
+    rm -rf "$SDK_TMP_DIR"
+fi
 ./images/linux/sdk.sh -d "$SDK_TMP_DIR" -y
+chmod -R u+w "$SDK_TMP_DIR"
 
 TARGET_SYSROOT="$(find "$SDK_TMP_DIR/sysroots" -maxdepth 1 -type d -name "cortexa*" | head -n 1 || true)"
 if [ -z "$TARGET_SYSROOT" ] || [ ! -d "$TARGET_SYSROOT" ]; then
@@ -47,9 +51,13 @@ if [ -z "$TARGET_SYSROOT" ] || [ ! -d "$TARGET_SYSROOT" ]; then
 fi
 
 echo "=== 3. Updating $SYSROOT_OUT ==="
-rm -rf "$SYSROOT_OUT"
+if [ -d "$SYSROOT_OUT" ]; then
+    chmod -R u+w "$SYSROOT_OUT" 2>/dev/null || true
+    rm -rf "$SYSROOT_OUT"
+fi
 mkdir -p "$SYSROOT_OUT"
 cp -a "$TARGET_SYSROOT"/. "$SYSROOT_OUT"/
+chmod -R u+w "$SYSROOT_OUT"
 
 echo "=== 4. Creating Windows-safe archive at $ARCHIVE_FILE ==="
 rm -f "$ARCHIVE_FILE"
