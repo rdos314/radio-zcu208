@@ -366,13 +366,46 @@ int GetGain(int band, int device)
     
     return val;
 }
-    
+
+void WriteSim(uint8_t n, uint8_t e, uint8_t w)
+{
+    int data = 0;
+
+    data |= n;
+    data |= e << 8;
+    data |= w << 16;
+
+    while ((XGpio_ReadReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA2_OFFSET) & 0x80000000) != 0)
+        ;
+
+    XGpio_WriteReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA_OFFSET, data | 0x80000000);
+    XGpio_WriteReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA_OFFSET, data);
+}
+
+void WriteLcd(uint8_t address, uint8_t val)
+{
+    int data = 0;
+
+    data |= val;
+    data |= address << 8;
+
+    while ((XGpio_ReadReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA2_OFFSET) & 0x8000) != 0)
+        ;
+
+    XGpio_WriteReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA_OFFSET, data | 0x8000);
+    XGpio_WriteReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA_OFFSET, data);
+}
 
 int main()
 {
     int i;
     double a;
     int val;
+
+    for (;;)
+    {
+        WriteLcd(0x5, 0xAA);
+    }
 
     SetGain(0, 10);
     

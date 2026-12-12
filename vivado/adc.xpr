@@ -67,12 +67,12 @@
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="562"/>
-    <Option Name="WTModelSimExportSim" Val="562"/>
-    <Option Name="WTQuestaExportSim" Val="562"/>
+    <Option Name="WTXSimExportSim" Val="563"/>
+    <Option Name="WTModelSimExportSim" Val="563"/>
+    <Option Name="WTQuestaExportSim" Val="563"/>
     <Option Name="WTIesExportSim" Val="0"/>
-    <Option Name="WTVcsExportSim" Val="88"/>
-    <Option Name="WTRivieraExportSim" Val="562"/>
+    <Option Name="WTVcsExportSim" Val="89"/>
+    <Option Name="WTRivieraExportSim" Val="563"/>
     <Option Name="WTActivehdlExportSim" Val="473"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
@@ -287,6 +287,13 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PSRCDIR/sources_1/new/spi-lcd.v">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PSRCDIR/sources_1/bd/ps/ps.bd">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -331,15 +338,6 @@
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_axi_int_0_0/ps_axi_int_0_0.xci">
           <Proxy FileSetName="ps_axi_int_0_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_axi_smc_0/ps_axi_smc_0.xci">
-          <Proxy FileSetName="ps_axi_smc_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_axi_smc_1_0/ps_axi_smc_1_0.xci">
-          <Proxy FileSetName="ps_axi_smc_1_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_axi_smc_2_0/ps_axi_smc_2_0.xci">
-          <Proxy FileSetName="ps_axi_smc_2_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_axi_timer_0_0/ps_axi_timer_0_0.xci">
           <Proxy FileSetName="ps_axi_timer_0_0"/>
@@ -386,11 +384,11 @@
         <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_rst_ps_333M_0/ps_rst_ps_333M_0.xci">
           <Proxy FileSetName="ps_rst_ps_333M_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_smartconnect_0_0/ps_smartconnect_0_0.xci">
-          <Proxy FileSetName="ps_smartconnect_0_0"/>
-        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_spi_gain_0_0/ps_spi_gain_0_0.xci">
           <Proxy FileSetName="ps_spi_gain_0_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_spi_lcd_0_0/ps_spi_lcd_0_0.xci">
+          <Proxy FileSetName="ps_spi_lcd_0_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="ps.bd" FileRelPathName="ip/ps_spi_sim_dir_0_0/ps_spi_sim_dir_0_0.xci">
           <Proxy FileSetName="ps_spi_sim_dir_0_0"/>
@@ -1334,18 +1332,6 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="ps_spi_gain_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_spi_gain_0_0" RelGenDir="$PGENDIR/ps_spi_gain_0_0">
-      <Config>
-        <Option Name="TopModule" Val="ps_spi_gain_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="ps_spi_sim_dir_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_spi_sim_dir_0_0" RelGenDir="$PGENDIR/ps_spi_sim_dir_0_0">
-      <Config>
-        <Option Name="TopModule" Val="ps_spi_sim_dir_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
     <FileSet Name="mult_20x20" Type="BlockSrcs" RelSrcDir="$PSRCDIR/mult_20x20" RelGenDir="$PGENDIR/mult_20x20">
       <File Path="$PSRCDIR/sources_1/ip/mult_20x20/mult_20x20.xci">
         <FileInfo>
@@ -1415,27 +1401,21 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="ps_axi_smc_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_axi_smc_0" RelGenDir="$PGENDIR/ps_axi_smc_0">
+    <FileSet Name="ps_spi_sim_dir_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_spi_sim_dir_0_0" RelGenDir="$PGENDIR/ps_spi_sim_dir_0_0">
       <Config>
-        <Option Name="TopModule" Val="ps_axi_smc_0"/>
+        <Option Name="TopModule" Val="ps_spi_sim_dir_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="ps_smartconnect_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_smartconnect_0_0" RelGenDir="$PGENDIR/ps_smartconnect_0_0">
+    <FileSet Name="ps_spi_gain_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_spi_gain_0_0" RelGenDir="$PGENDIR/ps_spi_gain_0_0">
       <Config>
-        <Option Name="TopModule" Val="ps_smartconnect_0_0"/>
+        <Option Name="TopModule" Val="ps_spi_gain_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="ps_axi_smc_1_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_axi_smc_1_0" RelGenDir="$PGENDIR/ps_axi_smc_1_0">
+    <FileSet Name="ps_spi_lcd_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_spi_lcd_0_0" RelGenDir="$PGENDIR/ps_spi_lcd_0_0">
       <Config>
-        <Option Name="TopModule" Val="ps_axi_smc_1_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="ps_axi_smc_2_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/ps_axi_smc_2_0" RelGenDir="$PGENDIR/ps_axi_smc_2_0">
-      <Config>
-        <Option Name="TopModule" Val="ps_axi_smc_2_0"/>
+        <Option Name="TopModule" Val="ps_spi_lcd_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
@@ -2253,26 +2233,6 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_spi_gain_0_0_synth_1" Type="Ft3:Synth" SrcSet="ps_spi_gain_0_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_gain_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_spi_gain_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="ps_spi_sim_dir_0_0_synth_1" Type="Ft3:Synth" SrcSet="ps_spi_sim_dir_0_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_sim_dir_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_spi_sim_dir_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
     <Run Id="mult_20x20_synth_1" Type="Ft3:Synth" SrcSet="mult_20x20" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="mult_20x20" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/mult_20x20_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/mult_20x20_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/mult_20x20_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
@@ -2353,7 +2313,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_axi_smc_0_synth_1" Type="Ft3:Synth" SrcSet="ps_axi_smc_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_axi_smc_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_axi_smc_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_axi_smc_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_axi_smc_0_synth_1" ParallelReportGen="true">
+    <Run Id="ps_spi_sim_dir_0_0_synth_1" Type="Ft3:Synth" SrcSet="ps_spi_sim_dir_0_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_sim_dir_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_spi_sim_dir_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
         <Step Id="synth_design"/>
@@ -2363,7 +2323,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_smartconnect_0_0_synth_1" Type="Ft3:Synth" SrcSet="ps_smartconnect_0_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_smartconnect_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_smartconnect_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_smartconnect_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_smartconnect_0_0_synth_1" ParallelReportGen="true">
+    <Run Id="ps_spi_gain_0_0_synth_1" Type="Ft3:Synth" SrcSet="ps_spi_gain_0_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_gain_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_spi_gain_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
         <Step Id="synth_design"/>
@@ -2373,17 +2333,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_axi_smc_1_0_synth_1" Type="Ft3:Synth" SrcSet="ps_axi_smc_1_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_axi_smc_1_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_axi_smc_1_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_axi_smc_1_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_axi_smc_1_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="ps_axi_smc_2_0_synth_1" Type="Ft3:Synth" SrcSet="ps_axi_smc_2_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_axi_smc_2_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_axi_smc_2_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_axi_smc_2_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_axi_smc_2_0_synth_1" ParallelReportGen="true">
+    <Run Id="ps_spi_lcd_0_0_synth_1" Type="Ft3:Synth" SrcSet="ps_spi_lcd_0_0" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_lcd_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/ps_spi_lcd_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_lcd_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_lcd_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
         <Step Id="synth_design"/>
@@ -3840,40 +3790,6 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_spi_gain_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_gain_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_spi_gain_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="ps_spi_sim_dir_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_sim_dir_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_spi_sim_dir_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
     <Run Id="mult_20x20_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="mult_20x20" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="mult_20x20_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/mult_20x20_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/mult_20x20_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
@@ -4010,7 +3926,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_axi_smc_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_axi_smc_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_axi_smc_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_axi_smc_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_axi_smc_0_impl_1" ParallelReportGen="true">
+    <Run Id="ps_spi_sim_dir_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_sim_dir_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_spi_sim_dir_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_sim_dir_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
         <Step Id="init_design"/>
@@ -4027,7 +3943,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_smartconnect_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_smartconnect_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_smartconnect_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_smartconnect_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_smartconnect_0_0_impl_1" ParallelReportGen="true">
+    <Run Id="ps_spi_gain_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_gain_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_spi_gain_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_gain_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
         <Step Id="init_design"/>
@@ -4044,24 +3960,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="ps_axi_smc_1_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_axi_smc_1_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_axi_smc_1_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_axi_smc_1_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_axi_smc_1_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="ps_axi_smc_2_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_axi_smc_2_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_axi_smc_2_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_axi_smc_2_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_axi_smc_2_0_impl_1" ParallelReportGen="true">
+    <Run Id="ps_spi_lcd_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu48dr-fsvg1517-2-e" ConstrsSet="ps_spi_lcd_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="ps_spi_lcd_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/ps_spi_lcd_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/ps_spi_lcd_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
         <Step Id="init_design"/>

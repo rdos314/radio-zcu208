@@ -1,6 +1,9 @@
 axi_bram_ctrl_0:
 - axi_bram_ctrl
 - bram
+axi_lcd:
+- axi_gpio
+- gpio
 axi_rf_gain:
 - axi_gpio
 - gpio

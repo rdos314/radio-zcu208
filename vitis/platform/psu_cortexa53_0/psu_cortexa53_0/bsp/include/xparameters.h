@@ -320,7 +320,23 @@
 #define XPAR_XEMACPS_0_INTERRUPT_PARENT 0xf9010000
 #define XPAR_XEMACPS_0_PHY_MODE "rgmii-id"
 
-#define XPAR_XGPIO_NUM_INSTANCES 5
+#define XPAR_XGPIO_NUM_INSTANCES 6
+
+/* Definitions for peripheral AXI_LCD */
+#define XPAR_AXI_LCD_COMPATIBLE "xlnx,axi-gpio-2.0"
+#define XPAR_AXI_LCD_BASEADDR 0x80030000
+#define XPAR_AXI_LCD_HIGHADDR 0x80031fff
+#define XPAR_AXI_LCD_INTERRUPT_PRESENT 0x0
+#define XPAR_AXI_LCD_IS_DUAL 0x1
+#define XPAR_AXI_LCD_GPIO_WIDTH 0x10
+
+/* Canonical definitions for peripheral AXI_LCD */
+#define XPAR_XGPIO_0_BASEADDR 0x80030000
+#define XPAR_XGPIO_0_HIGHADDR 0x80031fff
+#define XPAR_XGPIO_0_COMPATIBLE "xlnx,axi-gpio-2.0"
+#define XPAR_XGPIO_0_GPIO_WIDTH 0x10
+#define XPAR_XGPIO_0_INTERRUPT_PRESENT 0x0
+#define XPAR_XGPIO_0_IS_DUAL 0x1
 
 /* Definitions for peripheral AXI_RF_GAIN */
 #define XPAR_AXI_RF_GAIN_COMPATIBLE "xlnx,axi-gpio-2.0"
@@ -331,12 +347,12 @@
 #define XPAR_AXI_RF_GAIN_GPIO_WIDTH 0x10
 
 /* Canonical definitions for peripheral AXI_RF_GAIN */
-#define XPAR_XGPIO_0_BASEADDR 0x80010000
-#define XPAR_XGPIO_0_HIGHADDR 0x80011fff
-#define XPAR_XGPIO_0_COMPATIBLE "xlnx,axi-gpio-2.0"
-#define XPAR_XGPIO_0_GPIO_WIDTH 0x10
-#define XPAR_XGPIO_0_INTERRUPT_PRESENT 0x0
-#define XPAR_XGPIO_0_IS_DUAL 0x1
+#define XPAR_XGPIO_1_BASEADDR 0x80010000
+#define XPAR_XGPIO_1_HIGHADDR 0x80011fff
+#define XPAR_XGPIO_1_COMPATIBLE "xlnx,axi-gpio-2.0"
+#define XPAR_XGPIO_1_GPIO_WIDTH 0x10
+#define XPAR_XGPIO_1_INTERRUPT_PRESENT 0x0
+#define XPAR_XGPIO_1_IS_DUAL 0x1
 
 /* Definitions for peripheral AXI_SIM_DIR */
 #define XPAR_AXI_SIM_DIR_COMPATIBLE "xlnx,axi-gpio-2.0"
@@ -347,12 +363,12 @@
 #define XPAR_AXI_SIM_DIR_GPIO_WIDTH 0x20
 
 /* Canonical definitions for peripheral AXI_SIM_DIR */
-#define XPAR_XGPIO_1_BASEADDR 0x80020000
-#define XPAR_XGPIO_1_HIGHADDR 0x80021fff
-#define XPAR_XGPIO_1_COMPATIBLE "xlnx,axi-gpio-2.0"
-#define XPAR_XGPIO_1_GPIO_WIDTH 0x20
-#define XPAR_XGPIO_1_INTERRUPT_PRESENT 0x0
-#define XPAR_XGPIO_1_IS_DUAL 0x1
+#define XPAR_XGPIO_2_BASEADDR 0x80020000
+#define XPAR_XGPIO_2_HIGHADDR 0x80021fff
+#define XPAR_XGPIO_2_COMPATIBLE "xlnx,axi-gpio-2.0"
+#define XPAR_XGPIO_2_GPIO_WIDTH 0x20
+#define XPAR_XGPIO_2_INTERRUPT_PRESENT 0x0
+#define XPAR_XGPIO_2_IS_DUAL 0x1
 
 /* Definitions for peripheral CLK104_MUX */
 #define XPAR_CLK104_MUX_COMPATIBLE "xlnx,axi-gpio-2.0"
@@ -363,12 +379,12 @@
 #define XPAR_CLK104_MUX_GPIO_WIDTH 0x2
 
 /* Canonical definitions for peripheral CLK104_MUX */
-#define XPAR_XGPIO_2_BASEADDR 0x80040000
-#define XPAR_XGPIO_2_HIGHADDR 0x8004ffff
-#define XPAR_XGPIO_2_COMPATIBLE "xlnx,axi-gpio-2.0"
-#define XPAR_XGPIO_2_GPIO_WIDTH 0x2
-#define XPAR_XGPIO_2_INTERRUPT_PRESENT 0x0
-#define XPAR_XGPIO_2_IS_DUAL 0x0
+#define XPAR_XGPIO_3_BASEADDR 0x80040000
+#define XPAR_XGPIO_3_HIGHADDR 0x8004ffff
+#define XPAR_XGPIO_3_COMPATIBLE "xlnx,axi-gpio-2.0"
+#define XPAR_XGPIO_3_GPIO_WIDTH 0x2
+#define XPAR_XGPIO_3_INTERRUPT_PRESENT 0x0
+#define XPAR_XGPIO_3_IS_DUAL 0x0
 
 /* Definitions for peripheral GPIO_LED */
 #define XPAR_GPIO_LED_COMPATIBLE "xlnx,axi-gpio-2.0"
@@ -379,12 +395,12 @@
 #define XPAR_GPIO_LED_GPIO_WIDTH 0x8
 
 /* Canonical definitions for peripheral GPIO_LED */
-#define XPAR_XGPIO_3_BASEADDR 0x80050000
-#define XPAR_XGPIO_3_HIGHADDR 0x8005ffff
-#define XPAR_XGPIO_3_COMPATIBLE "xlnx,axi-gpio-2.0"
-#define XPAR_XGPIO_3_GPIO_WIDTH 0x8
-#define XPAR_XGPIO_3_INTERRUPT_PRESENT 0x0
-#define XPAR_XGPIO_3_IS_DUAL 0x0
+#define XPAR_XGPIO_4_BASEADDR 0x80050000
+#define XPAR_XGPIO_4_HIGHADDR 0x8005ffff
+#define XPAR_XGPIO_4_COMPATIBLE "xlnx,axi-gpio-2.0"
+#define XPAR_XGPIO_4_GPIO_WIDTH 0x8
+#define XPAR_XGPIO_4_INTERRUPT_PRESENT 0x0
+#define XPAR_XGPIO_4_IS_DUAL 0x0
 
 /* Definitions for peripheral GPIO_LINUX_PTR */
 #define XPAR_GPIO_LINUX_PTR_COMPATIBLE "xlnx,axi-gpio-2.0"
@@ -395,12 +411,12 @@
 #define XPAR_GPIO_LINUX_PTR_GPIO_WIDTH 0x20
 
 /* Canonical definitions for peripheral GPIO_LINUX_PTR */
-#define XPAR_XGPIO_4_BASEADDR 0xb0000000
-#define XPAR_XGPIO_4_HIGHADDR 0xb0000fff
-#define XPAR_XGPIO_4_COMPATIBLE "xlnx,axi-gpio-2.0"
-#define XPAR_XGPIO_4_GPIO_WIDTH 0x20
-#define XPAR_XGPIO_4_INTERRUPT_PRESENT 0x0
-#define XPAR_XGPIO_4_IS_DUAL 0x1
+#define XPAR_XGPIO_5_BASEADDR 0xb0000000
+#define XPAR_XGPIO_5_HIGHADDR 0xb0000fff
+#define XPAR_XGPIO_5_COMPATIBLE "xlnx,axi-gpio-2.0"
+#define XPAR_XGPIO_5_GPIO_WIDTH 0x20
+#define XPAR_XGPIO_5_INTERRUPT_PRESENT 0x0
+#define XPAR_XGPIO_5_IS_DUAL 0x1
 
 #define XPAR_XGPIOPS_NUM_INSTANCES 1
 

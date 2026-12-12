@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Wed Dec  2 20:29:05 2026
+//Date        : Sat Dec 12 13:24:05 2026
 //Host        : Ubuntu running 64-bit Ubuntu 22.04.5 LTS
 //Command     : generate_target ps_wrapper.bd
 //Design      : ps_wrapper
@@ -33,6 +33,10 @@ module ps_wrapper
     default_sysclk_c0_300mhz_clk_n,
     default_sysclk_c0_300mhz_clk_p,
     led_8bits_tri_o,
+    mon_clk,
+    mon_cs,
+    mon_in,
+    mon_out,
     pl_clk_n,
     pl_clk_p,
     pl_sysref_n,
@@ -83,6 +87,10 @@ module ps_wrapper
   input default_sysclk_c0_300mhz_clk_n;
   input default_sysclk_c0_300mhz_clk_p;
   output [7:0]led_8bits_tri_o;
+  output mon_clk;
+  output mon_cs;
+  input mon_in;
+  output mon_out;
   input pl_clk_n;
   input pl_clk_p;
   input pl_sysref_n;
@@ -134,6 +142,10 @@ module ps_wrapper
   wire default_sysclk_c0_300mhz_clk_n;
   wire default_sysclk_c0_300mhz_clk_p;
   wire [7:0]led_8bits_tri_o;
+  wire mon_clk;
+  wire mon_cs;
+  wire mon_in;
+  wire mon_out;
   wire pl_clk_n;
   wire pl_clk_p;
   wire pl_sysref_n;
@@ -186,6 +198,10 @@ module ps_wrapper
         .default_sysclk_c0_300mhz_clk_n(default_sysclk_c0_300mhz_clk_n),
         .default_sysclk_c0_300mhz_clk_p(default_sysclk_c0_300mhz_clk_p),
         .led_8bits_tri_o(led_8bits_tri_o),
+        .mon_clk(mon_clk),
+        .mon_cs(mon_cs),
+        .mon_in(mon_in),
+        .mon_out(mon_out),
         .pl_clk_n(pl_clk_n),
         .pl_clk_p(pl_clk_p),
         .pl_sysref_n(pl_sysref_n),

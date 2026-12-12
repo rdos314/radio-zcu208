@@ -39,7 +39,7 @@ module spi_sim_dir(
 	reg curr_out;
 	reg [4:0] counter;
 	reg [22:0] shift_data;
-
+/*
 	ila_3 ila_i (
 		.clk(clk),                    // input wire clk
 		.probe0(prev),                // input wire [0:0]  probe3
@@ -55,6 +55,7 @@ module spi_sim_dir(
 		.probe10(spi_out),             // input wire [0:0]  probe3
 		.probe11(spi_cs)               // input wire [0:0]  probe3
 	);
+*/	
 
 generate
   begin : spi_sim_dir_mod

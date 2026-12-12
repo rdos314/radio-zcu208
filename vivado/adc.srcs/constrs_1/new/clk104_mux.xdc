@@ -56,10 +56,9 @@ set_property PACKAGE_PIN C10      [get_ports "rf_in"] ;# Bank  87 VCCO - VCC1V8 
 set_property IOSTANDARD  LVCMOS18 [get_ports "rf_in"] ;# Bank  87 VCCO - VCC1V8   - IO_L4N_AD12N_87
 set_property PULLDOWN    TRUE     [get_ports "rf_in"]
 
-set_property PACKAGE_PIN D10      [get_ports "mon_in"] ;# Bank  87 VCCO - VCC1V8   - IO_L4P_AD12P_87
-set_property IOSTANDARD  LVCMOS18 [get_ports "mon_in"] ;# Bank  87 VCCO - VCC1V8   - IO_L4P_AD12P_87
-set_property SLEW        SLOW     [get_ports "mon_in"]
-set_property DRIVE       12       [get_ports "mon_in"]
+set_property PACKAGE_PIN D10      [get_ports "mon_in"] ;# Bank  87 VCCO - VCC1V8   - IO_L4N_AD12N_87
+set_property IOSTANDARD  LVCMOS18 [get_ports "mon_in"] ;# Bank  87 VCCO - VCC1V8   - IO_L4N_AD12N_87
+set_property PULLDOWN    TRUE     [get_ports "mon_in"]
 
 set_property PACKAGE_PIN D6       [get_ports "mon_cs"] ;# Bank  87 VCCO - VCC1V8   - IO_L3N_AD13N_87
 set_property IOSTANDARD  LVCMOS18 [get_ports "mon_cs"] ;# Bank  87 VCCO - VCC1V8   - IO_L3N_AD13N_87
@@ -180,8 +179,11 @@ set_false_path -from [get_pins ps_i/mts_0/inst/mts.sim_axi_start_reg/C] -to [get
 set_false_path -from [get_pins ps_i/mts_0/inst/mts.adc_active_reg/C] -to [get_pins ps_i/mts_0/inst/mts.axi_adc_active_1_reg/D]
 set_false_path -from [get_pins ps_i/mts_0/inst/mts.sim_active_reg/C] -to [get_pins ps_i/mts_0/inst/mts.axi_sim_active_1_reg/D]
 
+
 set_false_path -from [get_ports pl_sysref_p] -to [get_pins ps_i/mts_0/inst/mts.sysref_r_reg/D]
 set_false_path -to  [get_ports {GPIO_0_tri_o[*]}]
+set_false_path -from [get_ports default_sysclk_c0_300mhz_clk_p]
+set_false_path -to  [get_ports {led_8bits_tri_o[*]}]
 
 set_false_path -from [get_ports {rf_in}]
 set_false_path -from [get_ports {mon_in}]
