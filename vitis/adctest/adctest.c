@@ -405,6 +405,8 @@ int main()
     for (;;)
     {
         WriteLcd(0x5, 0xAA);
+        val = GetGain(0, 0);        
+        val = GetGain(1, 0);        
     }
 
     SetGain(0, 10);

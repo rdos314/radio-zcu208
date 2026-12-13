@@ -70,7 +70,7 @@ generate
 
     always @(posedge clk) 
     begin
-        if (resetn & curr_rd)
+        if (resetn)
         begin
             spi_in_1 <= spi_in;
             spi_in_2 <= spi_in_1;
