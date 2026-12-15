@@ -19,7 +19,10 @@ void TestGain(uint16_t val);
 #define HIGH_DIST       0.5 // m
 #define FS              4000.0
 
-#define CMD_CONFIG		5
+#define LOW_GAIN        0
+#define HIGH_GAIN       0
+
+#define CMD_CONFIG              5
 
 #define CONFIG_MIN_ENV             0
 #define CONFIG_MIN_INCR            1
@@ -35,9 +38,9 @@ void TestGain(uint16_t val);
 
 struct bram_config_t
 {
-	uint32_t cmd;
-	uint32_t status;
-	int32_t config_arr[255];
+        uint32_t cmd;
+        uint32_t status;
+        int32_t config_arr[255];
 };
 
 static int16_t config_count = 1;
@@ -54,7 +57,7 @@ void SetConfig(int index, int low_value, int high_value)
 {
     if (index >= config_count)
         config_count = index + 1;
-    
+
     config_low_arr[index] = low_value;
     config_high_arr[index] = high_value;
 }
@@ -66,29 +69,29 @@ void SetConfig(int index, int low_value, int high_value)
 ******************************************************************************/
 void LoadConfig()
 {
-	int i;
-	volatile struct bram_config_t *config = (volatile struct bram_config_t *)XPAR_AXI_BRAM_CTRL_0_BASEADDR;
-	char counter = config->status & 0xFF;
-	
-	for (i = 0;  i < config_count; i++)
-		config->config_arr[i] = config_low_arr[i];
-	
-	config->cmd = CMD_CONFIG | (0 << 8) | (config_count << 16);
-	
-	while ((config->status & 0xFF) == counter)
-		;
-	
-	config->cmd = 0;
-	
-	for (i = 0;  i < config_count; i++)
-		config->config_arr[i] = config_high_arr[i];
-	
-	config->cmd = CMD_CONFIG | (1 << 8) | (config_count << 16);
-	
-	while ((config->status & 0xFF) == counter)
-		;
-	
-	config->cmd = 0;
+        int i;
+        volatile struct bram_config_t *config = (volatile struct bram_config_t *)XPAR_AXI_BRAM_CTRL_0_BASEADDR;
+        char counter = config->status & 0xFF;
+
+        for (i = 0;  i < config_count; i++)
+                config->config_arr[i] = config_low_arr[i];
+
+        config->cmd = CMD_CONFIG | (0 << 8) | (config_count << 16);
+
+        while ((config->status & 0xFF) == counter)
+                ;
+
+        config->cmd = 0;
+
+        for (i = 0;  i < config_count; i++)
+                config->config_arr[i] = config_high_arr[i];
+
+        config->cmd = CMD_CONFIG | (1 << 8) | (config_count << 16);
+
+        while ((config->status & 0xFF) == counter)
+                ;
+
+        config->cmd = 0;
 }
 
 int CalcIncr(double f, int decimate)
@@ -146,6 +149,75 @@ int CalcAntennaPromille(double dist, int decimate)
     return (int)(diff * scale + 0.5);
 }
 
+
+void WriteGain(int band, int address, uint8_t val)
+{
+    int data = 0;
+
+    data |= val;
+    data |= address << 8;
+    data |= band << 13;
+
+    while ((XGpio_ReadReg(XPAR_AXI_RF_GAIN_BASEADDR, XGPIO_DATA2_OFFSET) & 0x8000) != 0)
+        ;
+
+    XGpio_WriteReg(XPAR_AXI_RF_GAIN_BASEADDR, XGPIO_DATA_OFFSET, data | 0x8000);
+    XGpio_WriteReg(XPAR_AXI_RF_GAIN_BASEADDR, XGPIO_DATA_OFFSET, data);
+}
+
+uint8_t ReadGain(int band, int device, int address)
+{
+    uint32_t reg;
+    int data = 0x4000;
+
+    data |= address << 8;
+    data |= device << 11;
+    data |= band << 13;
+
+    while ((XGpio_ReadReg(XPAR_AXI_RF_GAIN_BASEADDR, XGPIO_DATA2_OFFSET) & 0x8000) != 0)
+        ;
+
+    XGpio_WriteReg(XPAR_AXI_RF_GAIN_BASEADDR, XGPIO_DATA_OFFSET, data | 0x8000);
+    XGpio_WriteReg(XPAR_AXI_RF_GAIN_BASEADDR, XGPIO_DATA_OFFSET, data);
+
+    do
+    {
+        reg = XGpio_ReadReg(XPAR_AXI_RF_GAIN_BASEADDR, XGPIO_DATA2_OFFSET);
+    } while ((reg & 0x8000) != 0);
+
+    return (char)(reg & 0xFF);
+}
+
+void SetGain(int band, int val)
+{
+    uint8_t dval;
+
+    if (val < -6)
+        val = -6;
+
+    if (val > 26)
+        val = 26;
+
+    dval = 26 - (uint8_t)val;
+
+    WriteGain(band, 2, dval);
+}
+
+int GetGain(int band, int device)
+{
+    uint8_t dval;
+    int val;
+
+    if (device < 0 || device > 2)
+        return -999; // Invalid device (3 is NOP)
+
+    dval = ReadGain(band, device, 2);
+
+    val = 26 - (int)dval;
+
+    return val;
+}
+
 /*****************************************************************************/
 /**
 * This function is the main function of the Tmrctr example using Interrupts.
@@ -163,6 +235,7 @@ int main(void)
     int Status;
     int val;
     char cnt = 0;
+    bool ok;
     char *led = (char *)XPAR_GPIO_LED_BASEADDR;
     XTmrCtr TimerCounterInst;
 
@@ -170,7 +243,7 @@ int main(void)
         return -1;
 
     sleep(2);
-    
+
     if (!StartAdc())
         return -1;
 
@@ -194,6 +267,19 @@ int main(void)
     XTmrCtr_SetOptions(&TimerCounterInst, 0, XTC_INT_MODE_OPTION);
 
     XTmrCtr_SetResetValue(&TimerCounterInst, TIMER_CNTR_0, RESET_VALUE);
+
+    SetGain(0, LOW_GAIN);
+
+    ok = GetGain(0, 0) == LOW_GAIN;
+
+    if (ok)
+        ok = GetGain(0, 1) == LOW_GAIN;
+
+    if (ok)
+        ok = GetGain(0, 2) == LOW_GAIN;
+
+    if (!ok)
+        return -1;
 
     while (1)
     {
