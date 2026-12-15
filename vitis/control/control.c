@@ -1,3 +1,5 @@
+#include "xil_io.h"
+#include "xgpio_l.h"
 #include "xparameters.h"
 #include "xtmrctr.h"
 #include <stdbool.h>
