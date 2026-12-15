@@ -402,18 +402,21 @@ int main()
     double a;
     int val;
 
-    for (;;)
-    {
-        WriteLcd(0x5, 0xAA);
-        val = GetGain(0, 0);        
-        val = GetGain(1, 0);        
-    }
-
-    SetGain(0, 10);
+//    SetGain(1, 0);
     
-    val = GetGain(0, 0);
-    val = GetGain(0, 1);
-    val = GetGain(0, 2);
+    val = GetGain(1, 0);
+    val = GetGain(1, 1);
+    val = GetGain(1, 2);
+
+    SetGain(1, 0);
+    val = GetGain(1, 0);
+    val = GetGain(1, 1);
+    val = GetGain(1, 2);
+
+    SetGain(1, 6);
+    val = GetGain(1, 0);
+    val = GetGain(1, 1);
+    val = GetGain(1, 2);
 
 
     for (i = 0; i < 36; i++)

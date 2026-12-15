@@ -36,7 +36,7 @@ module spi_gain(
     reg curr_in;
 
     reg toggle_clk;
-	reg [7:0] delay;
+	reg [9:0] delay;
 	reg prev;
 	reg start;
 	reg busy;
@@ -59,11 +59,12 @@ module spi_gain(
 		.probe7(curr_rd),             // input wire [0:0]  probe3        
 		.probe8(counter),             // input wire [3:0]  probe3
 		.probe9(shift_data),          // input wire [14:0]  probe3
-		.probe10(delay),               // input wire [7:0]  probe3
+		.probe10(delay),               // input wire [9:0]  probe3
 		.probe11(toggle_clk),          // input wire [0:0]  probe3
 		.probe12(spi_clk),             // input wire [0:0]  probe3
 		.probe13(spi_out),             // input wire [0:0]  probe3
-		.probe14(spi_sel)              // input wire [2:0]  probe3
+		.probe14(spi_sel),              // input wire [2:0]  probe3
+		.probe15(axi_out)               // input wire [15:0]  probe3
 	);
 
 
@@ -120,9 +121,9 @@ generate
 	           curr_out <= axi_in[14];
 	           shift_data[14:11] <= 0;
 	           shift_data[10:0] <= axi_in[10:0];
-	           counter <= 15;
 	           busy <= 1;
                axi_out[7:0] <= 0;
+               counter <= 15;
     	   end
 	       else
 	       begin
@@ -139,9 +140,7 @@ generate
 				            counter <= counter - 1;
     				    else
 	   			            busy <= 0;
-    				end
-                    else
-                    begin
+
                         if (curr_rd)
                         begin
                             axi_out[0] <= curr_in;
@@ -173,7 +172,10 @@ generate
     				if (delay == 1)
 	   			    begin
 					    toggle_clk <= 1;
-					    delay <= 200;
+					    if (curr_rd & (counter[3] == 0))
+					       delay <= 800;
+					    else
+    					    delay <= 200;
     				end
 	    			else
 		    		begin
