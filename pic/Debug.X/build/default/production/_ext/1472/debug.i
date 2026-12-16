@@ -21136,8 +21136,9 @@ static __attribute__((inline)) void meter_write_isr(uint8_t base_latch, uint8_t 
 
 static __attribute__((inline)) void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
 {
-    LATAbits.LATA6 = (ctrl & 0x01) ? 1 : 0;
-    LATAbits.LATA7 = (ctrl & 0x02) ? 1 : 0;
+
+    LATAbits.LATA6 = (ctrl & 0x01) ? 0 : 1;
+    LATAbits.LATA7 = (ctrl & 0x02) ? 0 : 1;
     LATAbits.LATA5 = (ctrl & 0x04) ? 1 : 0;
     LATD = data;
 
@@ -21147,23 +21148,21 @@ static __attribute__((inline)) void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, 
 
 
     if (lcd_id == 0)
- {
+    {
         LATEbits.LATE1 = 1;
+        __nop(); __nop(); __nop(); __nop();
         __nop(); __nop(); __nop(); __nop();
         __nop(); __nop(); __nop(); __nop();
         LATEbits.LATE1 = 0;
     }
- else
- {
+    else
+    {
         LATEbits.LATE2 = 1;
+        __nop(); __nop(); __nop(); __nop();
         __nop(); __nop(); __nop(); __nop();
         __nop(); __nop(); __nop(); __nop();
         LATEbits.LATE2 = 0;
     }
-
-
-    __nop();
-    __nop();
 }
 
 
@@ -21865,6 +21864,63 @@ static void lcd_render_dirty_task(void)
     }
 }
 
+static void hw_test_write_str(uint8_t lcd_id, uint8_t slot, uint8_t mode, _Bool inv, const char *s) {
+    lcd_slot_mode[lcd_id][slot] = mode;
+    if (mode == 2 && slot < 5) lcd_slot_mode[lcd_id][slot + 1] = 3;
+    if (inv) lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
+    else lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
+
+    uint8_t max_c = (mode == 2) ? 8 : 16;
+    for (uint8_t c = 0; c < max_c; c++) {
+        if (*s) lcd_text_buf[lcd_id][slot][c] = *s++;
+        else lcd_text_buf[lcd_id][slot][c] = ' ';
+    }
+    lcd_dirty_pages[lcd_id] = 0xFF;
+}
+
+static void run_standalone_test_step(void) {
+    static _Bool init_done = 0;
+    static uint8_t step = 0;
+
+    if (!init_done) {
+        init_done = 1;
+
+        hw_test_write_str(0, 0, 2, 0, "CH0 TEST");
+        hw_test_write_str(0, 2, 1, 0, "1. FREQUENCY    ");
+        hw_test_write_str(0, 3, 1, 1, "2. GAIN [ACTIVE]");
+        hw_test_write_str(0, 4, 1, 0, "3. SQUELCH      ");
+        hw_test_write_str(0, 5, 1, 0, "KEY: --         ");
+
+
+        hw_test_write_str(1, 0, 2, 0, "145.800 ");
+        hw_test_write_str(1, 2, 1, 0, "LCD1 OK - READY ");
+        hw_test_write_str(1, 3, 1, 1, "INVERTED LINE 3 ");
+        fpga_op_leds = 0x0F;
+    }
+
+
+    if ((key_head != key_tail)) {
+        uint8_t k = key_pop_isr();
+        char buf[17] = "KEY: 0x00 ( )   ";
+        const char hex[] = "0123456789ABCDEF";
+        buf[7] = hex[(k >> 4) & 0x0F];
+        buf[8] = hex[k & 0x0F];
+        buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
+        hw_test_write_str(0, 5, 1, 0, buf);
+
+
+        step = (uint8_t)((step + 1) & 0x0F);
+        meter_write_isr(0, step);
+        meter_write_isr(3, (uint8_t)(16 - step));
+        comp_sec[0] = step & 0x07;
+        comp_duty[0] = 2;
+        comp_sec[1] = (uint8_t)((7 - step) & 0x07);
+        comp_duty[1] = 5;
+        err_duty[0] = step & 0x07;
+        err_duty[1] = (uint8_t)(7 - (step & 0x07));
+    }
+}
+
 void main(void)
 {
  hardware_init();
@@ -21913,6 +21969,7 @@ void main(void)
   }
 
 
+        run_standalone_test_step();
         lcd_render_dirty_task();
   config_flush_dirty_to_eeprom();
  }

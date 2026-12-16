@@ -209,8 +209,9 @@ static inline void meter_write_isr(uint8_t base_latch, uint8_t led_count)
 // --- Write 8-bit Command/Data to KS0108 Graphic LCD (1.0 us E Strobe) ---
 static inline void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, uint8_t data) 
 {
-    LCD_CS1_LAT = (ctrl & 0x01) ? 1 : 0;
-    LCD_CS2_LAT = (ctrl & 0x02) ? 1 : 0;
+   // 1. Assert Active-LOW CS1B / CS2B (0 = selected) and D/I
+    LCD_CS1_LAT = (ctrl & 0x01) ? 0 : 1;
+    LCD_CS2_LAT = (ctrl & 0x02) ? 0 : 1;
     LCD_DI_LAT  = (ctrl & 0x04) ? 1 : 0;
     LATCH_DATA_LAT = data;
 
@@ -218,25 +219,31 @@ static inline void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
     NOP();
     NOP();
 
-    // Pulse Enable (E) HIGH for 1.0 us (8 NOPs at 32 MHz)
+    // 2. Pulse Enable (E) HIGH for 1.5 us (12 NOPs at 32 MHz)
     if (lcd_id == 0) 
-	{
+    {
         LCD0_E_LAT = 1;
+        NOP(); NOP(); NOP(); NOP();
         NOP(); NOP(); NOP(); NOP();
         NOP(); NOP(); NOP(); NOP();
         LCD0_E_LAT = 0;
     } 
-	else 
-	{
+    else 
+    {
         LCD1_E_LAT = 1;
+        NOP(); NOP(); NOP(); NOP();
         NOP(); NOP(); NOP(); NOP();
         NOP(); NOP(); NOP(); NOP();
         LCD1_E_LAT = 0;
     }
 
-    // Hold time tAH / tDHW (>= 20 ns required -> 2 NOPs = 250 ns)
+    // Hold time tAH / tDHW (>= 20 ns -> 2 NOPs = 250 ns)
     NOP();
     NOP();
+
+    // 3. Deselect both CS1B and CS2B (idle HIGH) so RA6/RA7 stay 1 between LCD writes
+    LCD_CS1_LAT = 1;
+    LCD_CS2_LAT = 1;
 }
 
 // --- EEPROM Access (PIC16F18875 256-Byte Data EEPROM at 0x7000) ---
@@ -938,6 +945,63 @@ static void lcd_render_dirty_task(void)
     }
 }
 
+static void hw_test_write_str(uint8_t lcd_id, uint8_t slot, uint8_t mode, bool inv, const char *s) {
+    lcd_slot_mode[lcd_id][slot] = mode;
+    if (mode == 2 && slot < 5) lcd_slot_mode[lcd_id][slot + 1] = 3;
+    if (inv) lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
+    else     lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
+
+    uint8_t max_c = (mode == 2) ? 8 : 16;
+    for (uint8_t c = 0; c < max_c; c++) {
+        if (*s) lcd_text_buf[lcd_id][slot][c] = *s++;
+        else    lcd_text_buf[lcd_id][slot][c] = ' ';
+    }
+    lcd_dirty_pages[lcd_id] = 0xFF;
+}
+
+static void run_standalone_test_step(void) {
+    static bool init_done = false;
+    static uint8_t step = 0;
+
+    if (!init_done) {
+        init_done = true;
+        // LCD 0: Large header + normal & highlighted menu items
+        hw_test_write_str(0, 0, 2, false, "CH0 TEST");
+        hw_test_write_str(0, 2, 1, false, "1. FREQUENCY    ");
+        hw_test_write_str(0, 3, 1, true,  "2. GAIN [ACTIVE]"); // Reversed highlight bar!
+        hw_test_write_str(0, 4, 1, false, "3. SQUELCH      ");
+        hw_test_write_str(0, 5, 1, false, "KEY: --         ");
+
+        // LCD 1: Status readout
+        hw_test_write_str(1, 0, 2, false, "145.800 ");
+        hw_test_write_str(1, 2, 1, false, "LCD1 OK - READY ");
+        hw_test_write_str(1, 3, 1, true,  "INVERTED LINE 3 ");
+        fpga_op_leds = 0x0F; // Turn on all 4 SPI status LEDs on Latch 6
+    }
+
+    // Pop any pressed key from the 4x5 matrix and display its hex/ASCII code + sweep LEDs
+    if (key_available()) {
+        uint8_t k = key_pop_isr();
+        char buf[17] = "KEY: 0x00 ( )   ";
+        const char hex[] = "0123456789ABCDEF";
+        buf[7]  = hex[(k >> 4) & 0x0F];
+        buf[8]  = hex[k & 0x0F];
+        buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
+        hw_test_write_str(0, 5, 1, false, buf);
+
+        // Step VU meters, compasses, and error LEDs on each keypress
+        step = (uint8_t)((step + 1) & 0x0F);
+        meter_write_isr(LED_VU_LOW, step);
+        meter_write_isr(LED_VU_HIGH, (uint8_t)(16 - step));
+        comp_sec[0]  = step & 0x07;
+        comp_duty[0] = 2; // 15 deg blend
+        comp_sec[1]  = (uint8_t)((7 - step) & 0x07);
+        comp_duty[1] = 5; // 30 deg blend
+        err_duty[0]  = step & 0x07;
+        err_duty[1]  = (uint8_t)(7 - (step & 0x07));
+    }
+}
+
 void main(void) 
 {
 	hardware_init();
@@ -986,6 +1050,7 @@ void main(void)
 		}
 	
 // Flush any modified config DWORDs to physical EEPROM in the background
+        run_standalone_test_step();
         lcd_render_dirty_task();
 		config_flush_dirty_to_eeprom();
 	}

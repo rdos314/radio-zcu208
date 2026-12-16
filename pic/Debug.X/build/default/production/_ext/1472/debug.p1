@@ -8067,39 +8067,33 @@ Version 4.0 HI-TECH Software Intermediate Code
 "211
 [; ;../debug.c: 211: {
 [f ]
-"212
-[; ;../debug.c: 212:     LATAbits.LATA6 = (ctrl & 0x01) ? 1 : 0;
-[e = . . _LATAbits 0 6 -> ? != & -> _ctrl `i -> 1 `i -> 0 `i : -> 1 `i -> 0 `i `uc ]
 "213
-[; ;../debug.c: 213:     LATAbits.LATA7 = (ctrl & 0x02) ? 1 : 0;
-[e = . . _LATAbits 0 7 -> ? != & -> _ctrl `i -> 2 `i -> 0 `i : -> 1 `i -> 0 `i `uc ]
+[; ;../debug.c: 213:     LATAbits.LATA6 = (ctrl & 0x01) ? 0 : 1;
+[e = . . _LATAbits 0 6 -> ? != & -> _ctrl `i -> 1 `i -> 0 `i : -> 0 `i -> 1 `i `uc ]
 "214
-[; ;../debug.c: 214:     LATAbits.LATA5 = (ctrl & 0x04) ? 1 : 0;
-[e = . . _LATAbits 0 5 -> ? != & -> _ctrl `i -> 4 `i -> 0 `i : -> 1 `i -> 0 `i `uc ]
+[; ;../debug.c: 214:     LATAbits.LATA7 = (ctrl & 0x02) ? 0 : 1;
+[e = . . _LATAbits 0 7 -> ? != & -> _ctrl `i -> 2 `i -> 0 `i : -> 0 `i -> 1 `i `uc ]
 "215
-[; ;../debug.c: 215:     LATD = data;
+[; ;../debug.c: 215:     LATAbits.LATA5 = (ctrl & 0x04) ? 1 : 0;
+[e = . . _LATAbits 0 5 -> ? != & -> _ctrl `i -> 4 `i -> 0 `i : -> 1 `i -> 0 `i `uc ]
+"216
+[; ;../debug.c: 216:     LATD = data;
 [e = _LATD _data ]
-"218
-[; ;../debug.c: 218:     __nop();
-[e ( ___nop ..  ]
 "219
 [; ;../debug.c: 219:     __nop();
 [e ( ___nop ..  ]
-"222
-[; ;../debug.c: 222:     if (lcd_id == 0)
-[e $ ! == -> _lcd_id `i -> 0 `i 1628  ]
+"220
+[; ;../debug.c: 220:     __nop();
+[e ( ___nop ..  ]
 "223
-[; ;../debug.c: 223:  {
-{
+[; ;../debug.c: 223:     if (lcd_id == 0)
+[e $ ! == -> _lcd_id `i -> 0 `i 1628  ]
 "224
-[; ;../debug.c: 224:         LATEbits.LATE1 = 1;
-[e = . . _LATEbits 0 1 -> -> 1 `i `uc ]
+[; ;../debug.c: 224:     {
+{
 "225
-[; ;../debug.c: 225:         __nop(); __nop(); __nop(); __nop();
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
+[; ;../debug.c: 225:         LATEbits.LATE1 = 1;
+[e = . . _LATEbits 0 1 -> -> 1 `i `uc ]
 "226
 [; ;../debug.c: 226:         __nop(); __nop(); __nop(); __nop();
 [e ( ___nop ..  ]
@@ -8107,295 +8101,307 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e ( ___nop ..  ]
 [e ( ___nop ..  ]
 "227
-[; ;../debug.c: 227:         LATEbits.LATE1 = 0;
-[e = . . _LATEbits 0 1 -> -> 0 `i `uc ]
+[; ;../debug.c: 227:         __nop(); __nop(); __nop(); __nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
 "228
-[; ;../debug.c: 228:     }
+[; ;../debug.c: 228:         __nop(); __nop(); __nop(); __nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"229
+[; ;../debug.c: 229:         LATEbits.LATE1 = 0;
+[e = . . _LATEbits 0 1 -> -> 0 `i `uc ]
+"230
+[; ;../debug.c: 230:     }
 }
 [e $U 1629  ]
-"229
-[; ;../debug.c: 229:  else
-[e :U 1628 ]
-"230
-[; ;../debug.c: 230:  {
-{
 "231
-[; ;../debug.c: 231:         LATEbits.LATE2 = 1;
-[e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
+[; ;../debug.c: 231:     else
+[e :U 1628 ]
 "232
-[; ;../debug.c: 232:         __nop(); __nop(); __nop(); __nop();
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
+[; ;../debug.c: 232:     {
+{
 "233
-[; ;../debug.c: 233:         __nop(); __nop(); __nop(); __nop();
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
-[e ( ___nop ..  ]
+[; ;../debug.c: 233:         LATEbits.LATE2 = 1;
+[e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
 "234
-[; ;../debug.c: 234:         LATEbits.LATE2 = 0;
-[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
+[; ;../debug.c: 234:         __nop(); __nop(); __nop(); __nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
 "235
-[; ;../debug.c: 235:     }
+[; ;../debug.c: 235:         __nop(); __nop(); __nop(); __nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"236
+[; ;../debug.c: 236:         __nop(); __nop(); __nop(); __nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"237
+[; ;../debug.c: 237:         LATEbits.LATE2 = 0;
+[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
+"238
+[; ;../debug.c: 238:     }
 }
 [e :U 1629 ]
-"238
-[; ;../debug.c: 238:     __nop();
-[e ( ___nop ..  ]
 "239
-[; ;../debug.c: 239:     __nop();
-[e ( ___nop ..  ]
-"240
-[; ;../debug.c: 240: }
+[; ;../debug.c: 239: }
 [e :UE 1627 ]
 }
-"243
-[; ;../debug.c: 243: static uint8_t eeprom_read_byte(uint8_t addr)
+"242
+[; ;../debug.c: 242: static uint8_t eeprom_read_byte(uint8_t addr)
 [v _eeprom_read_byte `(uc ~T0 @X0 1 sf1`uc ]
-"244
-[; ;../debug.c: 244: {
+"243
+[; ;../debug.c: 243: {
 {
 [e :U _eeprom_read_byte ]
-"243
-[; ;../debug.c: 243: static uint8_t eeprom_read_byte(uint8_t addr)
+"242
+[; ;../debug.c: 242: static uint8_t eeprom_read_byte(uint8_t addr)
 [v _addr `uc ~T0 @X0 1 r1 ]
-"244
-[; ;../debug.c: 244: {
+"243
+[; ;../debug.c: 243: {
 [f ]
-"245
-[; ;../debug.c: 245:     NVMADRH = 0x70;
+"244
+[; ;../debug.c: 244:     NVMADRH = 0x70;
 [e = _NVMADRH -> -> 112 `i `uc ]
-"246
-[; ;../debug.c: 246:     NVMADRL = addr;
+"245
+[; ;../debug.c: 245:     NVMADRL = addr;
 [e = _NVMADRL _addr ]
-"247
-[; ;../debug.c: 247:     NVMCON1bits.NVMREGS = 1;
+"246
+[; ;../debug.c: 246:     NVMCON1bits.NVMREGS = 1;
 [e = . . _NVMCON1bits 0 6 -> -> 1 `i `uc ]
-"248
-[; ;../debug.c: 248:     NVMCON1bits.RD = 1;
+"247
+[; ;../debug.c: 247:     NVMCON1bits.RD = 1;
 [e = . . _NVMCON1bits 0 0 -> -> 1 `i `uc ]
-"249
-[; ;../debug.c: 249:     return NVMDATL;
+"248
+[; ;../debug.c: 248:     return NVMDATL;
 [e ) _NVMDATL ]
 [e $UE 1630  ]
-"250
-[; ;../debug.c: 250: }
+"249
+[; ;../debug.c: 249: }
 [e :UE 1630 ]
 }
-"252
-[; ;../debug.c: 252: static void eeprom_write_byte(uint8_t addr, uint8_t data)
+"251
+[; ;../debug.c: 251: static void eeprom_write_byte(uint8_t addr, uint8_t data)
 [v _eeprom_write_byte `(v ~T0 @X0 1 sf2`uc`uc ]
-"253
-[; ;../debug.c: 253: {
+"252
+[; ;../debug.c: 252: {
 {
 [e :U _eeprom_write_byte ]
-"252
-[; ;../debug.c: 252: static void eeprom_write_byte(uint8_t addr, uint8_t data)
+"251
+[; ;../debug.c: 251: static void eeprom_write_byte(uint8_t addr, uint8_t data)
 [v _addr `uc ~T0 @X0 1 r1 ]
 [v _data `uc ~T0 @X0 1 r2 ]
-"253
-[; ;../debug.c: 253: {
+"252
+[; ;../debug.c: 252: {
 [f ]
-"254
-[; ;../debug.c: 254:     NVMADRH = 0x70;
+"253
+[; ;../debug.c: 253:     NVMADRH = 0x70;
 [e = _NVMADRH -> -> 112 `i `uc ]
-"255
-[; ;../debug.c: 255:     NVMADRL = addr;
+"254
+[; ;../debug.c: 254:     NVMADRL = addr;
 [e = _NVMADRL _addr ]
-"256
-[; ;../debug.c: 256:     NVMDATL = data;
+"255
+[; ;../debug.c: 255:     NVMDATL = data;
 [e = _NVMDATL _data ]
-"257
-[; ;../debug.c: 257:     NVMCON1bits.NVMREGS = 1;
+"256
+[; ;../debug.c: 256:     NVMCON1bits.NVMREGS = 1;
 [e = . . _NVMCON1bits 0 6 -> -> 1 `i `uc ]
-"258
-[; ;../debug.c: 258:     NVMCON1bits.WREN = 1;
+"257
+[; ;../debug.c: 257:     NVMCON1bits.WREN = 1;
 [e = . . _NVMCON1bits 0 2 -> -> 1 `i `uc ]
-"260
-[; ;../debug.c: 260:     uint8_t gie_state = INTCONbits.GIE;
+"259
+[; ;../debug.c: 259:     uint8_t gie_state = INTCONbits.GIE;
 [v _gie_state `uc ~T0 @X0 1 a ]
 [e = _gie_state . . _INTCONbits 0 3 ]
-"261
-[; ;../debug.c: 261:     INTCONbits.GIE = 0;
+"260
+[; ;../debug.c: 260:     INTCONbits.GIE = 0;
 [e = . . _INTCONbits 0 3 -> -> 0 `i `uc ]
-"262
-[; ;../debug.c: 262:     NVMCON2 = 0x55;
+"261
+[; ;../debug.c: 261:     NVMCON2 = 0x55;
 [e = _NVMCON2 -> -> 85 `i `uc ]
-"263
-[; ;../debug.c: 263:     NVMCON2 = 0xAA;
+"262
+[; ;../debug.c: 262:     NVMCON2 = 0xAA;
 [e = _NVMCON2 -> -> 170 `i `uc ]
-"264
-[; ;../debug.c: 264:     NVMCON1bits.WR = 1;
+"263
+[; ;../debug.c: 263:     NVMCON1bits.WR = 1;
 [e = . . _NVMCON1bits 0 1 -> -> 1 `i `uc ]
-"265
-[; ;../debug.c: 265:     INTCONbits.GIE = gie_state;
+"264
+[; ;../debug.c: 264:     INTCONbits.GIE = gie_state;
 [e = . . _INTCONbits 0 3 _gie_state ]
-"267
-[; ;../debug.c: 267:     while (NVMCON1bits.WR);
+"266
+[; ;../debug.c: 266:     while (NVMCON1bits.WR);
 [e $U 1632  ]
 [e :U 1633 ]
 [e :U 1632 ]
 [e $ != -> . . _NVMCON1bits 0 1 `i -> 0 `i 1633  ]
 [e :U 1634 ]
-"268
-[; ;../debug.c: 268:     NVMCON1bits.WREN = 0;
+"267
+[; ;../debug.c: 267:     NVMCON1bits.WREN = 0;
 [e = . . _NVMCON1bits 0 2 -> -> 0 `i `uc ]
-"269
-[; ;../debug.c: 269: }
+"268
+[; ;../debug.c: 268: }
 [e :UE 1631 ]
 }
-"271
-[; ;../debug.c: 271: static void config_load_from_eeprom(void)
+"270
+[; ;../debug.c: 270: static void config_load_from_eeprom(void)
 [v _config_load_from_eeprom `(v ~T0 @X0 1 sf ]
-"272
-[; ;../debug.c: 272: {
+"271
+[; ;../debug.c: 271: {
 {
 [e :U _config_load_from_eeprom ]
 [f ]
-"273
-[; ;../debug.c: 273:     for (uint8_t i = 0; i < 0x40; i++)
+"272
+[; ;../debug.c: 272:     for (uint8_t i = 0; i < 0x40; i++)
 {
 [v _i `uc ~T0 @X0 1 a ]
 [e = _i -> -> 0 `i `uc ]
 [e $ < -> _i `i -> 64 `i 1636  ]
 [e $U 1637  ]
 [e :U 1636 ]
-"274
-[; ;../debug.c: 274:  {
+"273
+[; ;../debug.c: 273:  {
 {
-"275
-[; ;../debug.c: 275:         uint8_t base = (uint8_t)(i * 4U);
+"274
+[; ;../debug.c: 274:         uint8_t base = (uint8_t)(i * 4U);
 [v _base `uc ~T0 @X0 1 a ]
 [e = _base -> * -> _i `ui -> 4 `ui `uc ]
-"276
-[; ;../debug.c: 276:         uint32_t val = 0;
+"275
+[; ;../debug.c: 275:         uint32_t val = 0;
 [v _val `ul ~T0 @X0 1 a ]
 [e = _val -> -> -> 0 `i `l `ul ]
-"277
-[; ;../debug.c: 277:         val |= ((uint32_t)eeprom_read_byte(base + 0)) << 0;
+"276
+[; ;../debug.c: 276:         val |= ((uint32_t)eeprom_read_byte(base + 0)) << 0;
 [e =| _val << -> ( _eeprom_read_byte (1 -> + -> _base `i -> 0 `i `uc `ul -> 0 `i ]
-"278
-[; ;../debug.c: 278:         val |= ((uint32_t)eeprom_read_byte(base + 1)) << 8;
+"277
+[; ;../debug.c: 277:         val |= ((uint32_t)eeprom_read_byte(base + 1)) << 8;
 [e =| _val << -> ( _eeprom_read_byte (1 -> + -> _base `i -> 1 `i `uc `ul -> 8 `i ]
-"279
-[; ;../debug.c: 279:         val |= ((uint32_t)eeprom_read_byte(base + 2)) << 16;
+"278
+[; ;../debug.c: 278:         val |= ((uint32_t)eeprom_read_byte(base + 2)) << 16;
 [e =| _val << -> ( _eeprom_read_byte (1 -> + -> _base `i -> 2 `i `uc `ul -> 16 `i ]
-"280
-[; ;../debug.c: 280:         val |= ((uint32_t)eeprom_read_byte(base + 3)) << 24;
+"279
+[; ;../debug.c: 279:         val |= ((uint32_t)eeprom_read_byte(base + 3)) << 24;
 [e =| _val << -> ( _eeprom_read_byte (1 -> + -> _base `i -> 3 `i `uc `ul -> 24 `i ]
-"281
-[; ;../debug.c: 281:         config_ram[i] = val;
+"280
+[; ;../debug.c: 280:         config_ram[i] = val;
 [e = *U + &U _config_ram * -> _i `ux -> -> # *U &U _config_ram `ui `ux _val ]
-"282
-[; ;../debug.c: 282:     }
+"281
+[; ;../debug.c: 281:     }
 }
-"273
-[; ;../debug.c: 273:     for (uint8_t i = 0; i < 0x40; i++)
+"272
+[; ;../debug.c: 272:     for (uint8_t i = 0; i < 0x40; i++)
 [e ++ _i -> -> 1 `i `uc ]
 [e $ < -> _i `i -> 64 `i 1636  ]
 [e :U 1637 ]
-"282
-[; ;../debug.c: 282:     }
+"281
+[; ;../debug.c: 281:     }
 }
-"283
-[; ;../debug.c: 283: }
+"282
+[; ;../debug.c: 282: }
 [e :UE 1635 ]
 }
-"285
-[; ;../debug.c: 285: static void config_flush_dirty_to_eeprom(void)
+"284
+[; ;../debug.c: 284: static void config_flush_dirty_to_eeprom(void)
 [v _config_flush_dirty_to_eeprom `(v ~T0 @X0 1 sf ]
-"286
-[; ;../debug.c: 286: {
+"285
+[; ;../debug.c: 285: {
 {
 [e :U _config_flush_dirty_to_eeprom ]
 [f ]
-"287
-[; ;../debug.c: 287:     for (uint8_t i = 0; i < 0x40; i++)
+"286
+[; ;../debug.c: 286:     for (uint8_t i = 0; i < 0x40; i++)
 {
 [v _i `uc ~T0 @X0 1 a ]
 [e = _i -> -> 0 `i `uc ]
 [e $ < -> _i `i -> 64 `i 1640  ]
 [e $U 1641  ]
 [e :U 1640 ]
-"288
-[; ;../debug.c: 288:  {
+"287
+[; ;../debug.c: 287:  {
 {
-"289
-[; ;../debug.c: 289:         uint64_t bit_mask = (1ULL << i);
+"288
+[; ;../debug.c: 288:         uint64_t bit_mask = (1ULL << i);
 [v _bit_mask `uo ~T0 @X0 1 a ]
 [e = _bit_mask << -> 1 `uo -> _i `i ]
-"290
-[; ;../debug.c: 290:         if (config_dirty_mask & bit_mask)
+"289
+[; ;../debug.c: 289:         if (config_dirty_mask & bit_mask)
 [e $ ! != & _config_dirty_mask _bit_mask -> -> -> 0 `i `o `uo 1643  ]
-"291
-[; ;../debug.c: 291:   {
+"290
+[; ;../debug.c: 290:   {
 {
-"292
-[; ;../debug.c: 292:             INTCONbits.GIE = 0;
+"291
+[; ;../debug.c: 291:             INTCONbits.GIE = 0;
 [e = . . _INTCONbits 0 3 -> -> 0 `i `uc ]
-"293
-[; ;../debug.c: 293:             uint32_t val = config_ram[i];
+"292
+[; ;../debug.c: 292:             uint32_t val = config_ram[i];
 [v _val `ul ~T0 @X0 1 a ]
 [e = _val *U + &U _config_ram * -> _i `ux -> -> # *U &U _config_ram `ui `ux ]
-"294
-[; ;../debug.c: 294:             config_dirty_mask &= ~bit_mask;
+"293
+[; ;../debug.c: 293:             config_dirty_mask &= ~bit_mask;
 [e =& _config_dirty_mask -> ~ _bit_mask `Vuo ]
-"295
-[; ;../debug.c: 295:             INTCONbits.GIE = 1;
+"294
+[; ;../debug.c: 294:             INTCONbits.GIE = 1;
 [e = . . _INTCONbits 0 3 -> -> 1 `i `uc ]
-"297
-[; ;../debug.c: 297:             uint8_t base = (uint8_t)(i * 4U);
+"296
+[; ;../debug.c: 296:             uint8_t base = (uint8_t)(i * 4U);
 [v _base `uc ~T0 @X0 1 a ]
 [e = _base -> * -> _i `ui -> 4 `ui `uc ]
-"298
-[; ;../debug.c: 298:             eeprom_write_byte(base + 0, (uint8_t)(val >> 0));
+"297
+[; ;../debug.c: 297:             eeprom_write_byte(base + 0, (uint8_t)(val >> 0));
 [e ( _eeprom_write_byte (2 , -> + -> _base `i -> 0 `i `uc -> >> _val -> 0 `i `uc ]
-"299
-[; ;../debug.c: 299:             eeprom_write_byte(base + 1, (uint8_t)(val >> 8));
+"298
+[; ;../debug.c: 298:             eeprom_write_byte(base + 1, (uint8_t)(val >> 8));
 [e ( _eeprom_write_byte (2 , -> + -> _base `i -> 1 `i `uc -> >> _val -> 8 `i `uc ]
-"300
-[; ;../debug.c: 300:             eeprom_write_byte(base + 2, (uint8_t)(val >> 16));
+"299
+[; ;../debug.c: 299:             eeprom_write_byte(base + 2, (uint8_t)(val >> 16));
 [e ( _eeprom_write_byte (2 , -> + -> _base `i -> 2 `i `uc -> >> _val -> 16 `i `uc ]
-"301
-[; ;../debug.c: 301:             eeprom_write_byte(base + 3, (uint8_t)(val >> 24));
+"300
+[; ;../debug.c: 300:             eeprom_write_byte(base + 3, (uint8_t)(val >> 24));
 [e ( _eeprom_write_byte (2 , -> + -> _base `i -> 3 `i `uc -> >> _val -> 24 `i `uc ]
-"302
-[; ;../debug.c: 302:         }
+"301
+[; ;../debug.c: 301:         }
 }
 [e :U 1643 ]
-"303
-[; ;../debug.c: 303:     }
+"302
+[; ;../debug.c: 302:     }
 }
-"287
-[; ;../debug.c: 287:     for (uint8_t i = 0; i < 0x40; i++)
+"286
+[; ;../debug.c: 286:     for (uint8_t i = 0; i < 0x40; i++)
 [e ++ _i -> -> 1 `i `uc ]
 [e $ < -> _i `i -> 64 `i 1640  ]
 [e :U 1641 ]
-"303
-[; ;../debug.c: 303:     }
+"302
+[; ;../debug.c: 302:     }
 }
-"304
-[; ;../debug.c: 304: }
+"303
+[; ;../debug.c: 303: }
 [e :UE 1639 ]
 }
 [v F12296 `(v ~T0 @X0 1 tf1`uc ]
-"307
-[; ;../debug.c: 307: static __attribute__((inline)) void lcd_prepare_text_row_isr(uint8_t addr)
+"306
+[; ;../debug.c: 306: static __attribute__((inline)) void lcd_prepare_text_row_isr(uint8_t addr)
 [v _lcd_prepare_text_row_isr `TF12296 ~T0 @X0 1 s ]
-"308
-[; ;../debug.c: 308: {
+"307
+[; ;../debug.c: 307: {
 {
 [e :U _lcd_prepare_text_row_isr ]
-"307
-[; ;../debug.c: 307: static __attribute__((inline)) void lcd_prepare_text_row_isr(uint8_t addr)
+"306
+[; ;../debug.c: 306: static __attribute__((inline)) void lcd_prepare_text_row_isr(uint8_t addr)
 [v _addr `uc ~T0 @X0 1 r1 ]
-"308
-[; ;../debug.c: 308: {
+"307
+[; ;../debug.c: 307: {
 [f ]
-"309
-[; ;../debug.c: 309:     uint8_t lcd_id = 0, slot = 0, mode = 0, max_c = 0;
+"308
+[; ;../debug.c: 308:     uint8_t lcd_id = 0, slot = 0, mode = 0, max_c = 0;
 [v _lcd_id `uc ~T0 @X0 1 a ]
 [e = _lcd_id -> -> 0 `i `uc ]
 [v _slot `uc ~T0 @X0 1 a ]
@@ -8404,164 +8410,164 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _mode -> -> 0 `i `uc ]
 [v _max_c `uc ~T0 @X0 1 a ]
 [e = _max_c -> -> 0 `i `uc ]
-"310
-[; ;../debug.c: 310:     _Bool is_inv = 0;
+"309
+[; ;../debug.c: 309:     _Bool is_inv = 0;
 [v _is_inv `a ~T0 @X0 1 a ]
 [e = _is_inv -> -> 0 `i `a ]
-"312
-[; ;../debug.c: 312:     if (addr >= 0x10 && addr <= 0x15)
+"311
+[; ;../debug.c: 311:     if (addr >= 0x10 && addr <= 0x15)
 [e $ ! && >= -> _addr `i -> 16 `i <= -> _addr `i -> 21 `i 1645  ]
-"313
-[; ;../debug.c: 313:     {
+"312
+[; ;../debug.c: 312:     {
 {
-"314
-[; ;../debug.c: 314:         lcd_id = 0;
+"313
+[; ;../debug.c: 313:         lcd_id = 0;
 [e = _lcd_id -> -> 0 `i `uc ]
-"315
-[; ;../debug.c: 315:         slot = (uint8_t)(addr - 0x10);
+"314
+[; ;../debug.c: 314:         slot = (uint8_t)(addr - 0x10);
 [e = _slot -> - -> _addr `i -> 16 `i `uc ]
-"316
-[; ;../debug.c: 316:         mode = 1;
+"315
+[; ;../debug.c: 315:         mode = 1;
 [e = _mode -> -> 1 `i `uc ]
-"317
-[; ;../debug.c: 317:         max_c = 16;
+"316
+[; ;../debug.c: 316:         max_c = 16;
 [e = _max_c -> -> 16 `i `uc ]
-"318
-[; ;../debug.c: 318:     }
+"317
+[; ;../debug.c: 317:     }
 }
 [e $U 1646  ]
-"319
-[; ;../debug.c: 319:     else if (addr >= 0x18 && addr <= 0x1D)
+"318
+[; ;../debug.c: 318:     else if (addr >= 0x18 && addr <= 0x1D)
 [e :U 1645 ]
 [e $ ! && >= -> _addr `i -> 24 `i <= -> _addr `i -> 29 `i 1647  ]
-"320
-[; ;../debug.c: 320:     {
+"319
+[; ;../debug.c: 319:     {
 {
-"321
-[; ;../debug.c: 321:         lcd_id = 0;
+"320
+[; ;../debug.c: 320:         lcd_id = 0;
 [e = _lcd_id -> -> 0 `i `uc ]
-"322
-[; ;../debug.c: 322:         slot = (uint8_t)(addr - 0x18);
+"321
+[; ;../debug.c: 321:         slot = (uint8_t)(addr - 0x18);
 [e = _slot -> - -> _addr `i -> 24 `i `uc ]
-"323
-[; ;../debug.c: 323:         mode = 1;
+"322
+[; ;../debug.c: 322:         mode = 1;
 [e = _mode -> -> 1 `i `uc ]
-"324
-[; ;../debug.c: 324:         max_c = 16;
+"323
+[; ;../debug.c: 323:         max_c = 16;
 [e = _max_c -> -> 16 `i `uc ]
-"325
-[; ;../debug.c: 325:         is_inv = 1;
+"324
+[; ;../debug.c: 324:         is_inv = 1;
 [e = _is_inv -> -> 1 `i `a ]
-"326
-[; ;../debug.c: 326:     }
+"325
+[; ;../debug.c: 325:     }
 }
 [e $U 1648  ]
-"327
-[; ;../debug.c: 327:     else if (addr >= 0x20 && addr <= 0x25)
+"326
+[; ;../debug.c: 326:     else if (addr >= 0x20 && addr <= 0x25)
 [e :U 1647 ]
 [e $ ! && >= -> _addr `i -> 32 `i <= -> _addr `i -> 37 `i 1649  ]
-"328
-[; ;../debug.c: 328:     {
+"327
+[; ;../debug.c: 327:     {
 {
-"329
-[; ;../debug.c: 329:         lcd_id = 1;
+"328
+[; ;../debug.c: 328:         lcd_id = 1;
 [e = _lcd_id -> -> 1 `i `uc ]
-"330
-[; ;../debug.c: 330:         slot = (uint8_t)(addr - 0x20);
+"329
+[; ;../debug.c: 329:         slot = (uint8_t)(addr - 0x20);
 [e = _slot -> - -> _addr `i -> 32 `i `uc ]
-"331
-[; ;../debug.c: 331:         mode = 1;
+"330
+[; ;../debug.c: 330:         mode = 1;
 [e = _mode -> -> 1 `i `uc ]
-"332
-[; ;../debug.c: 332:         max_c = 16;
+"331
+[; ;../debug.c: 331:         max_c = 16;
 [e = _max_c -> -> 16 `i `uc ]
-"333
-[; ;../debug.c: 333:     }
+"332
+[; ;../debug.c: 332:     }
 }
 [e $U 1650  ]
-"334
-[; ;../debug.c: 334:     else if (addr >= 0x28 && addr <= 0x2D)
+"333
+[; ;../debug.c: 333:     else if (addr >= 0x28 && addr <= 0x2D)
 [e :U 1649 ]
 [e $ ! && >= -> _addr `i -> 40 `i <= -> _addr `i -> 45 `i 1651  ]
-"335
-[; ;../debug.c: 335:     {
+"334
+[; ;../debug.c: 334:     {
 {
-"336
-[; ;../debug.c: 336:         lcd_id = 1;
+"335
+[; ;../debug.c: 335:         lcd_id = 1;
 [e = _lcd_id -> -> 1 `i `uc ]
-"337
-[; ;../debug.c: 337:         slot = (uint8_t)(addr - 0x28);
+"336
+[; ;../debug.c: 336:         slot = (uint8_t)(addr - 0x28);
 [e = _slot -> - -> _addr `i -> 40 `i `uc ]
-"338
-[; ;../debug.c: 338:         mode = 1;
+"337
+[; ;../debug.c: 337:         mode = 1;
 [e = _mode -> -> 1 `i `uc ]
-"339
-[; ;../debug.c: 339:         max_c = 16;
+"338
+[; ;../debug.c: 338:         max_c = 16;
 [e = _max_c -> -> 16 `i `uc ]
-"340
-[; ;../debug.c: 340:         is_inv = 1;
+"339
+[; ;../debug.c: 339:         is_inv = 1;
 [e = _is_inv -> -> 1 `i `a ]
-"341
-[; ;../debug.c: 341:     }
+"340
+[; ;../debug.c: 340:     }
 }
 [e $U 1652  ]
-"342
-[; ;../debug.c: 342:     else if (addr >= 0x30 && addr <= 0x32)
+"341
+[; ;../debug.c: 341:     else if (addr >= 0x30 && addr <= 0x32)
 [e :U 1651 ]
 [e $ ! && >= -> _addr `i -> 48 `i <= -> _addr `i -> 50 `i 1653  ]
-"343
-[; ;../debug.c: 343:     {
+"342
+[; ;../debug.c: 342:     {
 {
-"344
-[; ;../debug.c: 344:         lcd_id = 0;
+"343
+[; ;../debug.c: 343:         lcd_id = 0;
 [e = _lcd_id -> -> 0 `i `uc ]
-"345
-[; ;../debug.c: 345:         slot = (uint8_t)((addr - 0x30) * 2);
+"344
+[; ;../debug.c: 344:         slot = (uint8_t)((addr - 0x30) * 2);
 [e = _slot -> * - -> _addr `i -> 48 `i -> 2 `i `uc ]
-"346
-[; ;../debug.c: 346:         mode = 2;
+"345
+[; ;../debug.c: 345:         mode = 2;
 [e = _mode -> -> 2 `i `uc ]
-"347
-[; ;../debug.c: 347:         max_c = 8;
+"346
+[; ;../debug.c: 346:         max_c = 8;
 [e = _max_c -> -> 8 `i `uc ]
-"348
-[; ;../debug.c: 348:     }
+"347
+[; ;../debug.c: 347:     }
 }
 [e $U 1654  ]
-"349
-[; ;../debug.c: 349:     else if (addr >= 0x38 && addr <= 0x3A)
+"348
+[; ;../debug.c: 348:     else if (addr >= 0x38 && addr <= 0x3A)
 [e :U 1653 ]
 [e $ ! && >= -> _addr `i -> 56 `i <= -> _addr `i -> 58 `i 1655  ]
-"350
-[; ;../debug.c: 350:     {
+"349
+[; ;../debug.c: 349:     {
 {
-"351
-[; ;../debug.c: 351:         lcd_id = 1;
+"350
+[; ;../debug.c: 350:         lcd_id = 1;
 [e = _lcd_id -> -> 1 `i `uc ]
-"352
-[; ;../debug.c: 352:         slot = (uint8_t)((addr - 0x38) * 2);
+"351
+[; ;../debug.c: 351:         slot = (uint8_t)((addr - 0x38) * 2);
 [e = _slot -> * - -> _addr `i -> 56 `i -> 2 `i `uc ]
-"353
-[; ;../debug.c: 353:         mode = 2;
+"352
+[; ;../debug.c: 352:         mode = 2;
 [e = _mode -> -> 2 `i `uc ]
-"354
-[; ;../debug.c: 354:         max_c = 8;
+"353
+[; ;../debug.c: 353:         max_c = 8;
 [e = _max_c -> -> 8 `i `uc ]
-"355
-[; ;../debug.c: 355:     }
+"354
+[; ;../debug.c: 354:     }
 }
 [e $U 1656  ]
-"356
-[; ;../debug.c: 356:     else
+"355
+[; ;../debug.c: 355:     else
 [e :U 1655 ]
-"357
-[; ;../debug.c: 357:     {
+"356
+[; ;../debug.c: 356:     {
 {
-"358
-[; ;../debug.c: 358:         return;
+"357
+[; ;../debug.c: 357:         return;
 [e $UE 1644  ]
-"359
-[; ;../debug.c: 359:     }
+"358
+[; ;../debug.c: 358:     }
 }
 [e :U 1656 ]
 [e :U 1654 ]
@@ -8569,741 +8575,741 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1650 ]
 [e :U 1648 ]
 [e :U 1646 ]
-"361
-[; ;../debug.c: 361:     lcd_slot_mode[lcd_id][slot] = mode;
+"360
+[; ;../debug.c: 360:     lcd_slot_mode[lcd_id][slot] = mode;
 [e = *U + &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> _slot `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux _mode ]
-"362
-[; ;../debug.c: 362:     if (is_inv)
+"361
+[; ;../debug.c: 361:     if (is_inv)
 [e $ ! != -> _is_inv `i -> 0 `i 1657  ]
-"363
-[; ;../debug.c: 363:     {
+"362
+[; ;../debug.c: 362:     {
 {
-"364
-[; ;../debug.c: 364:         lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
+"363
+[; ;../debug.c: 363:         lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
 [e =| *U + &U _lcd_inv_mask * -> _lcd_id `ux -> -> # *U &U _lcd_inv_mask `ui `ux -> -> << -> 1 `ui -> _slot `i `uc `uc ]
-"365
-[; ;../debug.c: 365:     }
+"364
+[; ;../debug.c: 364:     }
 }
 [e $U 1658  ]
-"366
-[; ;../debug.c: 366:     else
+"365
+[; ;../debug.c: 365:     else
 [e :U 1657 ]
-"367
-[; ;../debug.c: 367:     {
+"366
+[; ;../debug.c: 366:     {
 {
-"368
-[; ;../debug.c: 368:         lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
+"367
+[; ;../debug.c: 367:         lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
 [e =& *U + &U _lcd_inv_mask * -> _lcd_id `ux -> -> # *U &U _lcd_inv_mask `ui `ux -> -> ~ << -> 1 `ui -> _slot `i `uc `uc ]
-"369
-[; ;../debug.c: 369:     }
+"368
+[; ;../debug.c: 368:     }
 }
 [e :U 1658 ]
-"371
-[; ;../debug.c: 371:     if (mode == 2 && slot < 5)
+"370
+[; ;../debug.c: 370:     if (mode == 2 && slot < 5)
 [e $ ! && == -> _mode `i -> 2 `i < -> _slot `i -> 5 `i 1659  ]
-"372
-[; ;../debug.c: 372:     {
+"371
+[; ;../debug.c: 371:     {
 {
-"373
-[; ;../debug.c: 373:         lcd_slot_mode[lcd_id][slot + 1] = 3;
+"372
+[; ;../debug.c: 372:         lcd_slot_mode[lcd_id][slot + 1] = 3;
 [e = *U + &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> -> + -> _slot `i -> 1 `i `ui `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux -> -> 3 `i `uc ]
-"374
-[; ;../debug.c: 374:         lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << (slot + 1));
+"373
+[; ;../debug.c: 373:         lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << (slot + 1));
 [e =& *U + &U _lcd_inv_mask * -> _lcd_id `ux -> -> # *U &U _lcd_inv_mask `ui `ux -> -> ~ << -> 1 `ui + -> _slot `i -> 1 `i `uc `uc ]
-"375
-[; ;../debug.c: 375:     }
+"374
+[; ;../debug.c: 374:     }
 }
 [e :U 1659 ]
-"377
-[; ;../debug.c: 377:     for (uint8_t c = 0; c < max_c; c++)
+"376
+[; ;../debug.c: 376:     for (uint8_t c = 0; c < max_c; c++)
 {
 [v _c `uc ~T0 @X0 1 a ]
 [e = _c -> -> 0 `i `uc ]
 [e $U 1663  ]
 [e :U 1660 ]
-"378
-[; ;../debug.c: 378:     {
-{
-"379
-[; ;../debug.c: 379:         lcd_text_buf[lcd_id][slot][c] = ' ';
-[e = *U + &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> _c `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux -> -> 32 `ui `uc ]
-"380
-[; ;../debug.c: 380:     }
-}
 "377
-[; ;../debug.c: 377:     for (uint8_t c = 0; c < max_c; c++)
+[; ;../debug.c: 377:     {
+{
+"378
+[; ;../debug.c: 378:         lcd_text_buf[lcd_id][slot][c] = ' ';
+[e = *U + &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> _c `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux -> -> 32 `ui `uc ]
+"379
+[; ;../debug.c: 379:     }
+}
+"376
+[; ;../debug.c: 376:     for (uint8_t c = 0; c < max_c; c++)
 [e ++ _c -> -> 1 `i `uc ]
 [e :U 1663 ]
 [e $ < -> _c `i -> _max_c `i 1660  ]
 [e :U 1661 ]
-"380
-[; ;../debug.c: 380:     }
+"379
+[; ;../debug.c: 379:     }
 }
-"381
-[; ;../debug.c: 381: }
+"380
+[; ;../debug.c: 380: }
 [e :UE 1644 ]
 }
 [v F12312 `(a ~T0 @X0 1 tf2`uc`uc ]
-"385
-[; ;../debug.c: 385: static __attribute__((inline)) _Bool lcd_handle_text_write_isr(uint8_t addr, uint8_t rx)
+"384
+[; ;../debug.c: 384: static __attribute__((inline)) _Bool lcd_handle_text_write_isr(uint8_t addr, uint8_t rx)
 [v _lcd_handle_text_write_isr `TF12312 ~T0 @X0 1 s ]
-"386
-[; ;../debug.c: 386: {
+"385
+[; ;../debug.c: 385: {
 {
 [e :U _lcd_handle_text_write_isr ]
-"385
-[; ;../debug.c: 385: static __attribute__((inline)) _Bool lcd_handle_text_write_isr(uint8_t addr, uint8_t rx)
+"384
+[; ;../debug.c: 384: static __attribute__((inline)) _Bool lcd_handle_text_write_isr(uint8_t addr, uint8_t rx)
 [v _addr `uc ~T0 @X0 1 r1 ]
 [v _rx `uc ~T0 @X0 1 r2 ]
-"386
-[; ;../debug.c: 386: {
+"385
+[; ;../debug.c: 385: {
 [f ]
-"387
-[; ;../debug.c: 387:     if (addr == 0x07)
+"386
+[; ;../debug.c: 386:     if (addr == 0x07)
 [e $ ! == -> _addr `i -> 7 `i 1665  ]
-"388
-[; ;../debug.c: 388:     {
+"387
+[; ;../debug.c: 387:     {
 {
-"389
-[; ;../debug.c: 389:         for (uint8_t id = 0; id < 2; id++)
+"388
+[; ;../debug.c: 388:         for (uint8_t id = 0; id < 2; id++)
 {
 [v _id `uc ~T0 @X0 1 a ]
 [e = _id -> -> 0 `i `uc ]
 [e $ < -> _id `i -> 2 `i 1666  ]
 [e $U 1667  ]
 [e :U 1666 ]
+"389
+[; ;../debug.c: 389:         {
+{
 "390
-[; ;../debug.c: 390:         {
-{
-"391
-[; ;../debug.c: 391:             if (rx & (1U << id))
+[; ;../debug.c: 390:             if (rx & (1U << id))
 [e $ ! != & -> _rx `ui << -> 1 `ui -> _id `i -> -> 0 `i `ui 1669  ]
-"392
-[; ;../debug.c: 392:             {
+"391
+[; ;../debug.c: 391:             {
 {
-"393
-[; ;../debug.c: 393:                 for (uint8_t s = 0; s < 6; s++)
+"392
+[; ;../debug.c: 392:                 for (uint8_t s = 0; s < 6; s++)
 {
 [v _s `uc ~T0 @X0 1 a ]
 [e = _s -> -> 0 `i `uc ]
 [e $ < -> _s `i -> 6 `i 1670  ]
 [e $U 1671  ]
 [e :U 1670 ]
-"394
-[; ;../debug.c: 394:                 {
-{
-"395
-[; ;../debug.c: 395:                     lcd_slot_mode[id][s] = 0;
-[e = *U + &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> _s `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux -> -> 0 `i `uc ]
-"396
-[; ;../debug.c: 396:                 }
-}
 "393
-[; ;../debug.c: 393:                 for (uint8_t s = 0; s < 6; s++)
+[; ;../debug.c: 393:                 {
+{
+"394
+[; ;../debug.c: 394:                     lcd_slot_mode[id][s] = 0;
+[e = *U + &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> _s `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux -> -> 0 `i `uc ]
+"395
+[; ;../debug.c: 395:                 }
+}
+"392
+[; ;../debug.c: 392:                 for (uint8_t s = 0; s < 6; s++)
 [e ++ _s -> -> 1 `i `uc ]
 [e $ < -> _s `i -> 6 `i 1670  ]
 [e :U 1671 ]
-"396
-[; ;../debug.c: 396:                 }
+"395
+[; ;../debug.c: 395:                 }
 }
-"397
-[; ;../debug.c: 397:                 lcd_inv_mask[id] = 0;
+"396
+[; ;../debug.c: 396:                 lcd_inv_mask[id] = 0;
 [e = *U + &U _lcd_inv_mask * -> _id `ux -> -> # *U &U _lcd_inv_mask `ui `ux -> -> 0 `i `uc ]
-"398
-[; ;../debug.c: 398:                 lcd_dirty_pages[id] = 0xFF;
+"397
+[; ;../debug.c: 397:                 lcd_dirty_pages[id] = 0xFF;
 [e = *U + &U _lcd_dirty_pages * -> _id `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> -> 255 `i `uc ]
-"399
-[; ;../debug.c: 399:             }
+"398
+[; ;../debug.c: 398:             }
 }
 [e :U 1669 ]
-"400
-[; ;../debug.c: 400:         }
+"399
+[; ;../debug.c: 399:         }
 }
-"389
-[; ;../debug.c: 389:         for (uint8_t id = 0; id < 2; id++)
+"388
+[; ;../debug.c: 388:         for (uint8_t id = 0; id < 2; id++)
 [e ++ _id -> -> 1 `i `uc ]
 [e $ < -> _id `i -> 2 `i 1666  ]
 [e :U 1667 ]
-"400
-[; ;../debug.c: 400:         }
+"399
+[; ;../debug.c: 399:         }
 }
-"401
-[; ;../debug.c: 401:         return 1;
+"400
+[; ;../debug.c: 400:         return 1;
 [e ) -> -> 1 `i `a ]
 [e $UE 1664  ]
-"402
-[; ;../debug.c: 402:     }
+"401
+[; ;../debug.c: 401:     }
 }
 [e :U 1665 ]
-"404
-[; ;../debug.c: 404:     if ((addr >= 0x10 && addr <= 0x15) ||
+"403
+[; ;../debug.c: 403:     if ((addr >= 0x10 && addr <= 0x15) ||
 [e $ ! || && >= -> _addr `i -> 16 `i <= -> _addr `i -> 21 `i && >= -> _addr `i -> 24 `i <= -> _addr `i -> 29 `i 1673  ]
-"406
-[; ;../debug.c: 406:     {
+"405
+[; ;../debug.c: 405:     {
 {
-"407
-[; ;../debug.c: 407:         uint8_t slot = (uint8_t)(addr & 0x07);
+"406
+[; ;../debug.c: 406:         uint8_t slot = (uint8_t)(addr & 0x07);
 [v _slot `uc ~T0 @X0 1 a ]
 [e = _slot -> & -> _addr `i -> 7 `i `uc ]
-"408
-[; ;../debug.c: 408:         if (spi_byte_idx < 16)
+"407
+[; ;../debug.c: 407:         if (spi_byte_idx < 16)
 [e $ ! < -> _spi_byte_idx `i -> 16 `i 1674  ]
-"409
-[; ;../debug.c: 409:         {
+"408
+[; ;../debug.c: 408:         {
 {
-"410
-[; ;../debug.c: 410:             lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
+"409
+[; ;../debug.c: 409:             lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
 [e = *U + &U *U + &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> ++ _spi_byte_idx -> -> 1 `i `Vuc `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux -> _rx `uc ]
-"411
-[; ;../debug.c: 411:         }
+"410
+[; ;../debug.c: 410:         }
 }
 [e :U 1674 ]
-"412
-[; ;../debug.c: 412:         lcd_dirty_pages[0] |= (uint8_t)(0x07 << slot);
+"411
+[; ;../debug.c: 411:         lcd_dirty_pages[0] |= (uint8_t)(0x07 << slot);
 [e =| *U + &U _lcd_dirty_pages * -> -> -> 0 `i `ui `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> -> << -> 7 `i -> _slot `i `uc `uc ]
-"413
-[; ;../debug.c: 413:         return 1;
+"412
+[; ;../debug.c: 412:         return 1;
 [e ) -> -> 1 `i `a ]
 [e $UE 1664  ]
-"414
-[; ;../debug.c: 414:     }
+"413
+[; ;../debug.c: 413:     }
 }
 [e :U 1673 ]
-"416
-[; ;../debug.c: 416:     if ((addr >= 0x20 && addr <= 0x25) ||
+"415
+[; ;../debug.c: 415:     if ((addr >= 0x20 && addr <= 0x25) ||
 [e $ ! || && >= -> _addr `i -> 32 `i <= -> _addr `i -> 37 `i && >= -> _addr `i -> 40 `i <= -> _addr `i -> 45 `i 1675  ]
-"418
-[; ;../debug.c: 418:     {
+"417
+[; ;../debug.c: 417:     {
 {
-"419
-[; ;../debug.c: 419:         uint8_t slot = (uint8_t)(addr & 0x07);
+"418
+[; ;../debug.c: 418:         uint8_t slot = (uint8_t)(addr & 0x07);
 [v _slot `uc ~T0 @X0 1 a ]
 [e = _slot -> & -> _addr `i -> 7 `i `uc ]
-"420
-[; ;../debug.c: 420:         if (spi_byte_idx < 16)
+"419
+[; ;../debug.c: 419:         if (spi_byte_idx < 16)
 [e $ ! < -> _spi_byte_idx `i -> 16 `i 1676  ]
-"421
-[; ;../debug.c: 421:         {
+"420
+[; ;../debug.c: 420:         {
 {
-"422
-[; ;../debug.c: 422:             lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
+"421
+[; ;../debug.c: 421:             lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
 [e = *U + &U *U + &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> ++ _spi_byte_idx -> -> 1 `i `Vuc `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux -> _rx `uc ]
-"423
-[; ;../debug.c: 423:         }
+"422
+[; ;../debug.c: 422:         }
 }
 [e :U 1676 ]
-"424
-[; ;../debug.c: 424:         lcd_dirty_pages[1] |= (uint8_t)(0x07 << slot);
+"423
+[; ;../debug.c: 423:         lcd_dirty_pages[1] |= (uint8_t)(0x07 << slot);
 [e =| *U + &U _lcd_dirty_pages * -> -> -> 1 `i `ui `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> -> << -> 7 `i -> _slot `i `uc `uc ]
-"425
-[; ;../debug.c: 425:         return 1;
+"424
+[; ;../debug.c: 424:         return 1;
 [e ) -> -> 1 `i `a ]
 [e $UE 1664  ]
-"426
-[; ;../debug.c: 426:     }
+"425
+[; ;../debug.c: 425:     }
 }
 [e :U 1675 ]
-"428
-[; ;../debug.c: 428:     if (addr >= 0x30 && addr <= 0x32)
+"427
+[; ;../debug.c: 427:     if (addr >= 0x30 && addr <= 0x32)
 [e $ ! && >= -> _addr `i -> 48 `i <= -> _addr `i -> 50 `i 1677  ]
-"429
-[; ;../debug.c: 429:     {
+"428
+[; ;../debug.c: 428:     {
 {
-"430
-[; ;../debug.c: 430:         uint8_t row = (uint8_t)(addr - 0x30);
+"429
+[; ;../debug.c: 429:         uint8_t row = (uint8_t)(addr - 0x30);
 [v _row `uc ~T0 @X0 1 a ]
 [e = _row -> - -> _addr `i -> 48 `i `uc ]
-"431
-[; ;../debug.c: 431:         uint8_t slot = (uint8_t)(row * 2);
+"430
+[; ;../debug.c: 430:         uint8_t slot = (uint8_t)(row * 2);
 [v _slot `uc ~T0 @X0 1 a ]
 [e = _slot -> * -> _row `i -> 2 `i `uc ]
-"432
-[; ;../debug.c: 432:         if (spi_byte_idx < 8)
+"431
+[; ;../debug.c: 431:         if (spi_byte_idx < 8)
 [e $ ! < -> _spi_byte_idx `i -> 8 `i 1678  ]
-"433
-[; ;../debug.c: 433:         {
+"432
+[; ;../debug.c: 432:         {
 {
-"434
-[; ;../debug.c: 434:             lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
+"433
+[; ;../debug.c: 433:             lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
 [e = *U + &U *U + &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> ++ _spi_byte_idx -> -> 1 `i `Vuc `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 0 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux -> _rx `uc ]
-"435
-[; ;../debug.c: 435:         }
+"434
+[; ;../debug.c: 434:         }
 }
 [e :U 1678 ]
-"436
-[; ;../debug.c: 436:         lcd_dirty_pages[0] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
+"435
+[; ;../debug.c: 435:         lcd_dirty_pages[0] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
 [e =| *U + &U _lcd_dirty_pages * -> -> -> 0 `i `ui `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> ? == -> _row `i -> 0 `i : -> 7 `i ? == -> _row `i -> 1 `i : -> 60 `i -> 224 `i `uc ]
-"437
-[; ;../debug.c: 437:         return 1;
+"436
+[; ;../debug.c: 436:         return 1;
 [e ) -> -> 1 `i `a ]
 [e $UE 1664  ]
-"438
-[; ;../debug.c: 438:     }
+"437
+[; ;../debug.c: 437:     }
 }
 [e :U 1677 ]
-"440
-[; ;../debug.c: 440:     if (addr >= 0x38 && addr <= 0x3A)
+"439
+[; ;../debug.c: 439:     if (addr >= 0x38 && addr <= 0x3A)
 [e $ ! && >= -> _addr `i -> 56 `i <= -> _addr `i -> 58 `i 1679  ]
-"441
-[; ;../debug.c: 441:     {
+"440
+[; ;../debug.c: 440:     {
 {
-"442
-[; ;../debug.c: 442:         uint8_t row = (uint8_t)(addr - 0x38);
+"441
+[; ;../debug.c: 441:         uint8_t row = (uint8_t)(addr - 0x38);
 [v _row `uc ~T0 @X0 1 a ]
 [e = _row -> - -> _addr `i -> 56 `i `uc ]
-"443
-[; ;../debug.c: 443:         uint8_t slot = (uint8_t)(row * 2);
+"442
+[; ;../debug.c: 442:         uint8_t slot = (uint8_t)(row * 2);
 [v _slot `uc ~T0 @X0 1 a ]
 [e = _slot -> * -> _row `i -> 2 `i `uc ]
-"444
-[; ;../debug.c: 444:         if (spi_byte_idx < 8)
+"443
+[; ;../debug.c: 443:         if (spi_byte_idx < 8)
 [e $ ! < -> _spi_byte_idx `i -> 8 `i 1680  ]
-"445
-[; ;../debug.c: 445:         {
+"444
+[; ;../debug.c: 444:         {
 {
-"446
-[; ;../debug.c: 446:             lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
+"445
+[; ;../debug.c: 445:             lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
 [e = *U + &U *U + &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> ++ _spi_byte_idx -> -> 1 `i `Vuc `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> -> -> 1 `i `ui `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux -> _rx `uc ]
-"447
-[; ;../debug.c: 447:         }
+"446
+[; ;../debug.c: 446:         }
 }
 [e :U 1680 ]
-"448
-[; ;../debug.c: 448:         lcd_dirty_pages[1] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
+"447
+[; ;../debug.c: 447:         lcd_dirty_pages[1] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
 [e =| *U + &U _lcd_dirty_pages * -> -> -> 1 `i `ui `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> ? == -> _row `i -> 0 `i : -> 7 `i ? == -> _row `i -> 1 `i : -> 60 `i -> 224 `i `uc ]
-"449
-[; ;../debug.c: 449:         return 1;
+"448
+[; ;../debug.c: 448:         return 1;
 [e ) -> -> 1 `i `a ]
 [e $UE 1664  ]
-"450
-[; ;../debug.c: 450:     }
+"449
+[; ;../debug.c: 449:     }
 }
 [e :U 1679 ]
-"452
-[; ;../debug.c: 452:     return 0;
+"451
+[; ;../debug.c: 451:     return 0;
 [e ) -> -> 0 `i `a ]
 [e $UE 1664  ]
-"453
-[; ;../debug.c: 453: }
+"452
+[; ;../debug.c: 452: }
 [e :UE 1664 ]
 }
 [v $root$_isr `(v ~T0 @X0 0 e ]
-"456
-[; ;../debug.c: 456: void __attribute__((picinterrupt(("")))) isr(void)
+"455
+[; ;../debug.c: 455: void __attribute__((picinterrupt(("")))) isr(void)
 [v _isr `(v ~T1 @X0 1 ef ]
-"457
-[; ;../debug.c: 457: {
+"456
+[; ;../debug.c: 456: {
 {
 [e :U _isr ]
 [f ]
-"459
-[; ;../debug.c: 459:     if (PIE0bits.IOCIE && IOCCFbits.IOCCF2)
+"458
+[; ;../debug.c: 458:     if (PIE0bits.IOCIE && IOCCFbits.IOCCF2)
 [e $ ! && != -> . . _PIE0bits 0 2 `i -> 0 `i != -> . . _IOCCFbits 0 2 `i -> 0 `i 1682  ]
+"459
+[; ;../debug.c: 459:  {
+{
 "460
-[; ;../debug.c: 460:  {
-{
-"461
-[; ;../debug.c: 461:         IOCCFbits.IOCCF2 = 0;
+[; ;../debug.c: 460:         IOCCFbits.IOCCF2 = 0;
 [e = . . _IOCCFbits 0 2 -> -> 0 `i `uc ]
-"463
-[; ;../debug.c: 463:         if (PORTCbits.RC2 == 0)
+"462
+[; ;../debug.c: 462:         if (PORTCbits.RC2 == 0)
 [e $ ! == -> . . _PORTCbits 0 2 `i -> 0 `i 1683  ]
-"464
-[; ;../debug.c: 464:   {
+"463
+[; ;../debug.c: 463:   {
 {
-"465
-[; ;../debug.c: 465:             spi_state = SPI_STATE_CMD;
+"464
+[; ;../debug.c: 464:             spi_state = SPI_STATE_CMD;
 [e = _spi_state . `E12246 0 ]
-"466
-[; ;../debug.c: 466:             spi_byte_idx = 0;
+"465
+[; ;../debug.c: 465:             spi_byte_idx = 0;
 [e = _spi_byte_idx -> -> 0 `i `uc ]
-"467
-[; ;../debug.c: 467:             SSP1CON1bits.SSPOV = 0;
+"466
+[; ;../debug.c: 466:             SSP1CON1bits.SSPOV = 0;
 [e = . . _SSP1CON1bits 0 3 -> -> 0 `i `uc ]
-"468
-[; ;../debug.c: 468:             SSP1CON1bits.WCOL = 0;
+"467
+[; ;../debug.c: 467:             SSP1CON1bits.WCOL = 0;
 [e = . . _SSP1CON1bits 0 4 -> -> 0 `i `uc ]
-"469
-[; ;../debug.c: 469:             SSP1BUF = 0x00;
+"468
+[; ;../debug.c: 468:             SSP1BUF = 0x00;
 [e = _SSP1BUF -> -> 0 `i `uc ]
-"470
-[; ;../debug.c: 470:             SSP1CON1bits.SSPEN = 1;
+"469
+[; ;../debug.c: 469:             SSP1CON1bits.SSPEN = 1;
 [e = . . _SSP1CON1bits 0 2 -> -> 1 `i `uc ]
-"471
-[; ;../debug.c: 471:             PIR3bits.SSP1IF = 0;
+"470
+[; ;../debug.c: 470:             PIR3bits.SSP1IF = 0;
 [e = . . _PIR3bits 0 0 -> -> 0 `i `uc ]
-"472
-[; ;../debug.c: 472:             PIE3bits.SSP1IE = 1;
+"471
+[; ;../debug.c: 471:             PIE3bits.SSP1IE = 1;
 [e = . . _PIE3bits 0 0 -> -> 1 `i `uc ]
-"474
-[; ;../debug.c: 474:    spi_comm_ticks = 20;
+"473
+[; ;../debug.c: 473:    spi_comm_ticks = 20;
 [e = _spi_comm_ticks -> -> 20 `i `uc ]
-"475
-[; ;../debug.c: 475:         }
+"474
+[; ;../debug.c: 474:         }
 }
 [e $U 1684  ]
-"476
-[; ;../debug.c: 476:   else
+"475
+[; ;../debug.c: 475:   else
 [e :U 1683 ]
-"477
-[; ;../debug.c: 477:   {
+"476
+[; ;../debug.c: 476:   {
 {
-"478
-[; ;../debug.c: 478:             PIE3bits.SSP1IE = 0;
+"477
+[; ;../debug.c: 477:             PIE3bits.SSP1IE = 0;
 [e = . . _PIE3bits 0 0 -> -> 0 `i `uc ]
-"479
-[; ;../debug.c: 479:             SSP1CON1bits.SSPEN = 0;
+"478
+[; ;../debug.c: 478:             SSP1CON1bits.SSPEN = 0;
 [e = . . _SSP1CON1bits 0 2 -> -> 0 `i `uc ]
-"480
-[; ;../debug.c: 480:             LATCbits.LATC4 = (key_head != key_tail) ? 1 : 0;
+"479
+[; ;../debug.c: 479:             LATCbits.LATC4 = (key_head != key_tail) ? 1 : 0;
 [e = . . _LATCbits 0 4 -> ? != -> _key_head `i -> _key_tail `i : -> 1 `i -> 0 `i `uc ]
-"481
-[; ;../debug.c: 481:         }
+"480
+[; ;../debug.c: 480:         }
 }
 [e :U 1684 ]
-"482
-[; ;../debug.c: 482:     }
+"481
+[; ;../debug.c: 481:     }
 }
 [e :U 1682 ]
-"485
-[; ;../debug.c: 485:     if (PIE3bits.SSP1IE && PIR3bits.SSP1IF)
+"484
+[; ;../debug.c: 484:     if (PIE3bits.SSP1IE && PIR3bits.SSP1IF)
 [e $ ! && != -> . . _PIE3bits 0 0 `i -> 0 `i != -> . . _PIR3bits 0 0 `i -> 0 `i 1685  ]
-"486
-[; ;../debug.c: 486:  {
+"485
+[; ;../debug.c: 485:  {
 {
-"487
-[; ;../debug.c: 487:         PIR3bits.SSP1IF = 0;
+"486
+[; ;../debug.c: 486:         PIR3bits.SSP1IF = 0;
 [e = . . _PIR3bits 0 0 -> -> 0 `i `uc ]
-"488
-[; ;../debug.c: 488:         uint8_t rx = SSP1BUF;
+"487
+[; ;../debug.c: 487:         uint8_t rx = SSP1BUF;
 [v _rx `uc ~T0 @X0 1 a ]
 [e = _rx _SSP1BUF ]
-"490
-[; ;../debug.c: 490:         if (spi_state == SPI_STATE_CMD)
+"489
+[; ;../debug.c: 489:         if (spi_state == SPI_STATE_CMD)
 [e $ ! == -> _spi_state `ui -> . `E12246 0 `ui 1686  ]
-"491
-[; ;../debug.c: 491:   {
+"490
+[; ;../debug.c: 490:   {
 {
-"492
-[; ;../debug.c: 492:             spi_cmd = rx;
+"491
+[; ;../debug.c: 491:             spi_cmd = rx;
 [e = _spi_cmd _rx ]
-"493
-[; ;../debug.c: 493:             spi_byte_idx = 0;
+"492
+[; ;../debug.c: 492:             spi_byte_idx = 0;
 [e = _spi_byte_idx -> -> 0 `i `uc ]
-"494
-[; ;../debug.c: 494:             spi_state = SPI_STATE_DATA;
+"493
+[; ;../debug.c: 493:             spi_state = SPI_STATE_DATA;
 [e = _spi_state . `E12246 1 ]
-"496
-[; ;../debug.c: 496:             _Bool is_read = (spi_cmd & 0x80) != 0;
+"495
+[; ;../debug.c: 495:             _Bool is_read = (spi_cmd & 0x80) != 0;
 [v _is_read `a ~T0 @X0 1 a ]
 [e = _is_read -> -> != & -> _spi_cmd `i -> 128 `i -> 0 `i `i `a ]
-"497
-[; ;../debug.c: 497:             uint8_t addr = spi_cmd & 0x7F;
+"496
+[; ;../debug.c: 496:             uint8_t addr = spi_cmd & 0x7F;
 [v _addr `uc ~T0 @X0 1 a ]
 [e = _addr -> & -> _spi_cmd `i -> 127 `i `uc ]
-"499
-[; ;../debug.c: 499:             if (is_read)
+"498
+[; ;../debug.c: 498:             if (is_read)
 [e $ ! != -> _is_read `i -> 0 `i 1687  ]
+"499
+[; ;../debug.c: 499:    {
+{
 "500
-[; ;../debug.c: 500:    {
-{
-"501
-[; ;../debug.c: 501:                 if (addr == 0x00)
+[; ;../debug.c: 500:                 if (addr == 0x00)
 [e $ ! == -> _addr `i -> 0 `i 1688  ]
-"502
-[; ;../debug.c: 502:     {
+"501
+[; ;../debug.c: 501:     {
 {
-"503
-[; ;../debug.c: 503:                     SSP1BUF = key_pop_isr();
+"502
+[; ;../debug.c: 502:                     SSP1BUF = key_pop_isr();
 [e = _SSP1BUF ( _key_pop_isr ..  ]
-"504
-[; ;../debug.c: 504:     }
+"503
+[; ;../debug.c: 503:     }
 }
 [e $U 1689  ]
-"505
-[; ;../debug.c: 505:     else if (addr == 0x01)
+"504
+[; ;../debug.c: 504:     else if (addr == 0x01)
 [e :U 1688 ]
 [e $ ! == -> _addr `i -> 1 `i 1690  ]
-"506
-[; ;../debug.c: 506:     {
+"505
+[; ;../debug.c: 505:     {
 {
-"507
-[; ;../debug.c: 507:      SSP1BUF = 0xA5;
+"506
+[; ;../debug.c: 506:      SSP1BUF = 0xA5;
 [e = _SSP1BUF -> -> 165 `i `uc ]
-"508
-[; ;../debug.c: 508:     }
+"507
+[; ;../debug.c: 507:     }
 }
 [e $U 1691  ]
-"509
-[; ;../debug.c: 509:     else if (addr >= 0x40 && addr <= 0x7F)
+"508
+[; ;../debug.c: 508:     else if (addr >= 0x40 && addr <= 0x7F)
 [e :U 1690 ]
 [e $ ! && >= -> _addr `i -> 64 `i <= -> _addr `i -> 127 `i 1692  ]
-"510
-[; ;../debug.c: 510:     {
+"509
+[; ;../debug.c: 509:     {
 {
-"511
-[; ;../debug.c: 511:      uint8_t idx = (uint8_t)(addr - 0x40);
+"510
+[; ;../debug.c: 510:      uint8_t idx = (uint8_t)(addr - 0x40);
 [v _idx `uc ~T0 @X0 1 a ]
 [e = _idx -> - -> _addr `i -> 64 `i `uc ]
-"512
-[; ;../debug.c: 512:      uint32_t val = config_ram[idx];
+"511
+[; ;../debug.c: 511:      uint32_t val = config_ram[idx];
 [v _val `ul ~T0 @X0 1 a ]
 [e = _val *U + &U _config_ram * -> _idx `ux -> -> # *U &U _config_ram `ui `ux ]
-"513
-[; ;../debug.c: 513:      spi_tx_buf[0] = (uint8_t)(val >> 0);
+"512
+[; ;../debug.c: 512:      spi_tx_buf[0] = (uint8_t)(val >> 0);
 [e = *U + &U _spi_tx_buf * -> -> -> 0 `i `ui `ux -> -> # *U &U _spi_tx_buf `ui `ux -> >> _val -> 0 `i `uc ]
-"514
-[; ;../debug.c: 514:      spi_tx_buf[1] = (uint8_t)(val >> 8);
+"513
+[; ;../debug.c: 513:      spi_tx_buf[1] = (uint8_t)(val >> 8);
 [e = *U + &U _spi_tx_buf * -> -> -> 1 `i `ui `ux -> -> # *U &U _spi_tx_buf `ui `ux -> >> _val -> 8 `i `uc ]
-"515
-[; ;../debug.c: 515:      spi_tx_buf[2] = (uint8_t)(val >> 16);
+"514
+[; ;../debug.c: 514:      spi_tx_buf[2] = (uint8_t)(val >> 16);
 [e = *U + &U _spi_tx_buf * -> -> -> 2 `i `ui `ux -> -> # *U &U _spi_tx_buf `ui `ux -> >> _val -> 16 `i `uc ]
-"516
-[; ;../debug.c: 516:      spi_tx_buf[3] = (uint8_t)(val >> 24);
+"515
+[; ;../debug.c: 515:      spi_tx_buf[3] = (uint8_t)(val >> 24);
 [e = *U + &U _spi_tx_buf * -> -> -> 3 `i `ui `ux -> -> # *U &U _spi_tx_buf `ui `ux -> >> _val -> 24 `i `uc ]
-"517
-[; ;../debug.c: 517:      SSP1BUF = spi_tx_buf[0];
+"516
+[; ;../debug.c: 516:      SSP1BUF = spi_tx_buf[0];
 [e = _SSP1BUF *U + &U _spi_tx_buf * -> -> -> 0 `i `ui `ux -> -> # *U &U _spi_tx_buf `ui `ux ]
-"518
-[; ;../debug.c: 518:     }
+"517
+[; ;../debug.c: 517:     }
 }
 [e $U 1693  ]
-"519
-[; ;../debug.c: 519:     else
+"518
+[; ;../debug.c: 518:     else
 [e :U 1692 ]
-"520
-[; ;../debug.c: 520:     {
+"519
+[; ;../debug.c: 519:     {
 {
-"521
-[; ;../debug.c: 521:      SSP1BUF = 0xFF;
+"520
+[; ;../debug.c: 520:      SSP1BUF = 0xFF;
 [e = _SSP1BUF -> -> 255 `i `uc ]
-"522
-[; ;../debug.c: 522:     }
+"521
+[; ;../debug.c: 521:     }
 }
 [e :U 1693 ]
 [e :U 1691 ]
 [e :U 1689 ]
-"523
-[; ;../debug.c: 523:    }
+"522
+[; ;../debug.c: 522:    }
 }
 [e $U 1694  ]
-"524
-[; ;../debug.c: 524:    else
+"523
+[; ;../debug.c: 523:    else
 [e :U 1687 ]
-"525
-[; ;../debug.c: 525:    {
+"524
+[; ;../debug.c: 524:    {
 {
-"526
-[; ;../debug.c: 526:                 lcd_prepare_text_row_isr(addr);
+"525
+[; ;../debug.c: 525:                 lcd_prepare_text_row_isr(addr);
 [e ( _lcd_prepare_text_row_isr (1 _addr ]
-"527
-[; ;../debug.c: 527:                 SSP1BUF = 0x00;
+"526
+[; ;../debug.c: 526:                 SSP1BUF = 0x00;
 [e = _SSP1BUF -> -> 0 `i `uc ]
-"528
-[; ;../debug.c: 528:    }
+"527
+[; ;../debug.c: 527:    }
 }
 [e :U 1694 ]
-"529
-[; ;../debug.c: 529:   }
+"528
+[; ;../debug.c: 528:   }
 }
 [e $U 1695  ]
-"530
-[; ;../debug.c: 530:   else
+"529
+[; ;../debug.c: 529:   else
 [e :U 1686 ]
-"531
-[; ;../debug.c: 531:   {
+"530
+[; ;../debug.c: 530:   {
 {
-"532
-[; ;../debug.c: 532:    _Bool is_read = (spi_cmd & 0x80) != 0;
+"531
+[; ;../debug.c: 531:    _Bool is_read = (spi_cmd & 0x80) != 0;
 [v _is_read `a ~T0 @X0 1 a ]
 [e = _is_read -> -> != & -> _spi_cmd `i -> 128 `i -> 0 `i `i `a ]
-"533
-[; ;../debug.c: 533:    uint8_t addr = spi_cmd & 0x7F;
+"532
+[; ;../debug.c: 532:    uint8_t addr = spi_cmd & 0x7F;
 [v _addr `uc ~T0 @X0 1 a ]
 [e = _addr -> & -> _spi_cmd `i -> 127 `i `uc ]
-"534
-[; ;../debug.c: 534:    if (is_read)
+"533
+[; ;../debug.c: 533:    if (is_read)
 [e $ ! != -> _is_read `i -> 0 `i 1696  ]
+"534
+[; ;../debug.c: 534:    {
+{
 "535
-[; ;../debug.c: 535:    {
-{
-"536
-[; ;../debug.c: 536:     spi_byte_idx++;
+[; ;../debug.c: 535:     spi_byte_idx++;
 [e ++ _spi_byte_idx -> -> 1 `i `Vuc ]
-"537
-[; ;../debug.c: 537:     if (addr >= 0x40 && addr <= 0x7F && spi_byte_idx < 4)
+"536
+[; ;../debug.c: 536:     if (addr >= 0x40 && addr <= 0x7F && spi_byte_idx < 4)
 [e $ ! && && >= -> _addr `i -> 64 `i <= -> _addr `i -> 127 `i < -> _spi_byte_idx `i -> 4 `i 1697  ]
-"538
-[; ;../debug.c: 538:     {
+"537
+[; ;../debug.c: 537:     {
 {
-"539
-[; ;../debug.c: 539:      SSP1BUF = spi_tx_buf[spi_byte_idx];
+"538
+[; ;../debug.c: 538:      SSP1BUF = spi_tx_buf[spi_byte_idx];
 [e = _SSP1BUF *U + &U _spi_tx_buf * -> _spi_byte_idx `ux -> -> # *U &U _spi_tx_buf `ui `ux ]
-"540
-[; ;../debug.c: 540:     }
+"539
+[; ;../debug.c: 539:     }
 }
 [e $U 1698  ]
-"541
-[; ;../debug.c: 541:     else
+"540
+[; ;../debug.c: 540:     else
 [e :U 1697 ]
-"542
-[; ;../debug.c: 542:     {
+"541
+[; ;../debug.c: 541:     {
 {
-"543
-[; ;../debug.c: 543:      SSP1BUF = 0x00;
+"542
+[; ;../debug.c: 542:      SSP1BUF = 0x00;
 [e = _SSP1BUF -> -> 0 `i `uc ]
-"544
-[; ;../debug.c: 544:     }
+"543
+[; ;../debug.c: 543:     }
 }
 [e :U 1698 ]
-"545
-[; ;../debug.c: 545:    }
+"544
+[; ;../debug.c: 544:    }
 }
 [e $U 1699  ]
-"546
-[; ;../debug.c: 546:    else
+"545
+[; ;../debug.c: 545:    else
 [e :U 1696 ]
+"546
+[; ;../debug.c: 546:    {
+{
 "547
-[; ;../debug.c: 547:    {
-{
-"548
-[; ;../debug.c: 548:     if (addr == 0x02)
+[; ;../debug.c: 547:     if (addr == 0x02)
 [e $ ! == -> _addr `i -> 2 `i 1700  ]
-"549
-[; ;../debug.c: 549:     {
+"548
+[; ;../debug.c: 548:     {
 {
-"550
-[; ;../debug.c: 550:      meter_write_isr(0, rx);
+"549
+[; ;../debug.c: 549:      meter_write_isr(0, rx);
 [e ( _meter_write_isr (2 , -> -> 0 `i `uc _rx ]
-"551
-[; ;../debug.c: 551:     }
+"550
+[; ;../debug.c: 550:     }
 }
 [e $U 1701  ]
-"552
-[; ;../debug.c: 552:     else if (addr == 0x03)
+"551
+[; ;../debug.c: 551:     else if (addr == 0x03)
 [e :U 1700 ]
 [e $ ! == -> _addr `i -> 3 `i 1702  ]
-"553
-[; ;../debug.c: 553:     {
+"552
+[; ;../debug.c: 552:     {
 {
-"554
-[; ;../debug.c: 554:      meter_write_isr(3, rx);
+"553
+[; ;../debug.c: 553:      meter_write_isr(3, rx);
 [e ( _meter_write_isr (2 , -> -> 3 `i `uc _rx ]
-"555
-[; ;../debug.c: 555:     }
+"554
+[; ;../debug.c: 554:     }
 }
 [e $U 1703  ]
-"556
-[; ;../debug.c: 556:     else if (addr == 0x04)
+"555
+[; ;../debug.c: 555:     else if (addr == 0x04)
 [e :U 1702 ]
 [e $ ! == -> _addr `i -> 4 `i 1704  ]
-"557
-[; ;../debug.c: 557:     {
+"556
+[; ;../debug.c: 556:     {
 {
-"558
-[; ;../debug.c: 558:      comp_sec[0] = (rx >> 5) & 0x07;
+"557
+[; ;../debug.c: 557:      comp_sec[0] = (rx >> 5) & 0x07;
 [e = *U + &U _comp_sec * -> -> -> 0 `i `ui `ux -> -> # *U &U _comp_sec `ui `ux -> & >> -> _rx `i -> 5 `i -> 7 `i `uc ]
-"559
-[; ;../debug.c: 559:      comp_duty[0] = blend_duty_lut[(rx >> 3) & 0x03];
+"558
+[; ;../debug.c: 558:      comp_duty[0] = blend_duty_lut[(rx >> 3) & 0x03];
 [e = *U + &U _comp_duty * -> -> -> 0 `i `ui `ux -> -> # *U &U _comp_duty `ui `ux *U + &U _blend_duty_lut * -> -> & >> -> _rx `i -> 3 `i -> 3 `i `ui `ux -> -> # *U &U _blend_duty_lut `ui `ux ]
-"560
-[; ;../debug.c: 560:      err_duty[0] = rx & 0x07;
+"559
+[; ;../debug.c: 559:      err_duty[0] = rx & 0x07;
 [e = *U + &U _err_duty * -> -> -> 0 `i `ui `ux -> -> # *U &U _err_duty `ui `ux -> & -> _rx `i -> 7 `i `uc ]
-"561
-[; ;../debug.c: 561:     }
+"560
+[; ;../debug.c: 560:     }
 }
 [e $U 1705  ]
-"562
-[; ;../debug.c: 562:     else if (addr == 0x05)
+"561
+[; ;../debug.c: 561:     else if (addr == 0x05)
 [e :U 1704 ]
 [e $ ! == -> _addr `i -> 5 `i 1706  ]
-"563
-[; ;../debug.c: 563:     {
+"562
+[; ;../debug.c: 562:     {
 {
-"564
-[; ;../debug.c: 564:      comp_sec[1] = (rx >> 5) & 0x07;
+"563
+[; ;../debug.c: 563:      comp_sec[1] = (rx >> 5) & 0x07;
 [e = *U + &U _comp_sec * -> -> -> 1 `i `ui `ux -> -> # *U &U _comp_sec `ui `ux -> & >> -> _rx `i -> 5 `i -> 7 `i `uc ]
-"565
-[; ;../debug.c: 565:      comp_duty[1] = blend_duty_lut[(rx >> 3) & 0x03];
+"564
+[; ;../debug.c: 564:      comp_duty[1] = blend_duty_lut[(rx >> 3) & 0x03];
 [e = *U + &U _comp_duty * -> -> -> 1 `i `ui `ux -> -> # *U &U _comp_duty `ui `ux *U + &U _blend_duty_lut * -> -> & >> -> _rx `i -> 3 `i -> 3 `i `ui `ux -> -> # *U &U _blend_duty_lut `ui `ux ]
-"566
-[; ;../debug.c: 566:      err_duty[1] = rx & 0x07;
+"565
+[; ;../debug.c: 565:      err_duty[1] = rx & 0x07;
 [e = *U + &U _err_duty * -> -> -> 1 `i `ui `ux -> -> # *U &U _err_duty `ui `ux -> & -> _rx `i -> 7 `i `uc ]
-"567
-[; ;../debug.c: 567:     }
+"566
+[; ;../debug.c: 566:     }
 }
 [e $U 1707  ]
-"568
-[; ;../debug.c: 568:     else if (addr == 0x06)
+"567
+[; ;../debug.c: 567:     else if (addr == 0x06)
 [e :U 1706 ]
 [e $ ! == -> _addr `i -> 6 `i 1708  ]
-"569
-[; ;../debug.c: 569:     {
+"568
+[; ;../debug.c: 568:     {
 {
-"570
-[; ;../debug.c: 570:                     fpga_op_leds = rx & 0x0F;
+"569
+[; ;../debug.c: 569:                     fpga_op_leds = rx & 0x0F;
 [e = _fpga_op_leds -> & -> _rx `i -> 15 `i `uc ]
-"571
-[; ;../debug.c: 571:     }
+"570
+[; ;../debug.c: 570:     }
 }
 [e $U 1709  ]
-"572
-[; ;../debug.c: 572:                 else if (lcd_handle_text_write_isr(addr, rx))
+"571
+[; ;../debug.c: 571:                 else if (lcd_handle_text_write_isr(addr, rx))
 [e :U 1708 ]
 [e $ ! != -> ( _lcd_handle_text_write_isr (2 , _addr _rx `i -> 0 `i 1710  ]
-"573
-[; ;../debug.c: 573:                 {
+"572
+[; ;../debug.c: 572:                 {
 {
-"574
-[; ;../debug.c: 574:                 }
+"573
+[; ;../debug.c: 573:                 }
 }
 [e $U 1711  ]
-"575
-[; ;../debug.c: 575:     else if (addr >= 0x40 && addr <= 0x7F)
+"574
+[; ;../debug.c: 574:     else if (addr >= 0x40 && addr <= 0x7F)
 [e :U 1710 ]
 [e $ ! && >= -> _addr `i -> 64 `i <= -> _addr `i -> 127 `i 1712  ]
-"576
-[; ;../debug.c: 576:     {
+"575
+[; ;../debug.c: 575:     {
 {
-"578
-[; ;../debug.c: 578:      if (spi_byte_idx < 4)
+"577
+[; ;../debug.c: 577:      if (spi_byte_idx < 4)
 [e $ ! < -> _spi_byte_idx `i -> 4 `i 1713  ]
+"578
+[; ;../debug.c: 578:      {
+{
 "579
-[; ;../debug.c: 579:      {
-{
-"580
-[; ;../debug.c: 580:       spi_rx_buf[spi_byte_idx++] = rx;
+[; ;../debug.c: 579:       spi_rx_buf[spi_byte_idx++] = rx;
 [e = *U + &U _spi_rx_buf * -> ++ _spi_byte_idx -> -> 1 `i `Vuc `ux -> -> # *U &U _spi_rx_buf `ui `ux _rx ]
-"581
-[; ;../debug.c: 581:       if (spi_byte_idx == 4)
+"580
+[; ;../debug.c: 580:       if (spi_byte_idx == 4)
 [e $ ! == -> _spi_byte_idx `i -> 4 `i 1714  ]
-"582
-[; ;../debug.c: 582:       {
+"581
+[; ;../debug.c: 581:       {
 {
-"583
-[; ;../debug.c: 583:        uint8_t idx = (uint8_t)(addr - 0x40);
+"582
+[; ;../debug.c: 582:        uint8_t idx = (uint8_t)(addr - 0x40);
 [v _idx `uc ~T0 @X0 1 a ]
 [e = _idx -> - -> _addr `i -> 64 `i `uc ]
-"584
-[; ;../debug.c: 584:        uint32_t val = ((uint32_t)spi_rx_buf[0] << 0) |
+"583
+[; ;../debug.c: 583:        uint32_t val = ((uint32_t)spi_rx_buf[0] << 0) |
 [v _val `ul ~T0 @X0 1 a ]
 [e = _val | | | << -> *U + &U _spi_rx_buf * -> -> -> 0 `i `ui `ux -> -> # *U &U _spi_rx_buf `ui `ux `ul -> 0 `i << -> *U + &U _spi_rx_buf * -> -> -> 1 `i `ui `ux -> -> # *U &U _spi_rx_buf `ui `ux `ul -> 8 `i << -> *U + &U _spi_rx_buf * -> -> -> 2 `i `ui `ux -> -> # *U &U _spi_rx_buf `ui `ux `ul -> 16 `i << -> *U + &U _spi_rx_buf * -> -> -> 3 `i `ui `ux -> -> # *U &U _spi_rx_buf `ui `ux `ul -> 24 `i ]
-"588
-[; ;../debug.c: 588:        config_ram[idx] = val;
+"587
+[; ;../debug.c: 587:        config_ram[idx] = val;
 [e = *U + &U _config_ram * -> _idx `ux -> -> # *U &U _config_ram `ui `ux _val ]
-"589
-[; ;../debug.c: 589:        config_dirty_mask |= (1ULL << idx);
+"588
+[; ;../debug.c: 588:        config_dirty_mask |= (1ULL << idx);
 [e =| _config_dirty_mask -> << -> 1 `uo -> _idx `i `Vuo ]
-"590
-[; ;../debug.c: 590:       }
+"589
+[; ;../debug.c: 589:       }
 }
 [e :U 1714 ]
-"591
-[; ;../debug.c: 591:      }
+"590
+[; ;../debug.c: 590:      }
 }
 [e :U 1713 ]
-"592
-[; ;../debug.c: 592:     }
+"591
+[; ;../debug.c: 591:     }
 }
 [e :U 1712 ]
 [e :U 1711 ]
@@ -9312,834 +9318,834 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1705 ]
 [e :U 1703 ]
 [e :U 1701 ]
-"593
-[; ;../debug.c: 593:     SSP1BUF = 0x00;
+"592
+[; ;../debug.c: 592:     SSP1BUF = 0x00;
 [e = _SSP1BUF -> -> 0 `i `uc ]
-"594
-[; ;../debug.c: 594:    }
+"593
+[; ;../debug.c: 593:    }
 }
 [e :U 1699 ]
-"595
-[; ;../debug.c: 595:   }
+"594
+[; ;../debug.c: 594:   }
 }
 [e :U 1695 ]
-"596
-[; ;../debug.c: 596:  }
+"595
+[; ;../debug.c: 595:  }
 }
 [e :U 1685 ]
-"597
-[; ;../debug.c: 597: }
+"596
+[; ;../debug.c: 596: }
 [e :UE 1681 ]
 }
 [v F12355 `(v ~T0 @X0 1 tf3`uc`uc`uc ]
-"600
-[; ;../debug.c: 600: static __attribute__((inline)) void lcd_write_main(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
+"599
+[; ;../debug.c: 599: static __attribute__((inline)) void lcd_write_main(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
 [v _lcd_write_main `TF12355 ~T0 @X0 1 s ]
-"601
-[; ;../debug.c: 601: {
+"600
+[; ;../debug.c: 600: {
 {
 [e :U _lcd_write_main ]
-"600
-[; ;../debug.c: 600: static __attribute__((inline)) void lcd_write_main(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
+"599
+[; ;../debug.c: 599: static __attribute__((inline)) void lcd_write_main(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
 [v _lcd_id `uc ~T0 @X0 1 r1 ]
 [v _ctrl `uc ~T0 @X0 1 r2 ]
 [v _data `uc ~T0 @X0 1 r3 ]
-"601
-[; ;../debug.c: 601: {
+"600
+[; ;../debug.c: 600: {
 [f ]
-"602
-[; ;../debug.c: 602:     uint8_t gie_state = INTCONbits.GIE;
+"601
+[; ;../debug.c: 601:     uint8_t gie_state = INTCONbits.GIE;
 [v _gie_state `uc ~T0 @X0 1 a ]
 [e = _gie_state . . _INTCONbits 0 3 ]
-"603
-[; ;../debug.c: 603:     INTCONbits.GIE = 0;
+"602
+[; ;../debug.c: 602:     INTCONbits.GIE = 0;
 [e = . . _INTCONbits 0 3 -> -> 0 `i `uc ]
-"604
-[; ;../debug.c: 604:     lcd_write_isr(lcd_id, ctrl, data);
+"603
+[; ;../debug.c: 603:     lcd_write_isr(lcd_id, ctrl, data);
 [e ( _lcd_write_isr (3 , , _lcd_id _ctrl _data ]
-"605
-[; ;../debug.c: 605:     INTCONbits.GIE = gie_state;
+"604
+[; ;../debug.c: 604:     INTCONbits.GIE = gie_state;
 [e = . . _INTCONbits 0 3 _gie_state ]
-"606
-[; ;../debug.c: 606: }
+"605
+[; ;../debug.c: 605: }
 [e :UE 1715 ]
 }
-"608
-[; ;../debug.c: 608: static void ks0108_set_cursor(uint8_t lcd_id, uint8_t chip, uint8_t page, uint8_t col)
+"607
+[; ;../debug.c: 607: static void ks0108_set_cursor(uint8_t lcd_id, uint8_t chip, uint8_t page, uint8_t col)
 [v _ks0108_set_cursor `(v ~T0 @X0 1 sf4`uc`uc`uc`uc ]
-"609
-[; ;../debug.c: 609: {
+"608
+[; ;../debug.c: 608: {
 {
 [e :U _ks0108_set_cursor ]
-"608
-[; ;../debug.c: 608: static void ks0108_set_cursor(uint8_t lcd_id, uint8_t chip, uint8_t page, uint8_t col)
+"607
+[; ;../debug.c: 607: static void ks0108_set_cursor(uint8_t lcd_id, uint8_t chip, uint8_t page, uint8_t col)
 [v _lcd_id `uc ~T0 @X0 1 r1 ]
 [v _chip `uc ~T0 @X0 1 r2 ]
 [v _page `uc ~T0 @X0 1 r3 ]
 [v _col `uc ~T0 @X0 1 r4 ]
-"609
-[; ;../debug.c: 609: {
+"608
+[; ;../debug.c: 608: {
 [f ]
-"612
-[; ;../debug.c: 612:     uint8_t ctrl_cmd = chip & 0x03;
+"611
+[; ;../debug.c: 611:     uint8_t ctrl_cmd = chip & 0x03;
 [v _ctrl_cmd `uc ~T0 @X0 1 a ]
 [e = _ctrl_cmd -> & -> _chip `i -> 3 `i `uc ]
-"613
-[; ;../debug.c: 613:     lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0xB8 | (page & 0x07)));
+"612
+[; ;../debug.c: 612:     lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0xB8 | (page & 0x07)));
 [e ( _lcd_write_main (3 , , _lcd_id _ctrl_cmd -> | -> 184 `i & -> _page `i -> 7 `i `uc ]
-"614
-[; ;../debug.c: 614:     lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0x40 | (col & 0x3F)));
+"613
+[; ;../debug.c: 613:     lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0x40 | (col & 0x3F)));
 [e ( _lcd_write_main (3 , , _lcd_id _ctrl_cmd -> | -> 64 `i & -> _col `i -> 63 `i `uc ]
-"615
-[; ;../debug.c: 615: }
+"614
+[; ;../debug.c: 614: }
 [e :UE 1716 ]
 }
-"618
-[; ;../debug.c: 618: static void ks0108_init_both(void)
+"617
+[; ;../debug.c: 617: static void ks0108_init_both(void)
 [v _ks0108_init_both `(v ~T0 @X0 1 sf ]
-"619
-[; ;../debug.c: 619: {
+"618
+[; ;../debug.c: 618: {
 {
 [e :U _ks0108_init_both ]
 [f ]
-"620
-[; ;../debug.c: 620:     for (uint8_t id = 0; id < 2; id++)
+"619
+[; ;../debug.c: 619:     for (uint8_t id = 0; id < 2; id++)
 {
 [v _id `uc ~T0 @X0 1 a ]
 [e = _id -> -> 0 `i `uc ]
 [e $ < -> _id `i -> 2 `i 1718  ]
 [e $U 1719  ]
 [e :U 1718 ]
-"621
-[; ;../debug.c: 621:     {
+"620
+[; ;../debug.c: 620:     {
 {
-"622
-[; ;../debug.c: 622:         lcd_write_main(id, 0x03, 0x3F);
+"621
+[; ;../debug.c: 621:         lcd_write_main(id, 0x03, 0x3F);
 [e ( _lcd_write_main (3 , , _id -> -> 3 `i `uc -> -> 63 `i `uc ]
-"623
-[; ;../debug.c: 623:         lcd_write_main(id, 0x03, 0xC0);
+"622
+[; ;../debug.c: 622:         lcd_write_main(id, 0x03, 0xC0);
 [e ( _lcd_write_main (3 , , _id -> -> 3 `i `uc -> -> 192 `i `uc ]
-"624
-[; ;../debug.c: 624:         for (uint8_t s = 0; s < 6; s++)
+"623
+[; ;../debug.c: 623:         for (uint8_t s = 0; s < 6; s++)
 {
 [v _s `uc ~T0 @X0 1 a ]
 [e = _s -> -> 0 `i `uc ]
 [e $ < -> _s `i -> 6 `i 1721  ]
 [e $U 1722  ]
 [e :U 1721 ]
-"625
-[; ;../debug.c: 625:         {
-{
-"626
-[; ;../debug.c: 626:             lcd_slot_mode[id][s] = 0;
-[e = *U + &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> _s `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux -> -> 0 `i `uc ]
-"627
-[; ;../debug.c: 627:         }
-}
 "624
-[; ;../debug.c: 624:         for (uint8_t s = 0; s < 6; s++)
+[; ;../debug.c: 624:         {
+{
+"625
+[; ;../debug.c: 625:             lcd_slot_mode[id][s] = 0;
+[e = *U + &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> _s `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux -> -> 0 `i `uc ]
+"626
+[; ;../debug.c: 626:         }
+}
+"623
+[; ;../debug.c: 623:         for (uint8_t s = 0; s < 6; s++)
 [e ++ _s -> -> 1 `i `uc ]
 [e $ < -> _s `i -> 6 `i 1721  ]
 [e :U 1722 ]
+"626
+[; ;../debug.c: 626:         }
+}
 "627
-[; ;../debug.c: 627:         }
-}
-"628
-[; ;../debug.c: 628:         lcd_inv_mask[id] = 0;
+[; ;../debug.c: 627:         lcd_inv_mask[id] = 0;
 [e = *U + &U _lcd_inv_mask * -> _id `ux -> -> # *U &U _lcd_inv_mask `ui `ux -> -> 0 `i `uc ]
-"629
-[; ;../debug.c: 629:         lcd_dirty_pages[id] = 0xFF;
+"628
+[; ;../debug.c: 628:         lcd_dirty_pages[id] = 0xFF;
 [e = *U + &U _lcd_dirty_pages * -> _id `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> -> 255 `i `uc ]
-"630
-[; ;../debug.c: 630:     }
+"629
+[; ;../debug.c: 629:     }
 }
-"620
-[; ;../debug.c: 620:     for (uint8_t id = 0; id < 2; id++)
+"619
+[; ;../debug.c: 619:     for (uint8_t id = 0; id < 2; id++)
 [e ++ _id -> -> 1 `i `uc ]
 [e $ < -> _id `i -> 2 `i 1718  ]
 [e :U 1719 ]
-"630
-[; ;../debug.c: 630:     }
+"629
+[; ;../debug.c: 629:     }
 }
-"631
-[; ;../debug.c: 631: }
+"630
+[; ;../debug.c: 630: }
 [e :UE 1717 ]
 }
-"634
-[; ;../debug.c: 634: static void hardware_init(void)
+"633
+[; ;../debug.c: 633: static void hardware_init(void)
 [v _hardware_init `(v ~T0 @X0 1 sf ]
-"635
-[; ;../debug.c: 635: {
+"634
+[; ;../debug.c: 634: {
 {
 [e :U _hardware_init ]
 [f ]
-"636
-[; ;../debug.c: 636:  ANSELA = 0x00;
+"635
+[; ;../debug.c: 635:  ANSELA = 0x00;
 [e = _ANSELA -> -> 0 `i `uc ]
-"637
-[; ;../debug.c: 637:  ANSELB = 0x00;
+"636
+[; ;../debug.c: 636:  ANSELB = 0x00;
 [e = _ANSELB -> -> 0 `i `uc ]
-"638
-[; ;../debug.c: 638:  ANSELC = 0x00;
+"637
+[; ;../debug.c: 637:  ANSELC = 0x00;
 [e = _ANSELC -> -> 0 `i `uc ]
-"639
-[; ;../debug.c: 639:  ANSELD = 0x00;
+"638
+[; ;../debug.c: 638:  ANSELD = 0x00;
 [e = _ANSELD -> -> 0 `i `uc ]
-"640
-[; ;../debug.c: 640:  ANSELE = 0x00;
+"639
+[; ;../debug.c: 639:  ANSELE = 0x00;
 [e = _ANSELE -> -> 0 `i `uc ]
-"643
-[; ;../debug.c: 643:  LATA = 0x10;
+"642
+[; ;../debug.c: 642:  LATA = 0x10;
 [e = _LATA -> -> 16 `i `uc ]
-"644
-[; ;../debug.c: 644:  TRISA = 0x00;
+"643
+[; ;../debug.c: 643:  TRISA = 0x00;
 [e = _TRISA -> -> 0 `i `uc ]
-"647
-[; ;../debug.c: 647:  LATD = 0x00;
+"646
+[; ;../debug.c: 646:  LATD = 0x00;
 [e = _LATD -> -> 0 `i `uc ]
-"648
-[; ;../debug.c: 648:  TRISD = 0x00;
+"647
+[; ;../debug.c: 647:  TRISD = 0x00;
 [e = _TRISD -> -> 0 `i `uc ]
-"651
-[; ;../debug.c: 651:  LATE = 0x00;
+"650
+[; ;../debug.c: 650:  LATE = 0x00;
 [e = _LATE -> -> 0 `i `uc ]
-"652
-[; ;../debug.c: 652:  TRISE = 0x01;
+"651
+[; ;../debug.c: 651:  TRISE = 0x01;
 [e = _TRISE -> -> 1 `i `uc ]
-"653
-[; ;../debug.c: 653:  WPUE = 0x01;
+"652
+[; ;../debug.c: 652:  WPUE = 0x01;
 [e = _WPUE -> -> 1 `i `uc ]
-"660
-[; ;../debug.c: 660:     LATB = 0x1F;
+"659
+[; ;../debug.c: 659:     LATB = 0x1F;
 [e = _LATB -> -> 31 `i `uc ]
-"661
-[; ;../debug.c: 661:     TRISB = 0xC0;
+"660
+[; ;../debug.c: 660:     TRISB = 0xC0;
 [e = _TRISB -> -> 192 `i `uc ]
-"662
-[; ;../debug.c: 662:     WPUB = 0xC0;
+"661
+[; ;../debug.c: 661:     WPUB = 0xC0;
 [e = _WPUB -> -> 192 `i `uc ]
-"666
-[; ;../debug.c: 666:  LATC = 0x00;
+"665
+[; ;../debug.c: 665:  LATC = 0x00;
 [e = _LATC -> -> 0 `i `uc ]
-"667
-[; ;../debug.c: 667:  TRISC = 0xEF;
+"666
+[; ;../debug.c: 666:  TRISC = 0xEF;
 [e = _TRISC -> -> 239 `i `uc ]
-"668
-[; ;../debug.c: 668:  WPUC = 0xC3;
+"667
+[; ;../debug.c: 667:  WPUC = 0xC3;
 [e = _WPUC -> -> 195 `i `uc ]
-"671
-[; ;../debug.c: 671:  for (uint8_t i = 0; i < 7; i++)
+"670
+[; ;../debug.c: 670:  for (uint8_t i = 0; i < 7; i++)
 {
 [v _i `uc ~T0 @X0 1 a ]
 [e = _i -> -> 0 `i `uc ]
 [e $ < -> _i `i -> 7 `i 1725  ]
 [e $U 1726  ]
 [e :U 1725 ]
-"672
-[; ;../debug.c: 672:  {
-{
-"673
-[; ;../debug.c: 673:   latch_write_isr(i, 0x00);
-[e ( _latch_write_isr (2 , _i -> -> 0 `i `uc ]
-"674
-[; ;../debug.c: 674:  }
-}
 "671
-[; ;../debug.c: 671:  for (uint8_t i = 0; i < 7; i++)
+[; ;../debug.c: 671:  {
+{
+"672
+[; ;../debug.c: 672:   latch_write_isr(i, 0x00);
+[e ( _latch_write_isr (2 , _i -> -> 0 `i `uc ]
+"673
+[; ;../debug.c: 673:  }
+}
+"670
+[; ;../debug.c: 670:  for (uint8_t i = 0; i < 7; i++)
 [e ++ _i -> -> 1 `i `uc ]
 [e $ < -> _i `i -> 7 `i 1725  ]
 [e :U 1726 ]
-"674
-[; ;../debug.c: 674:  }
+"673
+[; ;../debug.c: 673:  }
 }
-"677
-[; ;../debug.c: 677:     _delay((unsigned long)((5)*(32000000UL/4000.0)));
+"676
+[; ;../debug.c: 676:     _delay((unsigned long)((5)*(32000000UL/4000.0)));
 [e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `ul `d .4000.0 `ul ]
-"678
-[; ;../debug.c: 678:     LATBbits.LATB5 = 1;
+"677
+[; ;../debug.c: 677:     LATBbits.LATB5 = 1;
 [e = . . _LATBbits 0 5 -> -> 1 `i `uc ]
-"679
-[; ;../debug.c: 679:     LATBbits.LATB4 = 0;
+"678
+[; ;../debug.c: 678:     LATBbits.LATB4 = 0;
 [e = . . _LATBbits 0 4 -> -> 0 `i `uc ]
-"682
-[; ;../debug.c: 682:  _Bool state = INTCONbits.GIE;
+"681
+[; ;../debug.c: 681:  _Bool state = INTCONbits.GIE;
 [v _state `a ~T0 @X0 1 a ]
 [e = _state -> . . _INTCONbits 0 3 `a ]
-"683
-[; ;../debug.c: 683:  INTCONbits.GIE = 0;
+"682
+[; ;../debug.c: 682:  INTCONbits.GIE = 0;
 [e = . . _INTCONbits 0 3 -> -> 0 `i `uc ]
+"683
+[; ;../debug.c: 683:  PPSLOCK = 0x55;
+[e = _PPSLOCK -> -> 85 `i `uc ]
 "684
-[; ;../debug.c: 684:  PPSLOCK = 0x55;
-[e = _PPSLOCK -> -> 85 `i `uc ]
+[; ;../debug.c: 684:  PPSLOCK = 0xAA;
+[e = _PPSLOCK -> -> 170 `i `uc ]
 "685
-[; ;../debug.c: 685:  PPSLOCK = 0xAA;
-[e = _PPSLOCK -> -> 170 `i `uc ]
-"686
-[; ;../debug.c: 686:  PPSLOCKbits.PPSLOCKED = 0;
+[; ;../debug.c: 685:  PPSLOCKbits.PPSLOCKED = 0;
 [e = . . _PPSLOCKbits 0 0 -> -> 0 `i `uc ]
-"687
-[; ;../debug.c: 687:  SSP1CLKPPS = 0x13;
+"686
+[; ;../debug.c: 686:  SSP1CLKPPS = 0x13;
 [e = _SSP1CLKPPS -> -> 19 `i `uc ]
-"688
-[; ;../debug.c: 688:  SSP1DATPPS = 0x15;
+"687
+[; ;../debug.c: 687:  SSP1DATPPS = 0x15;
 [e = _SSP1DATPPS -> -> 21 `i `uc ]
-"689
-[; ;../debug.c: 689:  SSP1SSPPS = 0x12;
+"688
+[; ;../debug.c: 688:  SSP1SSPPS = 0x12;
 [e = _SSP1SSPPS -> -> 18 `i `uc ]
-"690
-[; ;../debug.c: 690:  RC4PPS = 0x15;
+"689
+[; ;../debug.c: 689:  RC4PPS = 0x15;
 [e = _RC4PPS -> -> 21 `i `uc ]
-"691
-[; ;../debug.c: 691:  PPSLOCK = 0x55;
+"690
+[; ;../debug.c: 690:  PPSLOCK = 0x55;
 [e = _PPSLOCK -> -> 85 `i `uc ]
-"692
-[; ;../debug.c: 692:  PPSLOCK = 0xAA;
+"691
+[; ;../debug.c: 691:  PPSLOCK = 0xAA;
 [e = _PPSLOCK -> -> 170 `i `uc ]
-"693
-[; ;../debug.c: 693:  PPSLOCKbits.PPSLOCKED = 1;
+"692
+[; ;../debug.c: 692:  PPSLOCKbits.PPSLOCKED = 1;
 [e = . . _PPSLOCKbits 0 0 -> -> 1 `i `uc ]
-"694
-[; ;../debug.c: 694:  INTCONbits.GIE = state;
+"693
+[; ;../debug.c: 693:  INTCONbits.GIE = state;
 [e = . . _INTCONbits 0 3 -> _state `uc ]
-"697
-[; ;../debug.c: 697:  SSP1STAT = 0x40;
+"696
+[; ;../debug.c: 696:  SSP1STAT = 0x40;
 [e = _SSP1STAT -> -> 64 `i `uc ]
-"698
-[; ;../debug.c: 698:  SSP1CON1 = 0x04;
+"697
+[; ;../debug.c: 697:  SSP1CON1 = 0x04;
 [e = _SSP1CON1 -> -> 4 `i `uc ]
-"701
-[; ;../debug.c: 701:  T2CLKCON = 0x01;
+"700
+[; ;../debug.c: 700:  T2CLKCON = 0x01;
 [e = _T2CLKCON -> -> 1 `i `uc ]
-"702
-[; ;../debug.c: 702:  T2CON = 0x80;
+"701
+[; ;../debug.c: 701:  T2CON = 0x80;
 [e = _T2CON -> -> 128 `i `uc ]
-"703
-[; ;../debug.c: 703:  T2PR = 127;
+"702
+[; ;../debug.c: 702:  T2PR = 127;
 [e = _T2PR -> -> 127 `i `uc ]
-"704
-[; ;../debug.c: 704:  PIR4bits.TMR2IF = 0;
+"703
+[; ;../debug.c: 703:  PIR4bits.TMR2IF = 0;
 [e = . . _PIR4bits 0 1 -> -> 0 `i `uc ]
-"705
-[; ;../debug.c: 705:  PIE4bits.TMR2IE = 0;
+"704
+[; ;../debug.c: 704:  PIE4bits.TMR2IE = 0;
 [e = . . _PIE4bits 0 1 -> -> 0 `i `uc ]
-"708
-[; ;../debug.c: 708:  IOCCPbits.IOCCP2 = 1;
+"707
+[; ;../debug.c: 707:  IOCCPbits.IOCCP2 = 1;
 [e = . . _IOCCPbits 0 2 -> -> 1 `i `uc ]
-"709
-[; ;../debug.c: 709:  IOCCNbits.IOCCN2 = 1;
+"708
+[; ;../debug.c: 708:  IOCCNbits.IOCCN2 = 1;
 [e = . . _IOCCNbits 0 2 -> -> 1 `i `uc ]
-"710
-[; ;../debug.c: 710:  IOCCFbits.IOCCF2 = 0;
+"709
+[; ;../debug.c: 709:  IOCCFbits.IOCCF2 = 0;
 [e = . . _IOCCFbits 0 2 -> -> 0 `i `uc ]
-"711
-[; ;../debug.c: 711:  PIE0bits.IOCIE = 1;
+"710
+[; ;../debug.c: 710:  PIE0bits.IOCIE = 1;
 [e = . . _PIE0bits 0 2 -> -> 1 `i `uc ]
-"712
-[; ;../debug.c: 712:  INTCONbits.PEIE = 1;
+"711
+[; ;../debug.c: 711:  INTCONbits.PEIE = 1;
 [e = . . _INTCONbits 0 2 -> -> 1 `i `uc ]
-"713
-[; ;../debug.c: 713:  INTCONbits.GIE = 1;
+"712
+[; ;../debug.c: 712:  INTCONbits.GIE = 1;
 [e = . . _INTCONbits 0 3 -> -> 1 `i `uc ]
-"715
-[; ;../debug.c: 715:     ks0108_init_both();
+"714
+[; ;../debug.c: 714:     ks0108_init_both();
 [e ( _ks0108_init_both ..  ]
-"716
-[; ;../debug.c: 716: }
+"715
+[; ;../debug.c: 715: }
 [e :UE 1724 ]
 }
-"719
-[; ;../debug.c: 719: static void pwm_led_update_task(void)
+"718
+[; ;../debug.c: 718: static void pwm_led_update_task(void)
 [v _pwm_led_update_task `(v ~T0 @X0 1 sf ]
-"720
-[; ;../debug.c: 720: {
+"719
+[; ;../debug.c: 719: {
 {
 [e :U _pwm_led_update_task ]
 [f ]
-"721
-[; ;../debug.c: 721:  static uint8_t pwm_phase = 0;
+"720
+[; ;../debug.c: 720:  static uint8_t pwm_phase = 0;
 [v F12374 `uc ~T0 @X0 1 s pwm_phase ]
 [i F12374
 -> -> 0 `i `uc
 ]
-"722
-[; ;../debug.c: 722:  uint8_t s;
+"721
+[; ;../debug.c: 721:  uint8_t s;
 [v _s `uc ~T0 @X0 1 a ]
-"723
-[; ;../debug.c: 723:  uint8_t n;
+"722
+[; ;../debug.c: 722:  uint8_t n;
 [v _n `uc ~T0 @X0 1 a ]
-"724
-[; ;../debug.c: 724:  uint8_t led;
+"723
+[; ;../debug.c: 723:  uint8_t led;
 [v _led `uc ~T0 @X0 1 a ]
-"726
-[; ;../debug.c: 726:  if (++pwm_phase >= 7)
+"725
+[; ;../debug.c: 725:  if (++pwm_phase >= 7)
 [e $ ! >= -> =+ F12374 -> -> 1 `i `uc `i -> 7 `i 1729  ]
-"727
-[; ;../debug.c: 727:  {
+"726
+[; ;../debug.c: 726:  {
 {
-"728
-[; ;../debug.c: 728:   pwm_phase = 0;
+"727
+[; ;../debug.c: 727:   pwm_phase = 0;
 [e = F12374 -> -> 0 `i `uc ]
-"729
-[; ;../debug.c: 729:  }
+"728
+[; ;../debug.c: 728:  }
 }
 [e :U 1729 ]
-"732
-[; ;../debug.c: 732:  s = comp_sec[0];
+"731
+[; ;../debug.c: 731:  s = comp_sec[0];
 [e = _s *U + &U _comp_sec * -> -> -> 0 `i `ui `ux -> -> # *U &U _comp_sec `ui `ux ]
+"732
+[; ;../debug.c: 732:  n = (uint8_t)((s + 1) & 0x07);
+[e = _n -> & + -> _s `i -> 1 `i -> 7 `i `uc ]
 "733
-[; ;../debug.c: 733:  n = (uint8_t)((s + 1) & 0x07);
-[e = _n -> & + -> _s `i -> 1 `i -> 7 `i `uc ]
-"734
-[; ;../debug.c: 734:  led = (pwm_phase >= comp_duty[0]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
+[; ;../debug.c: 733:  led = (pwm_phase >= comp_duty[0]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
 [e = _led -> ? >= -> F12374 `i -> *U + &U _comp_duty * -> -> -> 0 `i `ui `ux -> -> # *U &U _comp_duty `ui `ux `i : -> -> << -> 1 `ui -> _s `i `uc `i -> -> << -> 1 `ui -> _n `i `uc `i `uc ]
-"735
-[; ;../debug.c: 735:  latch_write_main(2, led);
+"734
+[; ;../debug.c: 734:  latch_write_main(2, led);
 [e ( _latch_write_main (2 , -> -> 2 `i `uc _led ]
-"738
-[; ;../debug.c: 738:  s = comp_sec[1];
+"737
+[; ;../debug.c: 737:  s = comp_sec[1];
 [e = _s *U + &U _comp_sec * -> -> -> 1 `i `ui `ux -> -> # *U &U _comp_sec `ui `ux ]
-"739
-[; ;../debug.c: 739:  n = (uint8_t)((s + 1) & 0x07);
+"738
+[; ;../debug.c: 738:  n = (uint8_t)((s + 1) & 0x07);
 [e = _n -> & + -> _s `i -> 1 `i -> 7 `i `uc ]
-"740
-[; ;../debug.c: 740:  led = (pwm_phase >= comp_duty[1]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
+"739
+[; ;../debug.c: 739:  led = (pwm_phase >= comp_duty[1]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
 [e = _led -> ? >= -> F12374 `i -> *U + &U _comp_duty * -> -> -> 1 `i `ui `ux -> -> # *U &U _comp_duty `ui `ux `i : -> -> << -> 1 `ui -> _s `i `uc `i -> -> << -> 1 `ui -> _n `i `uc `i `uc ]
-"741
-[; ;../debug.c: 741:  latch_write_main(5, led);
+"740
+[; ;../debug.c: 740:  latch_write_main(5, led);
 [e ( _latch_write_main (2 , -> -> 5 `i `uc _led ]
-"743
-[; ;../debug.c: 743:     latch_write_main(6, led);
+"742
+[; ;../debug.c: 742:     latch_write_main(6, led);
 [e ( _latch_write_main (2 , -> -> 6 `i `uc _led ]
-"746
-[; ;../debug.c: 746:     led = (fpga_op_leds & 0x0F) | spi_comm_led | mcu_alive_led;
+"745
+[; ;../debug.c: 745:     led = (fpga_op_leds & 0x0F) | spi_comm_led | mcu_alive_led;
 [e = _led -> | | & -> _fpga_op_leds `i -> 15 `i -> _spi_comm_led `i -> _mcu_alive_led `i `uc ]
-"747
-[; ;../debug.c: 747:     if (pwm_phase < err_duty[0]) led |= 0x40;
+"746
+[; ;../debug.c: 746:     if (pwm_phase < err_duty[0]) led |= 0x40;
 [e $ ! < -> F12374 `i -> *U + &U _err_duty * -> -> -> 0 `i `ui `ux -> -> # *U &U _err_duty `ui `ux `i 1730  ]
 [e =| _led -> -> 64 `i `uc ]
 [e :U 1730 ]
-"748
-[; ;../debug.c: 748:     if (pwm_phase < err_duty[1]) led |= 0x80;
+"747
+[; ;../debug.c: 747:     if (pwm_phase < err_duty[1]) led |= 0x80;
 [e $ ! < -> F12374 `i -> *U + &U _err_duty * -> -> -> 1 `i `ui `ux -> -> # *U &U _err_duty `ui `ux `i 1731  ]
 [e =| _led -> -> 128 `i `uc ]
 [e :U 1731 ]
-"749
-[; ;../debug.c: 749:  latch_write_main(6, led);
+"748
+[; ;../debug.c: 748:  latch_write_main(6, led);
 [e ( _latch_write_main (2 , -> -> 6 `i `uc _led ]
-"750
-[; ;../debug.c: 750: }
+"749
+[; ;../debug.c: 749: }
 [e :UE 1728 ]
 }
-"753
-[; ;../debug.c: 753: static void keypad_scan_task(void)
+"752
+[; ;../debug.c: 752: static void keypad_scan_task(void)
 [v _keypad_scan_task `(v ~T0 @X0 1 sf ]
-"754
-[; ;../debug.c: 754: {
+"753
+[; ;../debug.c: 753: {
 {
 [e :U _keypad_scan_task ]
 [f ]
-"755
-[; ;../debug.c: 755:  static uint8_t last_raw = 0xFF;
+"754
+[; ;../debug.c: 754:  static uint8_t last_raw = 0xFF;
 [v F12379 `uc ~T0 @X0 1 s last_raw ]
 [i F12379
 -> -> 255 `i `uc
 ]
-"756
-[; ;../debug.c: 756:  static uint8_t stable_count = 0;
+"755
+[; ;../debug.c: 755:  static uint8_t stable_count = 0;
 [v F12380 `uc ~T0 @X0 1 s stable_count ]
 [i F12380
 -> -> 0 `i `uc
 ]
-"757
-[; ;../debug.c: 757:  static _Bool key_held = 0;
+"756
+[; ;../debug.c: 756:  static _Bool key_held = 0;
 [v F12381 `a ~T0 @X0 1 s key_held ]
 [i F12381
 -> -> 0 `i `a
 ]
-"758
-[; ;../debug.c: 758:  uint8_t detected = 0xFF;
+"757
+[; ;../debug.c: 757:  uint8_t detected = 0xFF;
 [v _detected `uc ~T0 @X0 1 a ]
 [e = _detected -> -> 255 `i `uc ]
-"760
-[; ;../debug.c: 760:  for (uint8_t row = 0; row < 4; row++)
+"759
+[; ;../debug.c: 759:  for (uint8_t row = 0; row < 4; row++)
 {
 [v _row `uc ~T0 @X0 1 a ]
 [e = _row -> -> 0 `i `uc ]
 [e $ < -> _row `i -> 4 `i 1733  ]
 [e $U 1734  ]
 [e :U 1733 ]
-"761
-[; ;../debug.c: 761:  {
+"760
+[; ;../debug.c: 760:  {
 {
-"762
-[; ;../debug.c: 762:   LATB = (uint8_t)((LATB | 0x0F) & ~(1U << row));
+"761
+[; ;../debug.c: 761:   LATB = (uint8_t)((LATB | 0x0F) & ~(1U << row));
 [e = _LATB -> & -> | -> _LATB `i -> 15 `i `ui ~ << -> 1 `ui -> _row `i `uc ]
-"763
-[; ;../debug.c: 763:   _delay((unsigned long)((5)*(32000000UL/4000000.0)));
+"762
+[; ;../debug.c: 762:   _delay((unsigned long)((5)*(32000000UL/4000000.0)));
 [e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `ul `d .4000000.0 `ul ]
-"764
-[; ;../debug.c: 764:   uint8_t cols = 0;
+"763
+[; ;../debug.c: 763:   uint8_t cols = 0;
 [v _cols `uc ~T0 @X0 1 a ]
 [e = _cols -> -> 0 `i `uc ]
-"765
-[; ;../debug.c: 765:   if (!PORTCbits.RC0) cols |= (1U << 0);
+"764
+[; ;../debug.c: 764:   if (!PORTCbits.RC0) cols |= (1U << 0);
 [e $ ! ! != -> . . _PORTCbits 0 0 `i -> 0 `i 1736  ]
 [e =| _cols -> << -> 1 `ui -> 0 `i `uc ]
 [e :U 1736 ]
-"766
-[; ;../debug.c: 766:   if (!PORTCbits.RC1) cols |= (1U << 1);
+"765
+[; ;../debug.c: 765:   if (!PORTCbits.RC1) cols |= (1U << 1);
 [e $ ! ! != -> . . _PORTCbits 0 1 `i -> 0 `i 1737  ]
 [e =| _cols -> << -> 1 `ui -> 1 `i `uc ]
 [e :U 1737 ]
-"767
-[; ;../debug.c: 767:   if (!PORTCbits.RC6) cols |= (1U << 2);
+"766
+[; ;../debug.c: 766:   if (!PORTCbits.RC6) cols |= (1U << 2);
 [e $ ! ! != -> . . _PORTCbits 0 6 `i -> 0 `i 1738  ]
 [e =| _cols -> << -> 1 `ui -> 2 `i `uc ]
 [e :U 1738 ]
-"768
-[; ;../debug.c: 768:   if (!PORTCbits.RC7) cols |= (1U << 3);
+"767
+[; ;../debug.c: 767:   if (!PORTCbits.RC7) cols |= (1U << 3);
 [e $ ! ! != -> . . _PORTCbits 0 7 `i -> 0 `i 1739  ]
 [e =| _cols -> << -> 1 `ui -> 3 `i `uc ]
 [e :U 1739 ]
-"769
-[; ;../debug.c: 769:   if (!PORTEbits.RE0) cols |= (1U << 4);
+"768
+[; ;../debug.c: 768:   if (!PORTEbits.RE0) cols |= (1U << 4);
 [e $ ! ! != -> . . _PORTEbits 0 0 `i -> 0 `i 1740  ]
 [e =| _cols -> << -> 1 `ui -> 4 `i `uc ]
 [e :U 1740 ]
-"771
-[; ;../debug.c: 771:   if (cols != 0)
+"770
+[; ;../debug.c: 770:   if (cols != 0)
 [e $ ! != -> _cols `i -> 0 `i 1741  ]
-"772
-[; ;../debug.c: 772:   {
+"771
+[; ;../debug.c: 771:   {
 {
-"773
-[; ;../debug.c: 773:    for (uint8_t col = 0; col < 5; col++)
+"772
+[; ;../debug.c: 772:    for (uint8_t col = 0; col < 5; col++)
 {
 [v _col `uc ~T0 @X0 1 a ]
 [e = _col -> -> 0 `i `uc ]
 [e $ < -> _col `i -> 5 `i 1742  ]
 [e $U 1743  ]
 [e :U 1742 ]
+"773
+[; ;../debug.c: 773:    {
+{
 "774
-[; ;../debug.c: 774:    {
-{
-"775
-[; ;../debug.c: 775:     if (cols & (1U << col))
+[; ;../debug.c: 774:     if (cols & (1U << col))
 [e $ ! != & -> _cols `ui << -> 1 `ui -> _col `i -> -> 0 `i `ui 1745  ]
-"776
-[; ;../debug.c: 776:     {
+"775
+[; ;../debug.c: 775:     {
 {
-"777
-[; ;../debug.c: 777:                     detected = keymap_lut[row][col];
+"776
+[; ;../debug.c: 776:                     detected = keymap_lut[row][col];
 [e = _detected *U + &U *U + &U _keymap_lut * -> _row `ux -> * -> # *U &U *U &U _keymap_lut `ui -> -> 5 `i `ui `ux * -> _col `ux -> -> # *U &U *U + &U _keymap_lut * -> _row `ux -> * -> # *U &U *U &U _keymap_lut `ui -> -> 5 `i `ui `ux `ui `ux ]
-"778
-[; ;../debug.c: 778:      break;
+"777
+[; ;../debug.c: 777:      break;
 [e $U 1743  ]
-"779
-[; ;../debug.c: 779:     }
+"778
+[; ;../debug.c: 778:     }
 }
 [e :U 1745 ]
-"780
-[; ;../debug.c: 780:    }
+"779
+[; ;../debug.c: 779:    }
 }
-"773
-[; ;../debug.c: 773:    for (uint8_t col = 0; col < 5; col++)
+"772
+[; ;../debug.c: 772:    for (uint8_t col = 0; col < 5; col++)
 [e ++ _col -> -> 1 `i `uc ]
 [e $ < -> _col `i -> 5 `i 1742  ]
 [e :U 1743 ]
-"780
-[; ;../debug.c: 780:    }
+"779
+[; ;../debug.c: 779:    }
 }
-"781
-[; ;../debug.c: 781:   }
+"780
+[; ;../debug.c: 780:   }
 }
 [e :U 1741 ]
-"782
-[; ;../debug.c: 782:  }
+"781
+[; ;../debug.c: 781:  }
 }
-"760
-[; ;../debug.c: 760:  for (uint8_t row = 0; row < 4; row++)
+"759
+[; ;../debug.c: 759:  for (uint8_t row = 0; row < 4; row++)
 [e ++ _row -> -> 1 `i `uc ]
 [e $ < -> _row `i -> 4 `i 1733  ]
 [e :U 1734 ]
-"782
-[; ;../debug.c: 782:  }
+"781
+[; ;../debug.c: 781:  }
 }
-"783
-[; ;../debug.c: 783:  LATB |= 0x0F;
+"782
+[; ;../debug.c: 782:  LATB |= 0x0F;
 [e =| _LATB -> -> 15 `i `Vuc ]
-"785
-[; ;../debug.c: 785:  if (detected == last_raw)
+"784
+[; ;../debug.c: 784:  if (detected == last_raw)
 [e $ ! == -> _detected `i -> F12379 `i 1746  ]
+"785
+[; ;../debug.c: 785:  {
+{
 "786
-[; ;../debug.c: 786:  {
-{
-"787
-[; ;../debug.c: 787:   if (stable_count < 4)
+[; ;../debug.c: 786:   if (stable_count < 4)
 [e $ ! < -> F12380 `i -> 4 `i 1747  ]
-"788
-[; ;../debug.c: 788:   {
+"787
+[; ;../debug.c: 787:   {
 {
-"789
-[; ;../debug.c: 789:    stable_count++;
+"788
+[; ;../debug.c: 788:    stable_count++;
 [e ++ F12380 -> -> 1 `i `uc ]
-"790
-[; ;../debug.c: 790:   }
+"789
+[; ;../debug.c: 789:   }
 }
 [e $U 1748  ]
-"791
-[; ;../debug.c: 791:   else if (detected != 0xFF && !key_held)
+"790
+[; ;../debug.c: 790:   else if (detected != 0xFF && !key_held)
 [e :U 1747 ]
 [e $ ! && != -> _detected `i -> 255 `i ! != -> F12381 `i -> 0 `i 1749  ]
-"792
-[; ;../debug.c: 792:   {
+"791
+[; ;../debug.c: 791:   {
 {
-"793
-[; ;../debug.c: 793:    key_held = 1;
+"792
+[; ;../debug.c: 792:    key_held = 1;
 [e = F12381 -> -> 1 `i `a ]
-"794
-[; ;../debug.c: 794:    key_push(detected);
+"793
+[; ;../debug.c: 793:    key_push(detected);
 [e ( _key_push (1 _detected ]
-"795
-[; ;../debug.c: 795:   }
+"794
+[; ;../debug.c: 794:   }
 }
 [e $U 1750  ]
-"796
-[; ;../debug.c: 796:   else if (detected == 0xFF)
+"795
+[; ;../debug.c: 795:   else if (detected == 0xFF)
 [e :U 1749 ]
 [e $ ! == -> _detected `i -> 255 `i 1751  ]
-"797
-[; ;../debug.c: 797:   {
+"796
+[; ;../debug.c: 796:   {
 {
-"798
-[; ;../debug.c: 798:    key_held = 0;
+"797
+[; ;../debug.c: 797:    key_held = 0;
 [e = F12381 -> -> 0 `i `a ]
-"799
-[; ;../debug.c: 799:   }
+"798
+[; ;../debug.c: 798:   }
 }
 [e :U 1751 ]
 [e :U 1750 ]
 [e :U 1748 ]
-"800
-[; ;../debug.c: 800:  }
+"799
+[; ;../debug.c: 799:  }
 }
 [e $U 1752  ]
-"801
-[; ;../debug.c: 801:  else
+"800
+[; ;../debug.c: 800:  else
 [e :U 1746 ]
-"802
-[; ;../debug.c: 802:  {
+"801
+[; ;../debug.c: 801:  {
 {
-"803
-[; ;../debug.c: 803:   last_raw = detected;
+"802
+[; ;../debug.c: 802:   last_raw = detected;
 [e = F12379 _detected ]
-"804
-[; ;../debug.c: 804:   stable_count = 0;
+"803
+[; ;../debug.c: 803:   stable_count = 0;
 [e = F12380 -> -> 0 `i `uc ]
-"805
-[; ;../debug.c: 805:  }
+"804
+[; ;../debug.c: 804:  }
 }
 [e :U 1752 ]
-"806
-[; ;../debug.c: 806: }
+"805
+[; ;../debug.c: 805: }
 [e :UE 1732 ]
 }
-"811
-[; ;../debug.c: 811: static void lcd_flush_page(uint8_t lcd_id, uint8_t page)
+"810
+[; ;../debug.c: 810: static void lcd_flush_page(uint8_t lcd_id, uint8_t page)
 [v _lcd_flush_page `(v ~T0 @X0 1 sf2`uc`uc ]
-"812
-[; ;../debug.c: 812: {
+"811
+[; ;../debug.c: 811: {
 {
 [e :U _lcd_flush_page ]
-"811
-[; ;../debug.c: 811: static void lcd_flush_page(uint8_t lcd_id, uint8_t page)
+"810
+[; ;../debug.c: 810: static void lcd_flush_page(uint8_t lcd_id, uint8_t page)
 [v _lcd_id `uc ~T0 @X0 1 r1 ]
 [v _page `uc ~T0 @X0 1 r2 ]
-"812
-[; ;../debug.c: 812: {
+"811
+[; ;../debug.c: 811: {
 [f ]
-"813
-[; ;../debug.c: 813:     uint8_t strip[64];
+"812
+[; ;../debug.c: 812:     uint8_t strip[64];
 [v _strip `uc ~T0 @X0 -> 64 `i a ]
-"815
-[; ;../debug.c: 815:     uint8_t page_y0 = (uint8_t)(page * 8);
+"814
+[; ;../debug.c: 814:     uint8_t page_y0 = (uint8_t)(page * 8);
 [v _page_y0 `uc ~T0 @X0 1 a ]
 [e = _page_y0 -> * -> _page `i -> 8 `i `uc ]
-"816
-[; ;../debug.c: 816:     uint8_t page_y1 = (uint8_t)(page_y0 + 7);
+"815
+[; ;../debug.c: 815:     uint8_t page_y1 = (uint8_t)(page_y0 + 7);
 [v _page_y1 `uc ~T0 @X0 1 a ]
 [e = _page_y1 -> + -> _page_y0 `i -> 7 `i `uc ]
-"819
-[; ;../debug.c: 819:     for (uint8_t half = 0; half < 2; half++)
+"818
+[; ;../debug.c: 818:     for (uint8_t half = 0; half < 2; half++)
 {
 [v _half `uc ~T0 @X0 1 a ]
 [e = _half -> -> 0 `i `uc ]
 [e $ < -> _half `i -> 2 `i 1754  ]
 [e $U 1755  ]
 [e :U 1754 ]
-"820
-[; ;../debug.c: 820:     {
+"819
+[; ;../debug.c: 819:     {
 {
-"821
-[; ;../debug.c: 821:         for (uint8_t x = 0; x < 64; x++)
+"820
+[; ;../debug.c: 820:         for (uint8_t x = 0; x < 64; x++)
 {
 [v _x `uc ~T0 @X0 1 a ]
 [e = _x -> -> 0 `i `uc ]
 [e $ < -> _x `i -> 64 `i 1757  ]
 [e $U 1758  ]
 [e :U 1757 ]
-"822
-[; ;../debug.c: 822:         {
-{
-"823
-[; ;../debug.c: 823:             strip[x] = 0x00;
-[e = *U + &U _strip * -> _x `ux -> -> # *U &U _strip `ui `ux -> -> 0 `i `uc ]
-"824
-[; ;../debug.c: 824:         }
-}
 "821
-[; ;../debug.c: 821:         for (uint8_t x = 0; x < 64; x++)
+[; ;../debug.c: 821:         {
+{
+"822
+[; ;../debug.c: 822:             strip[x] = 0x00;
+[e = *U + &U _strip * -> _x `ux -> -> # *U &U _strip `ui `ux -> -> 0 `i `uc ]
+"823
+[; ;../debug.c: 823:         }
+}
+"820
+[; ;../debug.c: 820:         for (uint8_t x = 0; x < 64; x++)
 [e ++ _x -> -> 1 `i `uc ]
 [e $ < -> _x `i -> 64 `i 1757  ]
 [e :U 1758 ]
-"824
-[; ;../debug.c: 824:         }
+"823
+[; ;../debug.c: 823:         }
 }
-"826
-[; ;../debug.c: 826:         for (uint8_t slot = 0; slot < 6; slot++)
+"825
+[; ;../debug.c: 825:         for (uint8_t slot = 0; slot < 6; slot++)
 {
 [v _slot `uc ~T0 @X0 1 a ]
 [e = _slot -> -> 0 `i `uc ]
 [e $ < -> _slot `i -> 6 `i 1760  ]
 [e $U 1761  ]
 [e :U 1760 ]
-"827
-[; ;../debug.c: 827:         {
+"826
+[; ;../debug.c: 826:         {
 {
-"828
-[; ;../debug.c: 828:             uint8_t mode = lcd_slot_mode[lcd_id][slot];
+"827
+[; ;../debug.c: 827:             uint8_t mode = lcd_slot_mode[lcd_id][slot];
 [v _mode `uc ~T0 @X0 1 a ]
 [e = _mode *U + &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> _slot `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux ]
-"829
-[; ;../debug.c: 829:             if (mode == 0 || mode == 3)
+"828
+[; ;../debug.c: 828:             if (mode == 0 || mode == 3)
 [e $ ! || == -> _mode `i -> 0 `i == -> _mode `i -> 3 `i 1763  ]
-"830
-[; ;../debug.c: 830:             {
+"829
+[; ;../debug.c: 829:             {
 {
-"831
-[; ;../debug.c: 831:                 continue;
+"830
+[; ;../debug.c: 830:                 continue;
 [e $U 1762  ]
-"832
-[; ;../debug.c: 832:             }
+"831
+[; ;../debug.c: 831:             }
 }
 [e :U 1763 ]
-"834
-[; ;../debug.c: 834:             uint8_t row_y0 = (uint8_t)(2 + slot * 10);
+"833
+[; ;../debug.c: 833:             uint8_t row_y0 = (uint8_t)(2 + slot * 10);
 [v _row_y0 `uc ~T0 @X0 1 a ]
 [e = _row_y0 -> + -> 2 `i * -> _slot `i -> 10 `i `uc ]
-"835
-[; ;../debug.c: 835:             uint8_t row_h = (mode == 2) ? 20 : 10;
+"834
+[; ;../debug.c: 834:             uint8_t row_h = (mode == 2) ? 20 : 10;
 [v _row_h `uc ~T0 @X0 1 a ]
 [e = _row_h -> ? == -> _mode `i -> 2 `i : -> 20 `i -> 10 `i `uc ]
-"836
-[; ;../debug.c: 836:             uint8_t row_y1 = (uint8_t)(row_y0 + row_h - 1);
+"835
+[; ;../debug.c: 835:             uint8_t row_y1 = (uint8_t)(row_y0 + row_h - 1);
 [v _row_y1 `uc ~T0 @X0 1 a ]
 [e = _row_y1 -> - + -> _row_y0 `i -> _row_h `i -> 1 `i `uc ]
-"838
-[; ;../debug.c: 838:             if (row_y1 < page_y0 || row_y0 > page_y1)
+"837
+[; ;../debug.c: 837:             if (row_y1 < page_y0 || row_y0 > page_y1)
 [e $ ! || < -> _row_y1 `i -> _page_y0 `i > -> _row_y0 `i -> _page_y1 `i 1764  ]
-"839
-[; ;../debug.c: 839:             {
+"838
+[; ;../debug.c: 838:             {
 {
-"840
-[; ;../debug.c: 840:                 continue;
+"839
+[; ;../debug.c: 839:                 continue;
 [e $U 1762  ]
-"841
-[; ;../debug.c: 841:             }
+"840
+[; ;../debug.c: 840:             }
 }
 [e :U 1764 ]
-"843
-[; ;../debug.c: 843:             if (mode == 1)
+"842
+[; ;../debug.c: 842:             if (mode == 1)
 [e $ ! == -> _mode `i -> 1 `i 1765  ]
-"844
-[; ;../debug.c: 844:             {
+"843
+[; ;../debug.c: 843:             {
 {
-"846
-[; ;../debug.c: 846:                 uint8_t c_start = (uint8_t)(half * 8);
+"845
+[; ;../debug.c: 845:                 uint8_t c_start = (uint8_t)(half * 8);
 [v _c_start `uc ~T0 @X0 1 a ]
 [e = _c_start -> * -> _half `i -> 8 `i `uc ]
-"847
-[; ;../debug.c: 847:                 uint8_t row_mask = (row_y0 >= page_y0)
+"846
+[; ;../debug.c: 846:                 uint8_t row_mask = (row_y0 >= page_y0)
 [v _row_mask `uc ~T0 @X0 1 a ]
 [e = _row_mask -> ? >= -> _row_y0 `i -> _page_y0 `i : -> -> << -> 1023 `ui - -> _row_y0 `i -> _page_y0 `i `uc `i -> -> >> -> 1023 `ui - -> _page_y0 `i -> _row_y0 `i `uc `i `uc ]
-"850
-[; ;../debug.c: 850:                 _Bool is_inv = (lcd_inv_mask[lcd_id] & (1U << slot)) != 0;
+"849
+[; ;../debug.c: 849:                 _Bool is_inv = (lcd_inv_mask[lcd_id] & (1U << slot)) != 0;
 [v _is_inv `a ~T0 @X0 1 a ]
 [e = _is_inv -> -> != & -> *U + &U _lcd_inv_mask * -> _lcd_id `ux -> -> # *U &U _lcd_inv_mask `ui `ux `ui << -> 1 `ui -> _slot `i -> -> 0 `i `ui `i `a ]
-"852
-[; ;../debug.c: 852:                 for (uint8_t i = 0; i < 8; i++)
+"851
+[; ;../debug.c: 851:                 for (uint8_t i = 0; i < 8; i++)
 {
 [v _i `uc ~T0 @X0 1 a ]
 [e = _i -> -> 0 `i `uc ]
 [e $ < -> _i `i -> 8 `i 1766  ]
 [e $U 1767  ]
 [e :U 1766 ]
-"853
-[; ;../debug.c: 853:                 {
+"852
+[; ;../debug.c: 852:                 {
 {
-"854
-[; ;../debug.c: 854:                     uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
+"853
+[; ;../debug.c: 853:                     uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
 [v _ch `uc ~T0 @X0 1 a ]
 [e = _ch -> *U + &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> -> + -> _c_start `i -> _i `i `ui `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux `uc ]
-"855
-[; ;../debug.c: 855:                     uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
+"854
+[; ;../debug.c: 854:                     uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
 [v _idx `uc ~T0 @X0 1 a ]
 [e = _idx -> ? && >= -> _ch `i -> 32 `i <= -> _ch `i -> 127 `i : -> -> - -> _ch `i -> 32 `i `uc `i -> 0 `i `uc ]
-"856
-[; ;../debug.c: 856:                     uint8_t x_cell = (uint8_t)(i * 8);
+"855
+[; ;../debug.c: 855:                     uint8_t x_cell = (uint8_t)(i * 8);
 [v _x_cell `uc ~T0 @X0 1 a ]
 [e = _x_cell -> * -> _i `i -> 8 `i `uc ]
-"859
-[; ;../debug.c: 859:                     for (uint8_t col = 0; col < 5; col++)
+"858
+[; ;../debug.c: 858:                     for (uint8_t col = 0; col < 5; col++)
 {
 [v _col `uc ~T0 @X0 1 a ]
 [e = _col -> -> 0 `i `uc ]
 [e $ < -> _col `i -> 5 `i 1769  ]
 [e $U 1770  ]
 [e :U 1769 ]
-"860
-[; ;../debug.c: 860:                     {
+"859
+[; ;../debug.c: 859:                     {
 {
-"861
-[; ;../debug.c: 861:                         uint16_t glyph = font8x10[idx][col];
+"860
+[; ;../debug.c: 860:                         uint16_t glyph = font8x10[idx][col];
 [v _glyph `us ~T0 @X0 1 a ]
 [e = _glyph *U + &U *U + &U _font8x10 * -> _idx `ux -> * -> # *U &U *U &U _font8x10 `ui -> -> 5 `i `ui `ux * -> _col `ux -> -> # *U &U *U + &U _font8x10 * -> _idx `ux -> * -> # *U &U *U &U _font8x10 `ui -> -> 5 `i `ui `ux `ui `ux ]
-"862
-[; ;../debug.c: 862:                         uint8_t bits = (row_y0 >= page_y0)
+"861
+[; ;../debug.c: 861:                         uint8_t bits = (row_y0 >= page_y0)
 [v _bits `uc ~T0 @X0 1 a ]
 [e = _bits -> ? >= -> _row_y0 `i -> _page_y0 `i : -> -> << -> _glyph `ui - -> _row_y0 `i -> _page_y0 `i `uc `i -> -> >> -> _glyph `ui - -> _page_y0 `i -> _row_y0 `i `uc `i `uc ]
-"865
-[; ;../debug.c: 865:                         strip[x_cell + 1 + col] |= bits;
+"864
+[; ;../debug.c: 864:                         strip[x_cell + 1 + col] |= bits;
 [e =| *U + &U _strip * -> -> + + -> _x_cell `i -> 1 `i -> _col `i `ui `ux -> -> # *U &U _strip `ui `ux -> _bits `uc ]
-"866
-[; ;../debug.c: 866:                     }
+"865
+[; ;../debug.c: 865:                     }
 }
-"859
-[; ;../debug.c: 859:                     for (uint8_t col = 0; col < 5; col++)
+"858
+[; ;../debug.c: 858:                     for (uint8_t col = 0; col < 5; col++)
 [e ++ _col -> -> 1 `i `uc ]
 [e $ < -> _col `i -> 5 `i 1769  ]
 [e :U 1770 ]
-"866
-[; ;../debug.c: 866:                     }
+"865
+[; ;../debug.c: 865:                     }
 }
-"869
-[; ;../debug.c: 869:                     if (is_inv)
+"868
+[; ;../debug.c: 868:                     if (is_inv)
 [e $ ! != -> _is_inv `i -> 0 `i 1772  ]
-"870
-[; ;../debug.c: 870:                     {
+"869
+[; ;../debug.c: 869:                     {
 {
-"871
-[; ;../debug.c: 871:                         for (uint8_t col = 0; col < 8; col++) {
+"870
+[; ;../debug.c: 870:                         for (uint8_t col = 0; col < 8; col++) {
 {
 [v _col `uc ~T0 @X0 1 a ]
 [e = _col -> -> 0 `i `uc ]
@@ -10147,433 +10153,675 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e $U 1774  ]
 [e :U 1773 ]
 {
-"872
-[; ;../debug.c: 872:                             strip[x_cell + col] ^= row_mask;
-[e =^ *U + &U _strip * -> -> + -> _x_cell `i -> _col `i `ui `ux -> -> # *U &U _strip `ui `ux -> _row_mask `uc ]
-"873
-[; ;../debug.c: 873:                         }
-}
 "871
-[; ;../debug.c: 871:                         for (uint8_t col = 0; col < 8; col++) {
+[; ;../debug.c: 871:                             strip[x_cell + col] ^= row_mask;
+[e =^ *U + &U _strip * -> -> + -> _x_cell `i -> _col `i `ui `ux -> -> # *U &U _strip `ui `ux -> _row_mask `uc ]
+"872
+[; ;../debug.c: 872:                         }
+}
+"870
+[; ;../debug.c: 870:                         for (uint8_t col = 0; col < 8; col++) {
 [e ++ _col -> -> 1 `i `uc ]
 [e $ < -> _col `i -> 8 `i 1773  ]
 [e :U 1774 ]
-"873
-[; ;../debug.c: 873:                         }
+"872
+[; ;../debug.c: 872:                         }
 }
-"874
-[; ;../debug.c: 874:                     }
+"873
+[; ;../debug.c: 873:                     }
 }
 [e :U 1772 ]
-"875
-[; ;../debug.c: 875:                 }
+"874
+[; ;../debug.c: 874:                 }
 }
-"852
-[; ;../debug.c: 852:                 for (uint8_t i = 0; i < 8; i++)
+"851
+[; ;../debug.c: 851:                 for (uint8_t i = 0; i < 8; i++)
 [e ++ _i -> -> 1 `i `uc ]
 [e $ < -> _i `i -> 8 `i 1766  ]
 [e :U 1767 ]
-"875
-[; ;../debug.c: 875:                 }
+"874
+[; ;../debug.c: 874:                 }
 }
-"876
-[; ;../debug.c: 876:             }
+"875
+[; ;../debug.c: 875:             }
 }
 [e $U 1776  ]
-"877
-[; ;../debug.c: 877:             else if (mode == 2)
+"876
+[; ;../debug.c: 876:             else if (mode == 2)
 [e :U 1765 ]
 [e $ ! == -> _mode `i -> 2 `i 1777  ]
-"878
-[; ;../debug.c: 878:             {
+"877
+[; ;../debug.c: 877:             {
 {
-"880
-[; ;../debug.c: 880:                 uint8_t c_start = (uint8_t)(half * 4);
+"879
+[; ;../debug.c: 879:                 uint8_t c_start = (uint8_t)(half * 4);
 [v _c_start `uc ~T0 @X0 1 a ]
 [e = _c_start -> * -> _half `i -> 4 `i `uc ]
-"881
-[; ;../debug.c: 881:                 for (uint8_t i = 0; i < 4; i++)
+"880
+[; ;../debug.c: 880:                 for (uint8_t i = 0; i < 4; i++)
 {
 [v _i `uc ~T0 @X0 1 a ]
 [e = _i -> -> 0 `i `uc ]
 [e $ < -> _i `i -> 4 `i 1778  ]
 [e $U 1779  ]
 [e :U 1778 ]
-"882
-[; ;../debug.c: 882:                 {
+"881
+[; ;../debug.c: 881:                 {
 {
-"883
-[; ;../debug.c: 883:                     uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
+"882
+[; ;../debug.c: 882:                     uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
 [v _ch `uc ~T0 @X0 1 a ]
 [e = _ch -> *U + &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> -> + -> _c_start `i -> _i `i `ui `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux `uc ]
-"884
-[; ;../debug.c: 884:                     uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
+"883
+[; ;../debug.c: 883:                     uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
 [v _idx `uc ~T0 @X0 1 a ]
 [e = _idx -> ? && >= -> _ch `i -> 32 `i <= -> _ch `i -> 127 `i : -> -> - -> _ch `i -> 32 `i `uc `i -> 0 `i `uc ]
-"885
-[; ;../debug.c: 885:                     uint8_t x_base = (uint8_t)(i * 16 + 3);
+"884
+[; ;../debug.c: 884:                     uint8_t x_base = (uint8_t)(i * 16 + 3);
 [v _x_base `uc ~T0 @X0 1 a ]
 [e = _x_base -> + * -> _i `i -> 16 `i -> 3 `i `uc ]
-"887
-[; ;../debug.c: 887:                     for (uint8_t col = 0; col < 10; col++)
+"886
+[; ;../debug.c: 886:                     for (uint8_t col = 0; col < 10; col++)
 {
 [v _col `uc ~T0 @X0 1 a ]
 [e = _col -> -> 0 `i `uc ]
 [e $ < -> _col `i -> 10 `i 1781  ]
 [e $U 1782  ]
 [e :U 1781 ]
-"888
-[; ;../debug.c: 888:                     {
+"887
+[; ;../debug.c: 887:                     {
 {
-"889
-[; ;../debug.c: 889:                         uint32_t glyph20 = ((uint32_t)font16x20[idx][col][0]) |
+"888
+[; ;../debug.c: 888:                         uint32_t glyph20 = ((uint32_t)font16x20[idx][col][0]) |
 [v _glyph20 `ul ~T0 @X0 1 a ]
 [e = _glyph20 | | -> *U + &U *U + &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux * -> _col `ux -> * -> # *U &U *U &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux `ui -> -> 3 `i `ui `ux * -> -> -> 0 `i `ui `ux -> -> # *U &U *U + &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux * -> _col `ux -> * -> # *U &U *U &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux `ui -> -> 3 `i `ui `ux `ui `ux `ul << -> *U + &U *U + &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux * -> _col `ux -> * -> # *U &U *U &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux `ui -> -> 3 `i `ui `ux * -> -> -> 1 `i `ui `ux -> -> # *U &U *U + &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux * -> _col `ux -> * -> # *U &U *U &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux `ui -> -> 3 `i `ui `ux `ui `ux `ul -> 8 `i << -> *U + &U *U + &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux * -> _col `ux -> * -> # *U &U *U &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux `ui -> -> 3 `i `ui `ux * -> -> -> 2 `i `ui `ux -> -> # *U &U *U + &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux * -> _col `ux -> * -> # *U &U *U &U *U + &U _font16x20 * -> _idx `ux -> * * -> # *U &U *U &U _font16x20 `ui -> -> 10 `i `ui -> -> 3 `i `ui `ux `ui -> -> 3 `i `ui `ux `ui `ux `ul -> 16 `i ]
-"892
-[; ;../debug.c: 892:                         uint8_t bits = (row_y0 >= page_y0)
+"891
+[; ;../debug.c: 891:                         uint8_t bits = (row_y0 >= page_y0)
 [v _bits `uc ~T0 @X0 1 a ]
 [e = _bits -> ? >= -> _row_y0 `i -> _page_y0 `i : -> -> << _glyph20 - -> _row_y0 `i -> _page_y0 `i `uc `i -> -> >> _glyph20 - -> _page_y0 `i -> _row_y0 `i `uc `i `uc ]
-"895
-[; ;../debug.c: 895:                         strip[x_base + col] |= bits;
+"894
+[; ;../debug.c: 894:                         strip[x_base + col] |= bits;
 [e =| *U + &U _strip * -> -> + -> _x_base `i -> _col `i `ui `ux -> -> # *U &U _strip `ui `ux -> _bits `uc ]
-"896
-[; ;../debug.c: 896:                     }
+"895
+[; ;../debug.c: 895:                     }
 }
-"887
-[; ;../debug.c: 887:                     for (uint8_t col = 0; col < 10; col++)
+"886
+[; ;../debug.c: 886:                     for (uint8_t col = 0; col < 10; col++)
 [e ++ _col -> -> 1 `i `uc ]
 [e $ < -> _col `i -> 10 `i 1781  ]
 [e :U 1782 ]
+"895
+[; ;../debug.c: 895:                     }
+}
 "896
-[; ;../debug.c: 896:                     }
+[; ;../debug.c: 896:                 }
 }
-"897
-[; ;../debug.c: 897:                 }
-}
-"881
-[; ;../debug.c: 881:                 for (uint8_t i = 0; i < 4; i++)
+"880
+[; ;../debug.c: 880:                 for (uint8_t i = 0; i < 4; i++)
 [e ++ _i -> -> 1 `i `uc ]
 [e $ < -> _i `i -> 4 `i 1778  ]
 [e :U 1779 ]
-"897
-[; ;../debug.c: 897:                 }
+"896
+[; ;../debug.c: 896:                 }
 }
-"898
-[; ;../debug.c: 898:             }
+"897
+[; ;../debug.c: 897:             }
 }
 [e :U 1777 ]
 [e :U 1776 ]
-"899
-[; ;../debug.c: 899:         }
+"898
+[; ;../debug.c: 898:         }
 }
 [e :U 1762 ]
-"826
-[; ;../debug.c: 826:         for (uint8_t slot = 0; slot < 6; slot++)
+"825
+[; ;../debug.c: 825:         for (uint8_t slot = 0; slot < 6; slot++)
 [e ++ _slot -> -> 1 `i `uc ]
 [e $ < -> _slot `i -> 6 `i 1760  ]
 [e :U 1761 ]
-"899
-[; ;../debug.c: 899:         }
+"898
+[; ;../debug.c: 898:         }
 }
-"902
-[; ;../debug.c: 902:         uint8_t chip = (uint8_t)(half + 1);
+"901
+[; ;../debug.c: 901:         uint8_t chip = (uint8_t)(half + 1);
 [v _chip `uc ~T0 @X0 1 a ]
 [e = _chip -> + -> _half `i -> 1 `i `uc ]
-"903
-[; ;../debug.c: 903:         uint8_t ctrl = (uint8_t)(0x04 | chip);
+"902
+[; ;../debug.c: 902:         uint8_t ctrl = (uint8_t)(0x04 | chip);
 [v _ctrl `uc ~T0 @X0 1 a ]
 [e = _ctrl -> | -> 4 `i -> _chip `i `uc ]
-"904
-[; ;../debug.c: 904:         ks0108_set_cursor(lcd_id, chip, page, 0);
+"903
+[; ;../debug.c: 903:         ks0108_set_cursor(lcd_id, chip, page, 0);
 [e ( _ks0108_set_cursor (4 , , , _lcd_id _chip _page -> -> 0 `i `uc ]
-"905
-[; ;../debug.c: 905:         for (uint8_t x = 0; x < 64; x++)
+"904
+[; ;../debug.c: 904:         for (uint8_t x = 0; x < 64; x++)
 {
 [v _x `uc ~T0 @X0 1 a ]
 [e = _x -> -> 0 `i `uc ]
 [e $ < -> _x `i -> 64 `i 1784  ]
 [e $U 1785  ]
 [e :U 1784 ]
-"906
-[; ;../debug.c: 906:         {
-{
-"907
-[; ;../debug.c: 907:             lcd_write_main(lcd_id, ctrl, strip[x]);
-[e ( _lcd_write_main (3 , , _lcd_id _ctrl *U + &U _strip * -> _x `ux -> -> # *U &U _strip `ui `ux ]
-"908
-[; ;../debug.c: 908:         }
-}
 "905
-[; ;../debug.c: 905:         for (uint8_t x = 0; x < 64; x++)
+[; ;../debug.c: 905:         {
+{
+"906
+[; ;../debug.c: 906:             lcd_write_main(lcd_id, ctrl, strip[x]);
+[e ( _lcd_write_main (3 , , _lcd_id _ctrl *U + &U _strip * -> _x `ux -> -> # *U &U _strip `ui `ux ]
+"907
+[; ;../debug.c: 907:         }
+}
+"904
+[; ;../debug.c: 904:         for (uint8_t x = 0; x < 64; x++)
 [e ++ _x -> -> 1 `i `uc ]
 [e $ < -> _x `i -> 64 `i 1784  ]
 [e :U 1785 ]
+"907
+[; ;../debug.c: 907:         }
+}
 "908
-[; ;../debug.c: 908:         }
+[; ;../debug.c: 908:     }
 }
-"909
-[; ;../debug.c: 909:     }
-}
-"819
-[; ;../debug.c: 819:     for (uint8_t half = 0; half < 2; half++)
+"818
+[; ;../debug.c: 818:     for (uint8_t half = 0; half < 2; half++)
 [e ++ _half -> -> 1 `i `uc ]
 [e $ < -> _half `i -> 2 `i 1754  ]
 [e :U 1755 ]
-"909
-[; ;../debug.c: 909:     }
+"908
+[; ;../debug.c: 908:     }
 }
-"910
-[; ;../debug.c: 910: }
+"909
+[; ;../debug.c: 909: }
 [e :UE 1753 ]
 }
-"913
-[; ;../debug.c: 913: static void lcd_render_dirty_task(void)
+"912
+[; ;../debug.c: 912: static void lcd_render_dirty_task(void)
 [v _lcd_render_dirty_task `(v ~T0 @X0 1 sf ]
-"914
-[; ;../debug.c: 914: {
+"913
+[; ;../debug.c: 913: {
 {
 [e :U _lcd_render_dirty_task ]
 [f ]
-"915
-[; ;../debug.c: 915:     if (PORTCbits.RC2 == 0)
+"914
+[; ;../debug.c: 914:     if (PORTCbits.RC2 == 0)
 [e $ ! == -> . . _PORTCbits 0 2 `i -> 0 `i 1788  ]
-"916
-[; ;../debug.c: 916:     {
+"915
+[; ;../debug.c: 915:     {
 {
-"917
-[; ;../debug.c: 917:         return;
+"916
+[; ;../debug.c: 916:         return;
 [e $UE 1787  ]
-"918
-[; ;../debug.c: 918:     }
+"917
+[; ;../debug.c: 917:     }
 }
 [e :U 1788 ]
-"920
-[; ;../debug.c: 920:     for (uint8_t id = 0; id < 2; id++)
+"919
+[; ;../debug.c: 919:     for (uint8_t id = 0; id < 2; id++)
 {
 [v _id `uc ~T0 @X0 1 a ]
 [e = _id -> -> 0 `i `uc ]
 [e $ < -> _id `i -> 2 `i 1789  ]
 [e $U 1790  ]
 [e :U 1789 ]
-"921
-[; ;../debug.c: 921:     {
+"920
+[; ;../debug.c: 920:     {
 {
-"922
-[; ;../debug.c: 922:         uint8_t mask = lcd_dirty_pages[id];
+"921
+[; ;../debug.c: 921:         uint8_t mask = lcd_dirty_pages[id];
 [v _mask `uc ~T0 @X0 1 a ]
 [e = _mask *U + &U _lcd_dirty_pages * -> _id `ux -> -> # *U &U _lcd_dirty_pages `ui `ux ]
-"923
-[; ;../debug.c: 923:         if (mask != 0)
+"922
+[; ;../debug.c: 922:         if (mask != 0)
 [e $ ! != -> _mask `i -> 0 `i 1792  ]
-"924
-[; ;../debug.c: 924:         {
+"923
+[; ;../debug.c: 923:         {
 {
-"925
-[; ;../debug.c: 925:             for (uint8_t p = 0; p < 8; p++)
+"924
+[; ;../debug.c: 924:             for (uint8_t p = 0; p < 8; p++)
 {
 [v _p `uc ~T0 @X0 1 a ]
 [e = _p -> -> 0 `i `uc ]
 [e $ < -> _p `i -> 8 `i 1793  ]
 [e $U 1794  ]
 [e :U 1793 ]
-"926
-[; ;../debug.c: 926:             {
+"925
+[; ;../debug.c: 925:             {
 {
-"927
-[; ;../debug.c: 927:                 uint8_t bit = (uint8_t)(1U << p);
+"926
+[; ;../debug.c: 926:                 uint8_t bit = (uint8_t)(1U << p);
 [v _bit `uc ~T0 @X0 1 a ]
 [e = _bit -> << -> 1 `ui -> _p `i `uc ]
-"928
-[; ;../debug.c: 928:                 if (mask & bit)
+"927
+[; ;../debug.c: 927:                 if (mask & bit)
 [e $ ! != & -> _mask `i -> _bit `i -> 0 `i 1796  ]
-"929
-[; ;../debug.c: 929:                 {
+"928
+[; ;../debug.c: 928:                 {
 {
-"930
-[; ;../debug.c: 930:                     INTCONbits.GIE = 0;
+"929
+[; ;../debug.c: 929:                     INTCONbits.GIE = 0;
 [e = . . _INTCONbits 0 3 -> -> 0 `i `uc ]
-"931
-[; ;../debug.c: 931:                     lcd_dirty_pages[id] &= ~bit;
+"930
+[; ;../debug.c: 930:                     lcd_dirty_pages[id] &= ~bit;
 [e =& *U + &U _lcd_dirty_pages * -> _id `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> ~ -> _bit `i `uc ]
-"932
-[; ;../debug.c: 932:                     INTCONbits.GIE = 1;
+"931
+[; ;../debug.c: 931:                     INTCONbits.GIE = 1;
 [e = . . _INTCONbits 0 3 -> -> 1 `i `uc ]
-"933
-[; ;../debug.c: 933:                     lcd_flush_page(id, p);
+"932
+[; ;../debug.c: 932:                     lcd_flush_page(id, p);
 [e ( _lcd_flush_page (2 , _id _p ]
-"934
-[; ;../debug.c: 934:                     return;
+"933
+[; ;../debug.c: 933:                     return;
 [e $UE 1787  ]
-"935
-[; ;../debug.c: 935:                 }
+"934
+[; ;../debug.c: 934:                 }
 }
 [e :U 1796 ]
-"936
-[; ;../debug.c: 936:             }
+"935
+[; ;../debug.c: 935:             }
 }
-"925
-[; ;../debug.c: 925:             for (uint8_t p = 0; p < 8; p++)
+"924
+[; ;../debug.c: 924:             for (uint8_t p = 0; p < 8; p++)
 [e ++ _p -> -> 1 `i `uc ]
 [e $ < -> _p `i -> 8 `i 1793  ]
 [e :U 1794 ]
-"936
-[; ;../debug.c: 936:             }
+"935
+[; ;../debug.c: 935:             }
 }
-"937
-[; ;../debug.c: 937:         }
+"936
+[; ;../debug.c: 936:         }
 }
 [e :U 1792 ]
-"938
-[; ;../debug.c: 938:     }
+"937
+[; ;../debug.c: 937:     }
 }
-"920
-[; ;../debug.c: 920:     for (uint8_t id = 0; id < 2; id++)
+"919
+[; ;../debug.c: 919:     for (uint8_t id = 0; id < 2; id++)
 [e ++ _id -> -> 1 `i `uc ]
 [e $ < -> _id `i -> 2 `i 1789  ]
 [e :U 1790 ]
-"938
-[; ;../debug.c: 938:     }
+"937
+[; ;../debug.c: 937:     }
 }
-"939
-[; ;../debug.c: 939: }
+"938
+[; ;../debug.c: 938: }
 [e :UE 1787 ]
 }
-[v $root$_main `(v ~T0 @X0 0 e ]
+"940
+[; ;../debug.c: 940: static void hw_test_write_str(uint8_t lcd_id, uint8_t slot, uint8_t mode, _Bool inv, const char *s) {
+[v _hw_test_write_str `(v ~T0 @X0 1 sf5`uc`uc`uc`a`*Cuc ]
+{
+[e :U _hw_test_write_str ]
+[v _lcd_id `uc ~T0 @X0 1 r1 ]
+[v _slot `uc ~T0 @X0 1 r2 ]
+[v _mode `uc ~T0 @X0 1 r3 ]
+[v _inv `a ~T0 @X0 1 r4 ]
+[v _s `*Cuc ~T0 @X0 1 r5 ]
+[f ]
 "941
-[; ;../debug.c: 941: void main(void)
-[v _main `(v ~T0 @X0 1 ef ]
+[; ;../debug.c: 941:     lcd_slot_mode[lcd_id][slot] = mode;
+[e = *U + &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> _slot `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux _mode ]
 "942
-[; ;../debug.c: 942: {
+[; ;../debug.c: 942:     if (mode == 2 && slot < 5) lcd_slot_mode[lcd_id][slot + 1] = 3;
+[e $ ! && == -> _mode `i -> 2 `i < -> _slot `i -> 5 `i 1798  ]
+[e = *U + &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux * -> -> + -> _slot `i -> 1 `i `ui `ux -> -> # *U &U *U + &U _lcd_slot_mode * -> _lcd_id `ux -> * -> # *U &U *U &U _lcd_slot_mode `ui -> -> 6 `i `ui `ux `ui `ux -> -> 3 `i `uc ]
+[e :U 1798 ]
+"943
+[; ;../debug.c: 943:     if (inv) lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
+[e $ ! != -> _inv `i -> 0 `i 1799  ]
+[e =| *U + &U _lcd_inv_mask * -> _lcd_id `ux -> -> # *U &U _lcd_inv_mask `ui `ux -> -> << -> 1 `ui -> _slot `i `uc `uc ]
+[e $U 1800  ]
+"944
+[; ;../debug.c: 944:     else lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
+[e :U 1799 ]
+[e =& *U + &U _lcd_inv_mask * -> _lcd_id `ux -> -> # *U &U _lcd_inv_mask `ui `ux -> -> ~ << -> 1 `ui -> _slot `i `uc `uc ]
+[e :U 1800 ]
+"946
+[; ;../debug.c: 946:     uint8_t max_c = (mode == 2) ? 8 : 16;
+[v _max_c `uc ~T0 @X0 1 a ]
+[e = _max_c -> ? == -> _mode `i -> 2 `i : -> 8 `i -> 16 `i `uc ]
+"947
+[; ;../debug.c: 947:     for (uint8_t c = 0; c < max_c; c++) {
+{
+[v _c `uc ~T0 @X0 1 a ]
+[e = _c -> -> 0 `i `uc ]
+[e $U 1804  ]
+[e :U 1801 ]
+{
+"948
+[; ;../debug.c: 948:         if (*s) lcd_text_buf[lcd_id][slot][c] = *s++;
+[e $ ! != -> *U _s `i -> 0 `i 1805  ]
+[e = *U + &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> _c `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux *U ++ _s * -> -> 1 `i `x -> -> # *U _s `i `x ]
+[e $U 1806  ]
+"949
+[; ;../debug.c: 949:         else lcd_text_buf[lcd_id][slot][c] = ' ';
+[e :U 1805 ]
+[e = *U + &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux * -> _c `ux -> -> # *U &U *U + &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux * -> _slot `ux -> * -> # *U &U *U &U *U + &U _lcd_text_buf * -> _lcd_id `ux -> * * -> # *U &U *U &U _lcd_text_buf `ui -> -> 6 `i `ui -> -> 16 `i `ui `ux `ui -> -> 16 `i `ui `ux `ui `ux -> -> 32 `ui `uc ]
+[e :U 1806 ]
+"950
+[; ;../debug.c: 950:     }
+}
+"947
+[; ;../debug.c: 947:     for (uint8_t c = 0; c < max_c; c++) {
+[e ++ _c -> -> 1 `i `uc ]
+[e :U 1804 ]
+[e $ < -> _c `i -> _max_c `i 1801  ]
+[e :U 1802 ]
+"950
+[; ;../debug.c: 950:     }
+}
+"951
+[; ;../debug.c: 951:     lcd_dirty_pages[lcd_id] = 0xFF;
+[e = *U + &U _lcd_dirty_pages * -> _lcd_id `ux -> -> # *U &U _lcd_dirty_pages `ui `ux -> -> 255 `i `uc ]
+"952
+[; ;../debug.c: 952: }
+[e :UE 1797 ]
+}
+"954
+[; ;../debug.c: 954: static void run_standalone_test_step(void) {
+[v _run_standalone_test_step `(v ~T0 @X0 1 sf ]
+{
+[e :U _run_standalone_test_step ]
+[f ]
+"955
+[; ;../debug.c: 955:     static _Bool init_done = 0;
+[v F12475 `a ~T0 @X0 1 s init_done ]
+[i F12475
+-> -> 0 `i `a
+]
+"956
+[; ;../debug.c: 956:     static uint8_t step = 0;
+[v F12476 `uc ~T0 @X0 1 s step ]
+[i F12476
+-> -> 0 `i `uc
+]
+"958
+[; ;../debug.c: 958:     if (!init_done) {
+[e $ ! ! != -> F12475 `i -> 0 `i 1808  ]
+{
+"959
+[; ;../debug.c: 959:         init_done = 1;
+[e = F12475 -> -> 1 `i `a ]
+"961
+[; ;../debug.c: 961:         hw_test_write_str(0, 0, 2, 0, "CH0 TEST");
+[e ( _hw_test_write_str (4 , , , , -> -> 0 `i `uc -> -> 0 `i `uc -> -> 2 `i `uc -> -> 0 `i `a :s 1C ]
+"962
+[; ;../debug.c: 962:         hw_test_write_str(0, 2, 1, 0, "1. FREQUENCY    ");
+[e ( _hw_test_write_str (4 , , , , -> -> 0 `i `uc -> -> 2 `i `uc -> -> 1 `i `uc -> -> 0 `i `a :s 2C ]
+"963
+[; ;../debug.c: 963:         hw_test_write_str(0, 3, 1, 1, "2. GAIN [ACTIVE]");
+[e ( _hw_test_write_str (4 , , , , -> -> 0 `i `uc -> -> 3 `i `uc -> -> 1 `i `uc -> -> 1 `i `a :s 3C ]
+"964
+[; ;../debug.c: 964:         hw_test_write_str(0, 4, 1, 0, "3. SQUELCH      ");
+[e ( _hw_test_write_str (4 , , , , -> -> 0 `i `uc -> -> 4 `i `uc -> -> 1 `i `uc -> -> 0 `i `a :s 4C ]
+"965
+[; ;../debug.c: 965:         hw_test_write_str(0, 5, 1, 0, "KEY: --         ");
+[e ( _hw_test_write_str (4 , , , , -> -> 0 `i `uc -> -> 5 `i `uc -> -> 1 `i `uc -> -> 0 `i `a :s 5C ]
+"968
+[; ;../debug.c: 968:         hw_test_write_str(1, 0, 2, 0, "145.800 ");
+[e ( _hw_test_write_str (4 , , , , -> -> 1 `i `uc -> -> 0 `i `uc -> -> 2 `i `uc -> -> 0 `i `a :s 6C ]
+"969
+[; ;../debug.c: 969:         hw_test_write_str(1, 2, 1, 0, "LCD1 OK - READY ");
+[e ( _hw_test_write_str (4 , , , , -> -> 1 `i `uc -> -> 2 `i `uc -> -> 1 `i `uc -> -> 0 `i `a :s 7C ]
+"970
+[; ;../debug.c: 970:         hw_test_write_str(1, 3, 1, 1, "INVERTED LINE 3 ");
+[e ( _hw_test_write_str (4 , , , , -> -> 1 `i `uc -> -> 3 `i `uc -> -> 1 `i `uc -> -> 1 `i `a :s 8C ]
+"971
+[; ;../debug.c: 971:         fpga_op_leds = 0x0F;
+[e = _fpga_op_leds -> -> 15 `i `uc ]
+"972
+[; ;../debug.c: 972:     }
+}
+[e :U 1808 ]
+"975
+[; ;../debug.c: 975:     if ((key_head != key_tail)) {
+[e $ ! != -> _key_head `i -> _key_tail `i 1809  ]
+{
+"976
+[; ;../debug.c: 976:         uint8_t k = key_pop_isr();
+[v _k `uc ~T0 @X0 1 a ]
+[e = _k ( _key_pop_isr ..  ]
+[v F12478 `uc ~T0 @X0 -> 17 `i s ]
+[i F12478
+:U ..
+"977
+[; ;../debug.c: 977:         char buf[17] = "KEY: 0x00 ( )   ";
+-> 75 `c
+-> 69 `c
+-> 89 `c
+-> 58 `c
+-> 32 `c
+-> 48 `c
+-> 120 `c
+-> 48 `c
+-> 48 `c
+-> 32 `c
+-> 40 `c
+-> 32 `c
+-> 41 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+]
+[v _buf `uc ~T0 @X0 -> 17 `i a ]
+[e = _buf F12478 ]
+"978
+[; ;../debug.c: 978:         const char hex[] = "0123456789ABCDEF";
+[v F12480 `Cuc ~T0 @X0 -> 17 `i s hex ]
+[i F12480
+:U ..
+-> 48 `c
+-> 49 `c
+-> 50 `c
+-> 51 `c
+-> 52 `c
+-> 53 `c
+-> 54 `c
+-> 55 `c
+-> 56 `c
+-> 57 `c
+-> 65 `c
+-> 66 `c
+-> 67 `c
+-> 68 `c
+-> 69 `c
+-> 70 `c
+-> 0 `c
+..
+]
+"979
+[; ;../debug.c: 979:         buf[7] = hex[(k >> 4) & 0x0F];
+[e = *U + &U _buf * -> -> -> 7 `i `ui `ux -> -> # *U &U _buf `ui `ux *U + &U F12480 * -> -> & >> -> _k `i -> 4 `i -> 15 `i `ui `ux -> -> # *U &U F12480 `ui `ux ]
+"980
+[; ;../debug.c: 980:         buf[8] = hex[k & 0x0F];
+[e = *U + &U _buf * -> -> -> 8 `i `ui `ux -> -> # *U &U _buf `ui `ux *U + &U F12480 * -> -> & -> _k `i -> 15 `i `ui `ux -> -> # *U &U F12480 `ui `ux ]
+"981
+[; ;../debug.c: 981:         buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
+[e = *U + &U _buf * -> -> -> 11 `i `ui `ux -> -> # *U &U _buf `ui `ux -> ? && >= -> _k `i -> 32 `i <= -> _k `i -> 126 `i : -> -> _k `uc `ui -> 63 `ui `uc ]
+"982
+[; ;../debug.c: 982:         hw_test_write_str(0, 5, 1, 0, buf);
+[e ( _hw_test_write_str (4 , , , , -> -> 0 `i `uc -> -> 5 `i `uc -> -> 1 `i `uc -> -> 0 `i `a -> &U _buf `*Cuc ]
+"985
+[; ;../debug.c: 985:         step = (uint8_t)((step + 1) & 0x0F);
+[e = F12476 -> & + -> F12476 `i -> 1 `i -> 15 `i `uc ]
+"986
+[; ;../debug.c: 986:         meter_write_isr(0, step);
+[e ( _meter_write_isr (2 , -> -> 0 `i `uc F12476 ]
+"987
+[; ;../debug.c: 987:         meter_write_isr(3, (uint8_t)(16 - step));
+[e ( _meter_write_isr (2 , -> -> 3 `i `uc -> - -> 16 `i -> F12476 `i `uc ]
+"988
+[; ;../debug.c: 988:         comp_sec[0] = step & 0x07;
+[e = *U + &U _comp_sec * -> -> -> 0 `i `ui `ux -> -> # *U &U _comp_sec `ui `ux -> & -> F12476 `i -> 7 `i `uc ]
+"989
+[; ;../debug.c: 989:         comp_duty[0] = 2;
+[e = *U + &U _comp_duty * -> -> -> 0 `i `ui `ux -> -> # *U &U _comp_duty `ui `ux -> -> 2 `i `uc ]
+"990
+[; ;../debug.c: 990:         comp_sec[1] = (uint8_t)((7 - step) & 0x07);
+[e = *U + &U _comp_sec * -> -> -> 1 `i `ui `ux -> -> # *U &U _comp_sec `ui `ux -> & - -> 7 `i -> F12476 `i -> 7 `i `uc ]
+"991
+[; ;../debug.c: 991:         comp_duty[1] = 5;
+[e = *U + &U _comp_duty * -> -> -> 1 `i `ui `ux -> -> # *U &U _comp_duty `ui `ux -> -> 5 `i `uc ]
+"992
+[; ;../debug.c: 992:         err_duty[0] = step & 0x07;
+[e = *U + &U _err_duty * -> -> -> 0 `i `ui `ux -> -> # *U &U _err_duty `ui `ux -> & -> F12476 `i -> 7 `i `uc ]
+"993
+[; ;../debug.c: 993:         err_duty[1] = (uint8_t)(7 - (step & 0x07));
+[e = *U + &U _err_duty * -> -> -> 1 `i `ui `ux -> -> # *U &U _err_duty `ui `ux -> - -> 7 `i & -> F12476 `i -> 7 `i `uc ]
+"994
+[; ;../debug.c: 994:     }
+}
+[e :U 1809 ]
+"995
+[; ;../debug.c: 995: }
+[e :UE 1807 ]
+}
+[v $root$_main `(v ~T0 @X0 0 e ]
+"997
+[; ;../debug.c: 997: void main(void)
+[v _main `(v ~T0 @X0 1 ef ]
+"998
+[; ;../debug.c: 998: {
 {
 [e :U _main ]
 [f ]
-"943
-[; ;../debug.c: 943:  hardware_init();
+"999
+[; ;../debug.c: 999:  hardware_init();
 [e ( _hardware_init ..  ]
-"944
-[; ;../debug.c: 944:  config_load_from_eeprom();
+"1000
+[; ;../debug.c: 1000:  config_load_from_eeprom();
 [e ( _config_load_from_eeprom ..  ]
-"946
-[; ;../debug.c: 946:  if (PORTCbits.RC2 == 1)
-[e $ ! == -> . . _PORTCbits 0 2 `i -> 1 `i 1798  ]
-"947
-[; ;../debug.c: 947:  {
+"1002
+[; ;../debug.c: 1002:  if (PORTCbits.RC2 == 1)
+[e $ ! == -> . . _PORTCbits 0 2 `i -> 1 `i 1811  ]
+"1003
+[; ;../debug.c: 1003:  {
 {
-"948
-[; ;../debug.c: 948:   LATCbits.LATC4 = (key_head != key_tail) ? 1 : 0;
+"1004
+[; ;../debug.c: 1004:   LATCbits.LATC4 = (key_head != key_tail) ? 1 : 0;
 [e = . . _LATCbits 0 4 -> ? != -> _key_head `i -> _key_tail `i : -> 1 `i -> 0 `i `uc ]
-"949
-[; ;../debug.c: 949:  }
+"1005
+[; ;../debug.c: 1005:  }
 }
-[e :U 1798 ]
-"951
-[; ;../debug.c: 951:  uint16_t tick_5ms = 0;
+[e :U 1811 ]
+"1007
+[; ;../debug.c: 1007:  uint16_t tick_5ms = 0;
 [v _tick_5ms `us ~T0 @X0 1 a ]
 [e = _tick_5ms -> -> 0 `i `us ]
-"952
-[; ;../debug.c: 952:     static uint8_t heartbeat_cnt = 0;
-[v F12456 `uc ~T0 @X0 1 s heartbeat_cnt ]
-[i F12456
+"1008
+[; ;../debug.c: 1008:     static uint8_t heartbeat_cnt = 0;
+[v F12483 `uc ~T0 @X0 1 s heartbeat_cnt ]
+[i F12483
 -> -> 0 `i `uc
 ]
-"954
-[; ;../debug.c: 954:  while (1)
-[e :U 1800 ]
-"955
-[; ;../debug.c: 955:  {
+"1010
+[; ;../debug.c: 1010:  while (1)
+[e :U 1813 ]
+"1011
+[; ;../debug.c: 1011:  {
 {
-"957
-[; ;../debug.c: 957:   if (PIR4bits.TMR2IF)
-[e $ ! != -> . . _PIR4bits 0 1 `i -> 0 `i 1802  ]
-"958
-[; ;../debug.c: 958:   {
+"1013
+[; ;../debug.c: 1013:   if (PIR4bits.TMR2IF)
+[e $ ! != -> . . _PIR4bits 0 1 `i -> 0 `i 1815  ]
+"1014
+[; ;../debug.c: 1014:   {
 {
-"959
-[; ;../debug.c: 959:    PIR4bits.TMR2IF = 0;
+"1015
+[; ;../debug.c: 1015:    PIR4bits.TMR2IF = 0;
 [e = . . _PIR4bits 0 1 -> -> 0 `i `uc ]
-"960
-[; ;../debug.c: 960:    pwm_led_update_task();
+"1016
+[; ;../debug.c: 1016:    pwm_led_update_task();
 [e ( _pwm_led_update_task ..  ]
-"963
-[; ;../debug.c: 963:    if (++tick_5ms >= 312)
-[e $ ! >= -> =+ _tick_5ms -> -> 1 `i `us `ui -> -> 312 `i `ui 1803  ]
-"964
-[; ;../debug.c: 964:    {
+"1019
+[; ;../debug.c: 1019:    if (++tick_5ms >= 312)
+[e $ ! >= -> =+ _tick_5ms -> -> 1 `i `us `ui -> -> 312 `i `ui 1816  ]
+"1020
+[; ;../debug.c: 1020:    {
 {
-"965
-[; ;../debug.c: 965:     tick_5ms = 0;
+"1021
+[; ;../debug.c: 1021:     tick_5ms = 0;
 [e = _tick_5ms -> -> 0 `i `us ]
-"966
-[; ;../debug.c: 966:     keypad_scan_task();
+"1022
+[; ;../debug.c: 1022:     keypad_scan_task();
 [e ( _keypad_scan_task ..  ]
-"969
-[; ;../debug.c: 969:     if (++heartbeat_cnt >= 50)
-[e $ ! >= -> =+ F12456 -> -> 1 `i `uc `i -> 50 `i 1804  ]
-"970
-[; ;../debug.c: 970:     {
+"1025
+[; ;../debug.c: 1025:     if (++heartbeat_cnt >= 50)
+[e $ ! >= -> =+ F12483 -> -> 1 `i `uc `i -> 50 `i 1817  ]
+"1026
+[; ;../debug.c: 1026:     {
 {
-"971
-[; ;../debug.c: 971:      heartbeat_cnt = 0;
-[e = F12456 -> -> 0 `i `uc ]
-"972
-[; ;../debug.c: 972:      mcu_alive_led ^= 0x10;
+"1027
+[; ;../debug.c: 1027:      heartbeat_cnt = 0;
+[e = F12483 -> -> 0 `i `uc ]
+"1028
+[; ;../debug.c: 1028:      mcu_alive_led ^= 0x10;
 [e =^ _mcu_alive_led -> -> 16 `i `Vuc ]
-"973
-[; ;../debug.c: 973:     }
+"1029
+[; ;../debug.c: 1029:     }
 }
-[e :U 1804 ]
-"976
-[; ;../debug.c: 976:     if (spi_comm_ticks > 0)
-[e $ ! > -> _spi_comm_ticks `i -> 0 `i 1805  ]
-"977
-[; ;../debug.c: 977:     {
+[e :U 1817 ]
+"1032
+[; ;../debug.c: 1032:     if (spi_comm_ticks > 0)
+[e $ ! > -> _spi_comm_ticks `i -> 0 `i 1818  ]
+"1033
+[; ;../debug.c: 1033:     {
 {
-"978
-[; ;../debug.c: 978:      spi_comm_ticks--;
+"1034
+[; ;../debug.c: 1034:      spi_comm_ticks--;
 [e -- _spi_comm_ticks -> -> 1 `i `Vuc ]
-"979
-[; ;../debug.c: 979:      spi_comm_led = 0x20;
+"1035
+[; ;../debug.c: 1035:      spi_comm_led = 0x20;
 [e = _spi_comm_led -> -> 32 `i `uc ]
-"980
-[; ;../debug.c: 980:     }
+"1036
+[; ;../debug.c: 1036:     }
 }
-[e $U 1806  ]
-"981
-[; ;../debug.c: 981:     else
-[e :U 1805 ]
-"982
-[; ;../debug.c: 982:     {
+[e $U 1819  ]
+"1037
+[; ;../debug.c: 1037:     else
+[e :U 1818 ]
+"1038
+[; ;../debug.c: 1038:     {
 {
-"983
-[; ;../debug.c: 983:      spi_comm_led = 0x00;
+"1039
+[; ;../debug.c: 1039:      spi_comm_led = 0x00;
 [e = _spi_comm_led -> -> 0 `i `uc ]
-"984
-[; ;../debug.c: 984:     }
+"1040
+[; ;../debug.c: 1040:     }
 }
-[e :U 1806 ]
-"985
-[; ;../debug.c: 985:    }
+[e :U 1819 ]
+"1041
+[; ;../debug.c: 1041:    }
 }
-[e :U 1803 ]
-"986
-[; ;../debug.c: 986:   }
+[e :U 1816 ]
+"1042
+[; ;../debug.c: 1042:   }
 }
-[e :U 1802 ]
-"989
-[; ;../debug.c: 989:         lcd_render_dirty_task();
+[e :U 1815 ]
+"1045
+[; ;../debug.c: 1045:         run_standalone_test_step();
+[e ( _run_standalone_test_step ..  ]
+"1046
+[; ;../debug.c: 1046:         lcd_render_dirty_task();
 [e ( _lcd_render_dirty_task ..  ]
-"990
-[; ;../debug.c: 990:   config_flush_dirty_to_eeprom();
+"1047
+[; ;../debug.c: 1047:   config_flush_dirty_to_eeprom();
 [e ( _config_flush_dirty_to_eeprom ..  ]
-"991
-[; ;../debug.c: 991:  }
+"1048
+[; ;../debug.c: 1048:  }
 }
-[e :U 1799 ]
-"954
-[; ;../debug.c: 954:  while (1)
-[e $U 1800  ]
-[e :U 1801 ]
-"992
-[; ;../debug.c: 992: }
-[e :UE 1797 ]
+[e :U 1812 ]
+"1010
+[; ;../debug.c: 1010:  while (1)
+[e $U 1813  ]
+[e :U 1814 ]
+"1049
+[; ;../debug.c: 1049: }
+[e :UE 1810 ]
 }
+[a 3C 50 46 32 71 65 73 78 32 91 65 67 84 73 86 69 93 0 ]
+[a 1C 67 72 48 32 84 69 83 84 0 ]
+[a 7C 76 67 68 49 32 79 75 32 45 32 82 69 65 68 89 32 0 ]
+[a 8C 73 78 86 69 82 84 69 68 32 76 73 78 69 32 51 32 0 ]
+[a 6C 49 52 53 46 56 48 48 32 0 ]
+[a 2C 49 46 32 70 82 69 81 85 69 78 67 89 32 32 32 32 0 ]
+[a 4C 51 46 32 83 81 85 69 76 67 72 32 32 32 32 32 32 0 ]
+[a 5C 75 69 89 58 32 45 45 32 32 32 32 32 32 32 32 32 0 ]
