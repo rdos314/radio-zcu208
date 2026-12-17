@@ -1159,7 +1159,7 @@ static void run_standalone_test_step(void)
         lcd_set_row(0, 2, LCD_MODE_SMALL, false, "1. FREQUENCY    ", 16);
         lcd_set_row(0, 3, LCD_MODE_SMALL, true,  "2. GAIN [ACTIVE]", 16); // Reversed highlight bar
         lcd_set_row(0, 4, LCD_MODE_SMALL, false, "3. SQUELCH      ", 16);
-        lcd_set_row(0, 5, LCD_MODE_SMALL, false, "KEY: --         ", 16);
+        lcd_set_row(0, 5, LCD_MODE_SMALL, false, "KEY: 0123       ", 16);
 
         // LCD 1: Status readout
         lcd_set_row(1, 0, LCD_MODE_LARGE, false, "145.800 ", 16);

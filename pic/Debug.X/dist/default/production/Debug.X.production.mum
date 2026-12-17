@@ -1,7 +1,7 @@
 
 16F18875 Memory Summary:
-    Program space        used  1F10h (  7952) of  2000h words   ( 97.1%)
-    Data space           used   2FEh (   766) of   400h bytes   ( 74.8%)
+    Program space        used  1CF7h (  7415) of  2000h words   ( 90.5%)
+    Data space           used   3BDh (   957) of   400h bytes   ( 93.5%)
     EEPROM space         used     0h (     0) of   100h bytes   (  0.0%)
     Configuration bits   used     4h (     4) of     5h words   ( 80.0%)
     ID Location space    used     0h (     0) of     4h bytes   (  0.0%)

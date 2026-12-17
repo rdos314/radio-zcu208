@@ -11,50 +11,47 @@
 # All addresses and the length are given in unqualified hexadecimal
 # in delta units.  Any other numeric values are decimal.
 %PSECTS
-$C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-reset_vec CODE 0 0 0 2 2 1
-end_init CODE 0 1D5 1D5 2 2 1
-config CONFIG 4 8007 8007 4 2 1
 $dist/default/production\Debug.X.production.o
-cinit CODE 0 1D7 1D7 3D 2 1
-text1 CODE 0 1234 1234 F2 2 1
-text2 CODE 0 1B0C 1B0C 25 2 1
-text3 CODE 0 1A47 1A47 16 2 1
-text4 CODE 0 1E4E 1E4E D5 2 1
-text5 CODE 0 1CA6 1CA6 7E 2 1
-text6 CODE 0 1A0D 1A0D 12 2 1
-text7 CODE 0 1B31 1B31 37 2 1
-text8 CODE 0 1473 1473 38D 2 1
-text9 CODE 0 1A74 1A74 19 2 1
-text10 CODE 0 1DB1 1DB1 9D 2 1
-text11 CODE 0 111F 111F 27 2 1
-text12 CODE 0 1AA8 1AA8 1B 2 1
-text13 CODE 0 1C30 1C30 76 2 1
-text14 CODE 0 1A5D 1A5D 17 2 1
-text15 CODE 0 1B68 1B68 39 2 1
-text16 CODE 0 1A32 1A32 15 2 1
-text17 CODE 0 1BA1 1BA1 44 2 1
-text18 CODE 0 19DA 19DA 10 2 1
-text19 CODE 0 1D24 1D24 8D 2 1
-text20 CODE 0 19A7 19A7 C 2 1
-text21 CODE 0 1F23 1F23 DD 2 1
-text22 CODE 0 1AE7 1AE7 25 2 1
-text24 CODE 0 1AC3 1AC3 24 2 1
-text25 CODE 0 19FB 19FB 12 2 1
-text26 CODE 0 1A1F 1A1F 13 2 1
-text27 CODE 0 1146 1146 EE 2 1
-text28 CODE 0 1A8D 1A8D 1B 2 1
-text29 CODE 0 1326 1326 14D 2 1
-text30 CODE 0 19CB 19CB F 2 1
-maintext CODE 0 1BE5 1BE5 4B 2 1
-cstackCOMMON COMMON 1 70 70 D 1 1
-cstackBANK0 BANK0 1 20 20 30 1 1
-cstackBANK1 BANK1 1 A0 A0 4B 1 1
-cstackBANK2 BANK2 1 120 120 50 1 1
-cstackBANK3 BANK3 1 1D5 1D5 D 1 1
-inittext CODE 0 19BF 19BF C 2 1
-stringtext1 STRCODE 0 214 214 B40 2 1
-stringtext2 STRCODE 0 D54 D54 3C0 2 1
+cinit CODE 0 25 25 5A 2 1
+text1 CODE 0 11E3 11E3 D3 2 1
+text2 CODE 0 1D1A 1D1A 2A 2 1
+text3 CODE 0 1F93 1F93 6D 2 1
+text4 CODE 0 1F40 1F40 53 2 1
+text5 CODE 0 1C90 1C90 1D 2 1
+text6 CODE 0 10AD 10AD 88 2 1
+text7 CODE 0 1000 1000 28 2 1
+text8 CODE 0 13B5 13B5 109 2 1
+text9 CODE 0 1CCF 1CCF 24 2 1
+text10 CODE 0 12B6 12B6 FF 2 1
+text11 CODE 0 F84 F84 7C 2 1
+text12 CODE 0 1EF0 1EF0 50 2 1
+text13 CODE 0 1E1C 1E1C 42 2 1
+text14 CODE 0 14BE 14BE 342 2 1
+text15 CODE 0 1C75 1C75 1B 2 1
+text16 CODE 0 1028 1028 85 2 1
+text17 CODE 0 1C20 1C20 12 2 1
+text18 CODE 0 1CF3 1CF3 27 2 1
+text19 CODE 0 1E5E 1E5E 44 2 1
+text20 CODE 0 F80 F80 4 2 1
+text21 CODE 0 1CAD 1CAD 22 2 1
+text22 CODE 0 1BFF 1BFF 10 2 1
+text23 CODE 0 1DA8 1DA8 36 2 1
+text24 CODE 0 1D44 1D44 2F 2 1
+text25 CODE 0 1EA2 1EA2 4E 2 1
+text26 CODE 0 1C45 1C45 16 2 1
+text27 CODE 0 1BCC 1BCC C 2 1
+text29 CODE 0 1D73 1D73 35 2 1
+text30 CODE 0 1135 1135 AE 2 1
+text31 CODE 0 1C5B 1C5B 1A 2 1
+text32 CODE 0 1C32 1C32 13 2 1
+text33 CODE 0 1BF0 1BF0 F 2 1
+maintext CODE 0 1DDE 1DDE 3E 2 1
+cstackCOMMON COMMON 1 70 70 C 1 1
+cstackBANK0 BANK0 1 20 20 4C 1 1
+cstackBANK1 BANK1 1 A0 A0 2C 1 1
+inittext CODE 0 1BE4 1BE4 C 2 1
+stringtext1 STRCODE 0 7F 7F B40 2 1
+stringtext2 STRCODE 0 BBF BBF 3C0 2 1
 stringtext3 STRCODE 0 1800 1800 22 2 1
 stringtext4 STRCODE 0 1837 1837 14 2 1
 stringtext5 STRCODE 0 184B 184B 11 2 1
@@ -62,20 +59,28 @@ stringtext6 STRCODE 0 1822 1822 15 2 1
 stringtext7 STRCODE 0 185C 185C 11 2 1
 stringtext8 STRCODE 0 186D 186D 11 2 1
 stringtext9 STRCODE 0 187E 187E 11 2 1
-intentry CODE 0 4 4 1D1 2 1
-bssBANK0 BANK0 1 50 50 1B 1 1
-bssBANK1 BANK1 1 EB EB 5 1 1
-bssBANK3 BANK3 1 1A0 1A0 24 1 1
-idataBANK0 CODE 0 3 3 1 2 1
-idataBANK3 CODE 0 19EA 19EA 11 2 1
-dataBANK0 BANK0 1 6B 6B 1 1 1
-dataBANK3 BANK3 1 1C4 1C4 11 1 1
-clrtext CODE 0 19B3 19B3 C 2 1
-bssCOMMON COMMON 1 7D 7D 1 1 1
+intentry CODE 0 4 4 1F 2 1
+bssBANK0 BANK0 1 6C 6C 2 1 1
+bssBANK1 BANK1 1 CC CC 23 1 1
+bssBANK2 BANK2 1 120 120 3C 1 1
+bssBANK3 BANK3 1 1A0 1A0 40 1 1
+bssBANK4 BANK4 1 220 220 40 1 1
+idataBANK0 CODE 0 2 2 2 2 1
+idataBANK1 CODE 0 F7F F7F 1 2 1
+idataBANK2 CODE 0 1C0F 1C0F 11 2 1
+dataBANK0 BANK0 1 6E 6E 2 1 1
+dataBANK1 BANK1 1 EF EF 1 1 1
+dataBANK2 BANK2 1 15C 15C 11 1 1
+clrtext CODE 0 1BD8 1BD8 C 2 1
+bssCOMMON COMMON 1 7C 7C 2 1 1
 stringtext10 STRCODE 0 188F 188F 11 2 1
 stringtext11 STRCODE 0 18A0 18A0 11 2 1
 stringtext12 STRCODE 0 18B1 18B1 9 2 1
 stringtext13 STRCODE 0 18BA 18BA 9 2 1
+config CONFIG 4 8007 8007 4 2 1
+$C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+reset_vec CODE 0 0 0 2 2 1
+end_init CODE 0 23 23 2 2 1
 config CONFIG 4 8007 8007 4 2 1
 # %UNUSED Section
 # This section enumerates the unused ranges of each CLASS. Each entry
@@ -83,22 +88,16 @@ config CONFIG 4 8007 8007 4 2 1
 #    <class name> <range> <delta>
 # Addresses given in the range are in hexadecimal and units of delta.
 %UNUSED
-RAM 6C-6F 1
-RAM 1E2-1EF 1
-RAM 220-26F 1
-RAM 2A0-2EF 1
-RAM 320-36F 1
-BANK0 6C-6F 1
-BANK3 1E2-1EF 1
-BANK4 220-26F 1
-BANK5 2A0-2EF 1
-BANK6 320-36F 1
-CONST 2-2 2
-CONST 1114-111E 2
-CONST 18C3-19A6 2
-ENTRY 2-2 2
-ENTRY 1114-111E 2
-ENTRY 18C3-19A6 2
+RAM 16D-16F 1
+RAM 1E0-1EF 1
+RAM 260-26F 1
+RAM 2A0-2BF 1
+BANK2 16D-16F 1
+BANK3 1E0-1EF 1
+BANK4 260-26F 1
+BANK5 2A0-2BF 1
+CONST 18C3-1BCB 2
+ENTRY 18C3-1BCB 2
 IDLOC 8000-8003 2
 SFR10 500-51F 1
 SFR11 580-59F 1
@@ -122,9 +121,7 @@ SFR28 E00-E6F 1
 SFR29 E80-EEF 1
 SFR30 F00-F6F 1
 SFR31 F80-FEF 1
-CODE 2-2 2
-CODE 1114-111E 2
-CODE 18C3-19A6 2
+CODE 18C3-1BCB 2
 SFR0 0-1F 1
 SFR1 80-9F 1
 SFR2 100-11F 1
@@ -138,12 +135,8 @@ SFR9 480-49F 1
 BIGRAM 2000-23EF 1
 CONFIG 800B-800B 2
 EEDATA F000-F0FF 2
-STRCODE 2-2 2
-STRCODE 1114-111E 2
-STRCODE 18C3-19A6 2
-STRING 2-2 2
-STRING 1114-111E 2
-STRING 18C3-19A6 2
+STRCODE 18C3-1BCB 2
+STRING 18C3-1BCB 2
 # %LINETAB Section
 # This section enumerates the file/line to address mappings.
 # The beginning of the section is indicated by %LINETAB.
@@ -158,765 +151,746 @@ STRING 18C3-19A6 2
 # All other numeric values are in decimal.
 %LINETAB
 $dist/default/production\Debug.X.production.o
-1D7 cinit CODE >7141:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1D7 cinit CODE >7144:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1D7 cinit CODE >7271:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1DA cinit CODE >7272:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1DB cinit CODE >7276:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1DC cinit CODE >7277:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1DD cinit CODE >7278:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1DE cinit CODE >7279:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1DF cinit CODE >7280:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E0 cinit CODE >7281:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E1 cinit CODE >7282:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E2 cinit CODE >7283:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E3 cinit CODE >7284:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E4 cinit CODE >7285:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E5 cinit CODE >7286:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E6 cinit CODE >7287:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1E9 cinit CODE >7310:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1EA cinit CODE >7311:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1EB cinit CODE >7312:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1EC cinit CODE >7313:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1ED cinit CODE >7314:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1EE cinit CODE >7315:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1EF cinit CODE >7316:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F0 cinit CODE >7317:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F1 cinit CODE >7318:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F4 cinit CODE >7322:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F5 cinit CODE >7326:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F6 cinit CODE >7327:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F7 cinit CODE >7328:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F8 cinit CODE >7329:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1F9 cinit CODE >7330:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1FA cinit CODE >7331:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1FB cinit CODE >7332:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1FC cinit CODE >7333:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-1FD cinit CODE >7334:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-200 cinit CODE >7338:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-201 cinit CODE >7339:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-202 cinit CODE >7340:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-203 cinit CODE >7341:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-204 cinit CODE >7342:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-205 cinit CODE >7343:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-206 cinit CODE >7347:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-207 cinit CODE >7348:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-208 cinit CODE >7349:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-209 cinit CODE >7350:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-20A cinit CODE >7351:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-20B cinit CODE >7352:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-20C cinit CODE >7353:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-20D cinit CODE >7354:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-20E cinit CODE >7355:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-210 cinit CODE >7361:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-210 cinit CODE >7363:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-211 cinit CODE >7364:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-212 cinit CODE >7365:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-4 intentry CODE >455:C:\radio-zcu208\pic/debug.c
-A intentry CODE >458:C:\radio-zcu208\pic/debug.c
-10 intentry CODE >460:C:\radio-zcu208\pic/debug.c
-11 intentry CODE >462:C:\radio-zcu208\pic/debug.c
-14 intentry CODE >464:C:\radio-zcu208\pic/debug.c
-15 intentry CODE >465:C:\radio-zcu208\pic/debug.c
-16 intentry CODE >466:C:\radio-zcu208\pic/debug.c
-18 intentry CODE >467:C:\radio-zcu208\pic/debug.c
-19 intentry CODE >468:C:\radio-zcu208\pic/debug.c
-1A intentry CODE >469:C:\radio-zcu208\pic/debug.c
-1B intentry CODE >470:C:\radio-zcu208\pic/debug.c
-1D intentry CODE >471:C:\radio-zcu208\pic/debug.c
-1E intentry CODE >473:C:\radio-zcu208\pic/debug.c
-21 intentry CODE >474:C:\radio-zcu208\pic/debug.c
-22 intentry CODE >475:C:\radio-zcu208\pic/debug.c
-22 intentry CODE >477:C:\radio-zcu208\pic/debug.c
-24 intentry CODE >478:C:\radio-zcu208\pic/debug.c
-26 intentry CODE >479:C:\radio-zcu208\pic/debug.c
-29 intentry CODE >479:C:\radio-zcu208\pic/debug.c
-30 intentry CODE >484:C:\radio-zcu208\pic/debug.c
-34 intentry CODE >486:C:\radio-zcu208\pic/debug.c
-35 intentry CODE >487:C:\radio-zcu208\pic/debug.c
-39 intentry CODE >489:C:\radio-zcu208\pic/debug.c
-3C intentry CODE >491:C:\radio-zcu208\pic/debug.c
-3E intentry CODE >492:C:\radio-zcu208\pic/debug.c
-3F intentry CODE >493:C:\radio-zcu208\pic/debug.c
-41 intentry CODE >495:C:\radio-zcu208\pic/debug.c
-47 intentry CODE >496:C:\radio-zcu208\pic/debug.c
-4A intentry CODE >498:C:\radio-zcu208\pic/debug.c
-4D intentry CODE >500:C:\radio-zcu208\pic/debug.c
-50 intentry CODE >502:C:\radio-zcu208\pic/debug.c
-54 intentry CODE >504:C:\radio-zcu208\pic/debug.c
-57 intentry CODE >506:C:\radio-zcu208\pic/debug.c
-59 intentry CODE >508:C:\radio-zcu208\pic/debug.c
-5B intentry CODE >508:C:\radio-zcu208\pic/debug.c
-5F intentry CODE >508:C:\radio-zcu208\pic/debug.c
-61 intentry CODE >510:C:\radio-zcu208\pic/debug.c
-64 intentry CODE >511:C:\radio-zcu208\pic/debug.c
-7D intentry CODE >512:C:\radio-zcu208\pic/debug.c
-7F intentry CODE >513:C:\radio-zcu208\pic/debug.c
-81 intentry CODE >514:C:\radio-zcu208\pic/debug.c
-83 intentry CODE >515:C:\radio-zcu208\pic/debug.c
-85 intentry CODE >516:C:\radio-zcu208\pic/debug.c
-87 intentry CODE >518:C:\radio-zcu208\pic/debug.c
-87 intentry CODE >520:C:\radio-zcu208\pic/debug.c
-89 intentry CODE >525:C:\radio-zcu208\pic/debug.c
-8D intentry CODE >526:C:\radio-zcu208\pic/debug.c
-8E intentry CODE >531:C:\radio-zcu208\pic/debug.c
-94 intentry CODE >532:C:\radio-zcu208\pic/debug.c
-97 intentry CODE >533:C:\radio-zcu208\pic/debug.c
-9A intentry CODE >535:C:\radio-zcu208\pic/debug.c
-9C intentry CODE >536:C:\radio-zcu208\pic/debug.c
-9E intentry CODE >536:C:\radio-zcu208\pic/debug.c
-A2 intentry CODE >536:C:\radio-zcu208\pic/debug.c
-A6 intentry CODE >536:C:\radio-zcu208\pic/debug.c
-A8 intentry CODE >538:C:\radio-zcu208\pic/debug.c
-AF intentry CODE >539:C:\radio-zcu208\pic/debug.c
-B0 intentry CODE >547:C:\radio-zcu208\pic/debug.c
-B4 intentry CODE >549:C:\radio-zcu208\pic/debug.c
-BA intentry CODE >550:C:\radio-zcu208\pic/debug.c
-BB intentry CODE >551:C:\radio-zcu208\pic/debug.c
-BF intentry CODE >553:C:\radio-zcu208\pic/debug.c
-C5 intentry CODE >554:C:\radio-zcu208\pic/debug.c
-C6 intentry CODE >555:C:\radio-zcu208\pic/debug.c
-CA intentry CODE >557:C:\radio-zcu208\pic/debug.c
-D3 intentry CODE >558:C:\radio-zcu208\pic/debug.c
-DE intentry CODE >558:C:\radio-zcu208\pic/debug.c
-E3 intentry CODE >559:C:\radio-zcu208\pic/debug.c
-E6 intentry CODE >560:C:\radio-zcu208\pic/debug.c
-E7 intentry CODE >561:C:\radio-zcu208\pic/debug.c
-EB intentry CODE >563:C:\radio-zcu208\pic/debug.c
-F4 intentry CODE >564:C:\radio-zcu208\pic/debug.c
-FF intentry CODE >564:C:\radio-zcu208\pic/debug.c
-104 intentry CODE >565:C:\radio-zcu208\pic/debug.c
-107 intentry CODE >566:C:\radio-zcu208\pic/debug.c
-108 intentry CODE >567:C:\radio-zcu208\pic/debug.c
-10C intentry CODE >569:C:\radio-zcu208\pic/debug.c
-10F intentry CODE >570:C:\radio-zcu208\pic/debug.c
-110 intentry CODE >571:C:\radio-zcu208\pic/debug.c
-117 intentry CODE >571:C:\radio-zcu208\pic/debug.c
-119 intentry CODE >574:C:\radio-zcu208\pic/debug.c
-11B intentry CODE >574:C:\radio-zcu208\pic/debug.c
-11F intentry CODE >574:C:\radio-zcu208\pic/debug.c
-121 intentry CODE >577:C:\radio-zcu208\pic/debug.c
-123 intentry CODE >577:C:\radio-zcu208\pic/debug.c
-125 intentry CODE >579:C:\radio-zcu208\pic/debug.c
-12D intentry CODE >580:C:\radio-zcu208\pic/debug.c
-131 intentry CODE >582:C:\radio-zcu208\pic/debug.c
-134 intentry CODE >583:C:\radio-zcu208\pic/debug.c
-179 intentry CODE >587:C:\radio-zcu208\pic/debug.c
-192 intentry CODE >588:C:\radio-zcu208\pic/debug.c
-1A5 intentry CODE >588:C:\radio-zcu208\pic/debug.c
-1D1 intentry CODE >526:C:\radio-zcu208\pic/debug.c
-1D3 intentry CODE >596:C:\radio-zcu208\pic/debug.c
-19CB text30 CODE >4:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19CB text30 CODE >6:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19CD text30 CODE >43:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19CF text30 CODE >44:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19D1 text30 CODE >45:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19D3 text30 CODE >46:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19D5 text30 CODE >47:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19D8 text30 CODE >50:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19D9 text30 CODE >51:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-1326 text29 CODE >384:C:\radio-zcu208\pic/debug.c
-1326 text29 CODE >386:C:\radio-zcu208\pic/debug.c
-132B text29 CODE >388:C:\radio-zcu208\pic/debug.c
-132C text29 CODE >390:C:\radio-zcu208\pic/debug.c
-1337 text29 CODE >392:C:\radio-zcu208\pic/debug.c
-1338 text29 CODE >394:C:\radio-zcu208\pic/debug.c
-1346 text29 CODE >392:C:\radio-zcu208\pic/debug.c
-134A text29 CODE >392:C:\radio-zcu208\pic/debug.c
-134C text29 CODE >396:C:\radio-zcu208\pic/debug.c
-1351 text29 CODE >397:C:\radio-zcu208\pic/debug.c
-1357 text29 CODE >388:C:\radio-zcu208\pic/debug.c
-135B text29 CODE >388:C:\radio-zcu208\pic/debug.c
-135D text29 CODE >400:C:\radio-zcu208\pic/debug.c
-135F text29 CODE >403:C:\radio-zcu208\pic/debug.c
-1361 text29 CODE >403:C:\radio-zcu208\pic/debug.c
-1365 text29 CODE >403:C:\radio-zcu208\pic/debug.c
-1369 text29 CODE >403:C:\radio-zcu208\pic/debug.c
-136D text29 CODE >403:C:\radio-zcu208\pic/debug.c
-136F text29 CODE >406:C:\radio-zcu208\pic/debug.c
-1372 text29 CODE >407:C:\radio-zcu208\pic/debug.c
-1374 text29 CODE >407:C:\radio-zcu208\pic/debug.c
-1376 text29 CODE >409:C:\radio-zcu208\pic/debug.c
-1396 text29 CODE >411:C:\radio-zcu208\pic/debug.c
-139F text29 CODE >415:C:\radio-zcu208\pic/debug.c
-13A1 text29 CODE >415:C:\radio-zcu208\pic/debug.c
-13A5 text29 CODE >415:C:\radio-zcu208\pic/debug.c
-13A9 text29 CODE >415:C:\radio-zcu208\pic/debug.c
-13AD text29 CODE >415:C:\radio-zcu208\pic/debug.c
-13AF text29 CODE >418:C:\radio-zcu208\pic/debug.c
-13B2 text29 CODE >419:C:\radio-zcu208\pic/debug.c
-13B4 text29 CODE >419:C:\radio-zcu208\pic/debug.c
-13B6 text29 CODE >421:C:\radio-zcu208\pic/debug.c
-13D6 text29 CODE >423:C:\radio-zcu208\pic/debug.c
-13DF text29 CODE >427:C:\radio-zcu208\pic/debug.c
-13E1 text29 CODE >427:C:\radio-zcu208\pic/debug.c
-13E5 text29 CODE >427:C:\radio-zcu208\pic/debug.c
-13E7 text29 CODE >429:C:\radio-zcu208\pic/debug.c
-13EA text29 CODE >430:C:\radio-zcu208\pic/debug.c
-13EC text29 CODE >431:C:\radio-zcu208\pic/debug.c
-13EE text29 CODE >431:C:\radio-zcu208\pic/debug.c
-13F0 text29 CODE >433:C:\radio-zcu208\pic/debug.c
-1410 text29 CODE >435:C:\radio-zcu208\pic/debug.c
-1428 text29 CODE >439:C:\radio-zcu208\pic/debug.c
-142A text29 CODE >439:C:\radio-zcu208\pic/debug.c
-142E text29 CODE >439:C:\radio-zcu208\pic/debug.c
-1430 text29 CODE >441:C:\radio-zcu208\pic/debug.c
-1433 text29 CODE >442:C:\radio-zcu208\pic/debug.c
-1435 text29 CODE >443:C:\radio-zcu208\pic/debug.c
-1437 text29 CODE >443:C:\radio-zcu208\pic/debug.c
-1439 text29 CODE >445:C:\radio-zcu208\pic/debug.c
-1459 text29 CODE >447:C:\radio-zcu208\pic/debug.c
-1471 text29 CODE >451:C:\radio-zcu208\pic/debug.c
-1472 text29 CODE >452:C:\radio-zcu208\pic/debug.c
-1A8D text28 CODE >15:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1A8D text28 CODE >43:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1A8F text28 CODE >45:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1A91 text28 CODE >46:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1A95 text28 CODE >47:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1A9A text28 CODE >48:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1A9F text28 CODE >49:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AA3 text28 CODE >52:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AA7 text28 CODE >53:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1146 text27 CODE >306:C:\radio-zcu208\pic/debug.c
-1146 text27 CODE >308:C:\radio-zcu208\pic/debug.c
-114A text27 CODE >309:C:\radio-zcu208\pic/debug.c
-114B text27 CODE >311:C:\radio-zcu208\pic/debug.c
-114D text27 CODE >311:C:\radio-zcu208\pic/debug.c
-1151 text27 CODE >311:C:\radio-zcu208\pic/debug.c
-1153 text27 CODE >313:C:\radio-zcu208\pic/debug.c
-1154 text27 CODE >314:C:\radio-zcu208\pic/debug.c
-1157 text27 CODE >315:C:\radio-zcu208\pic/debug.c
-1159 text27 CODE >316:C:\radio-zcu208\pic/debug.c
-115B text27 CODE >318:C:\radio-zcu208\pic/debug.c
-115D text27 CODE >318:C:\radio-zcu208\pic/debug.c
-1161 text27 CODE >318:C:\radio-zcu208\pic/debug.c
-1163 text27 CODE >320:C:\radio-zcu208\pic/debug.c
-1164 text27 CODE >321:C:\radio-zcu208\pic/debug.c
-1167 text27 CODE >322:C:\radio-zcu208\pic/debug.c
-1169 text27 CODE >323:C:\radio-zcu208\pic/debug.c
-116B text27 CODE >324:C:\radio-zcu208\pic/debug.c
-116D text27 CODE >325:C:\radio-zcu208\pic/debug.c
-116E text27 CODE >326:C:\radio-zcu208\pic/debug.c
-1170 text27 CODE >326:C:\radio-zcu208\pic/debug.c
-1174 text27 CODE >326:C:\radio-zcu208\pic/debug.c
-1176 text27 CODE >328:C:\radio-zcu208\pic/debug.c
-1178 text27 CODE >329:C:\radio-zcu208\pic/debug.c
-117B text27 CODE >333:C:\radio-zcu208\pic/debug.c
-117D text27 CODE >333:C:\radio-zcu208\pic/debug.c
-1181 text27 CODE >333:C:\radio-zcu208\pic/debug.c
-1183 text27 CODE >335:C:\radio-zcu208\pic/debug.c
-1185 text27 CODE >336:C:\radio-zcu208\pic/debug.c
-1188 text27 CODE >341:C:\radio-zcu208\pic/debug.c
-118A text27 CODE >341:C:\radio-zcu208\pic/debug.c
-118E text27 CODE >341:C:\radio-zcu208\pic/debug.c
-1190 text27 CODE >343:C:\radio-zcu208\pic/debug.c
-1191 text27 CODE >344:C:\radio-zcu208\pic/debug.c
-1194 text27 CODE >348:C:\radio-zcu208\pic/debug.c
-1196 text27 CODE >348:C:\radio-zcu208\pic/debug.c
-119A text27 CODE >348:C:\radio-zcu208\pic/debug.c
-119C text27 CODE >350:C:\radio-zcu208\pic/debug.c
-119E text27 CODE >351:C:\radio-zcu208\pic/debug.c
-11A1 text27 CODE >345:C:\radio-zcu208\pic/debug.c
-11A3 text27 CODE >346:C:\radio-zcu208\pic/debug.c
-11A5 text27 CODE >360:C:\radio-zcu208\pic/debug.c
-11B4 text27 CODE >361:C:\radio-zcu208\pic/debug.c
-11B7 text27 CODE >363:C:\radio-zcu208\pic/debug.c
-11C4 text27 CODE >364:C:\radio-zcu208\pic/debug.c
-11C5 text27 CODE >367:C:\radio-zcu208\pic/debug.c
-11D3 text27 CODE >370:C:\radio-zcu208\pic/debug.c
-11D9 text27 CODE >370:C:\radio-zcu208\pic/debug.c
-11DB text27 CODE >372:C:\radio-zcu208\pic/debug.c
-11EA text27 CODE >373:C:\radio-zcu208\pic/debug.c
-11FA text27 CODE >376:C:\radio-zcu208\pic/debug.c
-11FD text27 CODE >376:C:\radio-zcu208\pic/debug.c
-11FF text27 CODE >378:C:\radio-zcu208\pic/debug.c
-1231 text27 CODE >376:C:\radio-zcu208\pic/debug.c
-1A1F text26 CODE >165:C:\radio-zcu208\pic/debug.c
-1A1F text26 CODE >167:C:\radio-zcu208\pic/debug.c
-1A21 text26 CODE >167:C:\radio-zcu208\pic/debug.c
-1A23 text26 CODE >169:C:\radio-zcu208\pic/debug.c
-1A25 text26 CODE >171:C:\radio-zcu208\pic/debug.c
-1A2C text26 CODE >172:C:\radio-zcu208\pic/debug.c
-1A30 text26 CODE >173:C:\radio-zcu208\pic/debug.c
-1A31 text26 CODE >174:C:\radio-zcu208\pic/debug.c
-19FB text25 CODE >177:C:\radio-zcu208\pic/debug.c
-19FB text25 CODE >179:C:\radio-zcu208\pic/debug.c
-19FE text25 CODE >181:C:\radio-zcu208\pic/debug.c
-1A06 text25 CODE >182:C:\radio-zcu208\pic/debug.c
-1A07 text25 CODE >183:C:\radio-zcu208\pic/debug.c
-1A09 text25 CODE >184:C:\radio-zcu208\pic/debug.c
-1A0A text25 CODE >185:C:\radio-zcu208\pic/debug.c
-1A0C text25 CODE >186:C:\radio-zcu208\pic/debug.c
-1AC3 text24 CODE >198:C:\radio-zcu208\pic/debug.c
-1AC3 text24 CODE >200:C:\radio-zcu208\pic/debug.c
-1AC6 text24 CODE >200:C:\radio-zcu208\pic/debug.c
-1AC8 text24 CODE >202:C:\radio-zcu208\pic/debug.c
-1ACA text24 CODE >204:C:\radio-zcu208\pic/debug.c
-1ADA text24 CODE >205:C:\radio-zcu208\pic/debug.c
-1AE0 text24 CODE >206:C:\radio-zcu208\pic/debug.c
-1AE6 text24 CODE >207:C:\radio-zcu208\pic/debug.c
-1AE7 text22 CODE >251:C:\radio-zcu208\pic/debug.c
-1AE7 text22 CODE >253:C:\radio-zcu208\pic/debug.c
-1AEB text22 CODE >254:C:\radio-zcu208\pic/debug.c
-1AEF text22 CODE >255:C:\radio-zcu208\pic/debug.c
-1AF3 text22 CODE >256:C:\radio-zcu208\pic/debug.c
-1AF4 text22 CODE >257:C:\radio-zcu208\pic/debug.c
-1AF5 text22 CODE >259:C:\radio-zcu208\pic/debug.c
-1AFA text22 CODE >260:C:\radio-zcu208\pic/debug.c
-1AFB text22 CODE >261:C:\radio-zcu208\pic/debug.c
-1AFE text22 CODE >262:C:\radio-zcu208\pic/debug.c
-1B00 text22 CODE >263:C:\radio-zcu208\pic/debug.c
-1B01 text22 CODE >264:C:\radio-zcu208\pic/debug.c
-1B03 text22 CODE >264:C:\radio-zcu208\pic/debug.c
-1B05 text22 CODE >264:C:\radio-zcu208\pic/debug.c
-1B07 text22 CODE >266:C:\radio-zcu208\pic/debug.c
-1B0A text22 CODE >267:C:\radio-zcu208\pic/debug.c
-1B0B text22 CODE >268:C:\radio-zcu208\pic/debug.c
-1F23 text21 CODE >284:C:\radio-zcu208\pic/debug.c
-1F23 text21 CODE >286:C:\radio-zcu208\pic/debug.c
-1F27 text21 CODE >286:C:\radio-zcu208\pic/debug.c
-1F29 text21 CODE >288:C:\radio-zcu208\pic/debug.c
-1F3C text21 CODE >288:C:\radio-zcu208\pic/debug.c
-1F59 text21 CODE >289:C:\radio-zcu208\pic/debug.c
-1F89 text21 CODE >289:C:\radio-zcu208\pic/debug.c
-1F8B text21 CODE >291:C:\radio-zcu208\pic/debug.c
-1F8C text21 CODE >292:C:\radio-zcu208\pic/debug.c
-1FA5 text21 CODE >293:C:\radio-zcu208\pic/debug.c
-1FD4 text21 CODE >294:C:\radio-zcu208\pic/debug.c
-1FD5 text21 CODE >296:C:\radio-zcu208\pic/debug.c
-1FDE text21 CODE >297:C:\radio-zcu208\pic/debug.c
-1FE4 text21 CODE >298:C:\radio-zcu208\pic/debug.c
-1FEC text21 CODE >299:C:\radio-zcu208\pic/debug.c
-1FF4 text21 CODE >300:C:\radio-zcu208\pic/debug.c
-1FFC text21 CODE >286:C:\radio-zcu208\pic/debug.c
-19A7 text20 CODE >242:C:\radio-zcu208\pic/debug.c
-19A7 text20 CODE >244:C:\radio-zcu208\pic/debug.c
-19AB text20 CODE >245:C:\radio-zcu208\pic/debug.c
-19AF text20 CODE >246:C:\radio-zcu208\pic/debug.c
-19B0 text20 CODE >247:C:\radio-zcu208\pic/debug.c
-19B1 text20 CODE >248:C:\radio-zcu208\pic/debug.c
-19B2 text20 CODE >249:C:\radio-zcu208\pic/debug.c
-1D24 text19 CODE >270:C:\radio-zcu208\pic/debug.c
-1D24 text19 CODE >272:C:\radio-zcu208\pic/debug.c
-1D25 text19 CODE >274:C:\radio-zcu208\pic/debug.c
-1D2D text19 CODE >275:C:\radio-zcu208\pic/debug.c
-1D35 text19 CODE >276:C:\radio-zcu208\pic/debug.c
-1D46 text19 CODE >277:C:\radio-zcu208\pic/debug.c
-1D5F text19 CODE >278:C:\radio-zcu208\pic/debug.c
-1D78 text19 CODE >279:C:\radio-zcu208\pic/debug.c
-1D91 text19 CODE >280:C:\radio-zcu208\pic/debug.c
-1DAA text19 CODE >272:C:\radio-zcu208\pic/debug.c
-1DAE text19 CODE >272:C:\radio-zcu208\pic/debug.c
-19DA text18 CODE >4:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19DA text18 CODE >6:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19DD text18 CODE >43:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19DF text18 CODE >44:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19E1 text18 CODE >45:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19E3 text18 CODE >46:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19E5 text18 CODE >47:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19E8 text18 CODE >50:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-19E9 text18 CODE >51:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-1BA1 text17 CODE >210:C:\radio-zcu208\pic/debug.c
-1BA1 text17 CODE >213:C:\radio-zcu208\pic/debug.c
-1BA9 text17 CODE >214:C:\radio-zcu208\pic/debug.c
-1BB1 text17 CODE >215:C:\radio-zcu208\pic/debug.c
-1BB9 text17 CODE >216:C:\radio-zcu208\pic/debug.c
-1BBD text17 CODE >219:C:\radio-zcu208\pic/debug.c
-1BBE text17 CODE >220:C:\radio-zcu208\pic/debug.c
-1BBF text17 CODE >223:C:\radio-zcu208\pic/debug.c
-1BC3 text17 CODE >225:C:\radio-zcu208\pic/debug.c
-1BC5 text17 CODE >226:C:\radio-zcu208\pic/debug.c
-1BC9 text17 CODE >227:C:\radio-zcu208\pic/debug.c
-1BCD text17 CODE >228:C:\radio-zcu208\pic/debug.c
-1BD1 text17 CODE >229:C:\radio-zcu208\pic/debug.c
-1BD3 text17 CODE >230:C:\radio-zcu208\pic/debug.c
-1BD4 text17 CODE >231:C:\radio-zcu208\pic/debug.c
-1BD4 text17 CODE >233:C:\radio-zcu208\pic/debug.c
-1BD6 text17 CODE >234:C:\radio-zcu208\pic/debug.c
-1BDA text17 CODE >235:C:\radio-zcu208\pic/debug.c
-1BDE text17 CODE >236:C:\radio-zcu208\pic/debug.c
-1BE2 text17 CODE >237:C:\radio-zcu208\pic/debug.c
-1BE4 text17 CODE >239:C:\radio-zcu208\pic/debug.c
-1A32 text16 CODE >599:C:\radio-zcu208\pic/debug.c
-1A32 text16 CODE >601:C:\radio-zcu208\pic/debug.c
-1A38 text16 CODE >602:C:\radio-zcu208\pic/debug.c
-1A39 text16 CODE >603:C:\radio-zcu208\pic/debug.c
-1A40 text16 CODE >604:C:\radio-zcu208\pic/debug.c
-1A42 text16 CODE >604:C:\radio-zcu208\pic/debug.c
-1A44 text16 CODE >604:C:\radio-zcu208\pic/debug.c
-1A46 text16 CODE >605:C:\radio-zcu208\pic/debug.c
-1B68 text15 CODE >617:C:\radio-zcu208\pic/debug.c
-1B68 text15 CODE >619:C:\radio-zcu208\pic/debug.c
-1B6A text15 CODE >621:C:\radio-zcu208\pic/debug.c
-1B72 text15 CODE >622:C:\radio-zcu208\pic/debug.c
-1B7A text15 CODE >623:C:\radio-zcu208\pic/debug.c
-1B7B text15 CODE >625:C:\radio-zcu208\pic/debug.c
-1B89 text15 CODE >623:C:\radio-zcu208\pic/debug.c
-1B8D text15 CODE >623:C:\radio-zcu208\pic/debug.c
-1B8F text15 CODE >627:C:\radio-zcu208\pic/debug.c
-1B94 text15 CODE >628:C:\radio-zcu208\pic/debug.c
-1B9A text15 CODE >619:C:\radio-zcu208\pic/debug.c
-1B9E text15 CODE >619:C:\radio-zcu208\pic/debug.c
-1A5D text14 CODE >177:C:\radio-zcu208\pic/debug.c
-1A5D text14 CODE >179:C:\radio-zcu208\pic/debug.c
-1A61 text14 CODE >181:C:\radio-zcu208\pic/debug.c
-1A6D text14 CODE >182:C:\radio-zcu208\pic/debug.c
-1A6E text14 CODE >183:C:\radio-zcu208\pic/debug.c
-1A70 text14 CODE >184:C:\radio-zcu208\pic/debug.c
-1A71 text14 CODE >185:C:\radio-zcu208\pic/debug.c
-1A73 text14 CODE >186:C:\radio-zcu208\pic/debug.c
-1C30 text13 CODE >633:C:\radio-zcu208\pic/debug.c
-1C30 text13 CODE >635:C:\radio-zcu208\pic/debug.c
-1C32 text13 CODE >636:C:\radio-zcu208\pic/debug.c
-1C33 text13 CODE >637:C:\radio-zcu208\pic/debug.c
-1C34 text13 CODE >638:C:\radio-zcu208\pic/debug.c
-1C35 text13 CODE >639:C:\radio-zcu208\pic/debug.c
-1C36 text13 CODE >642:C:\radio-zcu208\pic/debug.c
-1C39 text13 CODE >643:C:\radio-zcu208\pic/debug.c
-1C3A text13 CODE >646:C:\radio-zcu208\pic/debug.c
-1C3B text13 CODE >647:C:\radio-zcu208\pic/debug.c
-1C3C text13 CODE >650:C:\radio-zcu208\pic/debug.c
-1C3D text13 CODE >651:C:\radio-zcu208\pic/debug.c
-1C3F text13 CODE >652:C:\radio-zcu208\pic/debug.c
-1C42 text13 CODE >659:C:\radio-zcu208\pic/debug.c
-1C45 text13 CODE >660:C:\radio-zcu208\pic/debug.c
-1C47 text13 CODE >661:C:\radio-zcu208\pic/debug.c
-1C4A text13 CODE >665:C:\radio-zcu208\pic/debug.c
-1C4C text13 CODE >666:C:\radio-zcu208\pic/debug.c
-1C4E text13 CODE >667:C:\radio-zcu208\pic/debug.c
-1C51 text13 CODE >670:C:\radio-zcu208\pic/debug.c
-1C53 text13 CODE >672:C:\radio-zcu208\pic/debug.c
-1C58 text13 CODE >670:C:\radio-zcu208\pic/debug.c
-1C5D text13 CODE >670:C:\radio-zcu208\pic/debug.c
-1C5F text13 CODE >676:C:\radio-zcu208\pic/debug.c
-1C68 text13 CODE >677:C:\radio-zcu208\pic/debug.c
-1C6A text13 CODE >678:C:\radio-zcu208\pic/debug.c
-1C6B text13 CODE >681:C:\radio-zcu208\pic/debug.c
-1C70 text13 CODE >682:C:\radio-zcu208\pic/debug.c
-1C71 text13 CODE >683:C:\radio-zcu208\pic/debug.c
-1C74 text13 CODE >684:C:\radio-zcu208\pic/debug.c
-1C76 text13 CODE >685:C:\radio-zcu208\pic/debug.c
-1C77 text13 CODE >686:C:\radio-zcu208\pic/debug.c
-1C79 text13 CODE >687:C:\radio-zcu208\pic/debug.c
-1C7B text13 CODE >688:C:\radio-zcu208\pic/debug.c
-1C7D text13 CODE >689:C:\radio-zcu208\pic/debug.c
-1C80 text13 CODE >690:C:\radio-zcu208\pic/debug.c
-1C83 text13 CODE >691:C:\radio-zcu208\pic/debug.c
-1C85 text13 CODE >692:C:\radio-zcu208\pic/debug.c
-1C86 text13 CODE >693:C:\radio-zcu208\pic/debug.c
-1C88 text13 CODE >693:C:\radio-zcu208\pic/debug.c
-1C8A text13 CODE >693:C:\radio-zcu208\pic/debug.c
-1C8C text13 CODE >696:C:\radio-zcu208\pic/debug.c
-1C8F text13 CODE >697:C:\radio-zcu208\pic/debug.c
-1C91 text13 CODE >700:C:\radio-zcu208\pic/debug.c
-1C94 text13 CODE >701:C:\radio-zcu208\pic/debug.c
-1C96 text13 CODE >702:C:\radio-zcu208\pic/debug.c
-1C98 text13 CODE >703:C:\radio-zcu208\pic/debug.c
-1C9A text13 CODE >704:C:\radio-zcu208\pic/debug.c
-1C9B text13 CODE >707:C:\radio-zcu208\pic/debug.c
-1C9D text13 CODE >708:C:\radio-zcu208\pic/debug.c
-1C9E text13 CODE >709:C:\radio-zcu208\pic/debug.c
-1C9F text13 CODE >710:C:\radio-zcu208\pic/debug.c
-1CA1 text13 CODE >711:C:\radio-zcu208\pic/debug.c
-1CA2 text13 CODE >712:C:\radio-zcu208\pic/debug.c
-1CA3 text13 CODE >714:C:\radio-zcu208\pic/debug.c
-1CA5 text13 CODE >715:C:\radio-zcu208\pic/debug.c
-1AA8 text12 CODE >15:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AA8 text12 CODE >43:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AAA text12 CODE >45:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AAC text12 CODE >46:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AB0 text12 CODE >47:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AB5 text12 CODE >48:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1ABA text12 CODE >49:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1ABE text12 CODE >52:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-1AC2 text12 CODE >53:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-111F text11 CODE >151:C:\radio-zcu208\pic/debug.c
-111F text11 CODE >153:C:\radio-zcu208\pic/debug.c
-1126 text11 CODE >154:C:\radio-zcu208\pic/debug.c
-1129 text11 CODE >154:C:\radio-zcu208\pic/debug.c
-112B text11 CODE >156:C:\radio-zcu208\pic/debug.c
-1133 text11 CODE >157:C:\radio-zcu208\pic/debug.c
-1136 text11 CODE >159:C:\radio-zcu208\pic/debug.c
-113B text11 CODE >161:C:\radio-zcu208\pic/debug.c
-113E text11 CODE >161:C:\radio-zcu208\pic/debug.c
-1145 text11 CODE >163:C:\radio-zcu208\pic/debug.c
-1DB1 text10 CODE >752:C:\radio-zcu208\pic/debug.c
-1DB1 text10 CODE >757:C:\radio-zcu208\pic/debug.c
-1DB3 text10 CODE >759:C:\radio-zcu208\pic/debug.c
-1DB4 text10 CODE >761:C:\radio-zcu208\pic/debug.c
-1DC5 text10 CODE >762:C:\radio-zcu208\pic/debug.c
-1DC9 text10 CODE >763:C:\radio-zcu208\pic/debug.c
-1DCB text10 CODE >764:C:\radio-zcu208\pic/debug.c
-1DD0 text10 CODE >765:C:\radio-zcu208\pic/debug.c
-1DD5 text10 CODE >766:C:\radio-zcu208\pic/debug.c
-1DDA text10 CODE >767:C:\radio-zcu208\pic/debug.c
-1DDF text10 CODE >768:C:\radio-zcu208\pic/debug.c
-1DE4 text10 CODE >770:C:\radio-zcu208\pic/debug.c
-1DE8 text10 CODE >772:C:\radio-zcu208\pic/debug.c
-1DE9 text10 CODE >774:C:\radio-zcu208\pic/debug.c
-1DF4 text10 CODE >776:C:\radio-zcu208\pic/debug.c
-1E10 text10 CODE >776:C:\radio-zcu208\pic/debug.c
-1E15 text10 CODE >777:C:\radio-zcu208\pic/debug.c
-1E16 text10 CODE >772:C:\radio-zcu208\pic/debug.c
-1E1A text10 CODE >772:C:\radio-zcu208\pic/debug.c
-1E1C text10 CODE >759:C:\radio-zcu208\pic/debug.c
-1E20 text10 CODE >759:C:\radio-zcu208\pic/debug.c
-1E22 text10 CODE >782:C:\radio-zcu208\pic/debug.c
-1E25 text10 CODE >784:C:\radio-zcu208\pic/debug.c
-1E29 text10 CODE >784:C:\radio-zcu208\pic/debug.c
-1E2B text10 CODE >786:C:\radio-zcu208\pic/debug.c
-1E2D text10 CODE >786:C:\radio-zcu208\pic/debug.c
-1E2F text10 CODE >788:C:\radio-zcu208\pic/debug.c
-1E31 text10 CODE >789:C:\radio-zcu208\pic/debug.c
-1E32 text10 CODE >790:C:\radio-zcu208\pic/debug.c
-1E3A text10 CODE >792:C:\radio-zcu208\pic/debug.c
-1E3C text10 CODE >793:C:\radio-zcu208\pic/debug.c
-1E40 text10 CODE >794:C:\radio-zcu208\pic/debug.c
-1E41 text10 CODE >795:C:\radio-zcu208\pic/debug.c
-1E45 text10 CODE >797:C:\radio-zcu208\pic/debug.c
-1E48 text10 CODE >802:C:\radio-zcu208\pic/debug.c
-1E4C text10 CODE >803:C:\radio-zcu208\pic/debug.c
-1E4D text10 CODE >805:C:\radio-zcu208\pic/debug.c
-1A74 text9 CODE >607:C:\radio-zcu208\pic/debug.c
-1A74 text9 CODE >611:C:\radio-zcu208\pic/debug.c
-1A79 text9 CODE >612:C:\radio-zcu208\pic/debug.c
-1A83 text9 CODE >613:C:\radio-zcu208\pic/debug.c
-1A8C text9 CODE >614:C:\radio-zcu208\pic/debug.c
-1473 text8 CODE >810:C:\radio-zcu208\pic/debug.c
-1473 text8 CODE >814:C:\radio-zcu208\pic/debug.c
-147F text8 CODE >815:C:\radio-zcu208\pic/debug.c
-1483 text8 CODE >818:C:\radio-zcu208\pic/debug.c
-1485 text8 CODE >820:C:\radio-zcu208\pic/debug.c
-1486 text8 CODE >822:C:\radio-zcu208\pic/debug.c
-148C text8 CODE >820:C:\radio-zcu208\pic/debug.c
-1490 text8 CODE >820:C:\radio-zcu208\pic/debug.c
-1492 text8 CODE >825:C:\radio-zcu208\pic/debug.c
-1495 text8 CODE >825:C:\radio-zcu208\pic/debug.c
-1497 text8 CODE >827:C:\radio-zcu208\pic/debug.c
-14AB text8 CODE >828:C:\radio-zcu208\pic/debug.c
-14B2 text8 CODE >833:C:\radio-zcu208\pic/debug.c
-14BD text8 CODE >834:C:\radio-zcu208\pic/debug.c
-14CA text8 CODE >835:C:\radio-zcu208\pic/debug.c
-14D0 text8 CODE >837:C:\radio-zcu208\pic/debug.c
-14D4 text8 CODE >837:C:\radio-zcu208\pic/debug.c
-14DA text8 CODE >837:C:\radio-zcu208\pic/debug.c
-14DC text8 CODE >842:C:\radio-zcu208\pic/debug.c
-14E0 text8 CODE >845:C:\radio-zcu208\pic/debug.c
-14E9 text8 CODE >846:C:\radio-zcu208\pic/debug.c
-14EC text8 CODE >846:C:\radio-zcu208\pic/debug.c
-1519 text8 CODE >849:C:\radio-zcu208\pic/debug.c
-1530 text8 CODE >851:C:\radio-zcu208\pic/debug.c
-1534 text8 CODE >851:C:\radio-zcu208\pic/debug.c
-1536 text8 CODE >853:C:\radio-zcu208\pic/debug.c
-1574 text8 CODE >854:C:\radio-zcu208\pic/debug.c
-1576 text8 CODE >854:C:\radio-zcu208\pic/debug.c
-157A text8 CODE >854:C:\radio-zcu208\pic/debug.c
-158B text8 CODE >855:C:\radio-zcu208\pic/debug.c
-1596 text8 CODE >858:C:\radio-zcu208\pic/debug.c
-159A text8 CODE >858:C:\radio-zcu208\pic/debug.c
-159C text8 CODE >860:C:\radio-zcu208\pic/debug.c
-15C5 text8 CODE >861:C:\radio-zcu208\pic/debug.c
-15C8 text8 CODE >861:C:\radio-zcu208\pic/debug.c
-15FA text8 CODE >864:C:\radio-zcu208\pic/debug.c
-160B text8 CODE >858:C:\radio-zcu208\pic/debug.c
-160F text8 CODE >868:C:\radio-zcu208\pic/debug.c
-1613 text8 CODE >870:C:\radio-zcu208\pic/debug.c
-1617 text8 CODE >870:C:\radio-zcu208\pic/debug.c
-1619 text8 CODE >871:C:\radio-zcu208\pic/debug.c
-1626 text8 CODE >870:C:\radio-zcu208\pic/debug.c
-162A text8 CODE >851:C:\radio-zcu208\pic/debug.c
-162E text8 CODE >876:C:\radio-zcu208\pic/debug.c
-1632 text8 CODE >879:C:\radio-zcu208\pic/debug.c
-163C text8 CODE >880:C:\radio-zcu208\pic/debug.c
-1640 text8 CODE >880:C:\radio-zcu208\pic/debug.c
-1642 text8 CODE >882:C:\radio-zcu208\pic/debug.c
-1682 text8 CODE >883:C:\radio-zcu208\pic/debug.c
-1684 text8 CODE >883:C:\radio-zcu208\pic/debug.c
-1688 text8 CODE >883:C:\radio-zcu208\pic/debug.c
-169A text8 CODE >884:C:\radio-zcu208\pic/debug.c
-16A6 text8 CODE >886:C:\radio-zcu208\pic/debug.c
-16AA text8 CODE >886:C:\radio-zcu208\pic/debug.c
-16AC text8 CODE >888:C:\radio-zcu208\pic/debug.c
-1774 text8 CODE >891:C:\radio-zcu208\pic/debug.c
-1777 text8 CODE >891:C:\radio-zcu208\pic/debug.c
-17B3 text8 CODE >894:C:\radio-zcu208\pic/debug.c
-17C0 text8 CODE >886:C:\radio-zcu208\pic/debug.c
-17C4 text8 CODE >880:C:\radio-zcu208\pic/debug.c
-17C7 text8 CODE >825:C:\radio-zcu208\pic/debug.c
-17CB text8 CODE >901:C:\radio-zcu208\pic/debug.c
-17CF text8 CODE >902:C:\radio-zcu208\pic/debug.c
-17D2 text8 CODE >903:C:\radio-zcu208\pic/debug.c
-17DD text8 CODE >904:C:\radio-zcu208\pic/debug.c
-17E1 text8 CODE >904:C:\radio-zcu208\pic/debug.c
-17E3 text8 CODE >906:C:\radio-zcu208\pic/debug.c
-17F5 text8 CODE >904:C:\radio-zcu208\pic/debug.c
-17F9 text8 CODE >818:C:\radio-zcu208\pic/debug.c
-17FD text8 CODE >818:C:\radio-zcu208\pic/debug.c
-1B31 text7 CODE >912:C:\radio-zcu208\pic/debug.c
-1B31 text7 CODE >914:C:\radio-zcu208\pic/debug.c
-1B33 text7 CODE >919:C:\radio-zcu208\pic/debug.c
-1B35 text7 CODE >921:C:\radio-zcu208\pic/debug.c
-1B3B text7 CODE >922:C:\radio-zcu208\pic/debug.c
-1B3E text7 CODE >924:C:\radio-zcu208\pic/debug.c
-1B41 text7 CODE >924:C:\radio-zcu208\pic/debug.c
-1B43 text7 CODE >926:C:\radio-zcu208\pic/debug.c
-1B4C text7 CODE >927:C:\radio-zcu208\pic/debug.c
-1B50 text7 CODE >929:C:\radio-zcu208\pic/debug.c
-1B51 text7 CODE >930:C:\radio-zcu208\pic/debug.c
-1B57 text7 CODE >931:C:\radio-zcu208\pic/debug.c
-1B58 text7 CODE >932:C:\radio-zcu208\pic/debug.c
-1B5E text7 CODE >924:C:\radio-zcu208\pic/debug.c
-1B61 text7 CODE >919:C:\radio-zcu208\pic/debug.c
-1B65 text7 CODE >919:C:\radio-zcu208\pic/debug.c
-1A0D text6 CODE >189:C:\radio-zcu208\pic/debug.c
-1A0D text6 CODE >191:C:\radio-zcu208\pic/debug.c
-1A12 text6 CODE >192:C:\radio-zcu208\pic/debug.c
-1A13 text6 CODE >193:C:\radio-zcu208\pic/debug.c
-1A18 text6 CODE >194:C:\radio-zcu208\pic/debug.c
-1A1A text6 CODE >194:C:\radio-zcu208\pic/debug.c
-1A1C text6 CODE >194:C:\radio-zcu208\pic/debug.c
-1A1E text6 CODE >195:C:\radio-zcu208\pic/debug.c
-1CA6 text5 CODE >718:C:\radio-zcu208\pic/debug.c
-1CA6 text5 CODE >725:C:\radio-zcu208\pic/debug.c
-1CAB text5 CODE >725:C:\radio-zcu208\pic/debug.c
-1CAC text5 CODE >727:C:\radio-zcu208\pic/debug.c
-1CAD text5 CODE >731:C:\radio-zcu208\pic/debug.c
-1CB1 text5 CODE >732:C:\radio-zcu208\pic/debug.c
-1CB5 text5 CODE >733:C:\radio-zcu208\pic/debug.c
-1CB9 text5 CODE >733:C:\radio-zcu208\pic/debug.c
-1CD3 text5 CODE >734:C:\radio-zcu208\pic/debug.c
-1CD9 text5 CODE >737:C:\radio-zcu208\pic/debug.c
-1CDD text5 CODE >738:C:\radio-zcu208\pic/debug.c
-1CE1 text5 CODE >739:C:\radio-zcu208\pic/debug.c
-1CE5 text5 CODE >739:C:\radio-zcu208\pic/debug.c
-1CFF text5 CODE >740:C:\radio-zcu208\pic/debug.c
-1D05 text5 CODE >742:C:\radio-zcu208\pic/debug.c
-1D0B text5 CODE >745:C:\radio-zcu208\pic/debug.c
-1D12 text5 CODE >746:C:\radio-zcu208\pic/debug.c
-1D16 text5 CODE >746:C:\radio-zcu208\pic/debug.c
-1D18 text5 CODE >747:C:\radio-zcu208\pic/debug.c
-1D1C text5 CODE >747:C:\radio-zcu208\pic/debug.c
-1D1E text5 CODE >748:C:\radio-zcu208\pic/debug.c
-1D23 text5 CODE >749:C:\radio-zcu208\pic/debug.c
-1E4E text4 CODE >940:C:\radio-zcu208\pic/debug.c
-1E4F text4 CODE >941:C:\radio-zcu208\pic/debug.c
-1E5E text4 CODE >942:C:\radio-zcu208\pic/debug.c
-1E64 text4 CODE >942:C:\radio-zcu208\pic/debug.c
-1E75 text4 CODE >943:C:\radio-zcu208\pic/debug.c
-1E86 text4 CODE >944:C:\radio-zcu208\pic/debug.c
-1E94 text4 CODE >946:C:\radio-zcu208\pic/debug.c
-1EA0 text4 CODE >947:C:\radio-zcu208\pic/debug.c
-1EA3 text4 CODE >947:C:\radio-zcu208\pic/debug.c
-1EA5 text4 CODE >948:C:\radio-zcu208\pic/debug.c
-1EE7 text4 CODE >949:C:\radio-zcu208\pic/debug.c
-1F19 text4 CODE >947:C:\radio-zcu208\pic/debug.c
-1F1C text4 CODE >951:C:\radio-zcu208\pic/debug.c
-1F22 text4 CODE >952:C:\radio-zcu208\pic/debug.c
-1A47 text3 CODE >165:C:\radio-zcu208\pic/debug.c
-1A47 text3 CODE >167:C:\radio-zcu208\pic/debug.c
-1A49 text3 CODE >167:C:\radio-zcu208\pic/debug.c
-1A4B text3 CODE >169:C:\radio-zcu208\pic/debug.c
-1A4D text3 CODE >171:C:\radio-zcu208\pic/debug.c
-1A55 text3 CODE >172:C:\radio-zcu208\pic/debug.c
-1A5A text3 CODE >173:C:\radio-zcu208\pic/debug.c
-1A5C text3 CODE >174:C:\radio-zcu208\pic/debug.c
-1B0C text2 CODE >198:C:\radio-zcu208\pic/debug.c
-1B0C text2 CODE >200:C:\radio-zcu208\pic/debug.c
-1B0F text2 CODE >200:C:\radio-zcu208\pic/debug.c
-1B11 text2 CODE >202:C:\radio-zcu208\pic/debug.c
-1B13 text2 CODE >204:C:\radio-zcu208\pic/debug.c
-1B23 text2 CODE >205:C:\radio-zcu208\pic/debug.c
-1B29 text2 CODE >206:C:\radio-zcu208\pic/debug.c
-1B30 text2 CODE >207:C:\radio-zcu208\pic/debug.c
-1234 text1 CODE >954:C:\radio-zcu208\pic/debug.c
-1234 text1 CODE >958:C:\radio-zcu208\pic/debug.c
-1238 text1 CODE >959:C:\radio-zcu208\pic/debug.c
-123A text1 CODE >961:C:\radio-zcu208\pic/debug.c
-1247 text1 CODE >962:C:\radio-zcu208\pic/debug.c
-1254 text1 CODE >963:C:\radio-zcu208\pic/debug.c
-1262 text1 CODE >964:C:\radio-zcu208\pic/debug.c
-126F text1 CODE >965:C:\radio-zcu208\pic/debug.c
-127C text1 CODE >968:C:\radio-zcu208\pic/debug.c
-1288 text1 CODE >969:C:\radio-zcu208\pic/debug.c
-1295 text1 CODE >970:C:\radio-zcu208\pic/debug.c
-12A3 text1 CODE >971:C:\radio-zcu208\pic/debug.c
-12A6 text1 CODE >975:C:\radio-zcu208\pic/debug.c
-12A8 text1 CODE >975:C:\radio-zcu208\pic/debug.c
-12AA text1 CODE >976:C:\radio-zcu208\pic/debug.c
-12AF text1 CODE >977:C:\radio-zcu208\pic/debug.c
-12BD text1 CODE >979:C:\radio-zcu208\pic/debug.c
-12C8 text1 CODE >979:C:\radio-zcu208\pic/debug.c
-12CD text1 CODE >980:C:\radio-zcu208\pic/debug.c
-12D2 text1 CODE >980:C:\radio-zcu208\pic/debug.c
-12D7 text1 CODE >981:C:\radio-zcu208\pic/debug.c
-12D9 text1 CODE >981:C:\radio-zcu208\pic/debug.c
-12DD text1 CODE >981:C:\radio-zcu208\pic/debug.c
-12ED text1 CODE >982:C:\radio-zcu208\pic/debug.c
-12FA text1 CODE >985:C:\radio-zcu208\pic/debug.c
-12FE text1 CODE >986:C:\radio-zcu208\pic/debug.c
-1304 text1 CODE >987:C:\radio-zcu208\pic/debug.c
-130B text1 CODE >988:C:\radio-zcu208\pic/debug.c
-1310 text1 CODE >989:C:\radio-zcu208\pic/debug.c
-1312 text1 CODE >990:C:\radio-zcu208\pic/debug.c
-1318 text1 CODE >991:C:\radio-zcu208\pic/debug.c
-131A text1 CODE >992:C:\radio-zcu208\pic/debug.c
-131F text1 CODE >993:C:\radio-zcu208\pic/debug.c
-1325 text1 CODE >995:C:\radio-zcu208\pic/debug.c
-1BE5 maintext CODE >997:C:\radio-zcu208\pic/debug.c
-1BE5 maintext CODE >999:C:\radio-zcu208\pic/debug.c
-1BE8 maintext CODE >1000:C:\radio-zcu208\pic/debug.c
-1BEB maintext CODE >1002:C:\radio-zcu208\pic/debug.c
-1BEE maintext CODE >1004:C:\radio-zcu208\pic/debug.c
-1BF0 maintext CODE >1004:C:\radio-zcu208\pic/debug.c
-1BF7 maintext CODE >1007:C:\radio-zcu208\pic/debug.c
-1BFA maintext CODE >1013:C:\radio-zcu208\pic/debug.c
-1BFD maintext CODE >1015:C:\radio-zcu208\pic/debug.c
-1BFE maintext CODE >1016:C:\radio-zcu208\pic/debug.c
-1C01 maintext CODE >1019:C:\radio-zcu208\pic/debug.c
-1C08 maintext CODE >1019:C:\radio-zcu208\pic/debug.c
-1C0A maintext CODE >1019:C:\radio-zcu208\pic/debug.c
-1C0C maintext CODE >1021:C:\radio-zcu208\pic/debug.c
-1C0E maintext CODE >1022:C:\radio-zcu208\pic/debug.c
-1C11 maintext CODE >1025:C:\radio-zcu208\pic/debug.c
-1C16 maintext CODE >1025:C:\radio-zcu208\pic/debug.c
-1C18 maintext CODE >1027:C:\radio-zcu208\pic/debug.c
-1C19 maintext CODE >1028:C:\radio-zcu208\pic/debug.c
-1C1C maintext CODE >1032:C:\radio-zcu208\pic/debug.c
-1C20 maintext CODE >1034:C:\radio-zcu208\pic/debug.c
-1C22 maintext CODE >1035:C:\radio-zcu208\pic/debug.c
-1C24 maintext CODE >1036:C:\radio-zcu208\pic/debug.c
-1C25 maintext CODE >1039:C:\radio-zcu208\pic/debug.c
-1C26 maintext CODE >1045:C:\radio-zcu208\pic/debug.c
-1C29 maintext CODE >1046:C:\radio-zcu208\pic/debug.c
-1C2C maintext CODE >1047:C:\radio-zcu208\pic/debug.c
-19B3 clrtext CODE >7293:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B3 clrtext CODE >7294:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B4 clrtext CODE >7295:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B4 clrtext CODE >7296:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B5 clrtext CODE >7297:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B6 clrtext CODE >7298:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B7 clrtext CODE >7299:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B8 clrtext CODE >7300:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19B9 clrtext CODE >7301:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19BA clrtext CODE >7302:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19BB clrtext CODE >7303:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19BC clrtext CODE >7304:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19BD clrtext CODE >7306:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19BE clrtext CODE >7305:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19BF inittext CODE >7254:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19BF inittext CODE >7255:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C0 inittext CODE >7256:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C0 inittext CODE >7257:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C1 inittext CODE >7258:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C2 inittext CODE >7259:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C3 inittext CODE >7260:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C4 inittext CODE >7261:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C5 inittext CODE >7262:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C6 inittext CODE >7263:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C7 inittext CODE >7264:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C8 inittext CODE >7265:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19C9 inittext CODE >7267:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
-19CA inittext CODE >7266:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_1.s
+25 cinit CODE >7176:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+25 cinit CODE >7179:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+25 cinit CODE >7357:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+28 cinit CODE >7358:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+29 cinit CODE >7359:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+2C cinit CODE >7360:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+2D cinit CODE >7364:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+2E cinit CODE >7365:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+31 cinit CODE >7366:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+32 cinit CODE >7370:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+33 cinit CODE >7371:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+34 cinit CODE >7372:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+35 cinit CODE >7373:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+36 cinit CODE >7374:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+37 cinit CODE >7375:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+38 cinit CODE >7376:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+39 cinit CODE >7377:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+3A cinit CODE >7378:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+3B cinit CODE >7379:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+3C cinit CODE >7380:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+3D cinit CODE >7381:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+40 cinit CODE >7404:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+41 cinit CODE >7405:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+42 cinit CODE >7406:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+43 cinit CODE >7407:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+44 cinit CODE >7408:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+45 cinit CODE >7409:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+46 cinit CODE >7410:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+47 cinit CODE >7411:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+48 cinit CODE >7412:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+4B cinit CODE >7416:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+4C cinit CODE >7417:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+4D cinit CODE >7421:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+4E cinit CODE >7422:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+4F cinit CODE >7423:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+50 cinit CODE >7427:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+51 cinit CODE >7428:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+52 cinit CODE >7429:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+53 cinit CODE >7430:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+54 cinit CODE >7431:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+55 cinit CODE >7432:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+56 cinit CODE >7433:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+57 cinit CODE >7434:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+58 cinit CODE >7435:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+5B cinit CODE >7439:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+5C cinit CODE >7440:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+5D cinit CODE >7441:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+5E cinit CODE >7442:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+5F cinit CODE >7443:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+60 cinit CODE >7444:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+61 cinit CODE >7445:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+62 cinit CODE >7446:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+63 cinit CODE >7447:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+66 cinit CODE >7451:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+67 cinit CODE >7452:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+68 cinit CODE >7453:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+69 cinit CODE >7454:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+6A cinit CODE >7455:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+6B cinit CODE >7456:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+6C cinit CODE >7457:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+6D cinit CODE >7458:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+6E cinit CODE >7459:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+71 cinit CODE >7463:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+72 cinit CODE >7464:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+73 cinit CODE >7465:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+74 cinit CODE >7466:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+75 cinit CODE >7467:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+76 cinit CODE >7468:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+77 cinit CODE >7469:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+78 cinit CODE >7470:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+79 cinit CODE >7471:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+7B cinit CODE >7477:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+7B cinit CODE >7479:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+7C cinit CODE >7480:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+7D cinit CODE >7481:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+4 intentry CODE >362:C:\radio-zcu208\pic/debug.c
+A intentry CODE >364:C:\radio-zcu208\pic/debug.c
+E intentry CODE >366:C:\radio-zcu208\pic/debug.c
+11 intentry CODE >369:C:\radio-zcu208\pic/debug.c
+17 intentry CODE >371:C:\radio-zcu208\pic/debug.c
+18 intentry CODE >372:C:\radio-zcu208\pic/debug.c
+1B intentry CODE >374:C:\radio-zcu208\pic/debug.c
+1E intentry CODE >375:C:\radio-zcu208\pic/debug.c
+1F intentry CODE >378:C:\radio-zcu208\pic/debug.c
+21 intentry CODE >381:C:\radio-zcu208\pic/debug.c
+1BF0 text33 CODE >256:C:\radio-zcu208\pic/debug.c
+1BF0 text33 CODE >258:C:\radio-zcu208\pic/debug.c
+1BF2 text33 CODE >259:C:\radio-zcu208\pic/debug.c
+1BF3 text33 CODE >260:C:\radio-zcu208\pic/debug.c
+1BF5 text33 CODE >261:C:\radio-zcu208\pic/debug.c
+1BF6 text33 CODE >262:C:\radio-zcu208\pic/debug.c
+1BF7 text33 CODE >263:C:\radio-zcu208\pic/debug.c
+1BF8 text33 CODE >264:C:\radio-zcu208\pic/debug.c
+1BFA text33 CODE >265:C:\radio-zcu208\pic/debug.c
+1BFB text33 CODE >266:C:\radio-zcu208\pic/debug.c
+1BFE text33 CODE >267:C:\radio-zcu208\pic/debug.c
+1C32 text32 CODE >244:C:\radio-zcu208\pic/debug.c
+1C32 text32 CODE >246:C:\radio-zcu208\pic/debug.c
+1C34 text32 CODE >246:C:\radio-zcu208\pic/debug.c
+1C36 text32 CODE >248:C:\radio-zcu208\pic/debug.c
+1C38 text32 CODE >250:C:\radio-zcu208\pic/debug.c
+1C3F text32 CODE >251:C:\radio-zcu208\pic/debug.c
+1C43 text32 CODE >252:C:\radio-zcu208\pic/debug.c
+1C44 text32 CODE >253:C:\radio-zcu208\pic/debug.c
+1C5B text31 CODE >232:C:\radio-zcu208\pic/debug.c
+1C5B text31 CODE >234:C:\radio-zcu208\pic/debug.c
+1C61 text31 CODE >235:C:\radio-zcu208\pic/debug.c
+1C64 text31 CODE >235:C:\radio-zcu208\pic/debug.c
+1C66 text31 CODE >237:C:\radio-zcu208\pic/debug.c
+1C68 text31 CODE >238:C:\radio-zcu208\pic/debug.c
+1C69 text31 CODE >240:C:\radio-zcu208\pic/debug.c
+1C72 text31 CODE >241:C:\radio-zcu208\pic/debug.c
+1C74 text31 CODE >242:C:\radio-zcu208\pic/debug.c
+1135 text30 CODE >270:C:\radio-zcu208\pic/debug.c
+1135 text30 CODE >272:C:\radio-zcu208\pic/debug.c
+1136 text30 CODE >273:C:\radio-zcu208\pic/debug.c
+1139 text30 CODE >274:C:\radio-zcu208\pic/debug.c
+113C text30 CODE >275:C:\radio-zcu208\pic/debug.c
+113D text30 CODE >277:C:\radio-zcu208\pic/debug.c
+1140 text30 CODE >280:C:\radio-zcu208\pic/debug.c
+1142 text30 CODE >281:C:\radio-zcu208\pic/debug.c
+1144 text30 CODE >283:C:\radio-zcu208\pic/debug.c
+1147 text30 CODE >284:C:\radio-zcu208\pic/debug.c
+114A text30 CODE >286:C:\radio-zcu208\pic/debug.c
+114E text30 CODE >288:C:\radio-zcu208\pic/debug.c
+1151 text30 CODE >290:C:\radio-zcu208\pic/debug.c
+1153 text30 CODE >292:C:\radio-zcu208\pic/debug.c
+1157 text30 CODE >294:C:\radio-zcu208\pic/debug.c
+1164 text30 CODE >294:C:\radio-zcu208\pic/debug.c
+116B text30 CODE >296:C:\radio-zcu208\pic/debug.c
+116C text30 CODE >297:C:\radio-zcu208\pic/debug.c
+116D text30 CODE >298:C:\radio-zcu208\pic/debug.c
+116F text30 CODE >298:C:\radio-zcu208\pic/debug.c
+1171 text30 CODE >301:C:\radio-zcu208\pic/debug.c
+1179 text30 CODE >302:C:\radio-zcu208\pic/debug.c
+1181 text30 CODE >303:C:\radio-zcu208\pic/debug.c
+118D text30 CODE >304:C:\radio-zcu208\pic/debug.c
+1199 text30 CODE >305:C:\radio-zcu208\pic/debug.c
+11A5 text30 CODE >306:C:\radio-zcu208\pic/debug.c
+11AC text30 CODE >307:C:\radio-zcu208\pic/debug.c
+11AE text30 CODE >309:C:\radio-zcu208\pic/debug.c
+11AE text30 CODE >311:C:\radio-zcu208\pic/debug.c
+11B0 text30 CODE >316:C:\radio-zcu208\pic/debug.c
+11B3 text30 CODE >317:C:\radio-zcu208\pic/debug.c
+11B6 text30 CODE >318:C:\radio-zcu208\pic/debug.c
+11B7 text30 CODE >319:C:\radio-zcu208\pic/debug.c
+11BC text30 CODE >323:C:\radio-zcu208\pic/debug.c
+11BE text30 CODE >326:C:\radio-zcu208\pic/debug.c
+11C3 text30 CODE >326:C:\radio-zcu208\pic/debug.c
+11C7 text30 CODE >326:C:\radio-zcu208\pic/debug.c
+11C9 text30 CODE >328:C:\radio-zcu208\pic/debug.c
+11D0 text30 CODE >331:C:\radio-zcu208\pic/debug.c
+11D2 text30 CODE >331:C:\radio-zcu208\pic/debug.c
+11D4 text30 CODE >333:C:\radio-zcu208\pic/debug.c
+11D8 text30 CODE >336:C:\radio-zcu208\pic/debug.c
+11DB text30 CODE >338:C:\radio-zcu208\pic/debug.c
+11DF text30 CODE >340:C:\radio-zcu208\pic/debug.c
+11E2 text30 CODE >341:C:\radio-zcu208\pic/debug.c
+1D73 text29 CODE >344:C:\radio-zcu208\pic/debug.c
+1D73 text29 CODE >347:C:\radio-zcu208\pic/debug.c
+1D77 text29 CODE >349:C:\radio-zcu208\pic/debug.c
+1D7A text29 CODE >351:C:\radio-zcu208\pic/debug.c
+1D7C text29 CODE >352:C:\radio-zcu208\pic/debug.c
+1D7E text29 CODE >353:C:\radio-zcu208\pic/debug.c
+1D82 text29 CODE >353:C:\radio-zcu208\pic/debug.c
+1D8B text29 CODE >353:C:\radio-zcu208\pic/debug.c
+1D8D text29 CODE >353:C:\radio-zcu208\pic/debug.c
+1D8F text29 CODE >355:C:\radio-zcu208\pic/debug.c
+1D98 text29 CODE >357:C:\radio-zcu208\pic/debug.c
+1DA4 text29 CODE >358:C:\radio-zcu208\pic/debug.c
+1DA7 text29 CODE >360:C:\radio-zcu208\pic/debug.c
+1BCC text27 CODE >504:C:\radio-zcu208\pic/debug.c
+1BCC text27 CODE >506:C:\radio-zcu208\pic/debug.c
+1BD0 text27 CODE >507:C:\radio-zcu208\pic/debug.c
+1BD4 text27 CODE >508:C:\radio-zcu208\pic/debug.c
+1BD5 text27 CODE >509:C:\radio-zcu208\pic/debug.c
+1BD6 text27 CODE >510:C:\radio-zcu208\pic/debug.c
+1BD7 text27 CODE >511:C:\radio-zcu208\pic/debug.c
+1C45 text26 CODE >514:C:\radio-zcu208\pic/debug.c
+1C45 text26 CODE >516:C:\radio-zcu208\pic/debug.c
+1C49 text26 CODE >517:C:\radio-zcu208\pic/debug.c
+1C4D text26 CODE >518:C:\radio-zcu208\pic/debug.c
+1C51 text26 CODE >519:C:\radio-zcu208\pic/debug.c
+1C52 text26 CODE >520:C:\radio-zcu208\pic/debug.c
+1C53 text26 CODE >522:C:\radio-zcu208\pic/debug.c
+1C54 text26 CODE >523:C:\radio-zcu208\pic/debug.c
+1C56 text26 CODE >524:C:\radio-zcu208\pic/debug.c
+1C58 text26 CODE >525:C:\radio-zcu208\pic/debug.c
+1C59 text26 CODE >526:C:\radio-zcu208\pic/debug.c
+1C5A text26 CODE >527:C:\radio-zcu208\pic/debug.c
+1EA2 text25 CODE >584:C:\radio-zcu208\pic/debug.c
+1EA2 text25 CODE >586:C:\radio-zcu208\pic/debug.c
+1EA6 text25 CODE >589:C:\radio-zcu208\pic/debug.c
+1EA6 text25 CODE >590:C:\radio-zcu208\pic/debug.c
+1EA7 text25 CODE >592:C:\radio-zcu208\pic/debug.c
+1EA9 text25 CODE >594:C:\radio-zcu208\pic/debug.c
+1EB0 text25 CODE >595:C:\radio-zcu208\pic/debug.c
+1EB3 text25 CODE >600:C:\radio-zcu208\pic/debug.c
+1EB4 text25 CODE >601:C:\radio-zcu208\pic/debug.c
+1EB6 text25 CODE >603:C:\radio-zcu208\pic/debug.c
+1EB8 text25 CODE >604:C:\radio-zcu208\pic/debug.c
+1EBA text25 CODE >601:C:\radio-zcu208\pic/debug.c
+1EBB text25 CODE >606:C:\radio-zcu208\pic/debug.c
+1ECA text25 CODE >608:C:\radio-zcu208\pic/debug.c
+1ED3 text25 CODE >609:C:\radio-zcu208\pic/debug.c
+1EDB text25 CODE >610:C:\radio-zcu208\pic/debug.c
+1EE1 text25 CODE >610:C:\radio-zcu208\pic/debug.c
+1EE3 text25 CODE >612:C:\radio-zcu208\pic/debug.c
+1EE9 text25 CODE >592:C:\radio-zcu208\pic/debug.c
+1EED text25 CODE >592:C:\radio-zcu208\pic/debug.c
+1D44 text24 CODE >530:C:\radio-zcu208\pic/debug.c
+1D44 text24 CODE >532:C:\radio-zcu208\pic/debug.c
+1D47 text24 CODE >533:C:\radio-zcu208\pic/debug.c
+1D4A text24 CODE >534:C:\radio-zcu208\pic/debug.c
+1D4B text24 CODE >538:C:\radio-zcu208\pic/debug.c
+1D4D text24 CODE >539:C:\radio-zcu208\pic/debug.c
+1D4E text24 CODE >541:C:\radio-zcu208\pic/debug.c
+1D5C text24 CODE >539:C:\radio-zcu208\pic/debug.c
+1D60 text24 CODE >539:C:\radio-zcu208\pic/debug.c
+1D62 text24 CODE >543:C:\radio-zcu208\pic/debug.c
+1D66 text24 CODE >545:C:\radio-zcu208\pic/debug.c
+1D68 text24 CODE >547:C:\radio-zcu208\pic/debug.c
+1D72 text24 CODE >548:C:\radio-zcu208\pic/debug.c
+1DA8 text23 CODE >552:C:\radio-zcu208\pic/debug.c
+1DA8 text23 CODE >554:C:\radio-zcu208\pic/debug.c
+1DA9 text23 CODE >557:C:\radio-zcu208\pic/debug.c
+1DB4 text23 CODE >558:C:\radio-zcu208\pic/debug.c
+1DB9 text23 CODE >560:C:\radio-zcu208\pic/debug.c
+1DBA text23 CODE >562:C:\radio-zcu208\pic/debug.c
+1DD7 text23 CODE >560:C:\radio-zcu208\pic/debug.c
+1DDB text23 CODE >560:C:\radio-zcu208\pic/debug.c
+1BFF text22 CODE >4:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1BFF text22 CODE >6:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1C02 text22 CODE >43:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1C04 text22 CODE >44:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1C06 text22 CODE >45:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1C08 text22 CODE >46:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1C0A text22 CODE >47:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1C0D text22 CODE >50:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1C0E text22 CODE >51:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
+1CAD text21 CODE >668:C:\radio-zcu208\pic/debug.c
+1CAD text21 CODE >670:C:\radio-zcu208\pic/debug.c
+1CAF text21 CODE >672:C:\radio-zcu208\pic/debug.c
+1CBD text21 CODE >670:C:\radio-zcu208\pic/debug.c
+1CC1 text21 CODE >670:C:\radio-zcu208\pic/debug.c
+1CC3 text21 CODE >674:C:\radio-zcu208\pic/debug.c
+1CC8 text21 CODE >675:C:\radio-zcu208\pic/debug.c
+1CCE text21 CODE >676:C:\radio-zcu208\pic/debug.c
+F80 text20 CODE >702:C:\radio-zcu208\pic/debug.c
+F80 text20 CODE >718:C:\radio-zcu208\pic/debug.c
+F83 text20 CODE >720:C:\radio-zcu208\pic/debug.c
+1E5E text19 CODE >413:C:\radio-zcu208\pic/debug.c
+1E5E text19 CODE >416:C:\radio-zcu208\pic/debug.c
+1E67 text19 CODE >417:C:\radio-zcu208\pic/debug.c
+1E6E text19 CODE >418:C:\radio-zcu208\pic/debug.c
+1E75 text19 CODE >419:C:\radio-zcu208\pic/debug.c
+1E77 text19 CODE >422:C:\radio-zcu208\pic/debug.c
+1E78 text19 CODE >423:C:\radio-zcu208\pic/debug.c
+1E79 text19 CODE >426:C:\radio-zcu208\pic/debug.c
+1E7D text19 CODE >428:C:\radio-zcu208\pic/debug.c
+1E7E text19 CODE >429:C:\radio-zcu208\pic/debug.c
+1E82 text19 CODE >430:C:\radio-zcu208\pic/debug.c
+1E86 text19 CODE >431:C:\radio-zcu208\pic/debug.c
+1E8A text19 CODE >432:C:\radio-zcu208\pic/debug.c
+1E8C text19 CODE >433:C:\radio-zcu208\pic/debug.c
+1E8D text19 CODE >434:C:\radio-zcu208\pic/debug.c
+1E8D text19 CODE >436:C:\radio-zcu208\pic/debug.c
+1E8E text19 CODE >437:C:\radio-zcu208\pic/debug.c
+1E92 text19 CODE >438:C:\radio-zcu208\pic/debug.c
+1E96 text19 CODE >439:C:\radio-zcu208\pic/debug.c
+1E9A text19 CODE >440:C:\radio-zcu208\pic/debug.c
+1E9C text19 CODE >441:C:\radio-zcu208\pic/debug.c
+1E9C text19 CODE >444:C:\radio-zcu208\pic/debug.c
+1E9D text19 CODE >445:C:\radio-zcu208\pic/debug.c
+1E9E text19 CODE >448:C:\radio-zcu208\pic/debug.c
+1EA0 text19 CODE >449:C:\radio-zcu208\pic/debug.c
+1EA1 text19 CODE >450:C:\radio-zcu208\pic/debug.c
+1CF3 text18 CODE >1207:C:\radio-zcu208\pic/debug.c
+1CF3 text18 CODE >1209:C:\radio-zcu208\pic/debug.c
+1CF5 text18 CODE >1211:C:\radio-zcu208\pic/debug.c
+1CF9 text18 CODE >1212:C:\radio-zcu208\pic/debug.c
+1D02 text18 CODE >1213:C:\radio-zcu208\pic/debug.c
+1D06 text18 CODE >1214:C:\radio-zcu208\pic/debug.c
+1D0F text18 CODE >1215:C:\radio-zcu208\pic/debug.c
+1D13 text18 CODE >1209:C:\radio-zcu208\pic/debug.c
+1D17 text18 CODE >1209:C:\radio-zcu208\pic/debug.c
+1C20 text17 CODE >388:C:\radio-zcu208\pic/debug.c
+1C20 text17 CODE >390:C:\radio-zcu208\pic/debug.c
+1C23 text17 CODE >392:C:\radio-zcu208\pic/debug.c
+1C2B text17 CODE >393:C:\radio-zcu208\pic/debug.c
+1C2C text17 CODE >394:C:\radio-zcu208\pic/debug.c
+1C2E text17 CODE >395:C:\radio-zcu208\pic/debug.c
+1C2F text17 CODE >396:C:\radio-zcu208\pic/debug.c
+1C31 text17 CODE >397:C:\radio-zcu208\pic/debug.c
+1028 text16 CODE >1219:C:\radio-zcu208\pic/debug.c
+1028 text16 CODE >1221:C:\radio-zcu208\pic/debug.c
+102A text16 CODE >1222:C:\radio-zcu208\pic/debug.c
+102B text16 CODE >1223:C:\radio-zcu208\pic/debug.c
+102C text16 CODE >1224:C:\radio-zcu208\pic/debug.c
+102D text16 CODE >1225:C:\radio-zcu208\pic/debug.c
+102E text16 CODE >1229:C:\radio-zcu208\pic/debug.c
+1031 text16 CODE >1230:C:\radio-zcu208\pic/debug.c
+1032 text16 CODE >1233:C:\radio-zcu208\pic/debug.c
+1033 text16 CODE >1234:C:\radio-zcu208\pic/debug.c
+1034 text16 CODE >1242:C:\radio-zcu208\pic/debug.c
+1035 text16 CODE >1243:C:\radio-zcu208\pic/debug.c
+1037 text16 CODE >1244:C:\radio-zcu208\pic/debug.c
+103A text16 CODE >1251:C:\radio-zcu208\pic/debug.c
+103D text16 CODE >1252:C:\radio-zcu208\pic/debug.c
+103F text16 CODE >1253:C:\radio-zcu208\pic/debug.c
+1042 text16 CODE >1257:C:\radio-zcu208\pic/debug.c
+1044 text16 CODE >1258:C:\radio-zcu208\pic/debug.c
+1046 text16 CODE >1259:C:\radio-zcu208\pic/debug.c
+1049 text16 CODE >1262:C:\radio-zcu208\pic/debug.c
+104B text16 CODE >1264:C:\radio-zcu208\pic/debug.c
+1050 text16 CODE >1262:C:\radio-zcu208\pic/debug.c
+1054 text16 CODE >1262:C:\radio-zcu208\pic/debug.c
+1056 text16 CODE >1268:C:\radio-zcu208\pic/debug.c
+105F text16 CODE >1269:C:\radio-zcu208\pic/debug.c
+1061 text16 CODE >1270:C:\radio-zcu208\pic/debug.c
+1062 text16 CODE >1276:C:\radio-zcu208\pic/debug.c
+106B text16 CODE >1280:C:\radio-zcu208\pic/debug.c
+106E text16 CODE >1281:C:\radio-zcu208\pic/debug.c
+1070 text16 CODE >1282:C:\radio-zcu208\pic/debug.c
+1071 text16 CODE >1283:C:\radio-zcu208\pic/debug.c
+1073 text16 CODE >1284:C:\radio-zcu208\pic/debug.c
+1075 text16 CODE >1285:C:\radio-zcu208\pic/debug.c
+1077 text16 CODE >1286:C:\radio-zcu208\pic/debug.c
+107A text16 CODE >1287:C:\radio-zcu208\pic/debug.c
+107D text16 CODE >1288:C:\radio-zcu208\pic/debug.c
+107F text16 CODE >1289:C:\radio-zcu208\pic/debug.c
+1080 text16 CODE >1292:C:\radio-zcu208\pic/debug.c
+1083 text16 CODE >1293:C:\radio-zcu208\pic/debug.c
+1085 text16 CODE >1296:C:\radio-zcu208\pic/debug.c
+1088 text16 CODE >1297:C:\radio-zcu208\pic/debug.c
+108A text16 CODE >1298:C:\radio-zcu208\pic/debug.c
+108C text16 CODE >1299:C:\radio-zcu208\pic/debug.c
+108E text16 CODE >1300:C:\radio-zcu208\pic/debug.c
+108F text16 CODE >1302:C:\radio-zcu208\pic/debug.c
+1092 text16 CODE >1303:C:\radio-zcu208\pic/debug.c
+1095 text16 CODE >1304:C:\radio-zcu208\pic/debug.c
+1099 text16 CODE >1304:C:\radio-zcu208\pic/debug.c
+10A0 text16 CODE >1304:C:\radio-zcu208\pic/debug.c
+10A2 text16 CODE >1304:C:\radio-zcu208\pic/debug.c
+10A4 text16 CODE >1307:C:\radio-zcu208\pic/debug.c
+10A6 text16 CODE >1308:C:\radio-zcu208\pic/debug.c
+10A7 text16 CODE >1309:C:\radio-zcu208\pic/debug.c
+10A8 text16 CODE >1310:C:\radio-zcu208\pic/debug.c
+10AA text16 CODE >1311:C:\radio-zcu208\pic/debug.c
+10AB text16 CODE >1312:C:\radio-zcu208\pic/debug.c
+10AC text16 CODE >1313:C:\radio-zcu208\pic/debug.c
+1C75 text15 CODE >15:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C75 text15 CODE >43:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C77 text15 CODE >45:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C79 text15 CODE >46:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C7D text15 CODE >47:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C82 text15 CODE >48:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C87 text15 CODE >49:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C8B text15 CODE >52:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+1C8F text15 CODE >53:C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
+14BE text14 CODE >723:C:\radio-zcu208\pic/debug.c
+14BE text14 CODE >725:C:\radio-zcu208\pic/debug.c
+14CA text14 CODE >726:C:\radio-zcu208\pic/debug.c
+14CD text14 CODE >728:C:\radio-zcu208\pic/debug.c
+14CE text14 CODE >730:C:\radio-zcu208\pic/debug.c
+14D4 text14 CODE >728:C:\radio-zcu208\pic/debug.c
+14D8 text14 CODE >728:C:\radio-zcu208\pic/debug.c
+14DA text14 CODE >733:C:\radio-zcu208\pic/debug.c
+14DD text14 CODE >733:C:\radio-zcu208\pic/debug.c
+14DF text14 CODE >735:C:\radio-zcu208\pic/debug.c
+14F3 text14 CODE >736:C:\radio-zcu208\pic/debug.c
+14FA text14 CODE >741:C:\radio-zcu208\pic/debug.c
+1505 text14 CODE >742:C:\radio-zcu208\pic/debug.c
+1511 text14 CODE >743:C:\radio-zcu208\pic/debug.c
+1515 text14 CODE >745:C:\radio-zcu208\pic/debug.c
+1517 text14 CODE >745:C:\radio-zcu208\pic/debug.c
+151B text14 CODE >745:C:\radio-zcu208\pic/debug.c
+151D text14 CODE >750:C:\radio-zcu208\pic/debug.c
+1520 text14 CODE >753:C:\radio-zcu208\pic/debug.c
+152A text14 CODE >754:C:\radio-zcu208\pic/debug.c
+152C text14 CODE >754:C:\radio-zcu208\pic/debug.c
+155E text14 CODE >757:C:\radio-zcu208\pic/debug.c
+1575 text14 CODE >759:C:\radio-zcu208\pic/debug.c
+1578 text14 CODE >759:C:\radio-zcu208\pic/debug.c
+157A text14 CODE >761:C:\radio-zcu208\pic/debug.c
+15BA text14 CODE >762:C:\radio-zcu208\pic/debug.c
+15BC text14 CODE >762:C:\radio-zcu208\pic/debug.c
+15C0 text14 CODE >762:C:\radio-zcu208\pic/debug.c
+15D3 text14 CODE >763:C:\radio-zcu208\pic/debug.c
+15DD text14 CODE >766:C:\radio-zcu208\pic/debug.c
+15E0 text14 CODE >766:C:\radio-zcu208\pic/debug.c
+15E2 text14 CODE >768:C:\radio-zcu208\pic/debug.c
+160D text14 CODE >769:C:\radio-zcu208\pic/debug.c
+160F text14 CODE >769:C:\radio-zcu208\pic/debug.c
+1643 text14 CODE >772:C:\radio-zcu208\pic/debug.c
+164F text14 CODE >766:C:\radio-zcu208\pic/debug.c
+1652 text14 CODE >776:C:\radio-zcu208\pic/debug.c
+1655 text14 CODE >778:C:\radio-zcu208\pic/debug.c
+1658 text14 CODE >778:C:\radio-zcu208\pic/debug.c
+165A text14 CODE >780:C:\radio-zcu208\pic/debug.c
+1666 text14 CODE >778:C:\radio-zcu208\pic/debug.c
+1669 text14 CODE >759:C:\radio-zcu208\pic/debug.c
+166C text14 CODE >788:C:\radio-zcu208\pic/debug.c
+1676 text14 CODE >789:C:\radio-zcu208\pic/debug.c
+1679 text14 CODE >789:C:\radio-zcu208\pic/debug.c
+167B text14 CODE >791:C:\radio-zcu208\pic/debug.c
+16BB text14 CODE >792:C:\radio-zcu208\pic/debug.c
+16BD text14 CODE >792:C:\radio-zcu208\pic/debug.c
+16C1 text14 CODE >792:C:\radio-zcu208\pic/debug.c
+16D4 text14 CODE >793:C:\radio-zcu208\pic/debug.c
+16DF text14 CODE >795:C:\radio-zcu208\pic/debug.c
+16E2 text14 CODE >795:C:\radio-zcu208\pic/debug.c
+16E4 text14 CODE >797:C:\radio-zcu208\pic/debug.c
+17AB text14 CODE >800:C:\radio-zcu208\pic/debug.c
+17AD text14 CODE >800:C:\radio-zcu208\pic/debug.c
+17EB text14 CODE >803:C:\radio-zcu208\pic/debug.c
+17F7 text14 CODE >795:C:\radio-zcu208\pic/debug.c
+17FA text14 CODE >789:C:\radio-zcu208\pic/debug.c
+17FD text14 CODE >733:C:\radio-zcu208\pic/debug.c
+1E1C text13 CODE >866:C:\radio-zcu208\pic/debug.c
+1E1C text13 CODE >868:C:\radio-zcu208\pic/debug.c
+1E20 text13 CODE >873:C:\radio-zcu208\pic/debug.c
+1E21 text13 CODE >875:C:\radio-zcu208\pic/debug.c
+1E27 text13 CODE >876:C:\radio-zcu208\pic/debug.c
+1E2A text13 CODE >880:C:\radio-zcu208\pic/debug.c
+1E2D text13 CODE >880:C:\radio-zcu208\pic/debug.c
+1E2F text13 CODE >882:C:\radio-zcu208\pic/debug.c
+1E38 text13 CODE >883:C:\radio-zcu208\pic/debug.c
+1E3C text13 CODE >886:C:\radio-zcu208\pic/debug.c
+1E42 text13 CODE >887:C:\radio-zcu208\pic/debug.c
+1E45 text13 CODE >888:C:\radio-zcu208\pic/debug.c
+1E49 text13 CODE >889:C:\radio-zcu208\pic/debug.c
+1E4A text13 CODE >890:C:\radio-zcu208\pic/debug.c
+1E51 text13 CODE >891:C:\radio-zcu208\pic/debug.c
+1E54 text13 CODE >880:C:\radio-zcu208\pic/debug.c
+1E57 text13 CODE >873:C:\radio-zcu208\pic/debug.c
+1E5B text13 CODE >873:C:\radio-zcu208\pic/debug.c
+1EF0 text12 CODE >811:C:\radio-zcu208\pic/debug.c
+1EF0 text12 CODE >814:C:\radio-zcu208\pic/debug.c
+1EF5 text12 CODE >816:C:\radio-zcu208\pic/debug.c
+1EF9 text12 CODE >818:C:\radio-zcu208\pic/debug.c
+1EFC text12 CODE >831:C:\radio-zcu208\pic/debug.c
+1F00 text12 CODE >836:C:\radio-zcu208\pic/debug.c
+1F03 text12 CODE >838:C:\radio-zcu208\pic/debug.c
+1F0A text12 CODE >840:C:\radio-zcu208\pic/debug.c
+1F0D text12 CODE >842:C:\radio-zcu208\pic/debug.c
+1F11 text12 CODE >846:C:\radio-zcu208\pic/debug.c
+1F20 text12 CODE >848:C:\radio-zcu208\pic/debug.c
+1F23 text12 CODE >850:C:\radio-zcu208\pic/debug.c
+1F2A text12 CODE >852:C:\radio-zcu208\pic/debug.c
+1F2E text12 CODE >854:C:\radio-zcu208\pic/debug.c
+1F30 text12 CODE >855:C:\radio-zcu208\pic/debug.c
+1F39 text12 CODE >856:C:\radio-zcu208\pic/debug.c
+1F3B text12 CODE >857:C:\radio-zcu208\pic/debug.c
+1F3C text12 CODE >858:C:\radio-zcu208\pic/debug.c
+1F3C text12 CODE >860:C:\radio-zcu208\pic/debug.c
+1F3F text12 CODE >863:C:\radio-zcu208\pic/debug.c
+F84 text11 CODE >1012:C:\radio-zcu208\pic/debug.c
+F84 text11 CODE >1019:C:\radio-zcu208\pic/debug.c
+F89 text11 CODE >1019:C:\radio-zcu208\pic/debug.c
+F8A text11 CODE >1021:C:\radio-zcu208\pic/debug.c
+F8B text11 CODE >1025:C:\radio-zcu208\pic/debug.c
+F8E text11 CODE >1026:C:\radio-zcu208\pic/debug.c
+F92 text11 CODE >1027:C:\radio-zcu208\pic/debug.c
+F95 text11 CODE >1027:C:\radio-zcu208\pic/debug.c
+FB1 text11 CODE >1028:C:\radio-zcu208\pic/debug.c
+FB7 text11 CODE >1031:C:\radio-zcu208\pic/debug.c
+FBB text11 CODE >1032:C:\radio-zcu208\pic/debug.c
+FBF text11 CODE >1033:C:\radio-zcu208\pic/debug.c
+FC2 text11 CODE >1033:C:\radio-zcu208\pic/debug.c
+FDE text11 CODE >1034:C:\radio-zcu208\pic/debug.c
+FE4 text11 CODE >1037:C:\radio-zcu208\pic/debug.c
+FEB text11 CODE >1038:C:\radio-zcu208\pic/debug.c
+FEE text11 CODE >1038:C:\radio-zcu208\pic/debug.c
+FF2 text11 CODE >1039:C:\radio-zcu208\pic/debug.c
+FF5 text11 CODE >1039:C:\radio-zcu208\pic/debug.c
+FF9 text11 CODE >1040:C:\radio-zcu208\pic/debug.c
+FFF text11 CODE >1041:C:\radio-zcu208\pic/debug.c
+12B6 text10 CODE >624:C:\radio-zcu208\pic/debug.c
+12B6 text10 CODE >627:C:\radio-zcu208\pic/debug.c
+12C0 text10 CODE >628:C:\radio-zcu208\pic/debug.c
+12CC text10 CODE >630:C:\radio-zcu208\pic/debug.c
+12E9 text10 CODE >632:C:\radio-zcu208\pic/debug.c
+12F8 text10 CODE >633:C:\radio-zcu208\pic/debug.c
+12FB text10 CODE >635:C:\radio-zcu208\pic/debug.c
+1301 text10 CODE >636:C:\radio-zcu208\pic/debug.c
+1302 text10 CODE >639:C:\radio-zcu208\pic/debug.c
+1308 text10 CODE >642:C:\radio-zcu208\pic/debug.c
+130E text10 CODE >642:C:\radio-zcu208\pic/debug.c
+1310 text10 CODE >644:C:\radio-zcu208\pic/debug.c
+131F text10 CODE >645:C:\radio-zcu208\pic/debug.c
+1326 text10 CODE >648:C:\radio-zcu208\pic/debug.c
+1329 text10 CODE >648:C:\radio-zcu208\pic/debug.c
+132B text10 CODE >650:C:\radio-zcu208\pic/debug.c
+132D text10 CODE >651:C:\radio-zcu208\pic/debug.c
+132F text10 CODE >651:C:\radio-zcu208\pic/debug.c
+1338 text10 CODE >653:C:\radio-zcu208\pic/debug.c
+1342 text10 CODE >655:C:\radio-zcu208\pic/debug.c
+1374 text10 CODE >648:C:\radio-zcu208\pic/debug.c
+1377 text10 CODE >659:C:\radio-zcu208\pic/debug.c
+137F text10 CODE >660:C:\radio-zcu208\pic/debug.c
+1383 text10 CODE >661:C:\radio-zcu208\pic/debug.c
+1385 text10 CODE >661:C:\radio-zcu208\pic/debug.c
+1387 text10 CODE >663:C:\radio-zcu208\pic/debug.c
+1389 text10 CODE >665:C:\radio-zcu208\pic/debug.c
+13B4 text10 CODE >666:C:\radio-zcu208\pic/debug.c
+1CCF text9 CODE >400:C:\radio-zcu208\pic/debug.c
+1CCF text9 CODE >402:C:\radio-zcu208\pic/debug.c
+1CD2 text9 CODE >402:C:\radio-zcu208\pic/debug.c
+1CD4 text9 CODE >404:C:\radio-zcu208\pic/debug.c
+1CD6 text9 CODE >406:C:\radio-zcu208\pic/debug.c
+1CE6 text9 CODE >407:C:\radio-zcu208\pic/debug.c
+1CEC text9 CODE >408:C:\radio-zcu208\pic/debug.c
+1CF2 text9 CODE >409:C:\radio-zcu208\pic/debug.c
+13B5 text8 CODE >1149:C:\radio-zcu208\pic/debug.c
+13B5 text8 CODE >1154:C:\radio-zcu208\pic/debug.c
+13B8 text8 CODE >1156:C:\radio-zcu208\pic/debug.c
+13BA text8 CODE >1158:C:\radio-zcu208\pic/debug.c
+13C9 text8 CODE >1159:C:\radio-zcu208\pic/debug.c
+13D8 text8 CODE >1160:C:\radio-zcu208\pic/debug.c
+13E8 text8 CODE >1161:C:\radio-zcu208\pic/debug.c
+13F7 text8 CODE >1162:C:\radio-zcu208\pic/debug.c
+1406 text8 CODE >1165:C:\radio-zcu208\pic/debug.c
+1414 text8 CODE >1166:C:\radio-zcu208\pic/debug.c
+1423 text8 CODE >1167:C:\radio-zcu208\pic/debug.c
+1433 text8 CODE >1168:C:\radio-zcu208\pic/debug.c
+1436 text8 CODE >1171:C:\radio-zcu208\pic/debug.c
+1438 text8 CODE >1171:C:\radio-zcu208\pic/debug.c
+143A text8 CODE >1177:C:\radio-zcu208\pic/debug.c
+143B text8 CODE >1178:C:\radio-zcu208\pic/debug.c
+1443 text8 CODE >1179:C:\radio-zcu208\pic/debug.c
+1447 text8 CODE >1180:C:\radio-zcu208\pic/debug.c
+1448 text8 CODE >1183:C:\radio-zcu208\pic/debug.c
+1456 text8 CODE >1185:C:\radio-zcu208\pic/debug.c
+1461 text8 CODE >1185:C:\radio-zcu208\pic/debug.c
+1466 text8 CODE >1186:C:\radio-zcu208\pic/debug.c
+146B text8 CODE >1186:C:\radio-zcu208\pic/debug.c
+1470 text8 CODE >1187:C:\radio-zcu208\pic/debug.c
+1472 text8 CODE >1187:C:\radio-zcu208\pic/debug.c
+1476 text8 CODE >1187:C:\radio-zcu208\pic/debug.c
+1485 text8 CODE >1188:C:\radio-zcu208\pic/debug.c
+1494 text8 CODE >1191:C:\radio-zcu208\pic/debug.c
+1498 text8 CODE >1192:C:\radio-zcu208\pic/debug.c
+149E text8 CODE >1193:C:\radio-zcu208\pic/debug.c
+14A4 text8 CODE >1194:C:\radio-zcu208\pic/debug.c
+14A8 text8 CODE >1195:C:\radio-zcu208\pic/debug.c
+14AA text8 CODE >1196:C:\radio-zcu208\pic/debug.c
+14B0 text8 CODE >1197:C:\radio-zcu208\pic/debug.c
+14B2 text8 CODE >1198:C:\radio-zcu208\pic/debug.c
+14B7 text8 CODE >1199:C:\radio-zcu208\pic/debug.c
+14BD text8 CODE >1200:C:\radio-zcu208\pic/debug.c
+1000 text7 CODE >1043:C:\radio-zcu208\pic/debug.c
+1000 text7 CODE >1045:C:\radio-zcu208\pic/debug.c
+1005 text7 CODE >1046:C:\radio-zcu208\pic/debug.c
+1007 text7 CODE >1046:C:\radio-zcu208\pic/debug.c
+1009 text7 CODE >1048:C:\radio-zcu208\pic/debug.c
+1010 text7 CODE >1049:C:\radio-zcu208\pic/debug.c
+1012 text7 CODE >1052:C:\radio-zcu208\pic/debug.c
+1017 text7 CODE >1054:C:\radio-zcu208\pic/debug.c
+101C text7 CODE >1054:C:\radio-zcu208\pic/debug.c
+1023 text7 CODE >1054:C:\radio-zcu208\pic/debug.c
+1025 text7 CODE >1054:C:\radio-zcu208\pic/debug.c
+1027 text7 CODE >1056:C:\radio-zcu208\pic/debug.c
+10AD text6 CODE >1059:C:\radio-zcu208\pic/debug.c
+10AD text6 CODE >1064:C:\radio-zcu208\pic/debug.c
+10AF text6 CODE >1066:C:\radio-zcu208\pic/debug.c
+10B0 text6 CODE >1068:C:\radio-zcu208\pic/debug.c
+10BE text6 CODE >1069:C:\radio-zcu208\pic/debug.c
+10C2 text6 CODE >1070:C:\radio-zcu208\pic/debug.c
+10C4 text6 CODE >1071:C:\radio-zcu208\pic/debug.c
+10C6 text6 CODE >1072:C:\radio-zcu208\pic/debug.c
+10C8 text6 CODE >1073:C:\radio-zcu208\pic/debug.c
+10CA text6 CODE >1074:C:\radio-zcu208\pic/debug.c
+10CC text6 CODE >1075:C:\radio-zcu208\pic/debug.c
+10CE text6 CODE >1077:C:\radio-zcu208\pic/debug.c
+10D1 text6 CODE >1079:C:\radio-zcu208\pic/debug.c
+10D2 text6 CODE >1081:C:\radio-zcu208\pic/debug.c
+10DD text6 CODE >1083:C:\radio-zcu208\pic/debug.c
+10F9 text6 CODE >1083:C:\radio-zcu208\pic/debug.c
+10FE text6 CODE >1084:C:\radio-zcu208\pic/debug.c
+10FF text6 CODE >1079:C:\radio-zcu208\pic/debug.c
+1103 text6 CODE >1079:C:\radio-zcu208\pic/debug.c
+1105 text6 CODE >1066:C:\radio-zcu208\pic/debug.c
+1109 text6 CODE >1066:C:\radio-zcu208\pic/debug.c
+110B text6 CODE >1089:C:\radio-zcu208\pic/debug.c
+110D text6 CODE >1091:C:\radio-zcu208\pic/debug.c
+1110 text6 CODE >1091:C:\radio-zcu208\pic/debug.c
+1112 text6 CODE >1093:C:\radio-zcu208\pic/debug.c
+1114 text6 CODE >1093:C:\radio-zcu208\pic/debug.c
+1116 text6 CODE >1095:C:\radio-zcu208\pic/debug.c
+1118 text6 CODE >1096:C:\radio-zcu208\pic/debug.c
+1119 text6 CODE >1097:C:\radio-zcu208\pic/debug.c
+1121 text6 CODE >1099:C:\radio-zcu208\pic/debug.c
+1123 text6 CODE >1100:C:\radio-zcu208\pic/debug.c
+1127 text6 CODE >1101:C:\radio-zcu208\pic/debug.c
+1128 text6 CODE >1102:C:\radio-zcu208\pic/debug.c
+112C text6 CODE >1104:C:\radio-zcu208\pic/debug.c
+112F text6 CODE >1109:C:\radio-zcu208\pic/debug.c
+1133 text6 CODE >1110:C:\radio-zcu208\pic/debug.c
+1134 text6 CODE >1112:C:\radio-zcu208\pic/debug.c
+1C90 text5 CODE >1115:C:\radio-zcu208\pic/debug.c
+1C90 text5 CODE >1119:C:\radio-zcu208\pic/debug.c
+1C93 text5 CODE >1122:C:\radio-zcu208\pic/debug.c
+1C98 text5 CODE >1122:C:\radio-zcu208\pic/debug.c
+1C9A text5 CODE >1124:C:\radio-zcu208\pic/debug.c
+1C9B text5 CODE >1125:C:\radio-zcu208\pic/debug.c
+1C9D text5 CODE >1129:C:\radio-zcu208\pic/debug.c
+1CA0 text5 CODE >1131:C:\radio-zcu208\pic/debug.c
+1CA1 text5 CODE >1132:C:\radio-zcu208\pic/debug.c
+1CA3 text5 CODE >1134:C:\radio-zcu208\pic/debug.c
+1CA6 text5 CODE >1136:C:\radio-zcu208\pic/debug.c
+1CA8 text5 CODE >1137:C:\radio-zcu208\pic/debug.c
+1CAA text5 CODE >1138:C:\radio-zcu208\pic/debug.c
+1CAB text5 CODE >1141:C:\radio-zcu208\pic/debug.c
+1CAC text5 CODE >1143:C:\radio-zcu208\pic/debug.c
+1F40 text4 CODE >910:C:\radio-zcu208\pic/debug.c
+1F40 text4 CODE >912:C:\radio-zcu208\pic/debug.c
+1F44 text4 CODE >913:C:\radio-zcu208\pic/debug.c
+1F47 text4 CODE >913:C:\radio-zcu208\pic/debug.c
+1F49 text4 CODE >915:C:\radio-zcu208\pic/debug.c
+1F4B text4 CODE >918:C:\radio-zcu208\pic/debug.c
+1F58 text4 CODE >919:C:\radio-zcu208\pic/debug.c
+1F5C text4 CODE >920:C:\radio-zcu208\pic/debug.c
+1F68 text4 CODE >921:C:\radio-zcu208\pic/debug.c
+1F6C text4 CODE >922:C:\radio-zcu208\pic/debug.c
+1F73 text4 CODE >922:C:\radio-zcu208\pic/debug.c
+1F75 text4 CODE >924:C:\radio-zcu208\pic/debug.c
+1F87 text4 CODE >925:C:\radio-zcu208\pic/debug.c
+1F8B text4 CODE >922:C:\radio-zcu208\pic/debug.c
+1F8E text4 CODE >928:C:\radio-zcu208\pic/debug.c
+1F91 text4 CODE >929:C:\radio-zcu208\pic/debug.c
+1F92 text4 CODE >930:C:\radio-zcu208\pic/debug.c
+1F93 text3 CODE >567:C:\radio-zcu208\pic/debug.c
+1F93 text3 CODE >569:C:\radio-zcu208\pic/debug.c
+1F9C text3 CODE >570:C:\radio-zcu208\pic/debug.c
+1FA5 text3 CODE >572:C:\radio-zcu208\pic/debug.c
+1FA6 text3 CODE >573:C:\radio-zcu208\pic/debug.c
+1FB2 text3 CODE >574:C:\radio-zcu208\pic/debug.c
+1FC2 text3 CODE >575:C:\radio-zcu208\pic/debug.c
+1FD2 text3 CODE >576:C:\radio-zcu208\pic/debug.c
+1FE2 text3 CODE >577:C:\radio-zcu208\pic/debug.c
+1FE9 text3 CODE >578:C:\radio-zcu208\pic/debug.c
+1FEA text3 CODE >580:C:\radio-zcu208\pic/debug.c
+1FFF text3 CODE >581:C:\radio-zcu208\pic/debug.c
+1D1A text2 CODE >932:C:\radio-zcu208\pic/debug.c
+1D1A text2 CODE >934:C:\radio-zcu208\pic/debug.c
+1D28 text2 CODE >935:C:\radio-zcu208\pic/debug.c
+1D37 text2 CODE >935:C:\radio-zcu208\pic/debug.c
+1D3C text2 CODE >936:C:\radio-zcu208\pic/debug.c
+1D43 text2 CODE >937:C:\radio-zcu208\pic/debug.c
+11E3 text1 CODE >939:C:\radio-zcu208\pic/debug.c
+11E3 text1 CODE >941:C:\radio-zcu208\pic/debug.c
+11EA text1 CODE >942:C:\radio-zcu208\pic/debug.c
+11F0 text1 CODE >944:C:\radio-zcu208\pic/debug.c
+11F7 text1 CODE >949:C:\radio-zcu208\pic/debug.c
+11F9 text1 CODE >949:C:\radio-zcu208\pic/debug.c
+11FB text1 CODE >952:C:\radio-zcu208\pic/debug.c
+11FE text1 CODE >953:C:\radio-zcu208\pic/debug.c
+1215 text1 CODE >953:C:\radio-zcu208\pic/debug.c
+1217 text1 CODE >955:C:\radio-zcu208\pic/debug.c
+1221 text1 CODE >958:C:\radio-zcu208\pic/debug.c
+1223 text1 CODE >958:C:\radio-zcu208\pic/debug.c
+1225 text1 CODE >962:C:\radio-zcu208\pic/debug.c
+1228 text1 CODE >963:C:\radio-zcu208\pic/debug.c
+122A text1 CODE >963:C:\radio-zcu208\pic/debug.c
+122C text1 CODE >965:C:\radio-zcu208\pic/debug.c
+122E text1 CODE >965:C:\radio-zcu208\pic/debug.c
+1230 text1 CODE >967:C:\radio-zcu208\pic/debug.c
+1251 text1 CODE >971:C:\radio-zcu208\pic/debug.c
+1253 text1 CODE >971:C:\radio-zcu208\pic/debug.c
+1255 text1 CODE >973:C:\radio-zcu208\pic/debug.c
+1257 text1 CODE >973:C:\radio-zcu208\pic/debug.c
+1259 text1 CODE >975:C:\radio-zcu208\pic/debug.c
+1275 text1 CODE >980:C:\radio-zcu208\pic/debug.c
+1279 text1 CODE >982:C:\radio-zcu208\pic/debug.c
+127E text1 CODE >983:C:\radio-zcu208\pic/debug.c
+127F text1 CODE >984:C:\radio-zcu208\pic/debug.c
+1283 text1 CODE >986:C:\radio-zcu208\pic/debug.c
+1288 text1 CODE >987:C:\radio-zcu208\pic/debug.c
+1289 text1 CODE >988:C:\radio-zcu208\pic/debug.c
+128D text1 CODE >990:C:\radio-zcu208\pic/debug.c
+1292 text1 CODE >991:C:\radio-zcu208\pic/debug.c
+1293 text1 CODE >992:C:\radio-zcu208\pic/debug.c
+1297 text1 CODE >994:C:\radio-zcu208\pic/debug.c
+129C text1 CODE >995:C:\radio-zcu208\pic/debug.c
+129D text1 CODE >996:C:\radio-zcu208\pic/debug.c
+12A1 text1 CODE >998:C:\radio-zcu208\pic/debug.c
+12A5 text1 CODE >999:C:\radio-zcu208\pic/debug.c
+12A6 text1 CODE >1000:C:\radio-zcu208\pic/debug.c
+12AA text1 CODE >1002:C:\radio-zcu208\pic/debug.c
+12B0 text1 CODE >1003:C:\radio-zcu208\pic/debug.c
+12B5 text1 CODE >1005:C:\radio-zcu208\pic/debug.c
+1DDE maintext CODE >1318:C:\radio-zcu208\pic/debug.c
+1DDE maintext CODE >1321:C:\radio-zcu208\pic/debug.c
+1DE0 maintext CODE >1323:C:\radio-zcu208\pic/debug.c
+1DE3 maintext CODE >1328:C:\radio-zcu208\pic/debug.c
+1DE6 maintext CODE >1330:C:\radio-zcu208\pic/debug.c
+1DE7 maintext CODE >1331:C:\radio-zcu208\pic/debug.c
+1DEA maintext CODE >1332:C:\radio-zcu208\pic/debug.c
+1DED maintext CODE >1334:C:\radio-zcu208\pic/debug.c
+1DF5 maintext CODE >1334:C:\radio-zcu208\pic/debug.c
+1DF7 maintext CODE >1334:C:\radio-zcu208\pic/debug.c
+1DF9 maintext CODE >1336:C:\radio-zcu208\pic/debug.c
+1DFB maintext CODE >1337:C:\radio-zcu208\pic/debug.c
+1DFE maintext CODE >1342:C:\radio-zcu208\pic/debug.c
+1DFE maintext CODE >1345:C:\radio-zcu208\pic/debug.c
+1E07 maintext CODE >1342:C:\radio-zcu208\pic/debug.c
+1E09 maintext CODE >1344:C:\radio-zcu208\pic/debug.c
+1E11 maintext CODE >1342:C:\radio-zcu208\pic/debug.c
+1E12 maintext CODE >1348:C:\radio-zcu208\pic/debug.c
+1E15 maintext CODE >1350:C:\radio-zcu208\pic/debug.c
+1E18 maintext CODE >1351:C:\radio-zcu208\pic/debug.c
+1BD8 clrtext CODE >7387:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BD8 clrtext CODE >7388:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BD9 clrtext CODE >7389:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BD9 clrtext CODE >7390:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BDA clrtext CODE >7391:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BDB clrtext CODE >7392:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BDC clrtext CODE >7393:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BDD clrtext CODE >7394:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BDE clrtext CODE >7395:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BDF clrtext CODE >7396:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE0 clrtext CODE >7397:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE1 clrtext CODE >7398:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE2 clrtext CODE >7400:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE3 clrtext CODE >7399:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE4 inittext CODE >7340:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE4 inittext CODE >7341:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE5 inittext CODE >7342:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE5 inittext CODE >7343:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE6 inittext CODE >7344:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE7 inittext CODE >7345:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE8 inittext CODE >7346:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BE9 inittext CODE >7347:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BEA inittext CODE >7348:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BEB inittext CODE >7349:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BEC inittext CODE >7350:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BED inittext CODE >7351:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BEE inittext CODE >7353:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
+1BEF inittext CODE >7352:C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_1.s
 # %SYMTAB Section
 # An enumeration of all symbols in the program.
 # The beginning of the section is indicated by %SYMTAB.
@@ -931,30 +905,39 @@ FF intentry CODE >564:C:\radio-zcu208\pic/debug.c
 %SYMTAB
 ___latbits 2 0 ABS 0 - dist/default/production\Debug.X.production.o
 __LdataBANK0 0 0 ABS 0 dataBANK0 -
-__LdataBANK3 0 0 ABS 0 dataBANK3 -
-hardware_init@i AC 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__LdataBANK1 0 0 ABS 0 dataBANK1 -
+__LdataBANK2 0 0 ABS 0 dataBANK2 -
+hardware_init@i 33 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Hspace_0 2000 0 ABS 0 - -
-__Hspace_1 1E2 0 ABS 0 - -
+__Hspace_1 260 0 ABS 0 - -
 __Hspace_2 0 0 ABS 0 - -
 __Hspace_3 0 0 ABS 0 - -
 __Hspace_4 10012 0 ABS 0 - -
-_spi_byte_idx 64 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
+_spi_byte_idx EA 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+_spi_byte_isr 226A 0 CODE 0 text30 dist/default/production\Debug.X.production.o
+_spi_frame_begin_isr 37E0 0 CODE 0 text33 dist/default/production\Debug.X.production.o
 __HidataBANK0 0 0 ABS 0 idataBANK0 -
-__HidataBANK3 0 0 ABS 0 idataBANK3 -
-lcd_flush_page@c_start_697 161 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-isr@is_read 45 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-_comp_duty 5C 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-isr@rx 4F 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-isr@addr 4D 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-hardware_init@state AB 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@id 2F 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@rx 73 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+__HidataBANK1 0 0 ABS 0 idataBANK1 -
+__HidataBANK2 0 0 ABS 0 idataBANK2 -
+_comp_duty D7 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+lcd_clear@lcd_id 24 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_latch_write 3864 0 CODE 0 text17 dist/default/production\Debug.X.production.o
+lcd_compose_half@is_inv B1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
 __Heeprom_data 0 0 EEDATA 3 eeprom_data -
-lcd_handle_text_write_isr@row 2C 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_spi_frame_process 23C6 0 CODE 0 text1 dist/default/production\Debug.X.production.o
+spi_byte_isr@addr 7A 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+spi_byte_isr@base 77 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
 __L__absolute__ 0 0 ABS 0 __absolute__ -
-__end_of_run_standalone_test_step 264C 0 CODE 0 text1 dist/default/production\Debug.X.production.o
+_lcd_set_row 256C 0 CODE 0 text10 dist/default/production\Debug.X.production.o
+__end_of_run_standalone_test_step 297C 0 CODE 0 text8 dist/default/production\Debug.X.production.o
+lcd_compose_half@lcd_id C3 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_lcd_compose_half$620 A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_lcd_compose_half$624 A2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_lcd_compose_half$629 A4 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_lcd_compose_half$634 A6 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_lcd_compose_half$640 A8 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_lcd_compose_half$645 AA 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
 __Hstrings 0 0 ABS 0 strings -
-_config_flush_dirty_to_eeprom 3E46 0 CODE 0 text21 dist/default/production\Debug.X.production.o
 _LATA 16 0 ABS 0 - dist/default/production\Debug.X.production.o
 _LATB 17 0 ABS 0 - dist/default/production\Debug.X.production.o
 _LATC 18 0 ABS 0 - dist/default/production\Debug.X.production.o
@@ -964,144 +947,153 @@ _T2PR 28D 0 ABS 0 - dist/default/production\Debug.X.production.o
 _WPUB F44 0 ABS 0 - dist/default/production\Debug.X.production.o
 _WPUC F4F 0 ABS 0 - dist/default/production\Debug.X.production.o
 _WPUE F65 0 ABS 0 - dist/default/production\Debug.X.production.o
-___sp 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-_main 37CA 0 CODE 0 maintext dist/default/production\Debug.X.production.o
-i1meter_write_isr@base_latch 76 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+___sp 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+_main 3BBC 0 CODE 0 maintext dist/default/production\Debug.X.production.o
 btemp 7E 0 ABS 0 - dist/default/production\Debug.X.production.o
-_lcd_write_isr 3742 0 CODE 0 text17 dist/default/production\Debug.X.production.o
-___stack_hi 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-___stack_lo 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-start 3AA 0 CODE 0 init C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-eeprom_write_byte@gie_state A2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+___stack_hi 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+___stack_lo 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+_meter_write 399E 0 CODE 0 text9 dist/default/production\Debug.X.production.o
+start 46 0 CODE 0 init C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+_status_write 3A34 0 CODE 0 text2 dist/default/production\Debug.X.production.o
 __Hstringtext10 0 0 ABS 0 stringtext10 -
 __Hstringtext11 0 0 ABS 0 stringtext11 -
 __Hstringtext12 0 0 ABS 0 stringtext12 -
 __Hstringtext13 0 0 ABS 0 stringtext13 -
 __Hstringtext14 0 0 ABS 0 stringtext14 -
 __HbssCOMMON 0 0 ABS 0 bssCOMMON -
-__end_of_latch_write_isr 34E8 0 CODE 0 text14 dist/default/production\Debug.X.production.o
-lcd_flush_page@col_696 1D6 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@col_703 1DE 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-__end_of_lcd_render_dirty_task 36D0 0 CODE 0 text7 dist/default/production\Debug.X.production.o
-?___wmul A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-keypad_scan_task@cols AC 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-__end_of_lcd_write_main 348E 0 CODE 0 text16 dist/default/production\Debug.X.production.o
-lcd_prepare_text_row_isr@c 77 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+lcd_compose_half@col_635 C2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@col_642 C8 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__end_of_lcd_render_dirty_task 3CBC 0 CODE 0 text13 dist/default/production\Debug.X.production.o
+?___wmul 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_config_write_dword 4000 0 CODE 0 text3 dist/default/production\Debug.X.production.o
+keypad_scan_task@cols 2C 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __LidataBANK0 0 0 ABS 0 idataBANK0 -
-__LidataBANK3 0 0 ABS 0 idataBANK3 -
-eeprom_write_byte@addr A1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-eeprom_write_byte@data A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-config_load_from_eeprom@i AA 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__LidataBANK1 0 0 ABS 0 idataBANK1 -
+__LidataBANK2 0 0 ABS 0 idataBANK2 -
+spi_byte_isr@rx 78 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+spi_byte_isr@tx 76 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+slow_tick_task@heartbeat_cnt DC 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+config_load_from_eeprom@i 30 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_lcd_tx_pos 6E 0 BANK0 1 dataBANK0 dist/default/production\Debug.X.production.o
 __Hpowerup 0 0 CODE 0 powerup -
-_lcd_prepare_text_row_isr 228C 0 CODE 0 text27 dist/default/production\Debug.X.production.o
-lcd_render_dirty_task@bit E6 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-i1___bmul@multiplier 72 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-ks0108_set_cursor@lcd_id AA 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_hw_test_write_str$724 B5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-intlevel0 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-intlevel1 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-intlevel2 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-intlevel3 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-intlevel4 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-intlevel5 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-_lcd_render_dirty_task 3662 0 CODE 0 text7 dist/default/production\Debug.X.production.o
+lcd_compose_half@row_y0 CB 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@row_y1 AE 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_render_dirty_task@bit 4E 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_spi_frame_pop 3E80 0 CODE 0 text4 dist/default/production\Debug.X.production.o
+config_flush_task@addr 26 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_lcd_clear 399E 0 CODE 0 text21 dist/default/production\Debug.X.production.o
+__end_of_lcd_write 3D44 0 CODE 0 text19 dist/default/production\Debug.X.production.o
+intlevel0 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+intlevel1 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+intlevel2 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+intlevel3 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+intlevel4 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+intlevel5 0 0 ENTRY 0 functab C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+_lcd_render_dirty_task 3C38 0 CODE 0 text13 dist/default/production\Debug.X.production.o
+status_write@ch 22 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __LbssCOMMON 0 0 ABS 0 bssCOMMON -
-___bmul@multiplicand A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+___bmul@multiplicand 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 wtemp0 7E 0 ABS 0 - dist/default/production\Debug.X.production.o
-meter_write_isr@led_count A3 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+latch_write@data 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Hfunctab 0 0 ENTRY 0 functab -
-i1meter_write_isr@mask 77 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-_eeprom_read_byte 334E 0 CODE 0 text20 dist/default/production\Debug.X.production.o
-_lcd_flush_page$681 D1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_flush_page$685 D3 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_flush_page$690 D5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_flush_page$695 D7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_flush_page$701 D9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_flush_page$706 DB 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-latch_write_main@data A3 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_flush_page@bits 160 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-lcd_flush_page@chip 16C 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-lcd_flush_page@ctrl 164 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-lcd_flush_page@half 1DC 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@mode 1DB 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@page AC 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_flush_page@slot 1DF 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@i 1D8 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@x 1D5 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
+config_write_dword@crc 31 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_write_dword@idx 33 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_write_dword@src 2B 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_compose_half@x_base B5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@x_cell BD 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_eeprom_read_byte 3798 0 CODE 0 text27 dist/default/production\Debug.X.production.o
+config_write_dword@base 32 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_config_write_dword 3F26 0 CODE 0 text3 dist/default/production\Debug.X.production.o
 __Hclrtext 0 0 ABS 0 clrtext -
-lcd_handle_text_write_isr@slot_539 2B 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@slot_541 28 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@slot_545 29 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-___wmul@multiplicand A2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@row_544 2D 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-_latch_write_isr 34BA 0 CODE 0 text14 dist/default/production\Debug.X.production.o
+__end_of_spi_byte_isr 23C6 0 CODE 0 text30 dist/default/production\Debug.X.production.o
+_lcd_clear 395A 0 CODE 0 text21 dist/default/production\Debug.X.production.o
+_spi_frame_end_isr$491 7B 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+_lcd_strip 220 0 BANK4 1 bssBANK4 dist/default/production\Debug.X.production.o
+_lcd_tx_id E3 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+_lcd_write 3CBC 0 CODE 0 text19 dist/default/production\Debug.X.production.o
+___wmul@multiplicand 22 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_lcd_wait_ready 1F00 0 CODE 0 text20 dist/default/production\Debug.X.production.o
 _ANSELA F38 0 ABS 0 - dist/default/production\Debug.X.production.o
 _ANSELB F43 0 ABS 0 - dist/default/production\Debug.X.production.o
 _ANSELC F4E 0 ABS 0 - dist/default/production\Debug.X.production.o
 _ANSELD F59 0 ABS 0 - dist/default/production\Debug.X.production.o
 _ANSELE F64 0 ABS 0 - dist/default/production\Debug.X.production.o
-_lcd_dirty_pages 58 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-keypad_scan_task@key_held 62 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-__end_of___bmul 33D4 0 CODE 0 text18 dist/default/production\Debug.X.production.o
-__end_of___wmul 3586 0 CODE 0 text12 dist/default/production\Debug.X.production.o
-__end_of_meter_write_isr 3662 0 CODE 0 text2 dist/default/production\Debug.X.production.o
+_spi_frame_start E9 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+_lcd_dirty_pages D3 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+__end_of_eeprom_write_start 38B6 0 CODE 0 text26 dist/default/production\Debug.X.production.o
+keypad_scan_task@key_held DD 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+__end_of_spi_frame_begin_isr 37FE 0 CODE 0 text33 dist/default/production\Debug.X.production.o
+__end_of___bmul 381E 0 CODE 0 text22 dist/default/production\Debug.X.production.o
+__end_of___wmul 3920 0 CODE 0 text15 dist/default/production\Debug.X.production.o
+__end_of_status_write 3A88 0 CODE 0 text2 dist/default/production\Debug.X.production.o
 __Lmaintext 0 0 ABS 0 maintext -
-latch_write_main@gie_state A5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_keypad_scan_task 3B62 0 CODE 0 text10 dist/default/production\Debug.X.production.o
-latch_write_isr@latch_addr A2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-___bmul@multiplier A2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_flush_page@glyph20 165 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-run_standalone_test_step@F12478 1C4 0 BANK3 1 dataBANK3 dist/default/production\Debug.X.production.o
-___stackhi 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-___stacklo 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-run_standalone_test_step@init_done 61 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-_key_buf 1A0 0 BANK3 1 bssBANK3 dist/default/production\Debug.X.production.o
-_key_pop_isr 348E 0 CODE 0 text3 dist/default/production\Debug.X.production.o
-keypad_scan_task@col AE 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-keypad_scan_task@row AD 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__end_of_spi_fifo_push_isr 38EA 0 CODE 0 text31 dist/default/production\Debug.X.production.o
+_keypad_scan_task 215A 0 CODE 0 text6 dist/default/production\Debug.X.production.o
+___bmul@multiplier 22 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_compose_half@col C6 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@idx B2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@glyph20 B7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_lcd_compose_half 297C 0 CODE 0 text14 dist/default/production\Debug.X.production.o
+lcd_compose_half@bits B3 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@half 27 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_compose_half@mode C4 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@page 26 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_compose_half@slot C9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@c_start_636 B4 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+eeprom_write_start@addr 21 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+eeprom_write_start@data 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+run_standalone_test_step@F12452 15C 0 BANK2 1 dataBANK2 dist/default/production\Debug.X.production.o
+___stackhi 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+___stacklo 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+lcd_tx_tick@chip 4C 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_tx_tick@wait E0 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+run_standalone_test_step@init_done DB 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@ch BE 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+meter_write@mask 27 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_key_buf 140 0 BANK2 1 bssBANK2 dist/default/production\Debug.X.production.o
+_eeprom_write_start 388A 0 CODE 0 text26 dist/default/production\Debug.X.production.o
+_spi_fifo_wr 6D 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
+meter_write@base_latch 26 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_key_pop_isr 3864 0 CODE 0 text32 dist/default/production\Debug.X.production.o
+spi_frame_process@d0 47 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+keypad_scan_task@col 2E 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+keypad_scan_task@row 2D 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_lcd_wait_ready 1F08 0 CODE 0 text20 dist/default/production\Debug.X.production.o
+status_write@v 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Lstringtext10 0 0 ABS 0 stringtext10 -
 __Lstringtext11 0 0 ABS 0 stringtext11 -
 __Lstringtext12 0 0 ABS 0 stringtext12 -
 __Lstringtext13 0 0 ABS 0 stringtext13 -
 __Lstringtext14 0 0 ABS 0 stringtext14 -
-start_initialization 3AE 0 CODE 0 cinit dist/default/production\Debug.X.production.o
-lcd_prepare_text_row_isr@addr 7C 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-lcd_prepare_text_row_isr@mode 79 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-lcd_prepare_text_row_isr@slot 7B 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-latch_write_main@latch_addr A4 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-run_standalone_test_step@k CF 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-run_standalone_test_step@buf BC 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@i C5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@x C1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+start_initialization 4A 0 CODE 0 cinit dist/default/production\Debug.X.production.o
+run_standalone_test_step@k 57 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_spi_fifo_tail ED 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+run_standalone_test_step@buf 44 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 run_standalone_test_step@hex 3096 0 STRCODE 0 stringtext5 dist/default/production\Debug.X.production.o
-__end_of_lcd_write_isr 37CA 0 CODE 0 text17 dist/default/production\Debug.X.production.o
-__end_of_eeprom_read_byte 3366 0 CODE 0 text20 dist/default/production\Debug.X.production.o
+__end_of_eeprom_read_byte 37B0 0 CODE 0 text27 dist/default/production\Debug.X.production.o
+_config_write_dword$575 2F 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _blend_duty_lut 3044 0 STRCODE 0 stringtext6 dist/default/production\Debug.X.production.o
-__end_of_eeprom_write_byte 3618 0 CODE 0 text22 dist/default/production\Debug.X.production.o
+spi_frame_process@addr 48 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _RC4PPS F24 0 ABS 0 - dist/default/production\Debug.X.production.o
-_meter_write_isr 3618 0 CODE 0 text2 dist/default/production\Debug.X.production.o
-i1___bmul@multiplicand 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-clear_ram0 3366 0 CODE 0 clrtext dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@addr 30 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@slot 2A 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_crc_calc@b 27 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_crc_calc@d 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_crc_calc@i 29 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_crc_calc@n 28 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_pic_reset_pending 6F 0 BANK0 1 dataBANK0 dist/default/production\Debug.X.production.o
+clear_ram0 37B0 0 CODE 0 clrtext dist/default/production\Debug.X.production.o
 __pcstackBANK0 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __pcstackBANK1 A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-__pcstackBANK2 120 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-__pcstackBANK3 1D5 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
 _T2CLKCON 290 0 ABS 0 - dist/default/production\Debug.X.production.o
-__end_of_config_flush_dirty_to_eeprom 4000 0 CODE 0 text21 dist/default/production\Debug.X.production.o
-config_flush_dirty_to_eeprom@i B9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-config_load_from_eeprom@val A5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_latch_write_main 341A 0 CODE 0 text6 dist/default/production\Debug.X.production.o
-_pwm_led_update_task$653 A9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_pwm_led_update_task$655 AB 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-i1___bmul@product 71 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-lcd_flush_page@ch_699 16E 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-i1___wmul@multiplicand 72 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-__end_ofi1_latch_write_isr 341A 0 CODE 0 text25 dist/default/production\Debug.X.production.o
-_config_load_from_eeprom 3A48 0 CODE 0 text19 dist/default/production\Debug.X.production.o
-___int_sp 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-i1___bmul 3396 0 CODE 0 text30 dist/default/production\Debug.X.production.o
-i1___wmul 351A 0 CODE 0 text28 dist/default/production\Debug.X.production.o
-config_flush_dirty_to_eeprom@val B5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+config_flush_task@bit 25 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_flush_task@val 23 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+meter_write@led_count 23 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_pwm_led_update_task$685 26 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_pwm_led_update_task$686 28 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_spi_frame_pop 3F26 0 CODE 0 text4 dist/default/production\Debug.X.production.o
+_config_load_from_eeprom 3B50 0 CODE 0 text23 dist/default/production\Debug.X.production.o
+___int_sp 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
 __Hbank0 0 0 ABS 0 bank0 -
 __Hbank1 0 0 ABS 0 bank1 -
 __Hbank2 0 0 ABS 0 bank2 -
@@ -1112,9 +1104,8 @@ __Hbank6 0 0 ABS 0 bank6 -
 __Hbank7 0 0 ABS 0 bank7 -
 __Hbank8 0 0 ABS 0 bank8 -
 __Hbank9 0 0 ABS 0 bank9 -
-__Hcinit 428 0 CODE 0 cinit -
-i1___wmul@product 74 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-config_flush_dirty_to_eeprom@base B4 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__Hcinit FE 0 CODE 0 cinit -
+_spi_fifo_commit EE 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
 __Hsfr10 0 0 ABS 0 sfr10 -
 __Hsfr11 0 0 ABS 0 sfr11 -
 __Hsfr12 0 0 ABS 0 sfr12 -
@@ -1137,8 +1128,9 @@ __Hsfr28 0 0 ABS 0 sfr28 -
 __Hsfr29 0 0 ABS 0 sfr29 -
 __Hsfr30 0 0 ABS 0 sfr30 -
 __Hsfr31 0 0 ABS 0 sfr31 -
+__end_of_config_flush_task 3DE0 0 CODE 0 text25 dist/default/production\Debug.X.production.o
 __Hstack 0 0 STACK 2 stack -
-__end_of_config_load_from_eeprom 3B62 0 CODE 0 text19 dist/default/production\Debug.X.production.o
+__end_of_config_load_from_eeprom 3BBC 0 CODE 0 text23 dist/default/production\Debug.X.production.o
 _keymap_lut 306E 0 STRCODE 0 stringtext4 dist/default/production\Debug.X.production.o
 _NVMADRH 81B 0 ABS 0 - dist/default/production\Debug.X.production.o
 _NVMADRL 81A 0 ABS 0 - dist/default/production\Debug.X.production.o
@@ -1167,19 +1159,18 @@ __Hbank29 0 0 BANK29 1 bank29 -
 __Hbank30 0 0 BANK30 1 bank30 -
 __Hbank31 0 0 BANK31 1 bank31 -
 __Hbigram 0 0 ABS 0 bigram -
-key_push@keycode A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+key_push@keycode 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Hmaintext 0 0 ABS 0 maintext -
-__end_of_keypad_scan_task 3C9C 0 CODE 0 text10 dist/default/production\Debug.X.production.o
-_key_head 6A 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-_key_push 223E 0 CODE 0 text11 dist/default/production\Debug.X.production.o
-_key_tail 69 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-key_pop_isr@k A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__end_of_keypad_scan_task 226A 0 CODE 0 text6 dist/default/production\Debug.X.production.o
+_key_head 7D 0 COMMON 1 bssCOMMON dist/default/production\Debug.X.production.o
+_key_push 2000 0 CODE 0 text7 dist/default/production\Debug.X.production.o
+_key_tail 7C 0 COMMON 1 bssCOMMON dist/default/production\Debug.X.production.o
+key_pop_isr@k 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+_spi_fifo_push_isr 38B6 0 CODE 0 text31 dist/default/production\Debug.X.production.o
 __Hcommon 0 0 ABS 0 common -
 __Hconfig 10016 0 CONFIG 4 config -
-__end_ofi1___bmul 33B4 0 CODE 0 text30 dist/default/production\Debug.X.production.o
-__end_ofi1___wmul 3550 0 CODE 0 text28 dist/default/production\Debug.X.production.o
-config_load_from_eeprom@base A9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_spi_comm_ticks 67 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
+__end_of_lcd_compose_half 3000 0 CODE 0 text14 dist/default/production\Debug.X.production.o
+_spi_comm_ticks E4 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
 __Lbank0 0 0 ABS 0 bank0 -
 __Lbank1 0 0 ABS 0 bank1 -
 __Lbank2 0 0 ABS 0 bank2 -
@@ -1190,8 +1181,9 @@ __Lbank6 0 0 ABS 0 bank6 -
 __Lbank7 0 0 ABS 0 bank7 -
 __Lbank8 0 0 ABS 0 bank8 -
 __Lbank9 0 0 ABS 0 bank9 -
-__Lcinit 3AE 0 CODE 0 cinit -
-pwm_led_update_task@led AF 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__Lcinit 4A 0 CODE 0 cinit -
+pwm_led_update_task@led 2B 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_lcd_set_row 276A 0 CODE 0 text10 dist/default/production\Debug.X.production.o
 __Lsfr10 0 0 ABS 0 sfr10 -
 __Lsfr11 0 0 ABS 0 sfr11 -
 __Lsfr12 0 0 ABS 0 sfr12 -
@@ -1215,19 +1207,21 @@ __Lsfr29 0 0 ABS 0 sfr29 -
 __Lsfr30 0 0 ABS 0 sfr30 -
 __Lsfr31 0 0 ABS 0 sfr31 -
 __Lstack 0 0 STACK 2 stack -
-__end_of_key_push 228C 0 CODE 0 text11 dist/default/production\Debug.X.production.o
-init_ram 337E 0 CODE 0 inittext dist/default/production\Debug.X.production.o
-lcd_flush_page@is_inv E2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__end_of_key_push 2050 0 CODE 0 text7 dist/default/production\Debug.X.production.o
+init_ram 37C8 0 CODE 0 inittext dist/default/production\Debug.X.production.o
 __end_of_blend_duty_lut 304C 0 STRCODE 0 stringtext6 dist/default/production\Debug.X.production.o
+latch_write@latch_addr 22 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Linittext 0 0 ABS 0 inittext -
+__end_of_meter_write 39E6 0 CODE 0 text9 dist/default/production\Debug.X.production.o
 _PORTCbits E 0 ABS 0 - dist/default/production\Debug.X.production.o
-_lcd_text_buf 2330 0 ABS 1 - dist/default/production\Debug.X.production.o
+_lcd_text_buf 22B0 0 ABS 1 - dist/default/production\Debug.X.production.o
 _PORTEbits 10 0 ABS 0 - dist/default/production\Debug.X.production.o
 _INTCONbits B 0 ABS 0 - dist/default/production\Debug.X.production.o
+_slow_tick_task 3920 0 CODE 0 text5 dist/default/production\Debug.X.production.o
 __Habs1 0 0 ABS 0 abs1 -
 __Hcode 0 0 ABS 0 code -
 __Hheap 0 0 HEAP 7 heap -
-__Hinit 3AA 0 CODE 0 init -
+__Hinit 46 0 CODE 0 init -
 __Hsfr0 0 0 ABS 0 sfr0 -
 __Hsfr1 0 0 ABS 0 sfr1 -
 __Hsfr2 0 0 ABS 0 sfr2 -
@@ -1238,14 +1232,12 @@ __Hsfr6 0 0 ABS 0 sfr6 -
 __Hsfr7 0 0 ABS 0 sfr7 -
 __Hsfr8 0 0 ABS 0 sfr8 -
 __Hsfr9 0 0 ABS 0 sfr9 -
-__Hsivt 3AA 0 CODE 0 sivt -
+__Hsivt 46 0 CODE 0 sivt -
 __Htext 0 0 ABS 0 text -
-lcd_flush_page@glyph 169 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
 __Labs1 0 0 ABS 0 abs1 -
 __Lcode 0 0 ABS 0 code -
 __Lheap 0 0 HEAP 7 heap -
-__Linit 3AA 0 CODE 0 init -
-lcd_flush_page@i_698 1DA 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
+__Linit 46 0 CODE 0 init -
 __Lsfr0 0 0 ABS 0 sfr0 -
 __Lsfr1 0 0 ABS 0 sfr1 -
 __Lsfr2 0 0 ABS 0 sfr2 -
@@ -1256,10 +1248,10 @@ __Lsfr6 0 0 ABS 0 sfr6 -
 __Lsfr7 0 0 ABS 0 sfr7 -
 __Lsfr8 0 0 ABS 0 sfr8 -
 __Lsfr9 0 0 ABS 0 sfr9 -
-__Lsivt 3AA 0 CODE 0 sivt -
+__Lsivt 46 0 CODE 0 sivt -
 __Ltext 0 0 ABS 0 text -
-__pstringtext1 428 0 STRCODE 0 stringtext1 dist/default/production\Debug.X.production.o
-__pstringtext2 1AA8 0 STRCODE 0 stringtext2 dist/default/production\Debug.X.production.o
+__pstringtext1 FE 0 STRCODE 0 stringtext1 dist/default/production\Debug.X.production.o
+__pstringtext2 177E 0 STRCODE 0 stringtext2 dist/default/production\Debug.X.production.o
 __pstringtext3 3000 0 STRCODE 0 stringtext3 dist/default/production\Debug.X.production.o
 __pstringtext4 306E 0 STRCODE 0 stringtext4 dist/default/production\Debug.X.production.o
 __pstringtext5 3096 0 STRCODE 0 stringtext5 dist/default/production\Debug.X.production.o
@@ -1267,61 +1259,59 @@ __pstringtext6 3044 0 STRCODE 0 stringtext6 dist/default/production\Debug.X.prod
 __pstringtext7 30B8 0 STRCODE 0 stringtext7 dist/default/production\Debug.X.production.o
 __pstringtext8 30DA 0 STRCODE 0 stringtext8 dist/default/production\Debug.X.production.o
 __pstringtext9 30FC 0 STRCODE 0 stringtext9 dist/default/production\Debug.X.production.o
-lcd_flush_page@row_h DE 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_flush_page@strip 120 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-lcd_flush_page@x_710 1D7 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
 _SSP1CON1 190 0 ABS 0 - dist/default/production\Debug.X.production.o
 _SSP1STAT 18F 0 ABS 0 - dist/default/production\Debug.X.production.o
-pwm_led_update_task@pwm_phase EE 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+pwm_led_update_task@pwm_phase DF 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
 __pstringtext10 311E 0 STRCODE 0 stringtext10 dist/default/production\Debug.X.production.o
 __pstringtext11 3140 0 STRCODE 0 stringtext11 dist/default/production\Debug.X.production.o
 __pstringtext12 3162 0 STRCODE 0 stringtext12 dist/default/production\Debug.X.production.o
 __pstringtext13 3174 0 STRCODE 0 stringtext13 dist/default/production\Debug.X.production.o
 __pstringtext14 0 0 STRCODE 0 stringtext14 dist/default/production\Debug.X.production.o
-___bmul 33B4 0 CODE 0 text18 dist/default/production\Debug.X.production.o
-___wmul 3550 0 CODE 0 text12 dist/default/production\Debug.X.production.o
-lcd_flush_page@lcd_id 1DD 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
+___bmul 37FE 0 CODE 0 text22 dist/default/production\Debug.X.production.o
+___wmul 38EA 0 CODE 0 text15 dist/default/production\Debug.X.production.o
+_spi_activity EC 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
 __LcstackBANK0 0 0 ABS 0 cstackBANK0 -
 __LcstackBANK1 0 0 ABS 0 cstackBANK1 -
-__LcstackBANK2 0 0 ABS 0 cstackBANK2 -
-__LcstackBANK3 0 0 ABS 0 cstackBANK3 -
 int$flags 7E 0 ABS 0 - dist/default/production\Debug.X.production.o
 __HcstackCOMMON 0 0 ABS 0 cstackCOMMON -
+_hardware_init$751 32 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __S0 2000 0 ABS 0 - -
-__S1 1E2 0 ABS 0 - -
+__S1 260 0 ABS 0 - -
 __S3 0 0 ABS 0 - -
 _isr 8 0 CODE 0 intentry dist/default/production\Debug.X.production.o
-i1_key_pop_isr 343E 0 CODE 0 text26 dist/default/production\Debug.X.production.o
-__end_of_lcd_handle_text_write_isr 28E6 0 CODE 0 text29 dist/default/production\Debug.X.production.o
-ks0108_set_cursor@ctrl_cmd AB 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-i1___wmul@multiplier 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-_lcd_slot_mode 1B0 0 BANK3 1 bssBANK3 dist/default/production\Debug.X.production.o
-_pwm_led_update_task 394C 0 CODE 0 text5 dist/default/production\Debug.X.production.o
-_ks0108_init_both 36D0 0 CODE 0 text15 dist/default/production\Debug.X.production.o
-__end_of_lcd_prepare_text_row_isr 2468 0 CODE 0 text27 dist/default/production\Debug.X.production.o
-_eeprom_write_byte 35CE 0 CODE 0 text22 dist/default/production\Debug.X.production.o
-lcd_flush_page@row_y0 1E1 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@row_y1 DF 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_flush_page@ch 16D 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-__end_of_isr 3AA 0 CODE 0 intentry dist/default/production\Debug.X.production.o
+_lcd_slot_mode 150 0 BANK2 1 bssBANK2 dist/default/production\Debug.X.production.o
+_pwm_led_update_task 1F08 0 CODE 0 text11 dist/default/production\Debug.X.production.o
+__end_of_spi_frame_end_isr 3B50 0 CODE 0 text29 dist/default/production\Debug.X.production.o
+_lcd_tx_half E1 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+_lcd_tx_page E2 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+_lcd_tx_tick 3DE0 0 CODE 0 text12 dist/default/production\Debug.X.production.o
+lcd_set_row@max_c 3A 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_ks0108_init_both 39E6 0 CODE 0 text18 dist/default/production\Debug.X.production.o
+_lcd_set_row$592 36 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_lcd_set_row$594 38 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_compose_half@row_mask B0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+spi_frame_pop@f 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+spi_frame_pop@i 24 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+spi_frame_pop@t 25 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_spi_byte_isr$477 74 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+spi_frame_process@f 42 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_isr 46 0 CODE 0 intentry dist/default/production\Debug.X.production.o
 __end_of_keymap_lut 3096 0 STRCODE 0 stringtext4 dist/default/production\Debug.X.production.o
-__end_ofi1_meter_write_isr 35CE 0 CODE 0 text24 dist/default/production\Debug.X.production.o
-__end_of_latch_write_main 343E 0 CODE 0 text6 dist/default/production\Debug.X.production.o
+_config_dirty 120 0 BANK2 1 bssBANK2 dist/default/production\Debug.X.production.o
 __Lintentry 8 0 CODE 0 intentry -
-__end_of_hw_test_write_str 3E46 0 CODE 0 text4 dist/default/production\Debug.X.production.o
-reset_vec 0 0 CODE 0 reset_vec C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
+reset_vec 0 0 CODE 0 reset_vec C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
 _vu_bar_lut 3000 0 STRCODE 0 stringtext3 dist/default/production\Debug.X.production.o
-lcd_prepare_text_row_isr@max_c 78 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-lcd_write_isr@lcd_id A2 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-__pdataBANK0 6B 0 BANK0 1 dataBANK0 dist/default/production\Debug.X.production.o
-__pdataBANK3 1C4 0 BANK3 1 dataBANK3 dist/default/production\Debug.X.production.o
+__pdataBANK0 6E 0 BANK0 1 dataBANK0 dist/default/production\Debug.X.production.o
+__pdataBANK1 EF 0 BANK1 1 dataBANK1 dist/default/production\Debug.X.production.o
+__pdataBANK2 15C 0 BANK2 1 dataBANK2 dist/default/production\Debug.X.production.o
+spi_fifo_push_isr@b 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
 ltemp0a 80 0 ABS 0 - dist/default/production\Debug.X.production.o
 __LbssBANK0 0 0 ABS 0 bssBANK0 -
 __LbssBANK1 0 0 ABS 0 bssBANK1 -
+__LbssBANK2 0 0 ABS 0 bssBANK2 -
 __LbssBANK3 0 0 ABS 0 bssBANK3 -
-i1_latch_write_isr 33F6 0 CODE 0 text25 dist/default/production\Debug.X.production.o
-lcd_flush_page@x_base 162 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-lcd_flush_page@x_cell 16B 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
+__LbssBANK4 0 0 ABS 0 bssBANK4 -
+__end_of_slow_tick_task 395A 0 CODE 0 text5 dist/default/production\Debug.X.production.o
 __Lstringtext1 0 0 ABS 0 stringtext1 -
 __Lstringtext2 0 0 ABS 0 stringtext2 -
 __Lstringtext3 0 0 ABS 0 stringtext3 -
@@ -1331,38 +1321,37 @@ __Lstringtext6 0 0 ABS 0 stringtext6 -
 __Lstringtext7 0 0 ABS 0 stringtext7 -
 __Lstringtext8 0 0 ABS 0 stringtext8 -
 __Lstringtext9 0 0 ABS 0 stringtext9 -
-_fpga_op_leds 68 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-lcd_flush_page@row_mask E1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_render_dirty_task@mask E5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_fpga_op_leds E7 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+_config_flush_task 3D44 0 CODE 0 text25 dist/default/production\Debug.X.production.o
+lcd_render_dirty_task@mask 4D 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _PIE0bits 716 0 ABS 0 - dist/default/production\Debug.X.production.o
 _PIE3bits 719 0 ABS 0 - dist/default/production\Debug.X.production.o
 _PIE4bits 71A 0 ABS 0 - dist/default/production\Debug.X.production.o
 _SSP1SSPPS EC7 0 ABS 0 - dist/default/production\Debug.X.production.o
-meter_write_isr@base_latch A6 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_handle_text_write_isr$542 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-_lcd_handle_text_write_isr$543 22 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-_lcd_handle_text_write_isr$546 24 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-_lcd_handle_text_write_isr$547 26 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-__ptext10 3B62 0 CODE 0 text10 dist/default/production\Debug.X.production.o
-__ptext11 223E 0 CODE 0 text11 dist/default/production\Debug.X.production.o
-__ptext12 3550 0 CODE 0 text12 dist/default/production\Debug.X.production.o
-__ptext13 3860 0 CODE 0 text13 dist/default/production\Debug.X.production.o
-__ptext14 34BA 0 CODE 0 text14 dist/default/production\Debug.X.production.o
-__ptext15 36D0 0 CODE 0 text15 dist/default/production\Debug.X.production.o
-__ptext16 3464 0 CODE 0 text16 dist/default/production\Debug.X.production.o
-__ptext17 3742 0 CODE 0 text17 dist/default/production\Debug.X.production.o
-__ptext18 33B4 0 CODE 0 text18 dist/default/production\Debug.X.production.o
-__ptext19 3A48 0 CODE 0 text19 dist/default/production\Debug.X.production.o
-__ptext20 334E 0 CODE 0 text20 dist/default/production\Debug.X.production.o
-__ptext21 3E46 0 CODE 0 text21 dist/default/production\Debug.X.production.o
-__ptext22 35CE 0 CODE 0 text22 dist/default/production\Debug.X.production.o
-__ptext24 3586 0 CODE 0 text24 dist/default/production\Debug.X.production.o
-__ptext25 33F6 0 CODE 0 text25 dist/default/production\Debug.X.production.o
-__ptext26 343E 0 CODE 0 text26 dist/default/production\Debug.X.production.o
-__ptext27 228C 0 CODE 0 text27 dist/default/production\Debug.X.production.o
-__ptext28 351A 0 CODE 0 text28 dist/default/production\Debug.X.production.o
-__ptext29 264C 0 CODE 0 text29 dist/default/production\Debug.X.production.o
-__ptext30 3396 0 CODE 0 text30 dist/default/production\Debug.X.production.o
+_spi_frame_overflow E8 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+__ptext10 256C 0 CODE 0 text10 dist/default/production\Debug.X.production.o
+__ptext11 1F08 0 CODE 0 text11 dist/default/production\Debug.X.production.o
+__ptext12 3DE0 0 CODE 0 text12 dist/default/production\Debug.X.production.o
+__ptext13 3C38 0 CODE 0 text13 dist/default/production\Debug.X.production.o
+__ptext14 297C 0 CODE 0 text14 dist/default/production\Debug.X.production.o
+__ptext15 38EA 0 CODE 0 text15 dist/default/production\Debug.X.production.o
+__ptext16 2050 0 CODE 0 text16 dist/default/production\Debug.X.production.o
+__ptext17 3840 0 CODE 0 text17 dist/default/production\Debug.X.production.o
+__ptext18 39E6 0 CODE 0 text18 dist/default/production\Debug.X.production.o
+__ptext19 3CBC 0 CODE 0 text19 dist/default/production\Debug.X.production.o
+__ptext20 1F00 0 CODE 0 text20 dist/default/production\Debug.X.production.o
+__ptext21 395A 0 CODE 0 text21 dist/default/production\Debug.X.production.o
+__ptext22 37FE 0 CODE 0 text22 dist/default/production\Debug.X.production.o
+__ptext23 3B50 0 CODE 0 text23 dist/default/production\Debug.X.production.o
+__ptext24 3A88 0 CODE 0 text24 dist/default/production\Debug.X.production.o
+__ptext25 3D44 0 CODE 0 text25 dist/default/production\Debug.X.production.o
+__ptext26 388A 0 CODE 0 text26 dist/default/production\Debug.X.production.o
+__ptext27 3798 0 CODE 0 text27 dist/default/production\Debug.X.production.o
+__ptext29 3AE6 0 CODE 0 text29 dist/default/production\Debug.X.production.o
+__ptext30 226A 0 CODE 0 text30 dist/default/production\Debug.X.production.o
+__ptext31 38B6 0 CODE 0 text31 dist/default/production\Debug.X.production.o
+__ptext32 3864 0 CODE 0 text32 dist/default/production\Debug.X.production.o
+__ptext33 37E0 0 CODE 0 text33 dist/default/production\Debug.X.production.o
 _IOCCFbits F55 0 ABS 0 - dist/default/production\Debug.X.production.o
 _IOCCNbits F54 0 ABS 0 - dist/default/production\Debug.X.production.o
 _IOCCPbits F53 0 ABS 0 - dist/default/production\Debug.X.production.o
@@ -1388,107 +1377,92 @@ __Lbank28 0 0 BANK28 1 bank28 -
 __Lbank29 0 0 BANK29 1 bank29 -
 __Lbank30 0 0 BANK30 1 bank30 -
 __Lbank31 0 0 BANK31 1 bank31 -
-__pmaintext 37CA 0 CODE 0 maintext dist/default/production\Debug.X.production.o
+__pmaintext 3BBC 0 CODE 0 maintext dist/default/production\Debug.X.production.o
 __Lbigram 0 0 ABS 0 bigram -
-lcd_write_main@ctrl A3 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_write_main@data A4 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-hw_test_write_str@max_c B7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-hw_test_write_str@inv A8 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_latch_write 3840 0 CODE 0 text17 dist/default/production\Debug.X.production.o
+config_flush_task@i 27 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_flush_task@m 24 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Lcommon 0 0 ABS 0 common -
 __Lconfig 0 0 CONFIG 4 config -
-_run_standalone_test_step 2468 0 CODE 0 text1 dist/default/production\Debug.X.production.o
+_run_standalone_test_step 276A 0 CODE 0 text8 dist/default/production\Debug.X.production.o
 __Hinittext 0 0 ABS 0 inittext -
-lcd_render_dirty_task@id E8 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-___wmul@multiplier A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_render_dirty_task@id 50 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+___wmul@multiplier 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _LATAbits 16 0 ABS 0 - dist/default/production\Debug.X.production.o
 _LATBbits 17 0 ABS 0 - dist/default/production\Debug.X.production.o
 _LATCbits 18 0 ABS 0 - dist/default/production\Debug.X.production.o
 _LATEbits 1A 0 ABS 0 - dist/default/production\Debug.X.production.o
-hw_test_write_str@lcd_id B9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-__end_of_font16x20 1AA8 0 STRCODE 0 stringtext1 dist/default/production\Debug.X.production.o
-_config_ram 2230 0 ABS 1 - dist/default/production\Debug.X.production.o
-?i1___wmul 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-isr@idx 46 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-isr@val 49 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-eeprom_read_byte@addr A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__end_of_font16x20 177E 0 STRCODE 0 stringtext1 dist/default/production\Debug.X.production.o
+_config_crc 1A0 0 BANK3 1 bssBANK3 dist/default/production\Debug.X.production.o
+_config_ram 21B0 0 ABS 1 - dist/default/production\Debug.X.production.o
+main@frame 5A 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_compose_half@glyph BB 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@i_637 C7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@row_h AD 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+eeprom_read_byte@addr 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _SSP1CLKPPS EC5 0 ABS 0 - dist/default/production\Debug.X.production.o
-_hardware_init 3860 0 CODE 0 text13 dist/default/production\Debug.X.production.o
+lcd_write@lcd_id 22 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_hardware_init 2050 0 CODE 0 text16 dist/default/production\Debug.X.production.o
 _SSP1DATPPS EC6 0 ABS 0 - dist/default/production\Debug.X.production.o
-__end_of_ks0108_init_both 3742 0 CODE 0 text15 dist/default/production\Debug.X.production.o
-__pbssBIGRAM 2230 0 ABS 0 - dist/default/production\Debug.X.production.o
-_mcu_alive_led EF 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
-__end_of_key_pop_isr 34BA 0 CODE 0 text3 dist/default/production\Debug.X.production.o
-i1latch_write_isr@latch_addr 72 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+__end_of_ks0108_init_both 3A34 0 CODE 0 text18 dist/default/production\Debug.X.production.o
+__pbssBIGRAM 21B0 0 ABS 0 - dist/default/production\Debug.X.production.o
+_spi_frame_end_isr 3AE6 0 CODE 0 text29 dist/default/production\Debug.X.production.o
+_mcu_alive_led E6 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+__end_of_key_pop_isr 388A 0 CODE 0 text32 dist/default/production\Debug.X.production.o
 __end_of_vu_bar_lut 3044 0 STRCODE 0 stringtext3 dist/default/production\Debug.X.production.o
-lcd_flush_page@col 1D9 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@idx E3 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_clear@s 25 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Lspace_0 0 0 ABS 0 - -
 __Lspace_1 0 0 ABS 0 - -
 __Lspace_2 0 0 ABS 0 - -
 __Lspace_3 0 0 ABS 0 - -
 __Lspace_4 0 0 ABS 0 - -
-__pbssCOMMON 7D 0 COMMON 1 bssCOMMON dist/default/production\Debug.X.production.o
-__end_of_pwm_led_update_task 3A48 0 CODE 0 text5 dist/default/production\Debug.X.production.o
-keypad_scan_task@detected AF 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_font16x20 428 0 STRCODE 0 stringtext1 dist/default/production\Debug.X.production.o
+__pbssCOMMON 7C 0 COMMON 1 bssCOMMON dist/default/production\Debug.X.production.o
+config_crc_calc@crc 2A 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+config_crc_calc@idx 24 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_pwm_led_update_task 2000 0 CODE 0 text11 dist/default/production\Debug.X.production.o
+keypad_scan_task@detected 2F 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_font16x20 FE 0 STRCODE 0 stringtext1 dist/default/production\Debug.X.production.o
 __HcstackBANK0 0 0 ABS 0 cstackBANK0 -
 __HcstackBANK1 0 0 ABS 0 cstackBANK1 -
-__HcstackBANK2 0 0 ABS 0 cstackBANK2 -
-__HcstackBANK3 0 0 ABS 0 cstackBANK3 -
+_key_push$690 21 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _PIR3bits 70F 0 ABS 0 - dist/default/production\Debug.X.production.o
 _PIR4bits 710 0 ABS 0 - dist/default/production\Debug.X.production.o
-__Lend_init 3AA 0 CODE 0 end_init -
-_font8x10 1AA8 0 STRCODE 0 stringtext2 dist/default/production\Debug.X.production.o
-lcd_write_isr@ctrl A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_write_isr@data A1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__Lend_init 46 0 CODE 0 end_init -
+_font8x10 177E 0 STRCODE 0 stringtext2 dist/default/production\Debug.X.production.o
 __LcstackCOMMON 0 0 ABS 0 cstackCOMMON -
-ks0108_set_cursor@col A9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_spi_rx_buf 50 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-_err_duty 5A 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-end_of_initialization 420 0 CODE 0 cinit dist/default/production\Debug.X.production.o
-__Hintentry 3AA 0 CODE 0 intentry -
-i1_meter_write_isr 3586 0 CODE 0 text24 dist/default/production\Debug.X.production.o
-lcd_prepare_text_row_isr@is_inv 76 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-i1meter_write_isr@led_count 73 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+__end_of_config_crc_calc 3AE6 0 CODE 0 text24 dist/default/production\Debug.X.production.o
+_err_duty D5 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+end_of_initialization F6 0 CODE 0 cinit dist/default/production\Debug.X.production.o
+__Hintentry 46 0 CODE 0 intentry -
 _PPSLOCKbits E8F 0 ABS 0 - dist/default/production\Debug.X.production.o
-_hw_test_write_str 3C9C 0 CODE 0 text4 dist/default/production\Debug.X.production.o
 __Lstrings 0 0 ABS 0 strings -
-_spi_tx_buf 54 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-__end_of_font8x10 2228 0 STRCODE 0 stringtext2 dist/default/production\Debug.X.production.o
+_spi_tx_buf CC 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+__end_of_font8x10 1EFE 0 STRCODE 0 stringtext2 dist/default/production\Debug.X.production.o
+lcd_set_row@c 40 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Hreset_vec 4 0 CODE 0 reset_vec -
 __HbssBANK0 0 0 ABS 0 bssBANK0 -
 __HbssBANK1 0 0 ABS 0 bssBANK1 -
+__HbssBANK2 0 0 ABS 0 bssBANK2 -
 __HbssBANK3 0 0 ABS 0 bssBANK3 -
-lcd_prepare_text_row_isr@lcd_id 7A 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-main@heartbeat_cnt 60 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-__end_of_ks0108_set_cursor 351A 0 CODE 0 text9 dist/default/production\Debug.X.production.o
-latch_write_isr@data A0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-isr@val_589 41 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-__end_ofi1_key_pop_isr 3464 0 CODE 0 text26 dist/default/production\Debug.X.production.o
-__ptext1 2468 0 CODE 0 text1 dist/default/production\Debug.X.production.o
-__ptext2 3618 0 CODE 0 text2 dist/default/production\Debug.X.production.o
-__ptext3 348E 0 CODE 0 text3 dist/default/production\Debug.X.production.o
-__ptext4 3C9C 0 CODE 0 text4 dist/default/production\Debug.X.production.o
-__ptext5 394C 0 CODE 0 text5 dist/default/production\Debug.X.production.o
-__ptext6 341A 0 CODE 0 text6 dist/default/production\Debug.X.production.o
-__ptext7 3662 0 CODE 0 text7 dist/default/production\Debug.X.production.o
-__ptext8 28E6 0 CODE 0 text8 dist/default/production\Debug.X.production.o
-__ptext9 34E8 0 CODE 0 text9 dist/default/production\Debug.X.production.o
-_lcd_flush_page 28E6 0 CODE 0 text8 dist/default/production\Debug.X.production.o
-hw_test_write_str@mode A7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-hw_test_write_str@slot A6 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-isr@addr_585 4E 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-ks0108_set_cursor@chip A7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-ks0108_set_cursor@page A8 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_spi_cmd 65 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-ks0108_init_both@s A8 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_flush_page@idx_700 16F 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
+__HbssBANK4 0 0 ABS 0 bssBANK4 -
+__ptext1 23C6 0 CODE 0 text1 dist/default/production\Debug.X.production.o
+__ptext2 3A34 0 CODE 0 text2 dist/default/production\Debug.X.production.o
+__ptext3 3F26 0 CODE 0 text3 dist/default/production\Debug.X.production.o
+__ptext4 3E80 0 CODE 0 text4 dist/default/production\Debug.X.production.o
+__ptext5 3920 0 CODE 0 text5 dist/default/production\Debug.X.production.o
+__ptext6 215A 0 CODE 0 text6 dist/default/production\Debug.X.production.o
+__ptext7 2000 0 CODE 0 text7 dist/default/production\Debug.X.production.o
+__ptext8 276A 0 CODE 0 text8 dist/default/production\Debug.X.production.o
+__ptext9 399E 0 CODE 0 text9 dist/default/production\Debug.X.production.o
+lcd_compose_half@idx_639 C0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_spi_cmd EB 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
 __Lpowerup 0 0 CODE 0 powerup -
 __Leeprom_data 0 0 EEDATA 3 eeprom_data -
+spi_fifo_push_isr@next 71 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
 __H__absolute__ 0 0 ABS 0 __absolute__ -
-hw_test_write_str@c B8 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-hw_test_write_str@s A9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_write_main@lcd_id A5 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_set_row@ch 3C 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@y0 3D 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@y1 3E 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __Lreset_vec 0 0 CODE 0 reset_vec -
 __Hstringtext1 0 0 ABS 0 stringtext1 -
 __Hstringtext2 0 0 ABS 0 stringtext2 -
@@ -1499,38 +1473,43 @@ __Hstringtext6 0 0 ABS 0 stringtext6 -
 __Hstringtext7 0 0 ABS 0 stringtext7 -
 __Hstringtext8 0 0 ABS 0 stringtext8 -
 __Hstringtext9 0 0 ABS 0 stringtext9 -
-___heap_hi 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-___heap_lo 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-__end_of__initialization 420 0 CODE 0 cinit dist/default/production\Debug.X.production.o
+lcd_write@ctrl 20 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_write@data 21 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+___heap_hi 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+___heap_lo 0 0 ABS 0 - C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+__end_of__initialization F6 0 CODE 0 cinit dist/default/production\Debug.X.production.o
+_config_crc_calc 3A88 0 CODE 0 text24 dist/default/production\Debug.X.production.o
 __Lfunctab 0 0 ENTRY 0 functab -
+lcd_set_row@bit 3F 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@inv 28 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@len 2B 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _NVMCON1bits 81E 0 ABS 0 - dist/default/production\Debug.X.production.o
-__pidataBANK0 6 0 CODE 0 idataBANK0 dist/default/production\Debug.X.production.o
-__pidataBANK3 33D4 0 CODE 0 idataBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@page_y0 1E0 0 BANK3 1 cstackBANK3 dist/default/production\Debug.X.production.o
-lcd_flush_page@page_y1 DD 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__pidataBANK0 4 0 CODE 0 idataBANK0 dist/default/production\Debug.X.production.o
+__pidataBANK1 1EFE 0 CODE 0 idataBANK1 dist/default/production\Debug.X.production.o
+__pidataBANK2 381E 0 CODE 0 idataBANK2 dist/default/production\Debug.X.production.o
+lcd_compose_half@page_y0 CA 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@page_y1 AC 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__end_of_spi_frame_process 256C 0 CODE 0 text1 dist/default/production\Debug.X.production.o
 __Lclrtext 0 0 ABS 0 clrtext -
 _SSP1CON1bits 190 0 ABS 0 - dist/default/production\Debug.X.production.o
-_spi_comm_led 7D 0 COMMON 1 bssCOMMON dist/default/production\Debug.X.production.o
-_spi_state 66 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-_lcd_handle_text_write_isr 264C 0 CODE 0 text29 dist/default/production\Debug.X.production.o
+_spi_comm_led E5 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+spi_byte_isr@n 79 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
 __pcstackCOMMON 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
 wtemp0a 7F 0 ABS 0 - dist/default/production\Debug.X.production.o
-keypad_scan_task@last_raw 6B 0 BANK0 1 dataBANK0 dist/default/production\Debug.X.production.o
-pwm_led_update_task@n AD 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-pwm_led_update_task@s AE 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-main@tick_5ms E9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+keypad_scan_task@last_raw EF 0 BANK1 1 dataBANK1 dist/default/production\Debug.X.production.o
+pwm_led_update_task@n 2A 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+pwm_led_update_task@s 2C 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+main@tick_5ms 58 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 __end_ofrun_standalone_test_step@hex 30B8 0 STRCODE 0 stringtext5 dist/default/production\Debug.X.production.o
-_config_dirty_mask 1BC 0 BANK3 1 bssBANK3 dist/default/production\Debug.X.production.o
-isr@idx_588 48 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
-_run_standalone_test_step$742 CD 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+_run_standalone_test_step$722 55 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _SSP1BUF 18C 0 ABS 0 - dist/default/production\Debug.X.production.o
-__end_of_lcd_flush_page 3000 0 CODE 0 text8 dist/default/production\Debug.X.production.o
-__Hend_init 3AE 0 CODE 0 end_init -
-i1key_pop_isr@k 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
-__end_of_main 3860 0 CODE 0 maintext dist/default/production\Debug.X.production.o
-keypad_scan_task@stable_count 63 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-config_flush_dirty_to_eeprom@bit_mask AC 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-run_standalone_test_step@step ED 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+__Hend_init 4A 0 CODE 0 end_init -
+__end_of_main 3C38 0 CODE 0 maintext dist/default/production\Debug.X.production.o
+_config_crc_calc$565 25 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__end_of_lcd_tx_tick 3E80 0 CODE 0 text12 dist/default/production\Debug.X.production.o
+keypad_scan_task@stable_count DE 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+run_standalone_test_step@step 6C 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@height 3B 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 _T2CON 28E 0 ABS 0 - dist/default/production\Debug.X.production.o
 _TRISA 11 0 ABS 0 - dist/default/production\Debug.X.production.o
 _TRISB 12 0 ABS 0 - dist/default/production\Debug.X.production.o
@@ -1539,36 +1518,40 @@ _TRISD 14 0 ABS 0 - dist/default/production\Debug.X.production.o
 _TRISE 15 0 ABS 0 - dist/default/production\Debug.X.production.o
 __Hram 0 0 ABS 0 ram -
 __Lram 0 0 ABS 0 ram -
-key_push@next A1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-lcd_write_main@gie_state A6 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+lcd_compose_half@bits_644 B6 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+key_push@next 22 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_compose_half@c_start AF 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
 __pintentry 8 0 CODE 0 intentry dist/default/production\Debug.X.production.o
-lcd_flush_page@c_start E0 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_comp_sec 5E 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-lcd_handle_text_write_isr@s 2E 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_comp_sec D9 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
 __HdataBANK0 0 0 ABS 0 dataBANK0 -
-__HdataBANK3 0 0 ABS 0 dataBANK3 -
-_ks0108_set_cursor 34E8 0 CODE 0 text9 dist/default/production\Debug.X.production.o
-meter_write_isr@mask A7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-__initialization 3AE 0 CODE 0 cinit dist/default/production\Debug.X.production.o
-___bmul@product A1 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+__HdataBANK1 0 0 ABS 0 dataBANK1 -
+__HdataBANK2 0 0 ABS 0 dataBANK2 -
+lcd_set_row@lcd_id 41 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__initialization 4A 0 CODE 0 cinit dist/default/production\Debug.X.production.o
+___bmul@product 21 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 btemp0 7E 0 ABS 0 - dist/default/production\Debug.X.production.o
 btemp1 7F 0 ABS 0 - dist/default/production\Debug.X.production.o
-lcd_render_dirty_task@p E7 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-__pbssBANK0 50 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
-__pbssBANK1 EB 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+lcd_render_dirty_task@p 4F 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+__pbssBANK0 6C 0 BANK0 1 bssBANK0 dist/default/production\Debug.X.production.o
+__pbssBANK1 CC 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+__pbssBANK2 120 0 BANK2 1 bssBANK2 dist/default/production\Debug.X.production.o
 __pbssBANK3 1A0 0 BANK3 1 bssBANK3 dist/default/production\Debug.X.production.o
-__end_of_hardware_init 394C 0 CODE 0 text13 dist/default/production\Debug.X.production.o
+__pbssBANK4 220 0 BANK4 1 bssBANK4 dist/default/production\Debug.X.production.o
+__end_of_hardware_init 215A 0 CODE 0 text16 dist/default/production\Debug.X.production.o
 _PPSLOCK E8F 0 ABS 0 - dist/default/production\Debug.X.production.o
-___wmul@product A4 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_write_main 3464 0 CODE 0 text16 dist/default/production\Debug.X.production.o
-i1latch_write_isr@data 70 0 COMMON 1 cstackCOMMON dist/default/production\Debug.X.production.o
+_spi_fifo 2370 0 ABS 1 - dist/default/production\Debug.X.production.o
+lcd_compose_half@ch_638 BF 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
+___wmul@product 24 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+spi_frame_process@idx 45 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+spi_frame_process@row 46 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
 ttemp0a 7F 0 ABS 0 - dist/default/production\Debug.X.production.o
-ks0108_init_both@id A9 0 BANK1 1 cstackBANK1 dist/default/production\Debug.X.production.o
-_lcd_inv_mask EB 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
-___int_stack_hi 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-___int_stack_lo 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAseqs.0\driver_tmp_13.o
-lcd_flush_page@bits_705 163 0 BANK2 1 cstackBANK2 dist/default/production\Debug.X.production.o
-isr@is_read_584 47 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+ks0108_init_both@id 26 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@mode 27 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@slot 26 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+lcd_set_row@text 29 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.production.o
+_lcd_inv_mask D1 0 BANK1 1 bssBANK1 dist/default/production\Debug.X.production.o
+___int_stack_hi 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
+___int_stack_lo 0 0 STACK 2 stack C:\Users\LEIFEK~1\AppData\Local\Temp\xcAs434.0\driver_tmp_13.o
 # %SPLITSTAB Section
 # This section enumerates all the psect splits performed by the assembler.
 # The beginning of the section is indicated by %SPLITSTAB.
@@ -1585,15 +1568,18 @@ isr@is_read_584 47 0 BANK0 1 cstackBANK0 dist/default/production\Debug.X.product
 # otherwise name will be "-".  The <space> number is in decimal.
 # <address> and <size> are in byte units as unqaulified hexadecimal
 %DABS
-_lcd_text_buf 1 2330 0
-_config_ram 1 2230 0
+_lcd_text_buf 1 22B0 0
+_config_ram 1 21B0 0
+_spi_fifo 1 2370 0
 - 1 620 30
 - 1 5A0 50
-- 1 530 40
-- 1 520 10
+- 1 520 50
 - 1 4A0 50
-- 1 420 50
+- 1 450 20
+- 1 420 30
 - 1 3A0 50
+- 1 320 50
+- 1 2C0 30
 - 1 7E 2
 # %SEGMENTS Section
 # This sections enumerates the segments of the program.  Each segment
@@ -1603,49 +1589,52 @@ _config_ram 1 2230 0
 # and size are in units of delta. The file address is in units of bytes.
 # All other numeric quantities are in decimal.
 %SEGMENTS
-text1 0 1234 2468 F2 2
-text2 0 1B0C 3618 25 2
-text3 0 1A47 348E 16 2
-text4 0 1E4E 3C9C D5 2
-text5 0 1CA6 394C 7E 2
-text6 0 1A0D 341A 12 2
-text7 0 1B31 3662 37 2
-text8 0 1473 28E6 38D 2
-text9 0 1A74 34E8 19 2
-text10 0 1DB1 3B62 9D 2
-text11 0 111F 223E 27 2
-text12 0 1AA8 3550 1B 2
-text13 0 1C30 3860 76 2
-text14 0 1A5D 34BA 17 2
-text15 0 1B68 36D0 39 2
-text16 0 1A32 3464 15 2
-text17 0 1BA1 3742 44 2
-text18 0 19DA 33B4 10 2
-text19 0 1D24 3A48 8D 2
-text20 0 19A7 334E C 2
-text21 0 1F23 3E46 DD 2
-text22 0 1AE7 35CE 25 2
-text24 0 1AC3 3586 24 2
-text25 0 19FB 33F6 12 2
-text26 0 1A1F 343E 13 2
-text27 0 1146 228C EE 2
-text28 0 1A8D 351A 1B 2
-text29 0 1326 264C 14D 2
-text30 0 19CB 3396 F 2
-maintext 0 1BE5 37CA 4B 2
+text1 0 11E3 23C6 D3 2
+text2 0 1D1A 3A34 2A 2
+text3 0 1F93 3F26 6D 2
+text4 0 1F40 3E80 53 2
+text5 0 1C90 3920 1D 2
+text6 0 10AD 215A 88 2
+text8 0 13B5 276A 109 2
+text9 0 1CCF 399E 24 2
+text10 0 12B6 256C FF 2
+text11 0 F84 1F08 A4 2
+text12 0 1EF0 3DE0 50 2
+text13 0 1E1C 3C38 42 2
+text14 0 14BE 297C 342 2
+text15 0 1C75 38EA 1B 2
+text16 0 1028 2050 85 2
+text17 0 1C20 3840 12 2
+text18 0 1CF3 39E6 27 2
+text19 0 1E5E 3CBC 44 2
+text20 0 F80 1F00 4 2
+text21 0 1CAD 395A 22 2
+text22 0 1BFF 37FE 10 2
+text23 0 1DA8 3B50 36 2
+text24 0 1D44 3A88 2F 2
+text25 0 1EA2 3D44 4E 2
+text26 0 1C45 388A 16 2
+text27 0 1BCC 3798 C 2
+text29 0 1D73 3AE6 35 2
+text30 0 1135 226A AE 2
+text31 0 1C5B 38B6 1A 2
+text32 0 1C32 3864 13 2
+text33 0 1BF0 37E0 F 2
+maintext 0 1DDE 3BBC 3E 2
 cstackCOMMON 1 70 70 E 1
-cstackBANK0 1 20 20 4C 1
+cstackBANK0 1 20 20 50 1
 cstackBANK1 1 A0 A0 50 1
-cstackBANK2 1 120 120 50 1
-inittext 0 19BF 337E C 2
-stringtext1 0 214 428 F00 2
+inittext 0 1BE4 37C8 C 2
+stringtext1 0 7F FE F00 2
 stringtext3 0 1800 3000 C3 2
-intentry 0 4 8 210 2
-reset_vec 0 0 0 2 2
-bssBANK3 1 1A0 1A0 42 1
-idataBANK0 0 3 6 1 2
-idataBANK3 0 19EA 33D4 11 2
-clrtext 0 19B3 3366 C 2
+intentry 0 4 8 7B 2
+reset_vec 0 0 0 4 2
+bssBANK2 1 120 120 4D 1
+bssBANK3 1 1A0 1A0 40 1
+bssBANK4 1 220 220 40 1
+idataBANK1 0 F7F 1EFE 1 2
+idataBANK2 0 1C0F 381E 11 2
+clrtext 0 1BD8 37B0 C 2
 # %NOTES Section
 # This section contains data of all the note-psects.  The beginning of the section
 # is indicated by %NOTES. The first line indicates the name and decimal

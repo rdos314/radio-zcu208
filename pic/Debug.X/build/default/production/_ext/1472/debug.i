@@ -21008,7 +21008,7 @@ static const uint8_t font16x20[96][10][3] =
 #pragma config PWRTE = ON
 #pragma config WDTE = OFF
 #pragma config LVP = ON
-# 85 "../debug.c"
+# 137 "../debug.c"
 static const uint16_t vu_bar_lut[] = {
     0x0000, 0x0001, 0x0003, 0x0007,
     0x000F, 0x001F, 0x003F, 0x007F,
@@ -21016,7 +21016,6 @@ static const uint16_t vu_bar_lut[] = {
     0x0FFF, 0x1FFF, 0x3FFF, 0x7FFF,
     0xFFFF
 };
-
 
 
 
@@ -21033,6 +21032,10 @@ static const uint8_t blend_duty_lut[] = {0, 2, 5, 5};
 
 
 
+
+
+
+
 static volatile uint8_t key_buf[16];
 static volatile uint8_t key_head = 0;
 static volatile uint8_t key_tail = 0;
@@ -21041,58 +21044,82 @@ static volatile uint8_t key_tail = 0;
 
 
 
-static volatile uint8_t comp_sec[] = {0, 0};
-static volatile uint8_t comp_duty[] = {0, 0};
-static volatile uint8_t err_duty[] = {0, 0};
-
-static volatile uint8_t fpga_op_leds = 0x00;
-static volatile uint8_t mcu_alive_led = 0x00;
-static volatile uint8_t spi_comm_led = 0x00;
-static volatile uint8_t spi_comm_ticks = 0;
-
-
-static volatile uint32_t config_ram[0x40];
-static volatile uint64_t config_dirty_mask = 0ULL;
+static volatile _Bool pic_reset_pending = 1;
 
 
 
-static volatile uint8_t lcd_slot_mode[2][6];
-static volatile char lcd_text_buf[2][6][16];
-static volatile uint8_t lcd_dirty_pages[2] = {0, 0};
-static volatile uint8_t lcd_inv_mask[2] = {0, 0};
 
 
-typedef enum
+static volatile uint8_t config_ram[(0x40 * 4U)];
+static volatile uint8_t config_crc[0x40];
+
+
+
+
+
+
+static volatile uint8_t spi_fifo[128];
+static volatile uint8_t spi_fifo_commit = 0;
+static volatile uint8_t spi_fifo_tail = 0;
+
+static volatile _Bool spi_activity = 0;
+
+
+static uint8_t spi_cmd;
+static uint8_t spi_byte_idx;
+static uint8_t spi_tx_buf[5];
+static uint8_t spi_fifo_wr;
+static uint8_t spi_frame_start;
+static _Bool spi_frame_overflow;
+
+
+
+
+
+
+static uint8_t comp_sec[] = {0, 0};
+static uint8_t comp_duty[] = {0, 0};
+static uint8_t err_duty[] = {0, 0};
+
+static uint8_t fpga_op_leds = 0x00;
+static uint8_t mcu_alive_led = 0x00;
+static uint8_t spi_comm_led = 0x00;
+static uint8_t spi_comm_ticks = 0;
+
+
+static uint8_t config_dirty[(0x40 * 4U) / 8];
+
+
+
+
+
+
+
+static uint8_t lcd_slot_mode[2][6];
+static char lcd_text_buf[2][6][16];
+static uint8_t lcd_dirty_pages[2] = {0, 0};
+static uint8_t lcd_inv_mask[2] = {0, 0};
+
+
+
+
+
+static __attribute__((inline)) void spi_fifo_push_isr(uint8_t b)
 {
-    SPI_STATE_CMD = 0,
-    SPI_STATE_DATA
-} spi_state_t;
-
-static volatile spi_state_t spi_state = SPI_STATE_CMD;
-static volatile uint8_t spi_cmd = 0;
-static volatile uint8_t spi_byte_idx = 0;
-static volatile uint8_t spi_tx_buf[4];
-static volatile uint8_t spi_rx_buf[4];
-
-
-static void key_push(uint8_t keycode)
-{
-    uint8_t next = (uint8_t)((key_head + 1) & (16 - 1));
-    if (next != key_tail)
- {
-        key_buf[key_head] = keycode;
-        key_head = next;
+    uint8_t next = (uint8_t)((spi_fifo_wr + 1) & (128 - 1));
+    if (next == spi_fifo_tail)
+    {
+        spi_frame_overflow = 1;
+        return;
     }
-    if (PORTCbits.RC2 == 1 && SSP1CON1bits.SSPEN == 0)
- {
-        LATCbits.LATC4 = (key_head != key_tail) ? 1 : 0;
-    }
+    spi_fifo[spi_fifo_wr] = b;
+    spi_fifo_wr = next;
 }
 
 static __attribute__((inline)) uint8_t key_pop_isr(void)
 {
     if (key_head == key_tail)
- {
+    {
         return 0x00;
     }
     uint8_t k = key_buf[key_tail];
@@ -21101,7 +21128,139 @@ static __attribute__((inline)) uint8_t key_pop_isr(void)
 }
 
 
-static __attribute__((inline)) void latch_write_isr(uint8_t latch_addr, uint8_t data)
+static __attribute__((inline)) void spi_frame_begin_isr(void)
+{
+    spi_byte_idx = 0;
+    spi_cmd = 0;
+    SSP1CON1bits.SSPOV = 0;
+    SSP1CON1bits.WCOL = 0;
+    SSP1BUF = 0x00;
+    SSP1CON1bits.SSPEN = 1;
+    PIR3bits.SSP1IF = 0;
+    PIE3bits.SSP1IE = 1;
+    spi_activity = 1;
+}
+
+
+static void spi_byte_isr(void)
+{
+    PIR3bits.SSP1IF = 0;
+    uint8_t rx = SSP1BUF;
+    uint8_t n = spi_byte_idx;
+    uint8_t tx = 0x00;
+
+    if (n == 0)
+    {
+
+        spi_cmd = rx;
+        if (rx & 0x80)
+        {
+            uint8_t addr = rx & 0x7F;
+            if (addr == 0x00)
+            {
+                tx = key_pop_isr();
+            }
+            else if (addr == 0x01)
+            {
+                tx = 0xA5;
+            }
+            else if (addr == 0x08)
+            {
+                tx = (uint8_t)((pic_reset_pending ? 0x80 : 0) |
+                               ((key_head != key_tail) ? 0x01 : 0));
+                pic_reset_pending = 0;
+            }
+            else if (addr >= 0x40)
+            {
+
+                uint8_t base = (uint8_t)((addr - 0x40) * 4U);
+                spi_tx_buf[0] = config_ram[base + 0];
+                spi_tx_buf[1] = config_ram[base + 1];
+                spi_tx_buf[2] = config_ram[base + 2];
+                spi_tx_buf[3] = config_ram[base + 3];
+                spi_tx_buf[4] = config_crc[addr - 0x40];
+                tx = spi_tx_buf[0];
+            }
+            else
+            {
+                tx = 0xFF;
+            }
+        }
+        else
+        {
+            spi_fifo_wr = spi_fifo_commit;
+            spi_frame_start = spi_fifo_wr;
+            spi_frame_overflow = 0;
+            spi_fifo_push_isr(0);
+            spi_fifo_push_isr(rx);
+        }
+    }
+    else if (spi_cmd & 0x80)
+    {
+
+        if ((spi_cmd & 0x7F) >= 0x40 && n < 5)
+        {
+            tx = spi_tx_buf[n];
+        }
+    }
+    else if (n <= 16)
+    {
+        spi_fifo_push_isr(rx);
+    }
+
+    if (n != 0xFF)
+    {
+        spi_byte_idx = (uint8_t)(n + 1);
+    }
+    SSP1BUF = tx;
+}
+
+
+static __attribute__((inline)) void spi_frame_end_isr(void)
+{
+
+    if (PIE3bits.SSP1IE && PIR3bits.SSP1IF)
+    {
+        spi_byte_isr();
+    }
+    PIE3bits.SSP1IE = 0;
+    SSP1CON1bits.SSPEN = 0;
+    LATCbits.LATC4 = ((key_head != key_tail) || pic_reset_pending) ? 1 : 0;
+
+    if (spi_byte_idx != 0 && !(spi_cmd & 0x80) && !spi_frame_overflow)
+    {
+        spi_fifo[spi_frame_start] = (uint8_t)((spi_fifo_wr - spi_frame_start - 2) & (128 - 1));
+        spi_fifo_commit = spi_fifo_wr;
+    }
+}
+
+void __attribute__((picinterrupt(("")))) isr(void)
+{
+    if (PIE3bits.SSP1IE && PIR3bits.SSP1IF)
+    {
+        spi_byte_isr();
+    }
+
+    if (PIE0bits.IOCIE && IOCCFbits.IOCCF2)
+    {
+        IOCCFbits.IOCCF2 = 0;
+        if (PORTCbits.RC2 == 0)
+        {
+            spi_frame_begin_isr();
+        }
+        else
+        {
+            spi_frame_end_isr();
+        }
+    }
+}
+
+
+
+
+
+
+static void latch_write(uint8_t latch_addr, uint8_t data)
 {
     LATD = data;
 
@@ -21113,32 +21272,24 @@ static __attribute__((inline)) void latch_write_isr(uint8_t latch_addr, uint8_t 
 }
 
 
-static __attribute__((inline)) void latch_write_main(uint8_t latch_addr, uint8_t data)
-{
-    uint8_t gie_state = INTCONbits.GIE;
-    INTCONbits.GIE = 0;
-    latch_write_isr(latch_addr, data);
-    INTCONbits.GIE = gie_state;
-}
-
-
-static __attribute__((inline)) void meter_write_isr(uint8_t base_latch, uint8_t led_count)
+static void meter_write(uint8_t base_latch, uint8_t led_count)
 {
     if (led_count > 16)
- {
+    {
         led_count = 16;
     }
     uint16_t mask = vu_bar_lut[led_count];
-    latch_write_isr(base_latch, (uint8_t)(mask & 0xFF));
-    latch_write_isr(base_latch + 1, (uint8_t)(mask >> 8));
+    latch_write(base_latch, (uint8_t)(mask & 0xFF));
+    latch_write(base_latch + 1, (uint8_t)(mask >> 8));
 }
 
 
-static __attribute__((inline)) void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
+
+static void lcd_write(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
 {
 
-    LATAbits.LATA6 = (ctrl & 0x01) ? 0 : 1;
-    LATAbits.LATA7 = (ctrl & 0x02) ? 0 : 1;
+    LATAbits.LATA6 = (ctrl & 0x01) ? 1 : 0;
+    LATAbits.LATA7 = (ctrl & 0x02) ? 1 : 0;
     LATAbits.LATA5 = (ctrl & 0x04) ? 1 : 0;
     LATD = data;
 
@@ -21163,9 +21314,16 @@ static __attribute__((inline)) void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, 
         __nop(); __nop(); __nop(); __nop();
         LATEbits.LATE2 = 0;
     }
+
+
+    __nop();
+    __nop();
+
+
+    LATAbits.LATA6 = 0;
+    LATAbits.LATA7 = 0;
 }
-
-
+# 504 "../debug.c"
 static uint8_t eeprom_read_byte(uint8_t addr)
 {
     NVMADRH = 0x70;
@@ -21175,7 +21333,8 @@ static uint8_t eeprom_read_byte(uint8_t addr)
     return NVMDATL;
 }
 
-static void eeprom_write_byte(uint8_t addr, uint8_t data)
+
+static void eeprom_write_start(uint8_t addr, uint8_t data)
 {
     NVMADRH = 0x70;
     NVMADRL = addr;
@@ -21183,400 +21342,693 @@ static void eeprom_write_byte(uint8_t addr, uint8_t data)
     NVMCON1bits.NVMREGS = 1;
     NVMCON1bits.WREN = 1;
 
-    uint8_t gie_state = INTCONbits.GIE;
     INTCONbits.GIE = 0;
     NVMCON2 = 0x55;
     NVMCON2 = 0xAA;
     NVMCON1bits.WR = 1;
-    INTCONbits.GIE = gie_state;
-
-    while (NVMCON1bits.WR);
-    NVMCON1bits.WREN = 0;
+    INTCONbits.GIE = 1;
 }
+
+
+static uint8_t config_crc_calc(uint8_t idx, const uint8_t *d)
+{
+    uint8_t crc = 0xFF;
+    uint8_t b = (uint8_t)(0x40 + idx);
+    uint8_t n = 0;
+
+    for (;;)
+    {
+        crc ^= b;
+        for (uint8_t i = 0; i < 8; i++)
+        {
+            crc = (crc & 0x80) ? (uint8_t)((crc << 1) ^ 0x07) : (uint8_t)(crc << 1);
+        }
+        if (n == 4)
+        {
+            return crc;
+        }
+        b = d[n++];
+    }
+}
+
 
 static void config_load_from_eeprom(void)
 {
-    for (uint8_t i = 0; i < 0x40; i++)
- {
-        uint8_t base = (uint8_t)(i * 4U);
-        uint32_t val = 0;
-        val |= ((uint32_t)eeprom_read_byte(base + 0)) << 0;
-        val |= ((uint32_t)eeprom_read_byte(base + 1)) << 8;
-        val |= ((uint32_t)eeprom_read_byte(base + 2)) << 16;
-        val |= ((uint32_t)eeprom_read_byte(base + 3)) << 24;
-        config_ram[i] = val;
-    }
-}
+    uint8_t i = 0;
+    do
+    {
+        config_ram[i] = eeprom_read_byte(i);
+    } while (++i != 0);
 
-static void config_flush_dirty_to_eeprom(void)
-{
-    for (uint8_t i = 0; i < 0x40; i++)
- {
-        uint64_t bit_mask = (1ULL << i);
-        if (config_dirty_mask & bit_mask)
-  {
-            INTCONbits.GIE = 0;
-            uint32_t val = config_ram[i];
-            config_dirty_mask &= ~bit_mask;
-            INTCONbits.GIE = 1;
-
-            uint8_t base = (uint8_t)(i * 4U);
-            eeprom_write_byte(base + 0, (uint8_t)(val >> 0));
-            eeprom_write_byte(base + 1, (uint8_t)(val >> 8));
-            eeprom_write_byte(base + 2, (uint8_t)(val >> 16));
-            eeprom_write_byte(base + 3, (uint8_t)(val >> 24));
-        }
+    for (i = 0; i < 0x40; i++)
+    {
+        config_crc[i] = config_crc_calc(i, (const uint8_t *)&config_ram[i * 4U]);
     }
 }
 
 
-static __attribute__((inline)) void lcd_prepare_text_row_isr(uint8_t addr)
+static void config_write_dword(uint8_t idx, const uint8_t *src)
 {
-    uint8_t lcd_id = 0, slot = 0, mode = 0, max_c = 0;
-    _Bool is_inv = 0;
+    uint8_t base = (uint8_t)(idx * 4U);
+    uint8_t crc = config_crc_calc(idx, src);
 
-    if (addr >= 0x10 && addr <= 0x15)
-    {
-        lcd_id = 0;
-        slot = (uint8_t)(addr - 0x10);
-        mode = 1;
-        max_c = 16;
-    }
-    else if (addr >= 0x18 && addr <= 0x1D)
-    {
-        lcd_id = 0;
-        slot = (uint8_t)(addr - 0x18);
-        mode = 1;
-        max_c = 16;
-        is_inv = 1;
-    }
-    else if (addr >= 0x20 && addr <= 0x25)
-    {
-        lcd_id = 1;
-        slot = (uint8_t)(addr - 0x20);
-        mode = 1;
-        max_c = 16;
-    }
-    else if (addr >= 0x28 && addr <= 0x2D)
-    {
-        lcd_id = 1;
-        slot = (uint8_t)(addr - 0x28);
-        mode = 1;
-        max_c = 16;
-        is_inv = 1;
-    }
-    else if (addr >= 0x30 && addr <= 0x32)
-    {
-        lcd_id = 0;
-        slot = (uint8_t)((addr - 0x30) * 2);
-        mode = 2;
-        max_c = 8;
-    }
-    else if (addr >= 0x38 && addr <= 0x3A)
-    {
-        lcd_id = 1;
-        slot = (uint8_t)((addr - 0x38) * 2);
-        mode = 2;
-        max_c = 8;
-    }
-    else
+    INTCONbits.GIE = 0;
+    config_ram[base + 0] = src[0];
+    config_ram[base + 1] = src[1];
+    config_ram[base + 2] = src[2];
+    config_ram[base + 3] = src[3];
+    config_crc[idx] = crc;
+    INTCONbits.GIE = 1;
+
+    config_dirty[idx >> 1] |= (idx & 1) ? 0xF0 : 0x0F;
+}
+
+
+static void config_flush_task(void)
+{
+    if (NVMCON1bits.WR)
     {
         return;
     }
+    NVMCON1bits.WREN = 0;
+
+    for (uint8_t i = 0; i < sizeof(config_dirty); i++)
+    {
+        uint8_t m = config_dirty[i];
+        if (m == 0)
+        {
+            continue;
+        }
+
+        uint8_t bit = 0;
+        while (!(m & 1))
+        {
+            m >>= 1;
+            bit++;
+        }
+        config_dirty[i] &= (uint8_t)~(1U << bit);
+
+        uint8_t addr = (uint8_t)((i << 3) | bit);
+        uint8_t val = config_ram[addr];
+        if (eeprom_read_byte(addr) != val)
+        {
+            eeprom_write_start(addr, val);
+        }
+        return;
+    }
+}
+
+
+
+
+
+
+
+static void lcd_set_row(uint8_t lcd_id, uint8_t slot, uint8_t mode, _Bool inv,
+                        const char *text, uint8_t len)
+{
+    uint8_t bit = (uint8_t)(1U << slot);
+    uint8_t max_c = (mode == 2) ? 8 : 16;
+
+    uint8_t height = (mode == 2 || lcd_slot_mode[lcd_id][slot] == 2) ? 20 : 10;
 
     lcd_slot_mode[lcd_id][slot] = mode;
-    if (is_inv)
+    if (inv)
     {
-        lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
+        lcd_inv_mask[lcd_id] |= bit;
     }
     else
     {
-        lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
+        lcd_inv_mask[lcd_id] &= (uint8_t)~bit;
     }
 
     if (mode == 2 && slot < 5)
     {
         lcd_slot_mode[lcd_id][slot + 1] = 3;
-        lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << (slot + 1));
+        lcd_inv_mask[lcd_id] &= (uint8_t)~(bit << 1);
     }
 
     for (uint8_t c = 0; c < max_c; c++)
     {
-        lcd_text_buf[lcd_id][slot][c] = ' ';
+        char ch = ' ';
+        if (c < len && *text)
+        {
+            ch = *text++;
+        }
+        lcd_text_buf[lcd_id][slot][c] = ch;
     }
+
+
+    uint8_t y0 = (uint8_t)(2 + slot * 10);
+    uint8_t y1 = (uint8_t)(y0 + height - 1);
+    if (y1 > 63)
+    {
+        y1 = 63;
+    }
+    lcd_dirty_pages[lcd_id] |= (uint8_t)(0xFF << (y0 >> 3)) & (uint8_t)(0xFF >> (7 - (y1 >> 3)));
+}
+
+static void lcd_clear(uint8_t lcd_id)
+{
+    for (uint8_t s = 0; s < 6; s++)
+    {
+        lcd_slot_mode[lcd_id][s] = 0;
+    }
+    lcd_inv_mask[lcd_id] = 0;
+    lcd_dirty_pages[lcd_id] = 0xFF;
+}
+# 694 "../debug.c"
+static uint8_t lcd_strip[64];
+static uint8_t lcd_tx_id;
+static uint8_t lcd_tx_page;
+static uint8_t lcd_tx_half;
+static uint8_t lcd_tx_pos = 0xFF;
+
+
+
+static void lcd_wait_ready(uint8_t lcd_id)
+{
+# 717 "../debug.c"
+    (void)lcd_id;
+    _delay((unsigned long)((60)*(32000000UL/4000000.0)));
+
 }
 
 
-
-static __attribute__((inline)) _Bool lcd_handle_text_write_isr(uint8_t addr, uint8_t rx)
+static void lcd_compose_half(uint8_t lcd_id, uint8_t page, uint8_t half)
 {
-    if (addr == 0x07)
+    uint8_t page_y0 = (uint8_t)(page * 8);
+    uint8_t page_y1 = (uint8_t)(page_y0 + 7);
+
+    for (uint8_t x = 0; x < 64; x++)
     {
-        for (uint8_t id = 0; id < 2; id++)
+        lcd_strip[x] = 0x00;
+    }
+
+    for (uint8_t slot = 0; slot < 6; slot++)
+    {
+        uint8_t mode = lcd_slot_mode[lcd_id][slot];
+        if (mode == 0 || mode == 3)
         {
-            if (rx & (1U << id))
+            continue;
+        }
+
+        uint8_t row_y0 = (uint8_t)(2 + slot * 10);
+        uint8_t row_h = (mode == 2) ? 20 : 10;
+        uint8_t row_y1 = (uint8_t)(row_y0 + row_h - 1);
+
+        if (row_y1 < page_y0 || row_y0 > page_y1)
+        {
+            continue;
+        }
+
+        if (mode == 1)
+        {
+
+            uint8_t c_start = (uint8_t)(half * 8);
+            uint8_t row_mask = (row_y0 >= page_y0)
+                ? (uint8_t)(0x3FFU << (row_y0 - page_y0))
+                : (uint8_t)(0x3FFU >> (page_y0 - row_y0));
+            _Bool is_inv = (lcd_inv_mask[lcd_id] & (1U << slot)) != 0;
+
+            for (uint8_t i = 0; i < 8; i++)
             {
-                for (uint8_t s = 0; s < 6; s++)
+                uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
+                uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
+                uint8_t x_cell = (uint8_t)(i * 8);
+
+
+                for (uint8_t col = 0; col < 5; col++)
                 {
-                    lcd_slot_mode[id][s] = 0;
+                    uint16_t glyph = font8x10[idx][col];
+                    uint8_t bits = (row_y0 >= page_y0)
+                        ? (uint8_t)(glyph << (row_y0 - page_y0))
+                        : (uint8_t)(glyph >> (page_y0 - row_y0));
+                    lcd_strip[x_cell + 1 + col] |= bits;
                 }
-                lcd_inv_mask[id] = 0;
-                lcd_dirty_pages[id] = 0xFF;
+
+
+                if (is_inv)
+                {
+                    for (uint8_t col = 0; col < 8; col++)
+                    {
+                        lcd_strip[x_cell + col] ^= row_mask;
+                    }
+                }
             }
         }
-        return 1;
-    }
-
-    if ((addr >= 0x10 && addr <= 0x15) ||
-        (addr >= 0x18 && addr <= 0x1D))
-    {
-        uint8_t slot = (uint8_t)(addr & 0x07);
-        if (spi_byte_idx < 16)
+        else
         {
-            lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
-        }
-        lcd_dirty_pages[0] |= (uint8_t)(0x07 << slot);
-        return 1;
-    }
 
-    if ((addr >= 0x20 && addr <= 0x25) ||
-        (addr >= 0x28 && addr <= 0x2D))
-    {
-        uint8_t slot = (uint8_t)(addr & 0x07);
-        if (spi_byte_idx < 16)
-        {
-            lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
-        }
-        lcd_dirty_pages[1] |= (uint8_t)(0x07 << slot);
-        return 1;
-    }
+            uint8_t c_start = (uint8_t)(half * 4);
+            for (uint8_t i = 0; i < 4; i++)
+            {
+                uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
+                uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
+                uint8_t x_base = (uint8_t)(i * 16 + 3);
 
-    if (addr >= 0x30 && addr <= 0x32)
-    {
-        uint8_t row = (uint8_t)(addr - 0x30);
-        uint8_t slot = (uint8_t)(row * 2);
-        if (spi_byte_idx < 8)
-        {
-            lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
+                for (uint8_t col = 0; col < 10; col++)
+                {
+                    uint32_t glyph20 = ((uint32_t)font16x20[idx][col][0]) |
+                                       ((uint32_t)font16x20[idx][col][1] << 8) |
+                                       ((uint32_t)font16x20[idx][col][2] << 16);
+                    uint8_t bits = (row_y0 >= page_y0)
+                        ? (uint8_t)(glyph20 << (row_y0 - page_y0))
+                        : (uint8_t)(glyph20 >> (page_y0 - row_y0));
+                    lcd_strip[x_base + col] |= bits;
+                }
+            }
         }
-        lcd_dirty_pages[0] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
-        return 1;
     }
-
-    if (addr >= 0x38 && addr <= 0x3A)
-    {
-        uint8_t row = (uint8_t)(addr - 0x38);
-        uint8_t slot = (uint8_t)(row * 2);
-        if (spi_byte_idx < 8)
-        {
-            lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
-        }
-        lcd_dirty_pages[1] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
-        return 1;
-    }
-
-    return 0;
 }
 
 
-void __attribute__((picinterrupt(("")))) isr(void)
+static void lcd_tx_tick(void)
 {
+    static uint8_t wait = 0;
+    uint8_t chip = (uint8_t)(lcd_tx_half + 1);
 
-    if (PIE0bits.IOCIE && IOCCFbits.IOCCF2)
- {
-        IOCCFbits.IOCCF2 = 0;
+    if (wait != 0)
+    {
+        wait--;
+# 828 "../debug.c"
+        return;
 
-        if (PORTCbits.RC2 == 0)
-  {
-            spi_state = SPI_STATE_CMD;
-            spi_byte_idx = 0;
-            SSP1CON1bits.SSPOV = 0;
-            SSP1CON1bits.WCOL = 0;
-            SSP1BUF = 0x00;
-            SSP1CON1bits.SSPEN = 1;
-            PIR3bits.SSP1IF = 0;
-            PIE3bits.SSP1IE = 1;
-
-   spi_comm_ticks = 20;
-        }
-  else
-  {
-            PIE3bits.SSP1IE = 0;
-            SSP1CON1bits.SSPEN = 0;
-            LATCbits.LATC4 = (key_head != key_tail) ? 1 : 0;
-        }
+    }
+    if (lcd_tx_pos == 0xFF)
+    {
+        return;
     }
 
-
-    if (PIE3bits.SSP1IE && PIR3bits.SSP1IF)
- {
-        PIR3bits.SSP1IF = 0;
-        uint8_t rx = SSP1BUF;
-
-        if (spi_state == SPI_STATE_CMD)
-  {
-            spi_cmd = rx;
-            spi_byte_idx = 0;
-            spi_state = SPI_STATE_DATA;
-
-            _Bool is_read = (spi_cmd & 0x80) != 0;
-            uint8_t addr = spi_cmd & 0x7F;
-
-            if (is_read)
-   {
-                if (addr == 0x00)
+    if (lcd_tx_pos == 0)
     {
-                    SSP1BUF = key_pop_isr();
+        lcd_write(lcd_tx_id, chip, (uint8_t)(0xB8 | lcd_tx_page));
     }
-    else if (addr == 0x01)
+    else if (lcd_tx_pos == 1)
     {
-     SSP1BUF = 0xA5;
-    }
-    else if (addr >= 0x40 && addr <= 0x7F)
-    {
-     uint8_t idx = (uint8_t)(addr - 0x40);
-     uint32_t val = config_ram[idx];
-     spi_tx_buf[0] = (uint8_t)(val >> 0);
-     spi_tx_buf[1] = (uint8_t)(val >> 8);
-     spi_tx_buf[2] = (uint8_t)(val >> 16);
-     spi_tx_buf[3] = (uint8_t)(val >> 24);
-     SSP1BUF = spi_tx_buf[0];
+        lcd_write(lcd_tx_id, chip, 0x40);
     }
     else
     {
-     SSP1BUF = 0xFF;
+        lcd_write(lcd_tx_id, (uint8_t)(0x04 | chip), lcd_strip[lcd_tx_pos - 2]);
     }
-   }
-   else
-   {
-                lcd_prepare_text_row_isr(addr);
-                SSP1BUF = 0x00;
-   }
-  }
-  else
-  {
-   _Bool is_read = (spi_cmd & 0x80) != 0;
-   uint8_t addr = spi_cmd & 0x7F;
-   if (is_read)
-   {
-    spi_byte_idx++;
-    if (addr >= 0x40 && addr <= 0x7F && spi_byte_idx < 4)
+    wait = ((60 + 15) / 16 + 1) - 1;
+
+    if (++lcd_tx_pos == (2 + 64))
     {
-     SSP1BUF = spi_tx_buf[spi_byte_idx];
+        if (lcd_tx_half == 0)
+        {
+            lcd_tx_half = 1;
+            lcd_compose_half(lcd_tx_id, lcd_tx_page, 1);
+            lcd_tx_pos = 0;
+        }
+        else
+        {
+            lcd_tx_pos = 0xFF;
+        }
     }
-    else
+}
+
+
+static void lcd_render_dirty_task(void)
+{
+    if (lcd_tx_pos != 0xFF)
     {
-     SSP1BUF = 0x00;
+        return;
     }
-   }
-   else
-   {
-    if (addr == 0x02)
+
+    for (uint8_t id = 0; id < 2; id++)
     {
-     meter_write_isr(0, rx);
+        uint8_t mask = lcd_dirty_pages[id];
+        if (mask == 0)
+        {
+            continue;
+        }
+        for (uint8_t p = 0; p < 8; p++)
+        {
+            uint8_t bit = (uint8_t)(1U << p);
+            if (mask & bit)
+            {
+
+                lcd_dirty_pages[id] &= (uint8_t)~bit;
+                lcd_tx_id = id;
+                lcd_tx_page = p;
+                lcd_tx_half = 0;
+                lcd_compose_half(id, p, 0);
+                lcd_tx_pos = 0;
+                return;
+            }
+        }
+    }
+}
+
+
+
+
+
+typedef struct
+{
+    uint8_t cmd;
+    uint8_t len;
+    uint8_t data[16];
+} spi_frame_t;
+
+
+static _Bool spi_frame_pop(spi_frame_t *f)
+{
+    uint8_t t = spi_fifo_tail;
+    if (t == spi_fifo_commit)
+    {
+        return 0;
+    }
+
+    f->len = spi_fifo[t];
+    t = (uint8_t)((t + 1) & (128 - 1));
+    f->cmd = spi_fifo[t];
+    t = (uint8_t)((t + 1) & (128 - 1));
+    for (uint8_t i = 0; i < f->len; i++)
+    {
+        f->data[i] = spi_fifo[t];
+        t = (uint8_t)((t + 1) & (128 - 1));
+    }
+
+    spi_fifo_tail = t;
+    return 1;
+}
+
+static void status_write(uint8_t ch, uint8_t v)
+{
+    comp_sec[ch] = (v >> 5) & 0x07;
+    comp_duty[ch] = blend_duty_lut[(v >> 3) & 0x03];
+    err_duty[ch] = v & 0x07;
+}
+
+static void spi_frame_process(const spi_frame_t *f)
+{
+    uint8_t addr = f->cmd & 0x7F;
+    uint8_t d0 = f->data[0];
+
+    if (f->len == 0)
+    {
+        return;
+    }
+
+    if (addr >= 0x40)
+    {
+
+        uint8_t idx = (uint8_t)(addr - 0x40);
+        if (f->len == 5 && config_crc_calc(idx, f->data) == f->data[4])
+        {
+            config_write_dword(idx, f->data);
+        }
+    }
+    else if (addr >= 0x10)
+    {
+
+
+        uint8_t row = addr & 0x07;
+        if (addr <= 0x2D)
+        {
+            if (row <= 5)
+            {
+                lcd_set_row((addr >> 5) & 0x01, row, 1, (addr & 0x08) != 0,
+                            (const char *)f->data, f->len);
+            }
+        }
+        else if (addr <= 0x3A)
+        {
+            if (row <= 2)
+            {
+                lcd_set_row((addr >> 3) & 0x01, (uint8_t)(row * 2), 2, 0,
+                            (const char *)f->data, f->len);
+            }
+        }
+    }
+    else if (addr == 0x02)
+    {
+        meter_write(0, d0);
     }
     else if (addr == 0x03)
     {
-     meter_write_isr(3, rx);
+        meter_write(3, d0);
     }
     else if (addr == 0x04)
     {
-     comp_sec[0] = (rx >> 5) & 0x07;
-     comp_duty[0] = blend_duty_lut[(rx >> 3) & 0x03];
-     err_duty[0] = rx & 0x07;
+        status_write(0, d0);
     }
     else if (addr == 0x05)
     {
-     comp_sec[1] = (rx >> 5) & 0x07;
-     comp_duty[1] = blend_duty_lut[(rx >> 3) & 0x03];
-     err_duty[1] = rx & 0x07;
+        status_write(1, d0);
     }
     else if (addr == 0x06)
     {
-                    fpga_op_leds = rx & 0x0F;
+        fpga_op_leds = d0 & 0x0F;
     }
-                else if (lcd_handle_text_write_isr(addr, rx))
-                {
-                }
-    else if (addr >= 0x40 && addr <= 0x7F)
+    else if (addr == 0x07)
     {
-
-     if (spi_byte_idx < 4)
-     {
-      spi_rx_buf[spi_byte_idx++] = rx;
-      if (spi_byte_idx == 4)
-      {
-       uint8_t idx = (uint8_t)(addr - 0x40);
-       uint32_t val = ((uint32_t)spi_rx_buf[0] << 0) |
-           ((uint32_t)spi_rx_buf[1] << 8) |
-           ((uint32_t)spi_rx_buf[2] << 16) |
-           ((uint32_t)spi_rx_buf[3] << 24);
-       config_ram[idx] = val;
-       config_dirty_mask |= (1ULL << idx);
-      }
-     }
+        if (d0 & 0x01) lcd_clear(0);
+        if (d0 & 0x02) lcd_clear(1);
     }
-    SSP1BUF = 0x00;
-   }
-  }
- }
 }
 
 
-static __attribute__((inline)) void lcd_write_main(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
+
+
+
+
+static void pwm_led_update_task(void)
 {
-    uint8_t gie_state = INTCONbits.GIE;
+    static uint8_t pwm_phase = 0;
+    uint8_t s;
+    uint8_t n;
+    uint8_t led;
+
+    if (++pwm_phase >= 7)
+    {
+        pwm_phase = 0;
+    }
+
+
+    s = comp_sec[0];
+    n = (uint8_t)((s + 1) & 0x07);
+    led = (pwm_phase >= comp_duty[0]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
+    latch_write(2, led);
+
+
+    s = comp_sec[1];
+    n = (uint8_t)((s + 1) & 0x07);
+    led = (pwm_phase >= comp_duty[1]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
+    latch_write(5, led);
+
+
+    led = (uint8_t)((fpga_op_leds & 0x0F) | spi_comm_led | mcu_alive_led);
+    if (pwm_phase < err_duty[0]) led |= 0x40;
+    if (pwm_phase < err_duty[1]) led |= 0x80;
+    latch_write(6, led);
+}
+
+static void key_push(uint8_t keycode)
+{
+    uint8_t next = (uint8_t)((key_head + 1) & (16 - 1));
+    if (next != key_tail)
+    {
+        key_buf[key_head] = keycode;
+        key_head = next;
+    }
+
+    if (PORTCbits.RC2 == 1 && SSP1CON1bits.SSPEN == 0)
+    {
+        LATCbits.LATC4 = ((key_head != key_tail) || pic_reset_pending) ? 1 : 0;
+    }
+}
+
+
+static void keypad_scan_task(void)
+{
+    static uint8_t last_raw = 0xFF;
+    static uint8_t stable_count = 0;
+    static _Bool key_held = 0;
+    uint8_t detected = 0xFF;
+
+    for (uint8_t row = 0; row < 4; row++)
+    {
+        LATB = (uint8_t)((LATB | 0x0F) & ~(1U << row));
+        _delay((unsigned long)((5)*(32000000UL/4000000.0)));
+        uint8_t cols = 0;
+        if (!PORTCbits.RC0) cols |= (1U << 0);
+        if (!PORTCbits.RC1) cols |= (1U << 1);
+        if (!PORTCbits.RC6) cols |= (1U << 2);
+        if (!PORTCbits.RC7) cols |= (1U << 3);
+        if (!PORTEbits.RE0) cols |= (1U << 4);
+
+        if (cols != 0)
+        {
+            for (uint8_t col = 0; col < 5; col++)
+            {
+                if (cols & (1U << col))
+                {
+                    detected = keymap_lut[row][col];
+                    break;
+                }
+            }
+        }
+    }
+    LATB |= 0x0F;
+
+    if (detected == last_raw)
+    {
+        if (stable_count < 4)
+        {
+            stable_count++;
+        }
+        else if (detected != 0xFF && !key_held)
+        {
+            key_held = 1;
+            key_push(detected);
+        }
+        else if (detected == 0xFF)
+        {
+            key_held = 0;
+        }
+    }
+    else
+    {
+        last_raw = detected;
+        stable_count = 0;
+    }
+}
+
+
+static void slow_tick_task(void)
+{
+    static uint8_t heartbeat_cnt = 0;
+
+    keypad_scan_task();
+
+
+    if (++heartbeat_cnt >= 50)
+    {
+        heartbeat_cnt = 0;
+        mcu_alive_led ^= 0x10;
+    }
+
+
+    if (spi_activity)
+    {
+        spi_activity = 0;
+        spi_comm_ticks = 20;
+    }
+    if (spi_comm_ticks > 0)
+    {
+        spi_comm_ticks--;
+        spi_comm_led = 0x20;
+    }
+    else
+    {
+        spi_comm_led = 0x00;
+    }
+}
+
+
+
+
+
+static void run_standalone_test_step(void)
+{
+    static _Bool init_done = 0;
+    static uint8_t step = 0;
+
+    if (!init_done)
+    {
+        init_done = 1;
+
+        lcd_set_row(0, 0, 2, 0, "CH0 TEST", 16);
+        lcd_set_row(0, 2, 1, 0, "1. FREQUENCY    ", 16);
+        lcd_set_row(0, 3, 1, 1, "2. GAIN [ACTIVE]", 16);
+        lcd_set_row(0, 4, 1, 0, "3. SQUELCH      ", 16);
+        lcd_set_row(0, 5, 1, 0, "KEY: 0123       ", 16);
+
+
+        lcd_set_row(1, 0, 2, 0, "145.800 ", 16);
+        lcd_set_row(1, 2, 1, 0, "LCD1 OK - READY ", 16);
+        lcd_set_row(1, 3, 1, 1, "INVERTED LINE 3 ", 16);
+        fpga_op_leds = 0x0F;
+    }
+
+    if (!(key_head != key_tail))
+    {
+        return;
+    }
+
+
     INTCONbits.GIE = 0;
-    lcd_write_isr(lcd_id, ctrl, data);
-    INTCONbits.GIE = gie_state;
+    uint8_t k = key_buf[key_tail];
+    key_tail = (uint8_t)((key_tail + 1) & (16 - 1));
+    INTCONbits.GIE = 1;
+
+
+    char buf[17] = "KEY: 0x00 ( )   ";
+    const char hex[] = "0123456789ABCDEF";
+    buf[7] = hex[(k >> 4) & 0x0F];
+    buf[8] = hex[k & 0x0F];
+    buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
+    lcd_set_row(0, 5, 1, 0, buf, 16);
+
+
+    step = (uint8_t)((step + 1) & 0x0F);
+    meter_write(0, step);
+    meter_write(3, (uint8_t)(16 - step));
+    comp_sec[0] = step & 0x07;
+    comp_duty[0] = 2;
+    comp_sec[1] = (uint8_t)((7 - step) & 0x07);
+    comp_duty[1] = 5;
+    err_duty[0] = step & 0x07;
+    err_duty[1] = (uint8_t)(7 - (step & 0x07));
 }
 
-static void ks0108_set_cursor(uint8_t lcd_id, uint8_t chip, uint8_t page, uint8_t col)
-{
 
 
-    uint8_t ctrl_cmd = chip & 0x03;
-    lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0xB8 | (page & 0x07)));
-    lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0x40 | (col & 0x3F)));
-}
+
 
 
 static void ks0108_init_both(void)
 {
     for (uint8_t id = 0; id < 2; id++)
     {
-        lcd_write_main(id, 0x03, 0x3F);
-        lcd_write_main(id, 0x03, 0xC0);
-        for (uint8_t s = 0; s < 6; s++)
-        {
-            lcd_slot_mode[id][s] = 0;
-        }
-        lcd_inv_mask[id] = 0;
-        lcd_dirty_pages[id] = 0xFF;
+        lcd_wait_ready(id);
+        lcd_write(id, 0x03, 0x3F);
+        lcd_wait_ready(id);
+        lcd_write(id, 0x03, 0xC0);
+        lcd_clear(id);
     }
 }
 
-
 static void hardware_init(void)
 {
- ANSELA = 0x00;
- ANSELB = 0x00;
- ANSELC = 0x00;
- ANSELD = 0x00;
- ANSELE = 0x00;
+    ANSELA = 0x00;
+    ANSELB = 0x00;
+    ANSELC = 0x00;
+    ANSELD = 0x00;
+    ANSELE = 0x00;
 
 
- LATA = 0x10;
- TRISA = 0x00;
+
+    LATA = 0x10;
+    TRISA = 0x00;
 
 
- LATD = 0x00;
- TRISD = 0x00;
+    LATD = 0x00;
+    TRISD = 0x00;
 
 
- LATE = 0x00;
- TRISE = 0x01;
- WPUE = 0x01;
+
+
+
+
+
+    LATE = 0x00;
+    TRISE = 0x01;
+    WPUE = 0x01;
 
 
 
@@ -21589,15 +22041,15 @@ static void hardware_init(void)
 
 
 
- LATC = 0x00;
- TRISC = 0xEF;
- WPUC = 0xC3;
+    LATC = 0x00;
+    TRISC = 0xEF;
+    WPUC = 0xC3;
 
 
- for (uint8_t i = 0; i < 7; i++)
- {
-  latch_write_isr(i, 0x00);
- }
+    for (uint8_t i = 0; i < 7; i++)
+    {
+        latch_write(i, 0x00);
+    }
 
 
     _delay((unsigned long)((5)*(32000000UL/4000.0)));
@@ -21605,372 +22057,84 @@ static void hardware_init(void)
     LATBbits.LATB4 = 0;
 
 
- _Bool state = INTCONbits.GIE;
- INTCONbits.GIE = 0;
- PPSLOCK = 0x55;
- PPSLOCK = 0xAA;
- PPSLOCKbits.PPSLOCKED = 0;
- SSP1CLKPPS = 0x13;
- SSP1DATPPS = 0x15;
- SSP1SSPPS = 0x12;
- RC4PPS = 0x15;
- PPSLOCK = 0x55;
- PPSLOCK = 0xAA;
- PPSLOCKbits.PPSLOCKED = 1;
- INTCONbits.GIE = state;
 
 
- SSP1STAT = 0x40;
- SSP1CON1 = 0x04;
+
+    _delay((unsigned long)((10)*(32000000UL/4000.0)));
 
 
- T2CLKCON = 0x01;
- T2CON = 0x80;
- T2PR = 127;
- PIR4bits.TMR2IF = 0;
- PIE4bits.TMR2IE = 0;
+
+    PPSLOCK = 0x55;
+    PPSLOCK = 0xAA;
+    PPSLOCKbits.PPSLOCKED = 0;
+    SSP1CLKPPS = 0x13;
+    SSP1DATPPS = 0x15;
+    SSP1SSPPS = 0x12;
+    RC4PPS = 0x15;
+    PPSLOCK = 0x55;
+    PPSLOCK = 0xAA;
+    PPSLOCKbits.PPSLOCKED = 1;
 
 
- IOCCPbits.IOCCP2 = 1;
- IOCCNbits.IOCCN2 = 1;
- IOCCFbits.IOCCF2 = 0;
- PIE0bits.IOCIE = 1;
- INTCONbits.PEIE = 1;
- INTCONbits.GIE = 1;
+    SSP1STAT = 0x40;
+    SSP1CON1 = 0x04;
+
+
+    T2CLKCON = 0x01;
+    T2CON = 0x80;
+    T2PR = 127;
+    PIR4bits.TMR2IF = 0;
+    PIE4bits.TMR2IE = 0;
 
     ks0108_init_both();
-}
+    config_load_from_eeprom();
+    LATCbits.LATC4 = ((key_head != key_tail) || pic_reset_pending) ? 1 : 0;
 
 
-static void pwm_led_update_task(void)
-{
- static uint8_t pwm_phase = 0;
- uint8_t s;
- uint8_t n;
- uint8_t led;
-
- if (++pwm_phase >= 7)
- {
-  pwm_phase = 0;
- }
-
-
- s = comp_sec[0];
- n = (uint8_t)((s + 1) & 0x07);
- led = (pwm_phase >= comp_duty[0]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
- latch_write_main(2, led);
-
-
- s = comp_sec[1];
- n = (uint8_t)((s + 1) & 0x07);
- led = (pwm_phase >= comp_duty[1]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
- latch_write_main(5, led);
-
-    latch_write_main(6, led);
-
-
-    led = (fpga_op_leds & 0x0F) | spi_comm_led | mcu_alive_led;
-    if (pwm_phase < err_duty[0]) led |= 0x40;
-    if (pwm_phase < err_duty[1]) led |= 0x80;
- latch_write_main(6, led);
-}
-
-
-static void keypad_scan_task(void)
-{
- static uint8_t last_raw = 0xFF;
- static uint8_t stable_count = 0;
- static _Bool key_held = 0;
- uint8_t detected = 0xFF;
-
- for (uint8_t row = 0; row < 4; row++)
- {
-  LATB = (uint8_t)((LATB | 0x0F) & ~(1U << row));
-  _delay((unsigned long)((5)*(32000000UL/4000000.0)));
-  uint8_t cols = 0;
-  if (!PORTCbits.RC0) cols |= (1U << 0);
-  if (!PORTCbits.RC1) cols |= (1U << 1);
-  if (!PORTCbits.RC6) cols |= (1U << 2);
-  if (!PORTCbits.RC7) cols |= (1U << 3);
-  if (!PORTEbits.RE0) cols |= (1U << 4);
-
-  if (cols != 0)
-  {
-   for (uint8_t col = 0; col < 5; col++)
-   {
-    if (cols & (1U << col))
-    {
-                    detected = keymap_lut[row][col];
-     break;
-    }
-   }
-  }
- }
- LATB |= 0x0F;
-
- if (detected == last_raw)
- {
-  if (stable_count < 4)
-  {
-   stable_count++;
-  }
-  else if (detected != 0xFF && !key_held)
-  {
-   key_held = 1;
-   key_push(detected);
-  }
-  else if (detected == 0xFF)
-  {
-   key_held = 0;
-  }
- }
- else
- {
-  last_raw = detected;
-  stable_count = 0;
- }
+    IOCCPbits.IOCCP2 = 1;
+    IOCCNbits.IOCCN2 = 1;
+    IOCCFbits.IOCCF2 = 0;
+    PIE0bits.IOCIE = 1;
+    INTCONbits.PEIE = 1;
+    INTCONbits.GIE = 1;
 }
 
 
 
-
-static void lcd_flush_page(uint8_t lcd_id, uint8_t page)
-{
-    uint8_t strip[64];
-
-    uint8_t page_y0 = (uint8_t)(page * 8);
-    uint8_t page_y1 = (uint8_t)(page_y0 + 7);
-
-
-    for (uint8_t half = 0; half < 2; half++)
-    {
-        for (uint8_t x = 0; x < 64; x++)
-        {
-            strip[x] = 0x00;
-        }
-
-        for (uint8_t slot = 0; slot < 6; slot++)
-        {
-            uint8_t mode = lcd_slot_mode[lcd_id][slot];
-            if (mode == 0 || mode == 3)
-            {
-                continue;
-            }
-
-            uint8_t row_y0 = (uint8_t)(2 + slot * 10);
-            uint8_t row_h = (mode == 2) ? 20 : 10;
-            uint8_t row_y1 = (uint8_t)(row_y0 + row_h - 1);
-
-            if (row_y1 < page_y0 || row_y0 > page_y1)
-            {
-                continue;
-            }
-
-            if (mode == 1)
-            {
-
-                uint8_t c_start = (uint8_t)(half * 8);
-                uint8_t row_mask = (row_y0 >= page_y0)
-                    ? (uint8_t)(0x3FFU << (row_y0 - page_y0))
-                    : (uint8_t)(0x3FFU >> (page_y0 - row_y0));
-                _Bool is_inv = (lcd_inv_mask[lcd_id] & (1U << slot)) != 0;
-
-                for (uint8_t i = 0; i < 8; i++)
-                {
-                    uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
-                    uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
-                    uint8_t x_cell = (uint8_t)(i * 8);
-
-
-                    for (uint8_t col = 0; col < 5; col++)
-                    {
-                        uint16_t glyph = font8x10[idx][col];
-                        uint8_t bits = (row_y0 >= page_y0)
-                            ? (uint8_t)(glyph << (row_y0 - page_y0))
-                            : (uint8_t)(glyph >> (page_y0 - row_y0));
-                        strip[x_cell + 1 + col] |= bits;
-                    }
-
-
-                    if (is_inv)
-                    {
-                        for (uint8_t col = 0; col < 8; col++) {
-                            strip[x_cell + col] ^= row_mask;
-                        }
-                    }
-                }
-            }
-            else if (mode == 2)
-            {
-
-                uint8_t c_start = (uint8_t)(half * 4);
-                for (uint8_t i = 0; i < 4; i++)
-                {
-                    uint8_t ch = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
-                    uint8_t idx = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
-                    uint8_t x_base = (uint8_t)(i * 16 + 3);
-
-                    for (uint8_t col = 0; col < 10; col++)
-                    {
-                        uint32_t glyph20 = ((uint32_t)font16x20[idx][col][0]) |
-                                           ((uint32_t)font16x20[idx][col][1] << 8) |
-                                           ((uint32_t)font16x20[idx][col][2] << 16);
-                        uint8_t bits = (row_y0 >= page_y0)
-                            ? (uint8_t)(glyph20 << (row_y0 - page_y0))
-                            : (uint8_t)(glyph20 >> (page_y0 - row_y0));
-                        strip[x_base + col] |= bits;
-                    }
-                }
-            }
-        }
-
-
-        uint8_t chip = (uint8_t)(half + 1);
-        uint8_t ctrl = (uint8_t)(0x04 | chip);
-        ks0108_set_cursor(lcd_id, chip, page, 0);
-        for (uint8_t x = 0; x < 64; x++)
-        {
-            lcd_write_main(lcd_id, ctrl, strip[x]);
-        }
-    }
-}
-
-
-static void lcd_render_dirty_task(void)
-{
-    if (PORTCbits.RC2 == 0)
-    {
-        return;
-    }
-
-    for (uint8_t id = 0; id < 2; id++)
-    {
-        uint8_t mask = lcd_dirty_pages[id];
-        if (mask != 0)
-        {
-            for (uint8_t p = 0; p < 8; p++)
-            {
-                uint8_t bit = (uint8_t)(1U << p);
-                if (mask & bit)
-                {
-                    INTCONbits.GIE = 0;
-                    lcd_dirty_pages[id] &= ~bit;
-                    INTCONbits.GIE = 1;
-                    lcd_flush_page(id, p);
-                    return;
-                }
-            }
-        }
-    }
-}
-
-static void hw_test_write_str(uint8_t lcd_id, uint8_t slot, uint8_t mode, _Bool inv, const char *s) {
-    lcd_slot_mode[lcd_id][slot] = mode;
-    if (mode == 2 && slot < 5) lcd_slot_mode[lcd_id][slot + 1] = 3;
-    if (inv) lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
-    else lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
-
-    uint8_t max_c = (mode == 2) ? 8 : 16;
-    for (uint8_t c = 0; c < max_c; c++) {
-        if (*s) lcd_text_buf[lcd_id][slot][c] = *s++;
-        else lcd_text_buf[lcd_id][slot][c] = ' ';
-    }
-    lcd_dirty_pages[lcd_id] = 0xFF;
-}
-
-static void run_standalone_test_step(void) {
-    static _Bool init_done = 0;
-    static uint8_t step = 0;
-
-    if (!init_done) {
-        init_done = 1;
-
-        hw_test_write_str(0, 0, 2, 0, "CH0 TEST");
-        hw_test_write_str(0, 2, 1, 0, "1. FREQUENCY    ");
-        hw_test_write_str(0, 3, 1, 1, "2. GAIN [ACTIVE]");
-        hw_test_write_str(0, 4, 1, 0, "3. SQUELCH      ");
-        hw_test_write_str(0, 5, 1, 0, "KEY: --         ");
-
-
-        hw_test_write_str(1, 0, 2, 0, "145.800 ");
-        hw_test_write_str(1, 2, 1, 0, "LCD1 OK - READY ");
-        hw_test_write_str(1, 3, 1, 1, "INVERTED LINE 3 ");
-        fpga_op_leds = 0x0F;
-    }
-
-
-    if ((key_head != key_tail)) {
-        uint8_t k = key_pop_isr();
-        char buf[17] = "KEY: 0x00 ( )   ";
-        const char hex[] = "0123456789ABCDEF";
-        buf[7] = hex[(k >> 4) & 0x0F];
-        buf[8] = hex[k & 0x0F];
-        buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
-        hw_test_write_str(0, 5, 1, 0, buf);
-
-
-        step = (uint8_t)((step + 1) & 0x0F);
-        meter_write_isr(0, step);
-        meter_write_isr(3, (uint8_t)(16 - step));
-        comp_sec[0] = step & 0x07;
-        comp_duty[0] = 2;
-        comp_sec[1] = (uint8_t)((7 - step) & 0x07);
-        comp_duty[1] = 5;
-        err_duty[0] = step & 0x07;
-        err_duty[1] = (uint8_t)(7 - (step & 0x07));
-    }
-}
 
 void main(void)
 {
- hardware_init();
- config_load_from_eeprom();
+    spi_frame_t frame;
+    uint16_t tick_5ms = 0;
 
- if (PORTCbits.RC2 == 1)
- {
-  LATCbits.LATC4 = (key_head != key_tail) ? 1 : 0;
- }
+    hardware_init();
 
- uint16_t tick_5ms = 0;
-    static uint8_t heartbeat_cnt = 0;
-
- while (1)
- {
-
-  if (PIR4bits.TMR2IF)
-  {
-   PIR4bits.TMR2IF = 0;
-   pwm_led_update_task();
-
-
-   if (++tick_5ms >= 312)
-   {
-    tick_5ms = 0;
-    keypad_scan_task();
-
-
-    if (++heartbeat_cnt >= 50)
+    while (1)
     {
-     heartbeat_cnt = 0;
-     mcu_alive_led ^= 0x10;
-    }
+
+        if (PIR4bits.TMR2IF)
+        {
+            PIR4bits.TMR2IF = 0;
+            pwm_led_update_task();
+            lcd_tx_tick();
+
+            if (++tick_5ms >= 312)
+            {
+                tick_5ms = 0;
+                slow_tick_task();
+            }
+        }
 
 
-    if (spi_comm_ticks > 0)
-    {
-     spi_comm_ticks--;
-     spi_comm_led = 0x20;
-    }
-    else
-    {
-     spi_comm_led = 0x00;
-    }
-   }
-  }
+        while (spi_frame_pop(&frame))
+        {
+            spi_frame_process(&frame);
+        }
 
 
         run_standalone_test_step();
+
         lcd_render_dirty_task();
-  config_flush_dirty_to_eeprom();
- }
+        config_flush_task();
+    }
 }

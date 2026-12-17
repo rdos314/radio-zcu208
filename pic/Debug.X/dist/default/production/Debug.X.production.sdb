@@ -3,137 +3,167 @@
 [d edition pro ]
 [d chip 16F18875 ]
 [d frameptr 6 ]
-"144 C:\radio-zcu208\pic/debug.c
-[e E12246 . `uc
-SPI_STATE_CMD 0
-SPI_STATE_DATA 1
-]
-"151
-[v _key_push key_push `(v  1 s 1 key_push ]
-"165
+"232 C:\radio-zcu208\pic/debug.c
+[v _spi_fifo_push_isr spi_fifo_push_isr `T(v  1 s 1 spi_fifo_push_isr ]
+"244
 [v _key_pop_isr key_pop_isr `T(uc  1 s 1 key_pop_isr ]
-[v i1_key_pop_isr key_pop_isr `T(uc  1 s 1 i1_key_pop_isr ]
-"177
-[v _latch_write_isr latch_write_isr `T(v  1 s 1 latch_write_isr ]
-[v i1_latch_write_isr latch_write_isr `T(v  1 s 1 i1_latch_write_isr ]
-"189
-[v _latch_write_main latch_write_main `T(v  1 s 1 latch_write_main ]
-"198
-[v _meter_write_isr meter_write_isr `T(v  1 s 1 meter_write_isr ]
-[v i1_meter_write_isr meter_write_isr `T(v  1 s 1 i1_meter_write_isr ]
-"210
-[v _lcd_write_isr lcd_write_isr `T(v  1 s 1 lcd_write_isr ]
-"242
-[v _eeprom_read_byte eeprom_read_byte `(uc  1 s 1 eeprom_read_byte ]
-"251
-[v _eeprom_write_byte eeprom_write_byte `(v  1 s 1 eeprom_write_byte ]
+"256
+[v _spi_frame_begin_isr spi_frame_begin_isr `T(v  1 s 1 spi_frame_begin_isr ]
 "270
-[v _config_load_from_eeprom config_load_from_eeprom `(v  1 s 1 config_load_from_eeprom ]
-"284
-[v _config_flush_dirty_to_eeprom config_flush_dirty_to_eeprom `(v  1 s 1 config_flush_dirty_to_eeprom ]
-"306
-[v _lcd_prepare_text_row_isr lcd_prepare_text_row_isr `T(v  1 s 1 lcd_prepare_text_row_isr ]
-"384
-[v _lcd_handle_text_write_isr lcd_handle_text_write_isr `T(a  1 s 1 lcd_handle_text_write_isr ]
-"455
+[v _spi_byte_isr spi_byte_isr `(v  1 s 1 spi_byte_isr ]
+"344
+[v _spi_frame_end_isr spi_frame_end_isr `T(v  1 s 1 spi_frame_end_isr ]
+"362
 [v _isr isr `II(v  1 e 1 0 ]
-"599
-[v _lcd_write_main lcd_write_main `T(v  1 s 1 lcd_write_main ]
-"607
-[v _ks0108_set_cursor ks0108_set_cursor `(v  1 s 1 ks0108_set_cursor ]
-"617
-[v _ks0108_init_both ks0108_init_both `(v  1 s 1 ks0108_init_both ]
-"633
-[v _hardware_init hardware_init `(v  1 s 1 hardware_init ]
-"718
-[v _pwm_led_update_task pwm_led_update_task `(v  1 s 1 pwm_led_update_task ]
-"752
-[v _keypad_scan_task keypad_scan_task `(v  1 s 1 keypad_scan_task ]
-"810
-[v _lcd_flush_page lcd_flush_page `(v  1 s 1 lcd_flush_page ]
-"912
+"388
+[v _latch_write latch_write `(v  1 s 1 latch_write ]
+"400
+[v _meter_write meter_write `(v  1 s 1 meter_write ]
+"413
+[v _lcd_write lcd_write `(v  1 s 1 lcd_write ]
+"504
+[v _eeprom_read_byte eeprom_read_byte `(uc  1 s 1 eeprom_read_byte ]
+"514
+[v _eeprom_write_start eeprom_write_start `(v  1 s 1 eeprom_write_start ]
+"530
+[v _config_crc_calc config_crc_calc `(uc  1 s 1 config_crc_calc ]
+"552
+[v _config_load_from_eeprom config_load_from_eeprom `(v  1 s 1 config_load_from_eeprom ]
+"567
+[v _config_write_dword config_write_dword `(v  1 s 1 config_write_dword ]
+"584
+[v _config_flush_task config_flush_task `(v  1 s 1 config_flush_task ]
+"624
+[v _lcd_set_row lcd_set_row `(v  1 s 1 lcd_set_row ]
+"668
+[v _lcd_clear lcd_clear `(v  1 s 1 lcd_clear ]
+"702
+[v _lcd_wait_ready lcd_wait_ready `(v  1 s 1 lcd_wait_ready ]
+"723
+[v _lcd_compose_half lcd_compose_half `(v  1 s 1 lcd_compose_half ]
+"811
+[v _lcd_tx_tick lcd_tx_tick `(v  1 s 1 lcd_tx_tick ]
+"866
 [v _lcd_render_dirty_task lcd_render_dirty_task `(v  1 s 1 lcd_render_dirty_task ]
-"940
-[v _hw_test_write_str hw_test_write_str `(v  1 s 1 hw_test_write_str ]
-"954
+"910
+[v _spi_frame_pop spi_frame_pop `(a  1 s 1 spi_frame_pop ]
+"932
+[v _status_write status_write `(v  1 s 1 status_write ]
+"939
+[v _spi_frame_process spi_frame_process `(v  1 s 1 spi_frame_process ]
+"1012
+[v _pwm_led_update_task pwm_led_update_task `(v  1 s 1 pwm_led_update_task ]
+"1043
+[v _key_push key_push `(v  1 s 1 key_push ]
+"1059
+[v _keypad_scan_task keypad_scan_task `(v  1 s 1 keypad_scan_task ]
+"1115
+[v _slow_tick_task slow_tick_task `(v  1 s 1 slow_tick_task ]
+"1149
 [v _run_standalone_test_step run_standalone_test_step `(v  1 s 1 run_standalone_test_step ]
-"997
+"1207
+[v _ks0108_init_both ks0108_init_both `(v  1 s 1 ks0108_init_both ]
+"1219
+[v _hardware_init hardware_init `(v  1 s 1 hardware_init ]
+"1318
 [v _main main `(v  1 e 1 0 ]
 "10 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\sprcadd.c
 [v ___fladd __fladd `(d  1 e 4 0 ]
 "15 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
 [v ___wmul __wmul `(ui  1 e 2 0 ]
-[v i1___wmul __wmul `(ui  1 e 2 0 ]
 "4 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
 [v ___bmul __bmul `(uc  1 e 1 0 ]
-[v i1___bmul __bmul `(uc  1 e 1 0 ]
 "4 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8_16.c
 [v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
 "6 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\pic\__eeprom.c
 [v ___eecpymem __eecpymem `(v  1 e 1 0 ]
 "39
 [v ___memcpyee __memcpyee `(v  1 e 1 0 ]
-"85 C:\radio-zcu208\pic/debug.c
+"137 C:\radio-zcu208\pic/debug.c
 [v _vu_bar_lut vu_bar_lut `DC[17]us  1 s 34 vu_bar_lut ]
-"96
-[v _keymap_lut keymap_lut `DC[4][5]uc  1 s 20 keymap_lut ]
-"105
-[v _blend_duty_lut blend_duty_lut `DC[4]uc  1 s 4 blend_duty_lut ]
-"109
-[v _key_buf key_buf `VE[16]uc  1 s 16 key_buf ]
-"110
-[v _key_head key_head `VEuc  1 s 1 key_head ]
-"111
-[v _key_tail key_tail `VEuc  1 s 1 key_tail ]
-"117
-[v _comp_sec comp_sec `VE[2]uc  1 s 2 comp_sec ]
-"118
-[v _comp_duty comp_duty `VE[2]uc  1 s 2 comp_duty ]
-"119
-[v _err_duty err_duty `VE[2]uc  1 s 2 err_duty ]
-"121
-[v _fpga_op_leds fpga_op_leds `VEuc  1 s 1 fpga_op_leds ]
-"122
-[v _mcu_alive_led mcu_alive_led `VEuc  1 s 1 mcu_alive_led ]
-"123
-[v _spi_comm_led spi_comm_led `VEuc  1 s 1 spi_comm_led ]
-"124
-[v _spi_comm_ticks spi_comm_ticks `VEuc  1 s 1 spi_comm_ticks ]
-"127
-[v _config_ram config_ram `VE[64]ul  1 s 256 config_ram ]
-"128
-[v _config_dirty_mask config_dirty_mask `VEuo  1 s 8 config_dirty_mask ]
-"132
-[v _lcd_slot_mode lcd_slot_mode `VE[2][6]uc  1 s 12 lcd_slot_mode ]
-"133
-[v _lcd_text_buf lcd_text_buf `VE[2][6][16]uc  1 s 192 lcd_text_buf ]
-"134
-[v _lcd_dirty_pages lcd_dirty_pages `VE[2]uc  1 s 2 lcd_dirty_pages ]
-"135
-[v _lcd_inv_mask lcd_inv_mask `VE[2]uc  1 s 2 lcd_inv_mask ]
-"144
-[v _spi_state spi_state `VEE12246  1 s 1 spi_state ]
-"145
-[v _spi_cmd spi_cmd `VEuc  1 s 1 spi_cmd ]
-"146
-[v _spi_byte_idx spi_byte_idx `VEuc  1 s 1 spi_byte_idx ]
 "147
-[v _spi_tx_buf spi_tx_buf `VE[4]uc  1 s 4 spi_tx_buf ]
-"148
-[v _spi_rx_buf spi_rx_buf `VE[4]uc  1 s 4 spi_rx_buf ]
+[v _keymap_lut keymap_lut `DC[4][5]uc  1 s 20 keymap_lut ]
+"156
+[v _blend_duty_lut blend_duty_lut `DC[4]uc  1 s 4 blend_duty_lut ]
+"164
+[v _key_buf key_buf `VE[16]uc  1 s 16 key_buf ]
+"165
+[v _key_head key_head `VEuc  1 s 1 key_head ]
+"166
+[v _key_tail key_tail `VEuc  1 s 1 key_tail ]
+"172
+[v _pic_reset_pending pic_reset_pending `VEa  1 s 1 pic_reset_pending ]
+"178
+[v _config_ram config_ram `VE[256]uc  1 s 256 config_ram ]
+"179
+[v _config_crc config_crc `VE[64]uc  1 s 64 config_crc ]
+"186
+[v _spi_fifo spi_fifo `VE[128]uc  1 s 128 spi_fifo ]
+"187
+[v _spi_fifo_commit spi_fifo_commit `VEuc  1 s 1 spi_fifo_commit ]
+"188
+[v _spi_fifo_tail spi_fifo_tail `VEuc  1 s 1 spi_fifo_tail ]
+"190
+[v _spi_activity spi_activity `VEa  1 s 1 spi_activity ]
+"193
+[v _spi_cmd spi_cmd `uc  1 s 1 spi_cmd ]
+"194
+[v _spi_byte_idx spi_byte_idx `uc  1 s 1 spi_byte_idx ]
+"195
+[v _spi_tx_buf spi_tx_buf `[5]uc  1 s 5 spi_tx_buf ]
+"196
+[v _spi_fifo_wr spi_fifo_wr `uc  1 s 1 spi_fifo_wr ]
+"197
+[v _spi_frame_start spi_frame_start `uc  1 s 1 spi_frame_start ]
+"198
+[v _spi_frame_overflow spi_frame_overflow `a  1 s 1 spi_frame_overflow ]
+"205
+[v _comp_sec comp_sec `[2]uc  1 s 2 comp_sec ]
+"206
+[v _comp_duty comp_duty `[2]uc  1 s 2 comp_duty ]
+"207
+[v _err_duty err_duty `[2]uc  1 s 2 err_duty ]
+"209
+[v _fpga_op_leds fpga_op_leds `uc  1 s 1 fpga_op_leds ]
+"210
+[v _mcu_alive_led mcu_alive_led `uc  1 s 1 mcu_alive_led ]
+"211
+[v _spi_comm_led spi_comm_led `uc  1 s 1 spi_comm_led ]
+"212
+[v _spi_comm_ticks spi_comm_ticks `uc  1 s 1 spi_comm_ticks ]
+"215
+[v _config_dirty config_dirty `[32]uc  1 s 32 config_dirty ]
+"223
+[v _lcd_slot_mode lcd_slot_mode `[2][6]uc  1 s 12 lcd_slot_mode ]
+"224
+[v _lcd_text_buf lcd_text_buf `[2][6][16]uc  1 s 192 lcd_text_buf ]
+"225
+[v _lcd_dirty_pages lcd_dirty_pages `[2]uc  1 s 2 lcd_dirty_pages ]
+"226
+[v _lcd_inv_mask lcd_inv_mask `[2]uc  1 s 2 lcd_inv_mask ]
+"694
+[v _lcd_strip lcd_strip `[64]uc  1 s 64 lcd_strip ]
+"695
+[v _lcd_tx_id lcd_tx_id `uc  1 s 1 lcd_tx_id ]
+"696
+[v _lcd_tx_page lcd_tx_page `uc  1 s 1 lcd_tx_page ]
+"697
+[v _lcd_tx_half lcd_tx_half `uc  1 s 1 lcd_tx_half ]
+"698
+[v _lcd_tx_pos lcd_tx_pos `uc  1 s 1 lcd_tx_pos ]
 "11 C:\radio-zcu208\pic/font.h
 [v _font8x10 font8x10 `DC[96][5]us  1 s 960 font8x10 ]
 "116
 [v _font16x20 font16x20 `DC[96][10][3]uc  1 s 2880 font16x20 ]
-[s S139 . 1 `uc 1 INTEDG 1 0 :1:0 
+[s S238 . 1 `uc 1 INTEDG 1 0 :1:0 
 `uc 1 . 1 0 :5:1 
 `uc 1 PEIE 1 0 :1:6 
 `uc 1 GIE 1 0 :1:7 
 ]
 "348 C:/Program Files/Microchip/MPLABX/v6.35/packs/Microchip/PIC16F1xxxx_DFP/1.31.465/xc8\pic\include\proc/pic16f18875.h
-[u S144 . 1 `S139 1 . 1 0 ]
-[v _INTCONbits INTCONbits `VES144  1 e 1 @11 ]
-[s S25 . 1 `uc 1 RC0 1 0 :1:0 
+[u S243 . 1 `S238 1 . 1 0 ]
+[v _INTCONbits INTCONbits `VES243  1 e 1 @11 ]
+[s S157 . 1 `uc 1 RC0 1 0 :1:0 
 `uc 1 RC1 1 0 :1:1 
 `uc 1 RC2 1 0 :1:2 
 `uc 1 RC3 1 0 :1:3 
@@ -143,16 +173,16 @@ SPI_STATE_DATA 1
 `uc 1 RC7 1 0 :1:7 
 ]
 "509
-[u S34 . 1 `S25 1 . 1 0 ]
-[v _PORTCbits PORTCbits `VES34  1 e 1 @14 ]
-[s S391 . 1 `uc 1 RE0 1 0 :1:0 
+[u S166 . 1 `S157 1 . 1 0 ]
+[v _PORTCbits PORTCbits `VES166  1 e 1 @14 ]
+[s S263 . 1 `uc 1 RE0 1 0 :1:0 
 `uc 1 RE1 1 0 :1:1 
 `uc 1 RE2 1 0 :1:2 
 `uc 1 RE3 1 0 :1:3 
 ]
 "629
-[u S396 . 1 `S391 1 . 1 0 ]
-[v _PORTEbits PORTEbits `VES396  1 e 1 @16 ]
+[u S268 . 1 `S263 1 . 1 0 ]
+[v _PORTEbits PORTEbits `VES268  1 e 1 @16 ]
 "654
 [v _TRISA TRISA `VEuc  1 e 1 @17 ]
 "716
@@ -165,7 +195,7 @@ SPI_STATE_DATA 1
 [v _TRISE TRISE `VEuc  1 e 1 @21 ]
 "934
 [v _LATA LATA `VEuc  1 e 1 @22 ]
-[s S118 . 1 `uc 1 LATA0 1 0 :1:0 
+[s S184 . 1 `uc 1 LATA0 1 0 :1:0 
 `uc 1 LATA1 1 0 :1:1 
 `uc 1 LATA2 1 0 :1:2 
 `uc 1 LATA3 1 0 :1:3 
@@ -175,11 +205,11 @@ SPI_STATE_DATA 1
 `uc 1 LATA7 1 0 :1:7 
 ]
 "951
-[u S127 . 1 `S118 1 . 1 0 ]
-[v _LATAbits LATAbits `VES127  1 e 1 @22 ]
+[u S193 . 1 `S184 1 . 1 0 ]
+[v _LATAbits LATAbits `VES193  1 e 1 @22 ]
 "996
 [v _LATB LATB `VEuc  1 e 1 @23 ]
-[s S277 . 1 `uc 1 LATB0 1 0 :1:0 
+[s S291 . 1 `uc 1 LATB0 1 0 :1:0 
 `uc 1 LATB1 1 0 :1:1 
 `uc 1 LATB2 1 0 :1:2 
 `uc 1 LATB3 1 0 :1:3 
@@ -189,11 +219,11 @@ SPI_STATE_DATA 1
 `uc 1 LATB7 1 0 :1:7 
 ]
 "1013
-[u S286 . 1 `S277 1 . 1 0 ]
-[v _LATBbits LATBbits `VES286  1 e 1 @23 ]
+[u S300 . 1 `S291 1 . 1 0 ]
+[v _LATBbits LATBbits `VES300  1 e 1 @23 ]
 "1058
 [v _LATC LATC `VEuc  1 e 1 @24 ]
-[s S91 . 1 `uc 1 LATC0 1 0 :1:0 
+[s S102 . 1 `uc 1 LATC0 1 0 :1:0 
 `uc 1 LATC1 1 0 :1:1 
 `uc 1 LATC2 1 0 :1:2 
 `uc 1 LATC3 1 0 :1:3 
@@ -203,38 +233,38 @@ SPI_STATE_DATA 1
 `uc 1 LATC7 1 0 :1:7 
 ]
 "1075
-[u S100 . 1 `S91 1 . 1 0 ]
-[v _LATCbits LATCbits `VES100  1 e 1 @24 ]
+[u S111 . 1 `S102 1 . 1 0 ]
+[v _LATCbits LATCbits `VES111  1 e 1 @24 ]
 "1120
 [v _LATD LATD `VEuc  1 e 1 @25 ]
 "1182
 [v _LATE LATE `VEuc  1 e 1 @26 ]
-[s S152 . 1 `uc 1 LATE0 1 0 :1:0 
+[s S205 . 1 `uc 1 LATE0 1 0 :1:0 
 `uc 1 LATE1 1 0 :1:1 
 `uc 1 LATE2 1 0 :1:2 
 ]
 "1194
-[u S156 . 1 `S152 1 . 1 0 ]
-[v _LATEbits LATEbits `VES156  1 e 1 @26 ]
+[u S209 . 1 `S205 1 . 1 0 ]
+[v _LATEbits LATEbits `VES209  1 e 1 @26 ]
 "4588
 [v _SSP1BUF SSP1BUF `VEuc  1 e 1 @396 ]
 "4798
 [v _SSP1STAT SSP1STAT `VEuc  1 e 1 @399 ]
 "5162
 [v _SSP1CON1 SSP1CON1 `VEuc  1 e 1 @400 ]
-[s S46 . 1 `uc 1 SSPM 1 0 :4:0 
+[s S22 . 1 `uc 1 SSPM 1 0 :4:0 
 `uc 1 CKP 1 0 :1:4 
 `uc 1 SSPEN 1 0 :1:5 
 `uc 1 SSPOV 1 0 :1:6 
 `uc 1 WCOL 1 0 :1:7 
 ]
 "5192
-[s S52 . 1 `uc 1 SSPM0 1 0 :1:0 
+[s S28 . 1 `uc 1 SSPM0 1 0 :1:0 
 `uc 1 SSPM1 1 0 :1:1 
 `uc 1 SSPM2 1 0 :1:2 
 `uc 1 SSPM3 1 0 :1:3 
 ]
-[s S57 . 1 `uc 1 SSPM01 1 0 :1:0 
+[s S33 . 1 `uc 1 SSPM01 1 0 :1:0 
 `uc 1 SSPM11 1 0 :1:1 
 `uc 1 SSPM21 1 0 :1:2 
 `uc 1 SSPM31 1 0 :1:3 
@@ -243,15 +273,15 @@ SPI_STATE_DATA 1
 `uc 1 SSPOV1 1 0 :1:6 
 `uc 1 WCOL1 1 0 :1:7 
 ]
-[u S66 . 1 `S46 1 . 1 0 `S52 1 . 1 0 `S57 1 . 1 0 ]
-[v _SSP1CON1bits SSP1CON1bits `VES66  1 e 1 @400 ]
+[u S42 . 1 `S22 1 . 1 0 `S28 1 . 1 0 `S33 1 . 1 0 ]
+[v _SSP1CON1bits SSP1CON1bits `VES42  1 e 1 @400 ]
 "9361
 [v _T2PR T2PR `VEuc  1 e 1 @653 ]
 "9399
 [v _T2CON T2CON `VEuc  1 e 1 @654 ]
 "9673
 [v _T2CLKCON T2CLKCON `VEuc  1 e 1 @656 ]
-[s S221 . 1 `uc 1 SSP1IF 1 0 :1:0 
+[s S68 . 1 `uc 1 SSP1IF 1 0 :1:0 
 `uc 1 BCL1IF 1 0 :1:1 
 `uc 1 SSP2IF 1 0 :1:2 
 `uc 1 BCL2IF 1 0 :1:3 
@@ -259,9 +289,9 @@ SPI_STATE_DATA 1
 `uc 1 RCIF 1 0 :1:5 
 ]
 "21360
-[u S228 . 1 `S221 1 . 1 0 ]
-[v _PIR3bits PIR3bits `VES228  1 e 1 @1807 ]
-[s S315 . 1 `uc 1 TMR1IF 1 0 :1:0 
+[u S75 . 1 `S68 1 . 1 0 ]
+[v _PIR3bits PIR3bits `VES75  1 e 1 @1807 ]
+[s S329 . 1 `uc 1 TMR1IF 1 0 :1:0 
 `uc 1 TMR2IF 1 0 :1:1 
 `uc 1 TMR3IF 1 0 :1:2 
 `uc 1 TMR4IF 1 0 :1:3 
@@ -269,17 +299,17 @@ SPI_STATE_DATA 1
 `uc 1 TMR6IF 1 0 :1:5 
 ]
 "21410
-[u S322 . 1 `S315 1 . 1 0 ]
-[v _PIR4bits PIR4bits `VES322  1 e 1 @1808 ]
-[s S186 . 1 `uc 1 INTE 1 0 :1:0 
+[u S336 . 1 `S329 1 . 1 0 ]
+[v _PIR4bits PIR4bits `VES336  1 e 1 @1808 ]
+[s S123 . 1 `uc 1 INTE 1 0 :1:0 
 `uc 1 . 1 0 :3:1 
 `uc 1 IOCIE 1 0 :1:4 
 `uc 1 TMR0IE 1 0 :1:5 
 ]
 "21675
-[u S191 . 1 `S186 1 . 1 0 ]
-[v _PIE0bits PIE0bits `VES191  1 e 1 @1814 ]
-[s S238 . 1 `uc 1 SSP1IE 1 0 :1:0 
+[u S128 . 1 `S123 1 . 1 0 ]
+[v _PIE0bits PIE0bits `VES128  1 e 1 @1814 ]
+[s S85 . 1 `uc 1 SSP1IE 1 0 :1:0 
 `uc 1 BCL1IE 1 0 :1:1 
 `uc 1 SSP2IE 1 0 :1:2 
 `uc 1 BCL2IE 1 0 :1:3 
@@ -287,9 +317,9 @@ SPI_STATE_DATA 1
 `uc 1 RCIE 1 0 :1:5 
 ]
 "21782
-[u S245 . 1 `S238 1 . 1 0 ]
-[v _PIE3bits PIE3bits `VES245  1 e 1 @1817 ]
-[s S332 . 1 `uc 1 TMR1IE 1 0 :1:0 
+[u S92 . 1 `S85 1 . 1 0 ]
+[v _PIE3bits PIE3bits `VES92  1 e 1 @1817 ]
+[s S346 . 1 `uc 1 TMR1IE 1 0 :1:0 
 `uc 1 TMR2IE 1 0 :1:1 
 `uc 1 TMR3IE 1 0 :1:2 
 `uc 1 TMR4IE 1 0 :1:3 
@@ -297,15 +327,15 @@ SPI_STATE_DATA 1
 `uc 1 TMR6IE 1 0 :1:5 
 ]
 "21832
-[u S339 . 1 `S332 1 . 1 0 ]
-[v _PIE4bits PIE4bits `VES339  1 e 1 @1818 ]
+[u S353 . 1 `S346 1 . 1 0 ]
+[v _PIE4bits PIE4bits `VES353  1 e 1 @1818 ]
 "23085
 [v _NVMADRL NVMADRL `VEuc  1 e 1 @2074 ]
 "23147
 [v _NVMADRH NVMADRH `VEuc  1 e 1 @2075 ]
 "23203
 [v _NVMDATL NVMDATL `VEuc  1 e 1 @2076 ]
-[s S165 . 1 `uc 1 RD 1 0 :1:0 
+[s S218 . 1 `uc 1 RD 1 0 :1:0 
 `uc 1 WR 1 0 :1:1 
 `uc 1 WREN 1 0 :1:2 
 `uc 1 WRERR 1 0 :1:3 
@@ -314,17 +344,17 @@ SPI_STATE_DATA 1
 `uc 1 NVMREGS 1 0 :1:6 
 ]
 "23331
-[u S173 . 1 `S165 1 . 1 0 ]
-[v _NVMCON1bits NVMCON1bits `VES173  1 e 1 @2078 ]
+[u S226 . 1 `S218 1 . 1 0 ]
+[v _NVMCON1bits NVMCON1bits `VES226  1 e 1 @2078 ]
 "23371
 [v _NVMCON2 NVMCON2 `VEuc  1 e 1 @2079 ]
 "29874
 [v _PPSLOCK PPSLOCK `VEuc  1 e 1 @3727 ]
-[s S299 . 1 `uc 1 PPSLOCKED 1 0 :1:0 
+[s S313 . 1 `uc 1 PPSLOCKED 1 0 :1:0 
 ]
 "29884
-[u S301 . 1 `S299 1 . 1 0 ]
-[v _PPSLOCKbits PPSLOCKbits `VES301  1 e 1 @3727 ]
+[u S315 . 1 `S313 1 . 1 0 ]
+[v _PPSLOCKbits PPSLOCKbits `VES315  1 e 1 @3727 ]
 "31500
 [v _SSP1CLKPPS SSP1CLKPPS `VEuc  1 e 1 @3781 ]
 "31552
@@ -343,7 +373,7 @@ SPI_STATE_DATA 1
 [v _ANSELC ANSELC `VEuc  1 e 1 @3918 ]
 "34968
 [v _WPUC WPUC `VEuc  1 e 1 @3919 ]
-[s S349 . 1 `uc 1 IOCCP0 1 0 :1:0 
+[s S363 . 1 `uc 1 IOCCP0 1 0 :1:0 
 `uc 1 IOCCP1 1 0 :1:1 
 `uc 1 IOCCP2 1 0 :1:2 
 `uc 1 IOCCP3 1 0 :1:3 
@@ -353,11 +383,11 @@ SPI_STATE_DATA 1
 `uc 1 IOCCP7 1 0 :1:7 
 ]
 "35233
-[u S358 . 1 `S349 1 . 1 0 ]
+[u S372 . 1 `S363 1 . 1 0 ]
 "35233
 "35233
-[v _IOCCPbits IOCCPbits `VES358  1 e 1 @3923 ]
-[s S370 . 1 `uc 1 IOCCN0 1 0 :1:0 
+[v _IOCCPbits IOCCPbits `VES372  1 e 1 @3923 ]
+[s S384 . 1 `uc 1 IOCCN0 1 0 :1:0 
 `uc 1 IOCCN1 1 0 :1:1 
 `uc 1 IOCCN2 1 0 :1:2 
 `uc 1 IOCCN3 1 0 :1:3 
@@ -367,11 +397,11 @@ SPI_STATE_DATA 1
 `uc 1 IOCCN7 1 0 :1:7 
 ]
 "35295
-[u S379 . 1 `S370 1 . 1 0 ]
+[u S393 . 1 `S384 1 . 1 0 ]
 "35295
 "35295
-[v _IOCCNbits IOCCNbits `VES379  1 e 1 @3924 ]
-[s S199 . 1 `uc 1 IOCCF0 1 0 :1:0 
+[v _IOCCNbits IOCCNbits `VES393  1 e 1 @3924 ]
+[s S136 . 1 `uc 1 IOCCF0 1 0 :1:0 
 `uc 1 IOCCF1 1 0 :1:1 
 `uc 1 IOCCF2 1 0 :1:2 
 `uc 1 IOCCF3 1 0 :1:3 
@@ -381,297 +411,335 @@ SPI_STATE_DATA 1
 `uc 1 IOCCF7 1 0 :1:7 
 ]
 "35357
-[u S208 . 1 `S199 1 . 1 0 ]
+[u S145 . 1 `S136 1 . 1 0 ]
 "35357
 "35357
-[v _IOCCFbits IOCCFbits `VES208  1 e 1 @3925 ]
+[v _IOCCFbits IOCCFbits `VES145  1 e 1 @3925 ]
 "35526
 [v _ANSELD ANSELD `VEuc  1 e 1 @3929 ]
 "35960
 [v _ANSELE ANSELE `VEuc  1 e 1 @3940 ]
 "35992
 [v _WPUE WPUE `VEuc  1 e 1 @3941 ]
-"997 C:\radio-zcu208\pic/debug.c
+"1318 C:\radio-zcu208\pic/debug.c
 [v _main main `(v  1 e 1 0 ]
 {
-"1008
-[v main@heartbeat_cnt heartbeat_cnt `uc  1 s 1 heartbeat_cnt ]
-"1007
-[v main@tick_5ms tick_5ms `us  1 a 2 73 ]
-"1049
+"1320
+[s S258 . 18 `uc 1 cmd 1 0 `uc 1 len 1 1 `[16]uc 1 data 16 2 ]
+[v main@frame frame `S258  1 a 18 58 ]
+"1321
+[v main@tick_5ms tick_5ms `us  1 a 2 56 ]
+"1353
 } 0
-"954
+"939
+[v _spi_frame_process spi_frame_process `(v  1 s 1 spi_frame_process ]
+{
+[s S258 . 18 `uc 1 cmd 1 0 `uc 1 len 1 1 `[16]uc 1 data 16 2 ]
+[v spi_frame_process@f f `*.39DCS258  1 p 2 34 ]
+"941
+[v spi_frame_process@addr addr `uc  1 a 1 40 ]
+"942
+[v spi_frame_process@d0 d0 `uc  1 a 1 39 ]
+"950
+{
+"952
+[v spi_frame_process@idx idx `uc  1 a 1 37 ]
+"957
+}
+"959
+{
+"962
+[v spi_frame_process@row row `uc  1 a 1 38 ]
+"979
+}
+"1005
+} 0
+"932
+[v _status_write status_write `(v  1 s 1 status_write ]
+{
+[v status_write@ch ch `uc  1 p 1 wreg ]
+[v status_write@v v `uc  1 p 1 0 ]
+"934
+[v status_write@ch ch `uc  1 p 1 2 ]
+"937
+} 1
+"567
+[v _config_write_dword config_write_dword `(v  1 s 1 config_write_dword ]
+{
+[v config_write_dword@idx idx `uc  1 p 1 wreg ]
+[v config_write_dword@src src `*.39DCuc  1 p 2 11 ]
+"569
+[v config_write_dword@base base `uc  1 a 1 18 ]
+"570
+[v config_write_dword@crc crc `uc  1 a 1 17 ]
+"569
+[v config_write_dword@idx idx `uc  1 p 1 19 ]
+"581
+} 1
+"910
+[v _spi_frame_pop spi_frame_pop `(a  1 s 1 spi_frame_pop ]
+{
+[s S258 . 18 `uc 1 cmd 1 0 `uc 1 len 1 1 `[16]uc 1 data 16 2 ]
+[v spi_frame_pop@f f `*.39S258  1 p 2 0 ]
+"912
+[v spi_frame_pop@t t `uc  1 a 1 5 ]
+"922
+{
+[v spi_frame_pop@i i `uc  1 a 1 4 ]
+"926
+}
+"930
+} 0
+"1115
+[v _slow_tick_task slow_tick_task `(v  1 s 1 slow_tick_task ]
+{
+"1117
+[v slow_tick_task@heartbeat_cnt heartbeat_cnt `uc  1 s 1 heartbeat_cnt ]
+"1143
+} 0
+"1059
+[v _keypad_scan_task keypad_scan_task `(v  1 s 1 keypad_scan_task ]
+{
+"1063
+[v keypad_scan_task@key_held key_held `a  1 s 1 key_held ]
+"1064
+[v keypad_scan_task@detected detected `uc  1 a 1 15 ]
+"1066
+{
+[v keypad_scan_task@row row `uc  1 a 1 13 ]
+"1067
+{
+"1070
+[v keypad_scan_task@cols cols `uc  1 a 1 12 ]
+"1079
+{
+[v keypad_scan_task@col col `uc  1 a 1 14 ]
+"1086
+}
+"1088
+}
+}
+"1112
+} 0
+"1043
+[v _key_push key_push `(v  1 s 1 key_push ]
+{
+[v key_push@keycode keycode `uc  1 p 1 wreg ]
+"1045
+[v key_push@next next `uc  1 a 1 2 ]
+[v key_push@keycode keycode `uc  1 p 1 0 ]
+"1056
+} 1
+"1149
 [v _run_standalone_test_step run_standalone_test_step `(v  1 s 1 run_standalone_test_step ]
 {
-"956
-[v run_standalone_test_step@step step `uc  1 s 1 step ]
-"975
-{
-"978
+"1184
 [v run_standalone_test_step@hex hex `DC[17]uc  1 s 17 hex ]
-"976
-[v run_standalone_test_step@k k `uc  1 a 1 47 ]
-"977
-[v run_standalone_test_step@buf buf `[17]uc  1 a 17 28 ]
-"994
-}
-"995
+"1178
+[v run_standalone_test_step@k k `uc  1 a 1 55 ]
+"1183
+[v run_standalone_test_step@buf buf `[17]uc  1 a 17 36 ]
+"1200
 } 0
-"198
-[v _meter_write_isr meter_write_isr `T(v  1 s 1 meter_write_isr ]
+"400
+[v _meter_write meter_write `(v  1 s 1 meter_write ]
 {
-[v meter_write_isr@base_latch base_latch `uc  1 p 1 wreg ]
-[v meter_write_isr@led_count led_count `uc  1 p 1 3 ]
-"204
-[v meter_write_isr@mask mask `us  1 a 2 7 ]
-"200
-[v meter_write_isr@base_latch base_latch `uc  1 p 1 6 ]
-"207
+[v meter_write@base_latch base_latch `uc  1 p 1 wreg ]
+[v meter_write@led_count led_count `uc  1 p 1 3 ]
+"406
+[v meter_write@mask mask `us  1 a 2 7 ]
+"402
+[v meter_write@base_latch base_latch `uc  1 p 1 6 ]
+"409
 } 1
-"165
-[v _key_pop_isr key_pop_isr `T(uc  1 s 1 key_pop_isr ]
+"624
+[v _lcd_set_row lcd_set_row `(v  1 s 1 lcd_set_row ]
 {
-"171
-[v key_pop_isr@k k `uc  1 a 1 0 ]
-"174
-} 0
-"940
-[v _hw_test_write_str hw_test_write_str `(v  1 s 1 hw_test_write_str ]
+[v lcd_set_row@lcd_id lcd_id `uc  1 p 1 wreg ]
+[v lcd_set_row@slot slot `uc  1 p 1 6 ]
+[v lcd_set_row@mode mode `uc  1 p 1 7 ]
+[v lcd_set_row@inv inv `a  1 p 1 8 ]
+[v lcd_set_row@text text `*.26DCuc  1 p 2 9 ]
+"625
+[v lcd_set_row@len len `uc  1 p 1 11 ]
+"627
+[v lcd_set_row@bit bit `uc  1 a 1 31 ]
+"628
+[v lcd_set_row@max_c max_c `uc  1 a 1 26 ]
+"630
+[v lcd_set_row@height height `uc  1 a 1 27 ]
+"659
+[v lcd_set_row@y0 y0 `uc  1 a 1 29 ]
+"660
+[v lcd_set_row@y1 y1 `uc  1 a 1 30 ]
+"627
+[v lcd_set_row@lcd_id lcd_id `uc  1 p 1 33 ]
+"648
 {
-[v hw_test_write_str@lcd_id lcd_id `uc  1 p 1 wreg ]
-[v hw_test_write_str@slot slot `uc  1 p 1 6 ]
-[v hw_test_write_str@mode mode `uc  1 p 1 7 ]
-[v hw_test_write_str@inv inv `a  1 p 1 8 ]
-[v hw_test_write_str@s s `*.26DCuc  1 p 2 9 ]
-"946
-[v hw_test_write_str@max_c max_c `uc  1 a 1 23 ]
-"940
-[v hw_test_write_str@lcd_id lcd_id `uc  1 p 1 25 ]
-"947
+[v lcd_set_row@c c `uc  1 a 1 32 ]
+"649
 {
-[v hw_test_write_str@c c `uc  1 a 1 24 ]
-"950
+"650
+[v lcd_set_row@ch ch `uc  1 a 1 28 ]
+"656
 }
-"952
+}
+"666
 } 1
-"718
+"1012
 [v _pwm_led_update_task pwm_led_update_task `(v  1 s 1 pwm_led_update_task ]
 {
-"720
+"1014
 [v pwm_led_update_task@pwm_phase pwm_phase `uc  1 s 1 pwm_phase ]
-"721
-[v pwm_led_update_task@s s `uc  1 a 1 14 ]
-"722
-[v pwm_led_update_task@n n `uc  1 a 1 13 ]
-"723
-[v pwm_led_update_task@led led `uc  1 a 1 15 ]
-"749
+"1015
+[v pwm_led_update_task@s s `uc  1 a 1 12 ]
+"1016
+[v pwm_led_update_task@n n `uc  1 a 1 10 ]
+"1017
+[v pwm_led_update_task@led led `uc  1 a 1 11 ]
+"1041
 } 0
-"189
-[v _latch_write_main latch_write_main `T(v  1 s 1 latch_write_main ]
+"811
+[v _lcd_tx_tick lcd_tx_tick `(v  1 s 1 lcd_tx_tick ]
 {
-[v latch_write_main@latch_addr latch_addr `uc  1 p 1 wreg ]
-[v latch_write_main@data data `uc  1 p 1 3 ]
-"191
-[v latch_write_main@gie_state gie_state `uc  1 a 1 5 ]
-[v latch_write_main@latch_addr latch_addr `uc  1 p 1 4 ]
-"195
-} 1
-"912
+"813
+[v lcd_tx_tick@wait wait `uc  1 s 1 wait ]
+"814
+[v lcd_tx_tick@chip chip `uc  1 a 1 44 ]
+"863
+} 0
+"866
 [v _lcd_render_dirty_task lcd_render_dirty_task `(v  1 s 1 lcd_render_dirty_task ]
 {
-"919
+"873
 {
-[v lcd_render_dirty_task@id id `uc  1 a 1 72 ]
-"920
-{
-"921
-[v lcd_render_dirty_task@mask mask `uc  1 a 1 69 ]
-"924
-{
-[v lcd_render_dirty_task@p p `uc  1 a 1 71 ]
-"925
-{
-"926
-[v lcd_render_dirty_task@bit bit `uc  1 a 1 70 ]
-"935
-}
-}
-"937
-}
-}
-"938
-} 0
-"810
-[v _lcd_flush_page lcd_flush_page `(v  1 s 1 lcd_flush_page ]
-{
-[v lcd_flush_page@lcd_id lcd_id `uc  1 p 1 wreg ]
-[v lcd_flush_page@page page `uc  1 p 1 12 ]
-"812
-[v lcd_flush_page@strip strip `[64]uc  1 a 64 0 ]
-"814
-[v lcd_flush_page@page_y0 page_y0 `uc  1 a 1 11 ]
-"815
-[v lcd_flush_page@page_y1 page_y1 `uc  1 a 1 61 ]
-"814
-[v lcd_flush_page@lcd_id lcd_id `uc  1 p 1 8 ]
-"818
-{
-[v lcd_flush_page@half half `uc  1 a 1 7 ]
-"819
-{
-"901
-[v lcd_flush_page@chip chip `uc  1 a 1 76 ]
-"902
-[v lcd_flush_page@ctrl ctrl `uc  1 a 1 68 ]
-"820
-{
-[v lcd_flush_page@x x `uc  1 a 1 0 ]
-"823
-}
-"825
-{
-[v lcd_flush_page@slot slot `uc  1 a 1 10 ]
-"826
-{
-"827
-[v lcd_flush_page@mode mode `uc  1 a 1 6 ]
-"833
-[v lcd_flush_page@row_y0 row_y0 `uc  1 a 1 12 ]
-"834
-[v lcd_flush_page@row_h row_h `uc  1 a 1 62 ]
-"835
-[v lcd_flush_page@row_y1 row_y1 `uc  1 a 1 63 ]
-"843
-{
-"845
-[v lcd_flush_page@c_start c_start `uc  1 a 1 64 ]
-"846
-[v lcd_flush_page@row_mask row_mask `uc  1 a 1 65 ]
-"849
-[v lcd_flush_page@is_inv is_inv `a  1 a 1 66 ]
-"851
-{
-[v lcd_flush_page@i i `uc  1 a 1 3 ]
-"852
-{
-"853
-[v lcd_flush_page@ch ch `uc  1 a 1 77 ]
-"854
-[v lcd_flush_page@idx idx `uc  1 a 1 67 ]
-"855
-[v lcd_flush_page@x_cell x_cell `uc  1 a 1 75 ]
-"858
-{
-[v lcd_flush_page@col col `uc  1 a 1 4 ]
-"859
-{
-"860
-[v lcd_flush_page@glyph glyph `us  1 a 2 73 ]
-"861
-[v lcd_flush_page@bits bits `uc  1 a 1 64 ]
-"865
-}
-}
-"870
-{
-[v lcd_flush_page@col_696 col `uc  1 a 1 1 ]
-"872
-}
+[v lcd_render_dirty_task@id id `uc  1 a 1 48 ]
 "874
-}
-}
-"875
-}
-"877
 {
-"879
-[v lcd_flush_page@c_start_697 c_start `uc  1 a 1 65 ]
+"875
+[v lcd_render_dirty_task@mask mask `uc  1 a 1 45 ]
 "880
 {
-[v lcd_flush_page@i_698 i `uc  1 a 1 5 ]
+[v lcd_render_dirty_task@p p `uc  1 a 1 47 ]
 "881
 {
 "882
-[v lcd_flush_page@ch_699 ch `uc  1 a 1 78 ]
-"883
-[v lcd_flush_page@idx_700 idx `uc  1 a 1 79 ]
-"884
-[v lcd_flush_page@x_base x_base `uc  1 a 1 66 ]
-"886
-{
-[v lcd_flush_page@col_703 col `uc  1 a 1 9 ]
-"887
-{
-"888
-[v lcd_flush_page@glyph20 glyph20 `ul  1 a 4 69 ]
-"891
-[v lcd_flush_page@bits_705 bits `uc  1 a 1 67 ]
+[v lcd_render_dirty_task@bit bit `uc  1 a 1 46 ]
+"894
+}
+}
 "895
 }
 }
 "896
-}
-}
-"897
-}
-"898
-}
-}
-"904
+} 0
+"723
+[v _lcd_compose_half lcd_compose_half `(v  1 s 1 lcd_compose_half ]
 {
-[v lcd_flush_page@x_710 x `uc  1 a 1 2 ]
-"907
-}
-"908
-}
-}
-"909
-} 1
-"607
-[v _ks0108_set_cursor ks0108_set_cursor `(v  1 s 1 ks0108_set_cursor ]
+[v lcd_compose_half@lcd_id lcd_id `uc  1 p 1 wreg ]
+[v lcd_compose_half@page page `uc  1 p 1 6 ]
+[v lcd_compose_half@half half `uc  1 p 1 7 ]
+"725
+[v lcd_compose_half@page_y0 page_y0 `uc  1 a 1 42 ]
+"726
+[v lcd_compose_half@page_y1 page_y1 `uc  1 a 1 12 ]
+"725
+[v lcd_compose_half@lcd_id lcd_id `uc  1 p 1 35 ]
+"728
 {
-[v ks0108_set_cursor@lcd_id lcd_id `uc  1 p 1 wreg ]
-[v ks0108_set_cursor@chip chip `uc  1 p 1 7 ]
-[v ks0108_set_cursor@page page `uc  1 p 1 8 ]
-[v ks0108_set_cursor@col col `uc  1 p 1 9 ]
-"611
-[v ks0108_set_cursor@ctrl_cmd ctrl_cmd `uc  1 a 1 11 ]
-[v ks0108_set_cursor@lcd_id lcd_id `uc  1 p 1 10 ]
-"614
-} 1
-"752
-[v _keypad_scan_task keypad_scan_task `(v  1 s 1 keypad_scan_task ]
+[v lcd_compose_half@x x `uc  1 a 1 33 ]
+"731
+}
+"733
 {
-"756
-[v keypad_scan_task@key_held key_held `a  1 s 1 key_held ]
+[v lcd_compose_half@slot slot `uc  1 a 1 41 ]
+"734
+{
+"735
+[v lcd_compose_half@mode mode `uc  1 a 1 36 ]
+"741
+[v lcd_compose_half@row_y0 row_y0 `uc  1 a 1 43 ]
+"742
+[v lcd_compose_half@row_h row_h `uc  1 a 1 13 ]
+"743
+[v lcd_compose_half@row_y1 row_y1 `uc  1 a 1 14 ]
+"751
+{
+"753
+[v lcd_compose_half@c_start c_start `uc  1 a 1 15 ]
+"754
+[v lcd_compose_half@row_mask row_mask `uc  1 a 1 16 ]
 "757
-[v keypad_scan_task@detected detected `uc  1 a 1 15 ]
+[v lcd_compose_half@is_inv is_inv `a  1 a 1 17 ]
 "759
 {
-[v keypad_scan_task@row row `uc  1 a 1 13 ]
+[v lcd_compose_half@i i `uc  1 a 1 37 ]
 "760
 {
+"761
+[v lcd_compose_half@ch ch `uc  1 a 1 30 ]
+"762
+[v lcd_compose_half@idx idx `uc  1 a 1 18 ]
 "763
-[v keypad_scan_task@cols cols `uc  1 a 1 12 ]
-"772
+[v lcd_compose_half@x_cell x_cell `uc  1 a 1 29 ]
+"766
 {
-[v keypad_scan_task@col col `uc  1 a 1 14 ]
-"779
+[v lcd_compose_half@col col `uc  1 a 1 38 ]
+"767
+{
+"768
+[v lcd_compose_half@glyph glyph `us  1 a 2 27 ]
+"769
+[v lcd_compose_half@bits bits `uc  1 a 1 19 ]
+"773
 }
+}
+"778
+{
+[v lcd_compose_half@col_635 col `uc  1 a 1 34 ]
 "781
+}
+"783
+}
+}
+"784
+}
+"786
+{
+"788
+[v lcd_compose_half@c_start_636 c_start `uc  1 a 1 20 ]
+"789
+{
+[v lcd_compose_half@i_637 i `uc  1 a 1 39 ]
+"790
+{
+"791
+[v lcd_compose_half@ch_638 ch `uc  1 a 1 31 ]
+"792
+[v lcd_compose_half@idx_639 idx `uc  1 a 1 32 ]
+"793
+[v lcd_compose_half@x_base x_base `uc  1 a 1 21 ]
+"795
+{
+[v lcd_compose_half@col_642 col `uc  1 a 1 40 ]
+"796
+{
+"797
+[v lcd_compose_half@glyph20 glyph20 `ul  1 a 4 23 ]
+"800
+[v lcd_compose_half@bits_644 bits `uc  1 a 1 22 ]
+"804
 }
 }
 "805
-} 0
-"151
-[v _key_push key_push `(v  1 s 1 key_push ]
-{
-[v key_push@keycode keycode `uc  1 p 1 wreg ]
-"153
-[v key_push@next next `uc  1 a 1 1 ]
-[v key_push@keycode keycode `uc  1 p 1 0 ]
-"163
+}
+}
+"806
+}
+"807
+}
+}
+"808
 } 1
 "15 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
 [v ___wmul __wmul `(ui  1 e 2 0 ]
@@ -682,62 +750,61 @@ SPI_STATE_DATA 1
 [v ___wmul@product product `ui  1 a 2 4 ]
 "53
 } 0
-"633 C:\radio-zcu208\pic/debug.c
+"1219 C:\radio-zcu208\pic/debug.c
 [v _hardware_init hardware_init `(v  1 s 1 hardware_init ]
 {
-"681
-[v hardware_init@state state `a  1 a 1 11 ]
-"670
+"1262
 {
-[v hardware_init@i i `uc  1 a 1 12 ]
-"673
+[v hardware_init@i i `uc  1 a 1 19 ]
+"1265
 }
-"715
+"1313
 } 0
-"177
-[v _latch_write_isr latch_write_isr `T(v  1 s 1 latch_write_isr ]
+"388
+[v _latch_write latch_write `(v  1 s 1 latch_write ]
 {
-[v latch_write_isr@latch_addr latch_addr `uc  1 p 1 wreg ]
-[v latch_write_isr@data data `uc  1 p 1 0 ]
-"179
-[v latch_write_isr@latch_addr latch_addr `uc  1 p 1 2 ]
-"186
+[v latch_write@latch_addr latch_addr `uc  1 p 1 wreg ]
+[v latch_write@data data `uc  1 p 1 0 ]
+"390
+[v latch_write@latch_addr latch_addr `uc  1 p 1 2 ]
+"397
 } 1
-"617
+"1207
 [v _ks0108_init_both ks0108_init_both `(v  1 s 1 ks0108_init_both ]
 {
-"619
+"1209
 {
-[v ks0108_init_both@id id `uc  1 a 1 9 ]
-"623
-{
-[v ks0108_init_both@s s `uc  1 a 1 8 ]
-"626
+[v ks0108_init_both@id id `uc  1 a 1 6 ]
+"1216
 }
-"629
-}
-"630
+"1217
 } 0
-"599
-[v _lcd_write_main lcd_write_main `T(v  1 s 1 lcd_write_main ]
+"413
+[v _lcd_write lcd_write `(v  1 s 1 lcd_write ]
 {
-[v lcd_write_main@lcd_id lcd_id `uc  1 p 1 wreg ]
-[v lcd_write_main@ctrl ctrl `uc  1 p 1 3 ]
-[v lcd_write_main@data data `uc  1 p 1 4 ]
-"601
-[v lcd_write_main@gie_state gie_state `uc  1 a 1 6 ]
-[v lcd_write_main@lcd_id lcd_id `uc  1 p 1 5 ]
-"605
+[v lcd_write@lcd_id lcd_id `uc  1 p 1 wreg ]
+[v lcd_write@ctrl ctrl `uc  1 p 1 0 ]
+[v lcd_write@data data `uc  1 p 1 1 ]
+"416
+[v lcd_write@lcd_id lcd_id `uc  1 p 1 2 ]
+"450
 } 1
-"210
-[v _lcd_write_isr lcd_write_isr `T(v  1 s 1 lcd_write_isr ]
+"702
+[v _lcd_wait_ready lcd_wait_ready `(v  1 s 1 lcd_wait_ready ]
 {
-[v lcd_write_isr@lcd_id lcd_id `uc  1 p 1 wreg ]
-[v lcd_write_isr@ctrl ctrl `uc  1 p 1 0 ]
-[v lcd_write_isr@data data `uc  1 p 1 1 ]
-"213
-[v lcd_write_isr@lcd_id lcd_id `uc  1 p 1 2 ]
-"239
+"720
+} 1
+"668
+[v _lcd_clear lcd_clear `(v  1 s 1 lcd_clear ]
+{
+[v lcd_clear@lcd_id lcd_id `uc  1 p 1 wreg ]
+"670
+{
+[v lcd_clear@s s `uc  1 a 1 5 ]
+[v lcd_clear@lcd_id lcd_id `uc  1 p 1 4 ]
+"673
+}
+"676
 } 1
 "4 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
 [v ___bmul __bmul `(uc  1 e 1 0 ]
@@ -749,218 +816,122 @@ SPI_STATE_DATA 1
 [v ___bmul@multiplier multiplier `uc  1 p 1 2 ]
 "51
 } 1
-"270 C:\radio-zcu208\pic/debug.c
+"552 C:\radio-zcu208\pic/debug.c
 [v _config_load_from_eeprom config_load_from_eeprom `(v  1 s 1 config_load_from_eeprom ]
 {
-"272
-{
-[v config_load_from_eeprom@i i `uc  1 a 1 10 ]
-"273
-{
-"274
-[v config_load_from_eeprom@base base `uc  1 a 1 9 ]
-"275
-[v config_load_from_eeprom@val val `ul  1 a 4 5 ]
-"281
-}
-}
-"282
+"554
+[v config_load_from_eeprom@i i `uc  1 a 1 16 ]
+"564
 } 0
-"242
+"530
+[v _config_crc_calc config_crc_calc `(uc  1 s 1 config_crc_calc ]
+{
+[v config_crc_calc@idx idx `uc  1 p 1 wreg ]
+[v config_crc_calc@d d `*.39DCuc  1 p 2 0 ]
+"532
+[v config_crc_calc@crc crc `uc  1 a 1 10 ]
+"533
+[v config_crc_calc@b b `uc  1 a 1 7 ]
+"534
+[v config_crc_calc@n n `uc  1 a 1 8 ]
+"532
+[v config_crc_calc@idx idx `uc  1 p 1 4 ]
+"539
+{
+[v config_crc_calc@i i `uc  1 a 1 9 ]
+"542
+}
+"549
+} 1
+"584
+[v _config_flush_task config_flush_task `(v  1 s 1 config_flush_task ]
+{
+"592
+{
+[v config_flush_task@i i `uc  1 a 1 7 ]
+"593
+{
+"594
+[v config_flush_task@m m `uc  1 a 1 4 ]
+"600
+[v config_flush_task@bit bit `uc  1 a 1 5 ]
+"608
+[v config_flush_task@addr addr `uc  1 a 1 6 ]
+"609
+[v config_flush_task@val val `uc  1 a 1 3 ]
+"615
+}
+}
+"616
+} 0
+"514
+[v _eeprom_write_start eeprom_write_start `(v  1 s 1 eeprom_write_start ]
+{
+[v eeprom_write_start@addr addr `uc  1 p 1 wreg ]
+[v eeprom_write_start@data data `uc  1 p 1 0 ]
+"516
+[v eeprom_write_start@addr addr `uc  1 p 1 1 ]
+"527
+} 1
+"504
 [v _eeprom_read_byte eeprom_read_byte `(uc  1 s 1 eeprom_read_byte ]
 {
 [v eeprom_read_byte@addr addr `uc  1 p 1 wreg ]
-"244
+"506
 [v eeprom_read_byte@addr addr `uc  1 p 1 0 ]
-"249
+"511
 } 1
-"284
-[v _config_flush_dirty_to_eeprom config_flush_dirty_to_eeprom `(v  1 s 1 config_flush_dirty_to_eeprom ]
-{
-"286
-{
-[v config_flush_dirty_to_eeprom@i i `uc  1 a 1 25 ]
-"287
-{
-"288
-[v config_flush_dirty_to_eeprom@bit_mask bit_mask `uo  1 a 8 12 ]
-"290
-{
-"292
-[v config_flush_dirty_to_eeprom@val val `ul  1 a 4 21 ]
-"296
-[v config_flush_dirty_to_eeprom@base base `uc  1 a 1 20 ]
-"301
-}
-"302
-}
-}
-"303
-} 0
-"251
-[v _eeprom_write_byte eeprom_write_byte `(v  1 s 1 eeprom_write_byte ]
-{
-[v eeprom_write_byte@addr addr `uc  1 p 1 wreg ]
-[v eeprom_write_byte@data data `uc  1 p 1 0 ]
-"259
-[v eeprom_write_byte@gie_state gie_state `uc  1 a 1 2 ]
-"253
-[v eeprom_write_byte@addr addr `uc  1 p 1 1 ]
-"268
-} 1
-"455
+"362
 [v _isr isr `II(v  1 e 1 0 ]
 {
-"485
-{
-"487
-[v isr@rx rx `uc  1 a 1 47 ]
-"490
-{
-"495
-[v isr@is_read is_read `a  1 a 1 37 ]
-"496
-[v isr@addr addr `uc  1 a 1 45 ]
-"509
-{
-"510
-[v isr@idx idx `uc  1 a 1 38 ]
-"511
-[v isr@val val `ul  1 a 4 41 ]
-"517
-}
-"528
-}
-"530
-{
-"531
-[v isr@is_read_584 is_read `a  1 a 1 39 ]
-"532
-[v isr@addr_585 addr `uc  1 a 1 46 ]
-"581
-{
-"582
-[v isr@idx_588 idx `uc  1 a 1 40 ]
-"583
-[v isr@val_589 val `ul  1 a 4 33 ]
-"589
-}
-"594
-}
-"595
-}
-"596
+"381
 } 0
-"198
-[v i1_meter_write_isr meter_write_isr `T(v  1 s 1 i1_meter_write_isr ]
+"344
+[v _spi_frame_end_isr spi_frame_end_isr `T(v  1 s 1 spi_frame_end_isr ]
 {
-[v i1meter_write_isr@base_latch base_latch `uc  1 p 1 wreg ]
-[v i1meter_write_isr@led_count led_count `uc  1 p 1 3 ]
-"204
-[v i1meter_write_isr@mask mask `us  1 a 2 7 ]
-"200
-[v i1meter_write_isr@base_latch base_latch `uc  1 p 1 6 ]
-"207
-} 1
-"177
-[v i1_latch_write_isr latch_write_isr `T(v  1 s 1 i1_latch_write_isr ]
-{
-[v i1latch_write_isr@latch_addr latch_addr `uc  1 p 1 wreg ]
-[v i1latch_write_isr@data data `uc  1 p 1 0 ]
-"179
-[v i1latch_write_isr@latch_addr latch_addr `uc  1 p 1 2 ]
-"186
-} 1
-"165
-[v i1_key_pop_isr key_pop_isr `T(uc  1 s 1 i1_key_pop_isr ]
-{
-"171
-[v i1key_pop_isr@k k `uc  1 a 1 0 ]
-"174
+"360
 } 0
-"306
-[v _lcd_prepare_text_row_isr lcd_prepare_text_row_isr `T(v  1 s 1 lcd_prepare_text_row_isr ]
+"270
+[v _spi_byte_isr spi_byte_isr `(v  1 s 1 spi_byte_isr ]
 {
-[v lcd_prepare_text_row_isr@addr addr `uc  1 p 1 wreg ]
+"273
+[v spi_byte_isr@rx rx `uc  1 a 1 8 ]
+"274
+[v spi_byte_isr@n n `uc  1 a 1 9 ]
+"275
+[v spi_byte_isr@tx tx `uc  1 a 1 6 ]
+"282
+{
+"283
+[v spi_byte_isr@addr addr `uc  1 a 1 10 ]
+"299
+{
+"301
+[v spi_byte_isr@base base `uc  1 a 1 7 ]
 "308
-[v lcd_prepare_text_row_isr@lcd_id lcd_id `uc  1 a 1 10 ]
-[v lcd_prepare_text_row_isr@slot slot `uc  1 a 1 11 ]
-[v lcd_prepare_text_row_isr@mode mode `uc  1 a 1 9 ]
-[v lcd_prepare_text_row_isr@max_c max_c `uc  1 a 1 8 ]
-"309
-[v lcd_prepare_text_row_isr@is_inv is_inv `a  1 a 1 6 ]
-"308
-[v lcd_prepare_text_row_isr@addr addr `uc  1 p 1 12 ]
-"376
-{
-[v lcd_prepare_text_row_isr@c c `uc  1 a 1 7 ]
-"379
 }
-"380
-} 1
-"15 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul16.c
-[v i1___wmul __wmul `(ui  1 e 2 0 ]
-{
-[v i1___wmul@multiplier multiplier `ui  1 p 2 0 ]
-[v i1___wmul@multiplicand multiplicand `ui  1 p 2 2 ]
-"17
-[v i1___wmul@product product `ui  1 a 2 4 ]
-"53
+"313
+}
+"341
 } 0
-"384 C:\radio-zcu208\pic/debug.c
-[v _lcd_handle_text_write_isr lcd_handle_text_write_isr `T(a  1 s 1 lcd_handle_text_write_isr ]
+"232
+[v _spi_fifo_push_isr spi_fifo_push_isr `T(v  1 s 1 spi_fifo_push_isr ]
 {
-[v lcd_handle_text_write_isr@addr addr `uc  1 p 1 wreg ]
-[v lcd_handle_text_write_isr@rx rx `uc  1 p 1 3 ]
-"386
-[v lcd_handle_text_write_isr@addr addr `uc  1 p 1 16 ]
-"388
-{
-[v lcd_handle_text_write_isr@id id `uc  1 a 1 15 ]
-"392
-{
-[v lcd_handle_text_write_isr@s s `uc  1 a 1 14 ]
-"395
-}
-"399
-}
-"405
-{
-"406
-[v lcd_handle_text_write_isr@slot slot `uc  1 a 1 10 ]
-"413
-}
-"417
-{
-"418
-[v lcd_handle_text_write_isr@slot_539 slot `uc  1 a 1 11 ]
-"425
-}
-"428
-{
-"429
-[v lcd_handle_text_write_isr@row row `uc  1 a 1 12 ]
-"430
-[v lcd_handle_text_write_isr@slot_541 slot `uc  1 a 1 8 ]
-"437
-}
-"440
-{
-"441
-[v lcd_handle_text_write_isr@row_544 row `uc  1 a 1 13 ]
-"442
-[v lcd_handle_text_write_isr@slot_545 slot `uc  1 a 1 9 ]
-"449
-}
-"452
+[v spi_fifo_push_isr@b b `uc  1 p 1 wreg ]
+"234
+[v spi_fifo_push_isr@next next `uc  1 a 1 1 ]
+[v spi_fifo_push_isr@b b `uc  1 p 1 0 ]
+"242
 } 1
-"4 C:\Program Files\Microchip\xc8\v4.00\pic\sources\c99\common\Umul8.c
-[v i1___bmul __bmul `(uc  1 e 1 0 ]
+"244
+[v _key_pop_isr key_pop_isr `T(uc  1 s 1 key_pop_isr ]
 {
-[v i1___bmul@multiplier multiplier `uc  1 p 1 wreg ]
-[v i1___bmul@multiplicand multiplicand `uc  1 p 1 0 ]
-"6
-[v i1___bmul@product product `uc  1 a 1 1 ]
-[v i1___bmul@multiplier multiplier `uc  1 p 1 2 ]
-"51
-} 1
+"250
+[v key_pop_isr@k k `uc  1 a 1 0 ]
+"253
+} 0
+"256
+[v _spi_frame_begin_isr spi_frame_begin_isr `T(v  1 s 1 spi_frame_begin_isr ]
+{
+"267
+} 0
