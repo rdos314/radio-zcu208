@@ -4,7 +4,9 @@
  *
  * spi_lcd transfers one byte per start strobe; this file builds the PIC
  * protocol frames: [cmd] [data...], cmd bit 7 = read.
- * All calls busy-wait: about 0.1 ms per byte, ~1.8 ms for a 16-character row.
+ * All calls busy-wait: about 0.1 ms per byte, ~1.8 ms for a 16-character row,
+ * plus however long the FIFO traffic from the 500 MHz side (which has priority
+ * between frames) keeps the bus.
  */
 #include "xil_io.h"
 #include "xgpio_l.h"
