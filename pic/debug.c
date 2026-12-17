@@ -55,8 +55,10 @@
 #define LCD0_E_LAT      LATEbits.LATE1 // RE1: Enable strobe for LCD 0 (active HIGH)
 #define LCD1_E_LAT      LATEbits.LATE2 // RE2: Enable strobe for LCD 1 (active HIGH)
 #define LCD_DI_LAT      LATAbits.LATA5 // RA5: 0 = Command, 1 = Display Data
-#define LCD_CS1_LAT     LATAbits.LATA6 // RA6: Left 64x64 controller select (active LOW)
-#define LCD_CS2_LAT     LATAbits.LATA7 // RA7: Right 64x64 controller select (active LOW)
+#define LCD_CS1_LAT     LATAbits.LATA6 // RA6: Left 64x64 controller select (active HIGH, see below)
+#define LCD_CS2_LAT     LATAbits.LATA7 // RA7: Right 64x64 controller select (active HIGH)
+// The NHD-12864MZ-FSW-GBW-L datasheet pin table calls these CS1B/CS2B, active low, but on
+// the modules fitted they select when HIGH (confirmed by test). Idle = LOW = deselected.
 #if LCD_RW_ON_RA3
 #define LCD_RW_LAT      LATAbits.LATA3 // RA3: LCD R/W, 1 = Read, 0 = Write (idle LOW)
 #endif
@@ -410,9 +412,9 @@ static void meter_write(uint8_t base_latch, uint8_t led_count)
 // ctrl: bit 0 = CS1, bit 1 = CS2, bit 2 = D/I (0 = Command, 1 = Data)
 static void lcd_write(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
 {
-    // 1. Assert active-LOW CS1B / CS2B (0 = selected) and D/I
-    LCD_CS1_LAT = (ctrl & 0x01) ? 0 : 1;
-    LCD_CS2_LAT = (ctrl & 0x02) ? 0 : 1;
+    // 1. Assert active-HIGH CS1 / CS2 (1 = selected) and D/I
+    LCD_CS1_LAT = (ctrl & 0x01) ? 1 : 0;
+    LCD_CS2_LAT = (ctrl & 0x02) ? 1 : 0;
     LCD_DI_LAT  = (ctrl & 0x04) ? 1 : 0;
     LATCH_DATA_LAT = data;
 
@@ -442,9 +444,9 @@ static void lcd_write(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
     NOP();
     NOP();
 
-    // 3. Deselect both CS1B and CS2B (idle HIGH)
-    LCD_CS1_LAT = 1;
-    LCD_CS2_LAT = 1;
+    // 3. Deselect both CS1 and CS2 (idle LOW)
+    LCD_CS1_LAT = 0;
+    LCD_CS2_LAT = 0;
 }
 
 #if LCD_RW_ON_RA3
@@ -463,8 +465,8 @@ static uint8_t lcd_read_status(uint8_t lcd_id, uint8_t chip)
     TRISD = 0xFF;                       // 1. Release the bus BEFORE the LCD may drive it
     LCD_DI_LAT  = 0;                    //    RS = 0: status
     LCD_RW_LAT  = 1;                    //    R/W = 1: read
-    LCD_CS1_LAT = (chip == 1) ? 0 : 1;
-    LCD_CS2_LAT = (chip == 2) ? 0 : 1;
+    LCD_CS1_LAT = (chip == 1) ? 1 : 0;
+    LCD_CS2_LAT = (chip == 2) ? 1 : 0;
     NOP();                              // tASU >= 140 ns
     NOP();
 
@@ -486,8 +488,8 @@ static uint8_t lcd_read_status(uint8_t lcd_id, uint8_t chip)
 
     NOP();                              // tAH / tDHR
     NOP();
-    LCD_CS1_LAT = 1;                    // 3. Deselect, back to write mode, then drive the bus
-    LCD_CS2_LAT = 1;
+    LCD_CS1_LAT = 0;                    // 3. Deselect, back to write mode, then drive the bus
+    LCD_CS2_LAT = 0;
     LCD_RW_LAT  = 0;
     NOP();
     TRISD = 0x00;
@@ -1223,7 +1225,7 @@ static void hardware_init(void)
     ANSELE = 0x00;
 
     // PORTA: RA0-RA2 (A0-A2), RA3 (LCD R/W if LCD_RW_ON_RA3, else unused; output low = write),
-    //        RA4 (WR=1), RA5-RA7 (LCD_DI, CS1, CS2)
+    //        RA4 (WR=1), RA5-RA7 (LCD_DI, CS1 = 0, CS2 = 0: LCD controllers deselected)
     LATA  = 0x10;
     TRISA = 0x00;
 
