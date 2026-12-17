@@ -1,233 +1,211 @@
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 01.01.2026 15:03:48
-// Design Name: 
-// Module Name: spi gain
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
+// Module Name: spi_lcd
+// Description: Byte-level SPI master for the PIC16F18875 front panel controller
+//              (LCD text, EEPROM configuration and keypad). The R5 composes the
+//              protocol frames one byte at a time through AXI GPIO; this module
+//              only shifts bytes and enforces the timing the PIC needs.
+//
+// SPI: mode 0 (SCK idle low, MOSI changes on falling edge, both sides sample on
+//      rising edge), MSB first, CS active low.
+//
+// axi_in  (R5 -> FPGA, AXI GPIO channel 1):
+//   [15]    Start: a rising edge transfers one byte (write data|0x8000, then data)
+//   [8]     Last: raise CS after this byte (end of frame)
+//   [7:0]   Byte to send
+//
+// axi_out (FPGA -> R5, AXI GPIO channel 2):
+//   [15]    Busy: wait for 0 before the next start and before reading [7:0]
+//   [14]    Key pending: the PIC holds MISO high while idle when a key code is
+//           queued (valid only when not busy)
+//   [7:0]   Byte received during the last transfer
+//
+// Timing (clk = 100 MHz):
+//   SCK 100 kHz; >= 20 us from CS low, or from the previous byte, to the first
+//   SCK edge, so the PIC interrupt can arm MSSP1 and load read replies;
+//   CS stays high >= 50 us between frames so the PIC sees every frame end and
+//   has driven the key-pending level onto MISO before it is sampled.
 //////////////////////////////////////////////////////////////////////////////////
 
-
-module spi_lcd(
+module spi_lcd #(
+    parameter integer HALF_CLKS  = 500,   // SCK half period: 5 us -> 100 kHz
+    parameter integer SETUP_CLKS = 2000,  // CS low / inter-byte gap: 20 us
+    parameter integer HOLD_CLKS  = 500,   // Last SCK edge to CS high: 5 us
+    parameter integer IDLE_CLKS  = 5000   // Minimum CS high time: 50 us
+)(
     input wire clk,
     input wire resetn,
     input wire [15:0] axi_in,
-    output reg [15:0] axi_out,
-	output reg spi_clk,
+    output wire [15:0] axi_out,
+    output reg spi_clk,
     input wire spi_in,
-	output reg spi_out,
-	output reg spi_cs
+    output reg spi_out,
+    output reg spi_cs
     );
-	
+
+    localparam [2:0] ST_IDLE  = 3'd0,
+                     ST_SETUP = 3'd1,  // Waiting before the first SCK edge
+                     ST_HIGH  = 3'd2,  // SCK high
+                     ST_LOW   = 3'd3,  // SCK low between bits
+                     ST_HOLD  = 3'd4,  // After the last byte, before CS high
+                     ST_GAP   = 3'd5;  // CS high, minimum idle time
+
     (* ASYNC_REG = "TRUE" *) reg spi_in_1;
     (* ASYNC_REG = "TRUE" *) reg spi_in_2;
-    reg curr_in;
 
-    reg toggle_clk;
-	reg [7:0] delay;
-	reg prev;
-	reg start;
-	reg busy;
-	reg curr_clk;
-	reg curr_out;
-    reg curr_rd;
-	reg [3:0] counter;
-	reg [14:0] shift_data;
+    reg        prev;
+    reg        start;
+    reg [2:0]  state;
+    reg [15:0] cnt;
+    reg [2:0]  bit_cnt;
+    reg [7:0]  tx_sh;
+    reg [7:0]  rx_sh;
+    reg [7:0]  rx_byte;
+    reg        last;
+    reg        idle_ok;   // CS has been high for at least IDLE_CLKS
 
-	ila_3 ila_i (
-		.clk(clk),                    // input wire clk
-		.probe0(prev),                // input wire [0:0]  probe3
-		.probe1(start),               // input wire [0:0]  probe3
-		.probe2(busy),                // input wire [0:0]  probe3
-		.probe3(curr_clk),            // input wire [0:0]  probe3
-		.probe4(curr_out),            // input wire [0:0]  probe3
-		.probe5(curr_in),             // input wire [0:0]  probe3
-		.probe6(curr_rd),             // input wire [0:0]  probe3        
-		.probe7(counter),             // input wire [3:0]  probe3
-		.probe8(shift_data),          // input wire [14:0]  probe3
-		.probe9(delay),               // input wire [7:0]  probe3
-		.probe10(toggle_clk),          // input wire [0:0]  probe3
-		.probe11(spi_clk),             // input wire [0:0]  probe3
-		.probe12(spi_out),             // input wire [0:0]  probe3
-		.probe13(spi_cs)               // input wire [0:0]  probe3
-	);
+    wire busy = start | (state != ST_IDLE);
 
+    assign axi_out = {busy, idle_ok & ~busy & spi_in_2, 6'b0, rx_byte};
 
-generate
-  begin : spi_lcd
+`ifndef SPI_LCD_NO_ILA
+    ila_3 ila_i (
+        .clk(clk),
+        .probe0(prev),                    // [0:0]
+        .probe1(start),                   // [0:0]
+        .probe2(busy),                    // [0:0]
+        .probe3(spi_clk),                 // [0:0]
+        .probe4(spi_out),                 // [0:0]
+        .probe5(spi_in_2),                // [0:0]
+        .probe6(last),                    // [0:0]
+        .probe7({1'b0, state}),           // [3:0]
+        .probe8({rx_sh[6:0], tx_sh}),     // [14:0]
+        .probe9(rx_byte),                 // [7:0]
+        .probe10(idle_ok),                // [0:0]
+        .probe11(spi_clk),                // [0:0]
+        .probe12(spi_out),                // [0:0]
+        .probe13(spi_cs)                  // [0:0]
+    );
+`endif
 
-    always @(posedge clk) 
+    always @(posedge clk)
     begin
         if (resetn)
         begin
             spi_in_1 <= spi_in;
             spi_in_2 <= spi_in_1;
-            curr_in <= spi_in_2;
         end
         else
         begin
             spi_in_1 <= 0;
             spi_in_2 <= 0;
-            curr_in <= 0;
         end
     end
 
-	always @(posedge clk) 
-	begin
-	   if (resetn)
-	   begin
-	       if (axi_in[15] != prev)
-	       begin
-	           prev <= axi_in[15];
-
-	           if (axi_in[15])
-	               start <= 1;
-	           else
-	               start <= 0;
-	       end
-	       else
-	           start <= 0;
-	   end
-	   else
-	   begin
-	       prev <= 0;
-	       start <= 0;
-	   end
+    // Start strobe: rising edge of axi_in[15], accepted only when idle
+    always @(posedge clk)
+    begin
+        if (resetn)
+        begin
+            prev  <= axi_in[15];
+            start <= axi_in[15] & ~prev & (state == ST_IDLE) & ~start;
+        end
+        else
+        begin
+            prev  <= 1;   // A strobe held high through reset does not start a transfer
+            start <= 0;
+        end
     end
 
-	always @(posedge clk) 
-	begin
-	   if (resetn)
-	   begin
-    	   if (start)
-	       begin
-               curr_rd <= axi_in[14];
-	           curr_out <= axi_in[14];
-	           shift_data[14:11] <= 0;
-	           shift_data[10:0] <= axi_in[10:0];
-	           counter <= 15;
-	           busy <= 1;
-               axi_out[7:0] <= 0;
-    	   end
-	       else
-	       begin
-	           if (toggle_clk)
-    	       begin
-    	           curr_clk <= ~curr_clk;
-	   		       if (curr_clk)
-				   begin
-				        curr_out <= shift_data[14];
-				        shift_data[14:1] <= shift_data[13:0];
-				        shift_data[0] <= 0;
-				    
-				        if (counter)
-				            counter <= counter - 1;
-    				    else
-	   			            busy <= 0;
-    				end
+    always @(posedge clk)
+    begin
+        if (resetn)
+        begin
+            if (cnt != 0)
+                cnt <= cnt - 1;
+
+            case (state)
+            ST_IDLE:
+                if (start)
+                begin
+                    tx_sh   <= axi_in[7:0];
+                    last    <= axi_in[8];
+                    spi_out <= axi_in[7];
+                    spi_cs  <= 0;
+                    idle_ok <= 0;
+                    bit_cnt <= 7;
+                    cnt     <= SETUP_CLKS - 1;
+                    state   <= ST_SETUP;
+                end
+
+            ST_SETUP, ST_LOW:
+                if (cnt == 0)
+                begin
+                    spi_clk <= 1;
+                    rx_sh   <= {rx_sh[6:0], spi_in_2};
+                    cnt     <= HALF_CLKS - 1;
+                    state   <= ST_HIGH;
+                end
+
+            ST_HIGH:
+                if (cnt == 0)
+                begin
+                    spi_clk <= 0;
+                    if (bit_cnt != 0)
+                    begin
+                        bit_cnt <= bit_cnt - 1;
+                        spi_out <= tx_sh[6];
+                        tx_sh   <= {tx_sh[6:0], 1'b0};
+                        cnt     <= HALF_CLKS - 1;
+                        state   <= ST_LOW;
+                    end
                     else
                     begin
-                        if (curr_rd)
+                        spi_out <= 0;
+                        rx_byte <= rx_sh;
+                        if (last)
                         begin
-                            axi_out[0] <= curr_in;
-                            axi_out[7:1] <= axi_out[6:0];
+                            cnt   <= HOLD_CLKS - 1;
+                            state <= ST_HOLD;
                         end
+                        else
+                            state <= ST_IDLE; // CS stays low; next byte waits SETUP_CLKS
                     end
                 end
-            end
-        end
-        else
-        begin
-            busy <= 0;
-            counter <= 0;
-            curr_clk <= 0;
-            curr_out <= 0;
-            curr_rd <= 0;
-            axi_out[7:0] <= 0;
-        end
-    end
 
-	always @(posedge clk) 
-	begin
-		if (resetn)
-		begin
-			if (delay)
-			begin
-			    if (busy)
-			    begin
-    				if (delay == 1)
-	   			    begin
-					    toggle_clk <= 1;
-					    delay <= 200;
-    				end
-	    			else
-		    		begin
-				    	toggle_clk <= 0;
-			    		delay <= delay - 1;
-    				end
-    			end
-    			else
+            ST_HOLD:
+                if (cnt == 0)
                 begin
-                    toggle_clk <= 0;
-    			    delay <= 0;
+                    spi_cs <= 1;
+                    cnt    <= IDLE_CLKS - 1;
+                    state  <= ST_GAP;
                 end
-			end
-			else
-			begin
-				toggle_clk <= 0;
-			    if (busy)
-			        delay <= 200;
-			    
-			end
-		end
-		else
-		begin
-			toggle_clk <= 0;
-			delay <= 0;
-		end
-	end
 
-	always @(posedge clk) 
-	begin
-	    if (resetn)	    
-	    begin
-    	    spi_clk <= curr_clk;
-	   	    spi_out <= curr_out;
+            ST_GAP:
+                if (cnt == 0)
+                begin
+                    idle_ok <= 1;
+                    state   <= ST_IDLE;
+                end
 
-    		if (busy)
-	   	    begin
-    		    spi_cs <= 0;
-    		    axi_out[15] <= 1; 
-            end
-            else
-            begin
-                spi_cs <= 1;
-                axi_out[15] <= 0;
-            end
+            default:
+                state <= ST_IDLE;
+            endcase
         end
         else
         begin
-            spi_cs <= 1;
+            state   <= ST_GAP;    // Enforce the CS high time after reset too
+            cnt     <= IDLE_CLKS - 1;
+            bit_cnt <= 0;
+            tx_sh   <= 0;
+            rx_sh   <= 0;
+            rx_byte <= 0;
+            last    <= 0;
+            idle_ok <= 0;
             spi_clk <= 0;
             spi_out <= 0;
-            axi_out[15:8] <= 0;
+            spi_cs  <= 1;
         end
-	end
-		
-  end
-     
-endgenerate
+    end
 
 endmodule

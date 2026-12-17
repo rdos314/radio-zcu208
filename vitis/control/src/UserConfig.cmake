@@ -32,6 +32,7 @@ set(USER_COMPILE_SOURCES
 "adcconf.c"
 "../control.c"
 "gain.c"
+"lcd.c"
 )
 
 # -----------------------------------------
