@@ -11,6 +11,7 @@
 #include "xil_io.h"
 #include "xgpio_l.h"
 #include "xparameters.h"
+#include "sleep.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
@@ -18,7 +19,9 @@
 #define SPI_LCD_START       0x8000
 #define SPI_LCD_LAST        0x0100
 #define SPI_LCD_BUSY        0x8000
-#define SPI_LCD_KEY         0x4000
+#define SPI_LCD_ACK         0x4000  // axi_in: clear the PIC-reset event
+#define SPI_LCD_ATTN        0x4000  // axi_out: key may be queued
+#define SPI_LCD_PIC_RESET   0x2000  // axi_out: resend LCD text (PIC or FPGA restart)
 
 #define PIC_CMD_READ        0x80
 #define PIC_KEY_CODE        0x00
@@ -130,7 +133,7 @@ uint8_t LcdGetKey(void)
     while (SpiLcdStatus() & SPI_LCD_BUSY)
         ;
 
-    if ((SpiLcdStatus() & SPI_LCD_KEY) == 0)
+    if ((SpiLcdStatus() & SPI_LCD_ATTN) == 0)
         return 0;
 
     PicRead(PIC_KEY_CODE, &key, 1);
@@ -138,31 +141,94 @@ uint8_t LcdGetKey(void)
 }
 
 /*
- * PIC EEPROM: 64 DWORDs (0..31 channel 0, 32..63 channel 1), little endian.
- * Writes are queued by the PIC and programmed in the background, so a read
- * issued right after a write can still return the old value for ~1 ms.
+ * True once after each PIC (re)start, including power-up, and after each reset
+ * of the spi_lcd module: resend all LCD text. The FPGA resends the status LEDs.
  */
-void LcdEepromWrite(int index, uint32_t val)
+bool LcdPicRestarted(void)
 {
-    uint8_t data[4];
+    if ((SpiLcdStatus() & SPI_LCD_PIC_RESET) == 0)
+        return false;
+
+    XGpio_WriteReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA_OFFSET, SPI_LCD_ACK);
+    XGpio_WriteReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA_OFFSET, 0);
+    return true;
+}
+
+/*
+ * PIC EEPROM: 64 DWORDs (0..31 channel 0, 32..63 channel 1), little endian.
+ * The link is not fail-safe, so EEPROM frames carry a CRC-8 (poly 0x07,
+ * init 0xFF, MSB first, no final XOR) over the address byte (0x40 + index,
+ * read bit cleared) and the 4 data bytes; e.g. index 0, data 01 02 03 04 -> 0x12.
+ * The PIC ignores writes with a bad CRC or length, and reads return the CRC.
+ */
+#define EEPROM_RETRIES      3
+#define EEPROM_SETTLE_US    5000    // PIC applies writes from its main loop
+
+static uint8_t EepromCrc(int index, const uint8_t *data)
+{
+    uint8_t crc = 0xFF;
+    uint8_t b = PIC_EEPROM + index;
+    int n = 0;
+    int i;
+
+    for (;;)
+    {
+        crc ^= b;
+        for (i = 0; i < 8; i++)
+            crc = (crc & 0x80) ? (uint8_t)((crc << 1) ^ 0x07) : (uint8_t)(crc << 1);
+        if (n == 4)
+            return crc;
+        b = data[n++];
+    }
+}
+
+/* Reads one DWORD; false if no reply with a valid CRC after the retries */
+bool LcdEepromRead(int index, uint32_t *val)
+{
+    uint8_t data[5];
+    int tries;
 
     if (index < 0 || index > 63)
-        return;
+        return false;
+
+    for (tries = 0; tries < EEPROM_RETRIES; tries++)
+    {
+        PicRead(PIC_EEPROM + index, data, 5);
+        if (EepromCrc(index, data) == data[4])
+        {
+            *val = data[0] | (data[1] << 8) | (data[2] << 16) | ((uint32_t)data[3] << 24);
+            return true;
+        }
+    }
+    return false;
+}
+
+/*
+ * Writes one DWORD and reads it back; false if it could not be verified.
+ * Blocks for ~5 ms per attempt. The PIC programs the EEPROM in the background
+ * (~4 ms per changed byte), but reads return the new value at once.
+ */
+bool LcdEepromWrite(int index, uint32_t val)
+{
+    uint8_t data[5];
+    uint32_t check;
+    int tries;
+
+    if (index < 0 || index > 63)
+        return false;
 
     data[0] = (uint8_t)val;
     data[1] = (uint8_t)(val >> 8);
     data[2] = (uint8_t)(val >> 16);
     data[3] = (uint8_t)(val >> 24);
-    PicWrite(PIC_EEPROM + index, data, 4);
-}
+    data[4] = EepromCrc(index, data);
 
-uint32_t LcdEepromRead(int index)
-{
-    uint8_t data[4];
-
-    if (index < 0 || index > 63)
-        return 0;
-
-    PicRead(PIC_EEPROM + index, data, 4);
-    return data[0] | (data[1] << 8) | (data[2] << 16) | ((uint32_t)data[3] << 24);
+    for (tries = 0; tries < EEPROM_RETRIES; tries++)
+    {
+        PicWrite(PIC_EEPROM + index, data, 5);
+        usleep(EEPROM_SETTLE_US);
+        if (LcdEepromRead(index, &check) && check == val)
+            return true;
+    }
+    return false;
 }

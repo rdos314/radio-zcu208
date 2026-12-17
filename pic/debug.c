@@ -78,6 +78,9 @@
 #define ADDR_STATUS_CH1         0x05   // Write 1 byte: [7:5]=sec, [4:3]=blend(0..2), [2:0]=err(0..7)
 #define ADDR_GENERIC_LEDS       0x06   // Write 1 byte: Bits [3:0] = 4 FPGA status LEDs on Latch 6
 #define ADDR_LCD_CLEAR          0x07   // Write 1 byte: Bit 0 = Clear LCD 0, Bit 1 = Clear LCD 1
+#define ADDR_PIC_STATUS         0x08   // Read 1 byte (wire = 0x88): PIC_STATUS_* bits; clears RESET
+#define PIC_STATUS_RESET        0x80   // [7] PIC has (re)started since the last status read
+#define PIC_STATUS_KEY          0x01   // [0] Key code pending (read it with ADDR_KEY_CODE)
 
 // LCD 0 Small Font (8x10, 6 rows x 16 cols)
 #define ADDR_LCD0_SMALL_NORM_START  0x10   // Write 1..16 ASCII bytes: Row 0..5 (Normal)
@@ -97,8 +100,12 @@
 #define ADDR_LCD1_LARGE_START       0x38   // Write 1..8 ASCII bytes: LCD 1 Row 0..2
 #define ADDR_LCD1_LARGE_END         0x3A
 
-#define ADDR_EEPROM_CH0_START   0x40   // Read/Write 4 bytes: Ch 0 EEPROM DWORDs (0..31)
-#define ADDR_EEPROM_CH1_START   0x60   // Read/Write 4 bytes: Ch 1 EEPROM DWORDs (32..63)
+// EEPROM DWORDs: write exactly 4 data bytes + CRC; reads return 4 data bytes + CRC.
+// CRC-8 (poly 0x07, init 0xFF, MSB first, no final XOR) over the address byte
+// (0x40..0x7F, read bit cleared) and the 4 data bytes. Bad writes are ignored.
+#define ADDR_EEPROM_CH0_START   0x40   // Read/Write: Ch 0 EEPROM DWORDs (0..31)
+#define ADDR_EEPROM_CH1_START   0x60   // Read/Write: Ch 1 EEPROM DWORDs (32..63)
+#define EEPROM_FRAME_LEN        5      // 4 data bytes + CRC
 #define ADDR_EEPROM_START       0x40
 #define ADDR_EEPROM_END         0x7F
 #define TOTAL_CONFIG_DWORDS     0x40   // 64 DWORDs = 256 bytes (100% of EEPROM)
@@ -159,8 +166,15 @@ static volatile uint8_t key_tail = 0;   // written by ISR
 // Macro avoids XC8 advisory (1510) for shared call graphs between main() and isr()
 #define key_available() (key_head != key_tail)
 
+// Set at boot, cleared when the FPGA reads ADDR_PIC_STATUS (tells it to resend state)
+static volatile bool pic_reset_pending = true;
+
+// Idle MISO level: "read my status" (key pending or restarted)
+#define attention() (key_available() || pic_reset_pending)
+
 // --- RAM-cached EEPROM configuration: main() writes (with GIE off), ISR reads ---
 static volatile uint8_t config_ram[TOTAL_CONFIG_BYTES];
+static volatile uint8_t config_crc[TOTAL_CONFIG_DWORDS];  // CRC per DWORD, for read replies
 
 // --- SPI write-frame FIFO: ISR produces, main() consumes ---
 // Each committed frame is stored as: [data_len] [cmd] [data_0 .. data_len-1]
@@ -176,7 +190,7 @@ static volatile bool    spi_activity = false; // Set by ISR on each CS assertion
 // --- SPI ISR-private state ---
 static uint8_t spi_cmd;
 static uint8_t spi_byte_idx;                   // Bytes received in this frame (cmd = 0)
-static uint8_t spi_tx_buf[4];                  // EEPROM DWORD snapshot for reads
+static uint8_t spi_tx_buf[EEPROM_FRAME_LEN];   // EEPROM DWORD + CRC snapshot for reads
 static uint8_t spi_fifo_wr;                    // Write position of the frame in progress
 static uint8_t spi_frame_start;                // Header position of the frame in progress
 static bool    spi_frame_overflow;
@@ -273,6 +287,12 @@ static void spi_byte_isr(void)
             {
                 tx = DEVICE_ID_MAGIC;
             }
+            else if (addr == ADDR_PIC_STATUS)
+            {
+                tx = (uint8_t)((pic_reset_pending ? PIC_STATUS_RESET : 0) |
+                               (key_available() ? PIC_STATUS_KEY : 0));
+                pic_reset_pending = false;
+            }
             else if (addr >= ADDR_EEPROM_START)
             {
                 // Snapshot the DWORD so a concurrent update can't tear the reply
@@ -281,6 +301,7 @@ static void spi_byte_isr(void)
                 spi_tx_buf[1] = config_ram[base + 1];
                 spi_tx_buf[2] = config_ram[base + 2];
                 spi_tx_buf[3] = config_ram[base + 3];
+                spi_tx_buf[4] = config_crc[addr - ADDR_EEPROM_START];
                 tx = spi_tx_buf[0];
             }
             else
@@ -300,7 +321,7 @@ static void spi_byte_isr(void)
     else if (spi_cmd & CMD_READ_BIT)
     {
         // Read data phase: only EEPROM reads return more than one byte
-        if ((spi_cmd & 0x7F) >= ADDR_EEPROM_START && n < 4)
+        if ((spi_cmd & 0x7F) >= ADDR_EEPROM_START && n < EEPROM_FRAME_LEN)
         {
             tx = spi_tx_buf[n];
         }
@@ -327,7 +348,7 @@ static inline void spi_frame_end_isr(void)
     }
     PIE3bits.SSP1IE = 0;
     SSP1CON1bits.SSPEN = 0; // Returns RC4 (MISO) to GPIO LATC4
-    MISO_LAT = key_available() ? 1 : 0;
+    MISO_LAT = attention() ? 1 : 0;
 
     if (spi_byte_idx != 0 && !(spi_cmd & CMD_READ_BIT) && !spi_frame_overflow)
     {
@@ -503,6 +524,29 @@ static void eeprom_write_start(uint8_t addr, uint8_t data)
     INTCONbits.GIE = 1;
 }
 
+// CRC-8, poly 0x07, init 0xFF over [address, d0..d3] (see ADDR_EEPROM_CH0_START)
+static uint8_t config_crc_calc(uint8_t idx, const uint8_t *d)
+{
+    uint8_t crc = 0xFF;
+    uint8_t b   = (uint8_t)(ADDR_EEPROM_START + idx);
+    uint8_t n   = 0;
+
+    for (;;)
+    {
+        crc ^= b;
+        for (uint8_t i = 0; i < 8; i++)
+        {
+            crc = (crc & 0x80) ? (uint8_t)((crc << 1) ^ 0x07) : (uint8_t)(crc << 1);
+        }
+        if (n == 4)
+        {
+            return crc;
+        }
+        b = d[n++];
+    }
+}
+
+// Runs before interrupts are enabled
 static void config_load_from_eeprom(void)
 {
     uint8_t i = 0;
@@ -510,18 +554,25 @@ static void config_load_from_eeprom(void)
     {
         config_ram[i] = eeprom_read_byte(i);
     } while (++i != 0);
+
+    for (i = 0; i < TOTAL_CONFIG_DWORDS; i++)
+    {
+        config_crc[i] = config_crc_calc(i, (const uint8_t *)&config_ram[i * 4U]);
+    }
 }
 
 // Updates one config DWORD in RAM and queues it for EEPROM write-back
 static void config_write_dword(uint8_t idx, const uint8_t *src)
 {
     uint8_t base = (uint8_t)(idx * 4U);
+    uint8_t crc  = config_crc_calc(idx, src);
 
     INTCONbits.GIE = 0; // ISR may be snapshotting this DWORD for a read
     config_ram[base + 0] = src[0];
     config_ram[base + 1] = src[1];
     config_ram[base + 2] = src[2];
     config_ram[base + 3] = src[3];
+    config_crc[idx]      = crc;
     INTCONbits.GIE = 1;
 
     config_dirty[idx >> 1] |= (idx & 1) ? 0xF0 : 0x0F;
@@ -895,9 +946,11 @@ static void spi_frame_process(const spi_frame_t *f)
 
     if (addr >= ADDR_EEPROM_START)
     {
-        if (f->len >= 4)
+        // Exact length and a matching CRC: noise on the link must not change the config
+        uint8_t idx = (uint8_t)(addr - ADDR_EEPROM_START);
+        if (f->len == EEPROM_FRAME_LEN && config_crc_calc(idx, f->data) == f->data[4])
         {
-            config_write_dword((uint8_t)(addr - ADDR_EEPROM_START), f->data);
+            config_write_dword(idx, f->data);
         }
     }
     else if (addr >= ADDR_LCD0_SMALL_NORM_START)
@@ -993,10 +1046,10 @@ static void key_push(uint8_t keycode)
         key_buf[key_head] = keycode;
         key_head = next;
     }
-    // While idle, MISO doubles as a "key pending" flag for the FPGA
+    // While idle, MISO doubles as an attention flag for the FPGA
     if (CS_PIN == 1 && SSP1CON1bits.SSPEN == 0)
     {
-        MISO_LAT = key_available() ? 1 : 0;
+        MISO_LAT = attention() ? 1 : 0;
     }
 }
 
@@ -1246,7 +1299,7 @@ static void hardware_init(void)
 
     ks0108_init_both();
     config_load_from_eeprom();
-    MISO_LAT = key_available() ? 1 : 0;
+    MISO_LAT = attention() ? 1 : 0;
 
     // IOC on RC2 (CS) both edges; enable interrupts last
     IOCCPbits.IOCCP2 = 1;
