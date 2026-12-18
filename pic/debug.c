@@ -41,7 +41,7 @@
 
 #define LATCH_DATA_LAT  LATD           // RD0-RD7: Shared 8-bit bus (LED latches + both LCDs)
 #define LATCH_ADDR_LAT  LATA           // RA0-RA2: 74LS138 address A0-A2 (selects LED latch)
-#define LATCH_WR_LAT    LATAbits.LATA4 // RA4: Active-low WR strobe (74LS138 enable)
+#define LATCH_WR_LAT    LATAbits.LATA4 // RA4: Active-HIGH WR strobe (74LS138 E3; E1/E2 are tied low)
 
 #define LCD0_E_LAT      LATEbits.LATE1 // RE1: Enable strobe for LCD 0 (active HIGH)
 #define LCD1_E_LAT      LATEbits.LATE2 // RE2: Enable strobe for LCD 1 (active HIGH)
@@ -376,12 +376,14 @@ void __interrupt() isr(void)
 static void latch_write(uint8_t latch_addr, uint8_t data)
 {
     LATCH_DATA_LAT = data;
-    // Set A0-A2 on RA0-RA2 while preserving LCD control bits (RA5-RA7) and keeping WR (RA4) HIGH
-    LATCH_ADDR_LAT = (uint8_t)((LATCH_ADDR_LAT & 0xE0) | (latch_addr & 0x07) | 0x10);
+    // Set A0-A2 on RA0-RA2 while preserving LCD control bits (RA5-RA7), with WR (RA4) LOW.
+    // WR low disables the 74LS138, so all latch clocks stay high and changing the address
+    // cannot produce a clock edge on any latch.
+    LATCH_ADDR_LAT = (uint8_t)((LATCH_ADDR_LAT & 0xE0) | (latch_addr & 0x07));
     NOP();              // Address/Data setup (~125 ns)
-    LATCH_WR_LAT = 0;   // Assert WR low
+    LATCH_WR_LAT = 1;   // Enable the 138: the selected latch clock goes low
     NOP();
-    LATCH_WR_LAT = 1;   // Latch on rising edge
+    LATCH_WR_LAT = 0;   // Disable: that clock rises and the latch captures the data
 }
 
 // Write a 16-LED cumulative dB bargraph (0..16 LEDs)
@@ -1039,6 +1041,21 @@ static void slow_tick_task(void)
 
     keypad_scan_task();
 
+#if STANDALONE_TEST
+    // Low-band VU scan: one LED at a time, bit 0 (latch 0) .. bit 15 (latch 1), moving on
+    // every 400 * 5 ms = 2 s (0.5 Hz), then starting over
+    static uint16_t vu_scan_cnt = 399; // Light the first LED on the first tick
+    static uint8_t  vu_scan_led = 15;
+    if (++vu_scan_cnt >= 400)
+    {
+        vu_scan_cnt = 0;
+        vu_scan_led = (uint8_t)((vu_scan_led + 1) & 0x0F);
+        uint16_t mask = (uint16_t)(1U << vu_scan_led);
+        latch_write(LED_VU_LOW,     (uint8_t)(mask & 0xFF));
+        latch_write(LED_VU_LOW + 1, (uint8_t)(mask >> 8));
+    }
+#endif
+
     // MCU heartbeat (toggles every 50 * 5 ms = 250 ms -> 2 Hz blink)
     if (++heartbeat_cnt >= 50)
     {
@@ -1115,9 +1132,8 @@ static void run_standalone_test_step(void)
     buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
     lcd_set_row(0, 5, LCD_MODE_SMALL, false, buf, 16);
 
-    // Step VU meters and compasses on each keypress
+    // Step the high VU meter and compasses on each keypress (low VU is scanned by slow_tick_task)
     step = (uint8_t)((step + 1) & 0x0F);
-    meter_write(LED_VU_LOW, step);
     meter_write(LED_VU_HIGH, (uint8_t)(16 - step));
     comp_sec[0]  = step & 0x07;
     comp_duty[0] = 2; // 15 deg blend
@@ -1152,8 +1168,8 @@ static void hardware_init(void)
     ANSELE = 0x00;
 
     // PORTA: RA0-RA2 (A0-A2), RA3 (unused, output low),
-    //        RA4 (WR=1), RA5-RA7 (LCD_DI, CS1 = 0, CS2 = 0: LCD controllers deselected)
-    LATA  = 0x10;
+    //        RA4 (WR = 0: 138 disabled), RA5-RA7 (LCD_DI, CS1 = 0, CS2 = 0: LCD controllers deselected)
+    LATA  = 0x00;
     TRISA = 0x00;
 
     // PORTD: RD0-RD7 shared data bus
