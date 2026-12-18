@@ -20,16 +20,7 @@
 // presses locally, so the FPGA never sees them.
 #define STANDALONE_TEST 1
 
-// LCD write handshake:
-//   0 = LCD R/W tied to GND (board as built). Writes are paced by a fixed worst-case
-//       busy delay (LCD_BUSY_US).
-//   1 = R/W of BOTH LCDs lifted from GND and wired to RA3 (add a ~10k pull-down so the
-//       LCDs stay in write mode during reset/programming). The busy flag is polled, so
-//       bytes go out as soon as the controller is ready. The fixed delay still applies as
-//       a timeout if the controller never reports ready.
-// Do NOT set to 1 on an unmodified board: with R/W grounded, every status "read" becomes
-// a write of whatever is floating on the bus, i.e. random LCD commands.
-#define LCD_RW_ON_RA3 0
+// LCD R/W is tied to GND: writes are paced by a fixed worst-case busy delay (LCD_BUSY_US).
 
 /*
  * Program structure
@@ -59,10 +50,6 @@
 #define LCD_CS2_LAT     LATAbits.LATA7 // RA7: Right 64x64 controller select (active HIGH)
 // The NHD-12864MZ-FSW-GBW-L datasheet pin table calls these CS1B/CS2B, active low, but on
 // the modules fitted they select when HIGH (confirmed by test). Idle = LOW = deselected.
-#if LCD_RW_ON_RA3
-#define LCD_RW_LAT      LATAbits.LATA3 // RA3: LCD R/W, 1 = Read, 0 = Write (idle LOW)
-#endif
-
 #define LATCH_OE_N_LAT  LATBbits.LATB4 // RB4: Active-low OE for 74HCT574s (10k pull-up to +5V)
 #define LCD_RST_N_LAT   LATBbits.LATB5 // RB5: Active-low RST for both LCDs (10k pull-down to GND)
 
@@ -181,7 +168,7 @@ static volatile uint8_t config_crc[TOTAL_CONFIG_DWORDS];  // CRC per DWORD, for 
 // --- SPI write-frame FIFO: ISR produces, main() consumes ---
 // Each committed frame is stored as: [data_len] [cmd] [data_0 .. data_len-1]
 #define SPI_MAX_DATA      16
-#define SPI_FIFO_SIZE     128                  // Power of two
+#define SPI_FIFO_SIZE     64                   // Power of two
 #define SPI_FIFO_MASK     (SPI_FIFO_SIZE - 1)
 static volatile uint8_t spi_fifo[SPI_FIFO_SIZE];
 static volatile uint8_t spi_fifo_commit = 0;  // End of last complete frame (written by ISR)
@@ -449,54 +436,6 @@ static void lcd_write(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
     LCD_CS2_LAT = 0;
 }
 
-#if LCD_RW_ON_RA3
-#define LCD_STATUS_BUSY   0x80
-#define LCD_STATUS_OFF    0x20
-#define LCD_STATUS_RESET  0x10
-
-// Reads the status byte of ONE controller (chip 1 = CS1, chip 2 = CS2; never both, or the
-// two controllers would drive the bus against each other). Only the LCD whose E is pulsed
-// drives RD0-RD7; the other LCD stays high-impedance.
-// Note: latch_write() rewrites RA0-RA4 and leaves RA3 (R/W) low, which is its idle state.
-static uint8_t lcd_read_status(uint8_t lcd_id, uint8_t chip)
-{
-    uint8_t status;
-
-    TRISD = 0xFF;                       // 1. Release the bus BEFORE the LCD may drive it
-    LCD_DI_LAT  = 0;                    //    RS = 0: status
-    LCD_RW_LAT  = 1;                    //    R/W = 1: read
-    LCD_CS1_LAT = (chip == 1) ? 1 : 0;
-    LCD_CS2_LAT = (chip == 2) ? 1 : 0;
-    NOP();                              // tASU >= 140 ns
-    NOP();
-
-    // 2. E high >= 450 ns; data valid tD <= 320 ns after E rises: sample after 500 ns
-    if (lcd_id == 0)
-    {
-        LCD0_E_LAT = 1;
-        NOP(); NOP(); NOP(); NOP();
-        status = PORTD;
-        LCD0_E_LAT = 0;
-    }
-    else
-    {
-        LCD1_E_LAT = 1;
-        NOP(); NOP(); NOP(); NOP();
-        status = PORTD;
-        LCD1_E_LAT = 0;
-    }
-
-    NOP();                              // tAH / tDHR
-    NOP();
-    LCD_CS1_LAT = 0;                    // 3. Deselect, back to write mode, then drive the bus
-    LCD_CS2_LAT = 0;
-    LCD_RW_LAT  = 0;
-    NOP();
-    TRISD = 0x00;
-    return status;
-}
-#endif
-
 // =====================================================================================
 // EEPROM-backed configuration (PIC16F18875 256-byte data EEPROM at 0x7000)
 // =====================================================================================
@@ -678,12 +617,13 @@ static void lcd_clear(uint8_t lcd_id)
 // ---- LCD write pacing -------------------------------------------------------------
 // The NT7108 is busy for up to 3/fCLK after every write and ignores anything written
 // meanwhile; with fCLK >= 50 kHz (tCY <= 20 us) that is at most 60 us. Bytes are sent from
-// the 16 us Timer2 tick:
-//   LCD_RW_ON_RA3 = 0: one byte per LCD_TICKS_PER_WRITE ticks (fixed worst-case delay).
-//   LCD_RW_ON_RA3 = 1: one byte per tick as soon as the busy flag reads clear; the fixed
-//                      delay is only a timeout.
+// the 16 us Timer2 tick, one step per LCD_TICKS_PER_WRITE ticks.
 // Ticks are polled, so two can be seen back to back: the "+ 1" keeps the real gap
 // >= (LCD_TICKS_PER_WRITE - 1) * 16 us.
+// Each controller is only busy after its own write, so both halves of a page are sent
+// together: one step writes column x to CS1 and then to CS2, and both busy times overlap
+// in the same wait. Set Page / Set Y are identical for both halves and go to CS1 and CS2
+// in a single write.
 #define LCD_BUSY_US           60
 #define LCD_TICKS_PER_WRITE   ((LCD_BUSY_US + 15) / 16 + 1)
 
@@ -691,43 +631,27 @@ static void lcd_clear(uint8_t lcd_id)
 #define LCD_TX_DATA_FIRST     2      // pos 0 = set page, pos 1 = set Y, pos 2..65 = data
 #define LCD_TX_DATA_END       (LCD_TX_DATA_FIRST + 64)
 
-static uint8_t lcd_strip[64];        // Pixel columns for one controller half of one page
+static uint8_t lcd_strip[2][64];     // Pixel columns of one page: [0] = CS1 (X 0..63), [1] = CS2 (X 64..127)
 static uint8_t lcd_tx_id;
 static uint8_t lcd_tx_page;
-static uint8_t lcd_tx_half;          // 0 = CS1 (X 0..63), 1 = CS2 (X 64..127)
 static uint8_t lcd_tx_pos = LCD_TX_IDLE;
 
-// Blocking wait (init only) until both controllers of lcd_id accept instructions.
-// With RA3 this also waits for the RESET status bit to clear, for up to ~10 ms.
-static void lcd_wait_ready(uint8_t lcd_id)
+// Blocking wait (init only) for the worst-case controller busy time
+static void lcd_wait_busy(void)
 {
-#if LCD_RW_ON_RA3
-    for (uint8_t chip = 1; chip <= 2; chip++)
-    {
-        for (uint16_t t = 0; t < 1000; t++)
-        {
-            if ((lcd_read_status(lcd_id, chip) & (LCD_STATUS_BUSY | LCD_STATUS_RESET)) == 0)
-            {
-                break;
-            }
-            __delay_us(10);
-        }
-    }
-#else
-    (void)lcd_id;
     __delay_us(LCD_BUSY_US);
-#endif
 }
 
-// Composes one controller half (64 columns) of one 8-pixel-tall page into lcd_strip
+// Composes one controller half (64 columns) of one 8-pixel-tall page into lcd_strip[half]
 static void lcd_compose_half(uint8_t lcd_id, uint8_t page, uint8_t half)
 {
+    uint8_t *strip  = lcd_strip[half];
     uint8_t page_y0 = (uint8_t)(page * 8);
     uint8_t page_y1 = (uint8_t)(page_y0 + 7);
 
     for (uint8_t x = 0; x < 64; x++)
     {
-        lcd_strip[x] = 0x00;
+        strip[x] = 0x00;
     }
 
     for (uint8_t slot = 0; slot < 6; slot++)
@@ -769,7 +693,7 @@ static void lcd_compose_half(uint8_t lcd_id, uint8_t page, uint8_t half)
                     uint8_t bits = (row_y0 >= page_y0)
                         ? (uint8_t)(glyph << (row_y0 - page_y0))
                         : (uint8_t)(glyph >> (page_y0 - row_y0));
-                    lcd_strip[x_cell + 1 + col] |= bits;
+                    strip[x_cell + 1 + col] |= bits;
                 }
 
                 // Invert all 8 columns of the cell across the 10-px row height if selected
@@ -777,7 +701,7 @@ static void lcd_compose_half(uint8_t lcd_id, uint8_t page, uint8_t half)
                 {
                     for (uint8_t col = 0; col < 8; col++)
                     {
-                        lcd_strip[x_cell + col] ^= row_mask;
+                        strip[x_cell + col] ^= row_mask;
                     }
                 }
             }
@@ -800,65 +724,49 @@ static void lcd_compose_half(uint8_t lcd_id, uint8_t page, uint8_t half)
                     uint8_t bits = (row_y0 >= page_y0)
                         ? (uint8_t)(glyph20 << (row_y0 - page_y0))
                         : (uint8_t)(glyph20 >> (page_y0 - row_y0));
-                    lcd_strip[x_base + col] |= bits;
+                    strip[x_base + col] |= bits;
                 }
             }
         }
     }
 }
 
-// Called on every Timer2 tick: sends at most one byte, paced for the controller busy time
+// Called on every Timer2 tick: sends at most one step (a command to both controllers, or
+// one data byte to each), paced for the controller busy time
 static void lcd_tx_tick(void)
 {
-    static uint8_t wait = 0;   // Ticks left before a write is allowed regardless of status
-    uint8_t chip = (uint8_t)(lcd_tx_half + 1); // ctrl bit 0 = CS1, bit 1 = CS2
+    static uint8_t wait = 0;   // Ticks left before the next write is allowed
 
     if (wait != 0)
     {
         wait--;
-#if LCD_RW_ON_RA3
-        // Go early if the controller we write next is ready (a different controller
-        // than the last one written is not affected by that one's busy time)
-        if (lcd_tx_pos == LCD_TX_IDLE ||
-            (lcd_read_status(lcd_tx_id, chip) & LCD_STATUS_BUSY))
-        {
-            return;
-        }
-#else
         return;
-#endif
     }
     if (lcd_tx_pos == LCD_TX_IDLE)
     {
         return;
     }
 
+    // ctrl bit 0 = CS1, bit 1 = CS2, bit 2 = data
     if (lcd_tx_pos == 0)
     {
-        lcd_write(lcd_tx_id, chip, (uint8_t)(0xB8 | lcd_tx_page)); // Set Page (X address)
+        lcd_write(lcd_tx_id, 0x03, (uint8_t)(0xB8 | lcd_tx_page)); // Set Page (X address)
     }
     else if (lcd_tx_pos == 1)
     {
-        lcd_write(lcd_tx_id, chip, 0x40);                          // Set Y address = 0
+        lcd_write(lcd_tx_id, 0x03, 0x40);                          // Set Y address = 0
     }
     else
     {
-        lcd_write(lcd_tx_id, (uint8_t)(0x04 | chip), lcd_strip[lcd_tx_pos - LCD_TX_DATA_FIRST]);
+        uint8_t x = (uint8_t)(lcd_tx_pos - LCD_TX_DATA_FIRST);
+        lcd_write(lcd_tx_id, 0x05, lcd_strip[0][x]);
+        lcd_write(lcd_tx_id, 0x06, lcd_strip[1][x]);
     }
     wait = LCD_TICKS_PER_WRITE - 1;
 
     if (++lcd_tx_pos == LCD_TX_DATA_END)
     {
-        if (lcd_tx_half == 0)
-        {
-            lcd_tx_half = 1;
-            lcd_compose_half(lcd_tx_id, lcd_tx_page, 1);
-            lcd_tx_pos = 0;
-        }
-        else
-        {
-            lcd_tx_pos = LCD_TX_IDLE;
-        }
+        lcd_tx_pos = LCD_TX_IDLE;
     }
 }
 
@@ -886,8 +794,8 @@ static void lcd_render_dirty_task(void)
                 lcd_dirty_pages[id] &= (uint8_t)~bit;
                 lcd_tx_id   = id;
                 lcd_tx_page = p;
-                lcd_tx_half = 0;
                 lcd_compose_half(id, p, 0);
+                lcd_compose_half(id, p, 1);
                 lcd_tx_pos  = 0;
                 return;
             }
@@ -1055,6 +963,10 @@ static void key_push(uint8_t keycode)
     }
 }
 
+// A press or release is accepted once the scan has read the same result for this many
+// 5 ms ticks after the change: 2 -> 10..15 ms from contact to key code.
+#define KEY_DEBOUNCE_TICKS 2
+
 // 4x5 debounced keypad matrix scanner
 static void keypad_scan_task(void)
 {
@@ -1090,18 +1002,17 @@ static void keypad_scan_task(void)
 
     if (detected == last_raw)
     {
-        if (stable_count < 4)
+        if (stable_count < KEY_DEBOUNCE_TICKS && ++stable_count == KEY_DEBOUNCE_TICKS)
         {
-            stable_count++;
-        }
-        else if (detected != 0xFF && !key_held)
-        {
-            key_held = true;
-            key_push(detected);
-        }
-        else if (detected == 0xFF)
-        {
-            key_held = false;
+            if (detected == 0xFF)
+            {
+                key_held = false;
+            }
+            else if (!key_held)
+            {
+                key_held = true;
+                key_push(detected);
+            }
         }
     }
     else
@@ -1208,9 +1119,9 @@ static void ks0108_init_both(void)
 {
     for (uint8_t id = 0; id < 2; id++)
     {
-        lcd_wait_ready(id);
+        lcd_wait_busy();
         lcd_write(id, 0x03, 0x3F); // Display ON on both CS1 & CS2
-        lcd_wait_ready(id);
+        lcd_wait_busy();
         lcd_write(id, 0x03, 0xC0); // Display Start Line = 0
         lcd_clear(id);             // Clear all 8 pages on first main() pass
     }
@@ -1224,7 +1135,7 @@ static void hardware_init(void)
     ANSELD = 0x00;
     ANSELE = 0x00;
 
-    // PORTA: RA0-RA2 (A0-A2), RA3 (LCD R/W if LCD_RW_ON_RA3, else unused; output low = write),
+    // PORTA: RA0-RA2 (A0-A2), RA3 (unused, output low),
     //        RA4 (WR=1), RA5-RA7 (LCD_DI, CS1 = 0, CS2 = 0: LCD controllers deselected)
     LATA  = 0x10;
     TRISA = 0x00;
@@ -1232,11 +1143,6 @@ static void hardware_init(void)
     // PORTD: RD0-RD7 shared data bus
     LATD  = 0x00;
     TRISD = 0x00;
-#if LCD_RW_ON_RA3
-    // TTL input levels (VIH = 2.0 V): the LCD only guarantees VOH >= 2.4 V, below the
-    // Schmitt-trigger VIH of 0.8 * VDD
-    INLVLD = 0x00;
-#endif
 
     // PORTE: RE0 keypad col 4 (input w/ pull-up), RE1 (LCD0_E=0), RE2 (LCD1_E=0)
     LATE  = 0x00;
@@ -1269,12 +1175,9 @@ static void hardware_init(void)
     LCD_RST_N_LAT  = 1;
     LATCH_OE_N_LAT = 0;
 
-#if !LCD_RW_ON_RA3
     // The NT7108 ignores instructions until its internal reset finishes. Without R/W the
     // RESET status bit cannot be polled and the datasheet gives no duration: wait 10 ms.
-    // (With LCD_RW_ON_RA3, lcd_wait_ready() polls the RESET bit instead.)
     __delay_ms(10);
-#endif
 
     // PPS setup for MSSP1 SPI client (interrupts are still off here)
     PPSLOCK = 0x55;
