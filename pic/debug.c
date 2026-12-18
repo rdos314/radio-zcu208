@@ -191,7 +191,7 @@ static bool    spi_frame_overflow;
 // --- Compass & error PWM state ---
 static uint8_t comp_sec[]  = {0, 0}; // Primary LED index (0..7)
 static uint8_t comp_duty[] = {0, 0}; // Next-LED duty (0, 2, or 5 out of 7)
-static uint8_t err_duty[]  = {0, 0}; // Error LED duty (0..7 out of 7)
+static uint8_t err_duty[]  = {0, 0}; // Error LED level (0 = off .. 7 = on, see err_duty_lut)
 
 static uint8_t fpga_op_leds   = 0x00; // STATE_FPGA_MASK bits from ADDR_GENERIC_LEDS
 static uint8_t mcu_alive_led  = 0x00; // STATE_MCU_ALIVE when on
@@ -200,6 +200,7 @@ static uint8_t spi_comm_ticks = 0;    // Retriggerable ~100 ms hold counter (in 
 
 // --- EEPROM write-back: one bit per config byte that still needs writing ---
 static uint8_t config_dirty[TOTAL_CONFIG_BYTES / 8];
+static bool    config_pending = false; // Some config_dirty bit may be set (skips the scan)
 
 // --- Screen character buffer: 2 LCDs x 6 slots x 16 chars ---
 #define LCD_MODE_BLANK        0
@@ -517,12 +518,13 @@ static void config_write_dword(uint8_t idx, const uint8_t *src)
     INTCONbits.GIE = 1;
 
     config_dirty[idx >> 1] |= (idx & 1) ? 0xF0 : 0x0F;
+    config_pending = true;
 }
 
 // Writes at most one dirty byte per call, without waiting for the ~4 ms write cycle
 static void config_flush_task(void)
 {
-    if (NVMCON1bits.WR)
+    if (!config_pending || NVMCON1bits.WR)
     {
         return; // Previous write still in progress
     }
@@ -552,6 +554,7 @@ static void config_flush_task(void)
         }
         return;
     }
+    config_pending = false; // Scanned everything: nothing left to write
 }
 
 // =====================================================================================
@@ -916,10 +919,16 @@ static void spi_frame_process(const spi_frame_t *f)
 // LEDs and keypad (main context)
 // =====================================================================================
 
-// Polled 7-step PWM (62.5 kHz / 7 = 8.93 kHz refresh rate)
+// Error LED level (0..7) -> on-time out of 64 PWM phases. Perceived brightness is roughly
+// logarithmic, so each level doubles the duty: 0, 1.6, 3, 6, 12, 25, 50, 100 %.
+static const uint8_t err_duty_lut[8] = {0, 1, 2, 4, 8, 16, 32, 64};
+
+// Polled PWM: compasses use 7 steps (62.5 kHz / 7 = 8.93 kHz), error LEDs 64 steps
+// (62.5 kHz / 64 = 977 Hz)
 static void pwm_led_update_task(void)
 {
     static uint8_t pwm_phase = 0;
+    static uint8_t err_phase = 0;
     uint8_t s;
     uint8_t n;
     uint8_t led;
@@ -928,6 +937,7 @@ static void pwm_led_update_task(void)
     {
         pwm_phase = 0; // Counts 0..6: duty=0 -> 0% off, duty=7 -> 100% solid on
     }
+    err_phase = (uint8_t)((err_phase + 1) & 0x3F); // Counts 0..63
 
     // Channel 0 compass
     s   = comp_sec[0];
@@ -943,8 +953,8 @@ static void pwm_led_update_task(void)
 
     // Status latch
     led = (uint8_t)((fpga_op_leds & STATE_FPGA_MASK) | spi_comm_led | mcu_alive_led);
-    if (pwm_phase < err_duty[0]) led |= STATE_ERR_CH0;
-    if (pwm_phase < err_duty[1]) led |= STATE_ERR_CH1;
+    if (err_phase < err_duty_lut[err_duty[0]]) led |= STATE_ERR_CH0;
+    if (err_phase < err_duty_lut[err_duty[1]]) led |= STATE_ERR_CH1;
     latch_write(LED_STATE, led);
 }
 
@@ -1034,6 +1044,13 @@ static void slow_tick_task(void)
     {
         heartbeat_cnt = 0;
         mcu_alive_led ^= STATE_MCU_ALIVE;
+#if STANDALONE_TEST
+        // Error LED ramp: both step together on every D9 change, 0 (off) .. 7 (fully on),
+        // then back to off: 8 steps x 250 ms = 2 s per ramp
+        uint8_t d = (uint8_t)((err_duty[0] + 1) & 0x07);
+        err_duty[0] = d;
+        err_duty[1] = d;
+#endif
     }
 
     // Retriggerable 100 ms pulse stretcher for FPGA SPI activity
@@ -1098,7 +1115,7 @@ static void run_standalone_test_step(void)
     buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
     lcd_set_row(0, 5, LCD_MODE_SMALL, false, buf, 16);
 
-    // Step VU meters, compasses, and error LEDs on each keypress
+    // Step VU meters and compasses on each keypress
     step = (uint8_t)((step + 1) & 0x0F);
     meter_write(LED_VU_LOW, step);
     meter_write(LED_VU_HIGH, (uint8_t)(16 - step));
@@ -1106,8 +1123,7 @@ static void run_standalone_test_step(void)
     comp_duty[0] = 2; // 15 deg blend
     comp_sec[1]  = (uint8_t)((7 - step) & 0x07);
     comp_duty[1] = 5; // 30 deg blend
-    err_duty[0]  = step & 0x07;
-    err_duty[1]  = (uint8_t)(7 - (step & 0x07));
+    // Error LEDs are ramped by slow_tick_task() instead
 }
 #endif
 
@@ -1202,6 +1218,12 @@ static void hardware_init(void)
     PIR4bits.TMR2IF = 0;
     PIE4bits.TMR2IE = 0;
 
+    // Timer1: free-running 1 us timebase for the 5 ms tick. Timer2 overflows are polled and
+    // get lost whenever a main-loop pass takes longer than 16 us, so they can't keep time.
+    T1CLK = 0x01;    // Fosc/4 = 8 MHz
+    T1GCON = 0x00;   // No gate
+    T1CON = 0x33;    // Prescaler 1:8 (1 MHz), RD16 (TMR1H buffered on TMR1L read), ON
+
     ks0108_init_both();
     config_load_from_eeprom();
     MISO_LAT = attention() ? 1 : 0;
@@ -1218,12 +1240,23 @@ static void hardware_init(void)
 // =====================================================================================
 // Main loop
 // =====================================================================================
+#define SLOW_TICK_US 5000U
+
+// Timer1 count in us (RD16: reading TMR1L latches TMR1H, so the two bytes match)
+static uint16_t timer1_read(void)
+{
+    uint8_t lo = TMR1L;
+    uint8_t hi = TMR1H;
+    return (uint16_t)(((uint16_t)hi << 8) | lo);
+}
+
 void main(void)
 {
     spi_frame_t frame;
-    uint16_t tick_5ms = 0;
 
     hardware_init();
+
+    uint16_t slow_tick_last = timer1_read();
 
     while (1)
     {
@@ -1233,12 +1266,22 @@ void main(void)
             PIR4bits.TMR2IF = 0;
             pwm_led_update_task();
             lcd_tx_tick();
+        }
 
-            if (++tick_5ms >= 312) // Every ~5.0 ms
+        // 5 ms tick from Timer1. After a long pass (e.g. composing an LCD page) it catches
+        // up by one tick per pass; if far behind (>= 4 ticks) it resynchronizes instead.
+        uint16_t elapsed = (uint16_t)(timer1_read() - slow_tick_last);
+        if (elapsed >= SLOW_TICK_US)
+        {
+            if (elapsed >= 4 * SLOW_TICK_US)
             {
-                tick_5ms = 0;
-                slow_tick_task();
+                slow_tick_last = (uint16_t)(slow_tick_last + elapsed);
             }
+            else
+            {
+                slow_tick_last = (uint16_t)(slow_tick_last + SLOW_TICK_US);
+            }
+            slow_tick_task();
         }
 
         // Apply everything the FPGA has written
