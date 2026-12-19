@@ -1042,8 +1042,9 @@ static void slow_tick_task(void)
     keypad_scan_task();
 
 #if STANDALONE_TEST
-    // Low-band VU scan: one LED at a time, bit 0 (latch 0) .. bit 15 (latch 1), moving on
-    // every 400 * 5 ms = 2 s (0.5 Hz), then starting over
+    // VU scan, both bands in step: one LED at a time, bit 0 (LSB latch) .. bit 15 (MSB latch), moving on
+    // every 400 * 5 ms = 2 s (0.5 Hz), then starting over. The direction LEDs scan with it: one
+    // LED at a time, bit 0 .. bit 7 of latches 2 and 5, solid (no blend), twice per VU pass.
     static uint16_t vu_scan_cnt = 399; // Light the first LED on the first tick
     static uint8_t  vu_scan_led = 15;
     if (++vu_scan_cnt >= 400)
@@ -1051,8 +1052,14 @@ static void slow_tick_task(void)
         vu_scan_cnt = 0;
         vu_scan_led = (uint8_t)((vu_scan_led + 1) & 0x0F);
         uint16_t mask = (uint16_t)(1U << vu_scan_led);
-        latch_write(LED_VU_LOW,     (uint8_t)(mask & 0xFF));
-        latch_write(LED_VU_LOW + 1, (uint8_t)(mask >> 8));
+        latch_write(LED_VU_LOW,      (uint8_t)(mask & 0xFF));
+        latch_write(LED_VU_LOW + 1,  (uint8_t)(mask >> 8));
+        latch_write(LED_VU_HIGH,     (uint8_t)(mask & 0xFF));
+        latch_write(LED_VU_HIGH + 1, (uint8_t)(mask >> 8));
+        comp_sec[0]  = (uint8_t)(vu_scan_led & 0x07);
+        comp_sec[1]  = (uint8_t)(vu_scan_led & 0x07);
+        comp_duty[0] = 0; // 0 = only the primary LED, fully on
+        comp_duty[1] = 0;
     }
 #endif
 
@@ -1094,7 +1101,6 @@ static void slow_tick_task(void)
 static void run_standalone_test_step(void)
 {
     static bool init_done = false;
-    static uint8_t step = 0;
 
     if (!init_done)
     {
@@ -1132,14 +1138,7 @@ static void run_standalone_test_step(void)
     buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
     lcd_set_row(0, 5, LCD_MODE_SMALL, false, buf, 16);
 
-    // Step the high VU meter and compasses on each keypress (low VU is scanned by slow_tick_task)
-    step = (uint8_t)((step + 1) & 0x0F);
-    meter_write(LED_VU_HIGH, (uint8_t)(16 - step));
-    comp_sec[0]  = step & 0x07;
-    comp_duty[0] = 2; // 15 deg blend
-    comp_sec[1]  = (uint8_t)((7 - step) & 0x07);
-    comp_duty[1] = 5; // 30 deg blend
-    // Error LEDs are ramped by slow_tick_task() instead
+    // The VU meters, direction LEDs and error LEDs are all stepped by slow_tick_task()
 }
 #endif
 
