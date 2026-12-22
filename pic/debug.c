@@ -16,37 +16,60 @@
 
 #define _XTAL_FREQ 32000000UL
 
-// --- Pin Definitions ---
+// Set to 0 for production: the test step draws demo screens and consumes keypad
+// presses locally, so the FPGA never sees them.
+#define STANDALONE_TEST 1
+
+// LCD R/W is tied to GND: writes are paced by a fixed worst-case busy delay (LCD_BUSY_US).
+
+/*
+ * Program structure
+ * -----------------
+ * The ISR only does the time-critical, per-byte SPI work:
+ *   - read commands are answered immediately (key code, device ID, EEPROM DWORD),
+ *   - write commands are copied verbatim into spi_rx_fifo and committed on CS rising.
+ * Everything else runs in main(): decoding write frames, driving the LED latches and
+ * LCDs, keypad scanning, PWM, and EEPROM writes. Because the ISR never touches the
+ * shared RD/RA/RE bus, main() owns it and needs no interrupt masking to drive it.
+ */
+
+// =====================================================================================
+// Pin Definitions
+// =====================================================================================
 #define CS_PIN          PORTCbits.RC2
 #define MISO_LAT        LATCbits.LATC4
 
 #define LATCH_DATA_LAT  LATD           // RD0-RD7: Shared 8-bit bus (LED latches + both LCDs)
-#define LATCH_ADDR_LAT  LATA           // RA0-RA2: Latch address A0-A2 (for 8 LED latches)
-#define LATCH_WR_LAT    LATAbits.LATA4 // RA4: Active-low WR strobe for LED latches
+#define LATCH_ADDR_LAT  LATA           // RA0-RA2: 74LS138 address A0-A2 (selects LED latch)
+#define LATCH_WR_LAT    LATAbits.LATA4 // RA4: Active-HIGH WR strobe (74LS138 E3; E1/E2 are tied low)
 
-#define LCD0_E_LAT      LATEbits.LATE1 // RE1: Enable strobe for LCD 0 (active HIGH, 1.0 us)
-#define LCD1_E_LAT      LATEbits.LATE2 // RE2: Enable strobe for LCD 1 (active HIGH, 1.0 us)
+#define LCD0_E_LAT      LATEbits.LATE1 // RE1: Enable strobe for LCD 0 (active HIGH)
+#define LCD1_E_LAT      LATEbits.LATE2 // RE2: Enable strobe for LCD 1 (active HIGH)
 #define LCD_DI_LAT      LATAbits.LATA5 // RA5: 0 = Command, 1 = Display Data
-#define LCD_CS1_LAT     LATAbits.LATA6 // RA6: Left 64x64 controller select
-#define LCD_CS2_LAT     LATAbits.LATA7 // RA7: Right 64x64 controller select
-
+#define LCD_CS1_LAT     LATAbits.LATA6 // RA6: Left 64x64 controller select (active HIGH, see below)
+#define LCD_CS2_LAT     LATAbits.LATA7 // RA7: Right 64x64 controller select (active HIGH)
+// The NHD-12864MZ-FSW-GBW-L datasheet pin table calls these CS1B/CS2B, active low, but on
+// the modules fitted they select when HIGH (confirmed by test). Idle = LOW = deselected.
 #define LATCH_OE_N_LAT  LATBbits.LATB4 // RB4: Active-low OE for 74HCT574s (10k pull-up to +5V)
 #define LCD_RST_N_LAT   LATBbits.LATB5 // RB5: Active-low RST for both LCDs (10k pull-down to GND)
 
-// --- Protocol Address Map ---
+// =====================================================================================
+// SPI Protocol Address Map  (first byte of a frame: bit 7 = read, bits 6:0 = address)
+// =====================================================================================
 #define CMD_READ_BIT            0x80
 #define ADDR_KEY_CODE           0x00   // Read 1 byte: pending key code (wire = 0x80)
 #define ADDR_DEVICE_ID          0x01   // Read 1 byte: returns 0xA5 (wire = 0x81)
 #define DEVICE_ID_MAGIC         0xA5
 
 #define ADDR_METER_CH0          0x02   // Write 1 byte (0..16): Ch 0 16-LED dB bar (Latches 0 & 1)
-#define ADDR_METER_CH1          0x03   // Write 1 byte (0..16): Ch 1 16-LED dB bar (Latches 2 & 3)
+#define ADDR_METER_CH1          0x03   // Write 1 byte (0..16): Ch 1 16-LED dB bar (Latches 3 & 4)
 #define ADDR_STATUS_CH0         0x04   // Write 1 byte: [7:5]=sec, [4:3]=blend(0..2), [2:0]=err(0..7)
 #define ADDR_STATUS_CH1         0x05   // Write 1 byte: [7:5]=sec, [4:3]=blend(0..2), [2:0]=err(0..7)
-#define ADDR_GENERIC_LEDS       0x06   // Write 1 byte: Bits [7:2] = 6 generic LEDs on Latch 6
+#define ADDR_GENERIC_LEDS       0x06   // Write 1 byte: Bits [3:0] = 4 FPGA status LEDs on Latch 6
 #define ADDR_LCD_CLEAR          0x07   // Write 1 byte: Bit 0 = Clear LCD 0, Bit 1 = Clear LCD 1
-
-// --- High-Level LCD Text Protocol Addresses ---
+#define ADDR_PIC_STATUS         0x08   // Read 1 byte (wire = 0x88): PIC_STATUS_* bits; clears RESET
+#define PIC_STATUS_RESET        0x80   // [7] PIC has (re)started since the last status read
+#define PIC_STATUS_KEY          0x01   // [0] Key code pending (read it with ADDR_KEY_CODE)
 
 // LCD 0 Small Font (8x10, 6 rows x 16 cols)
 #define ADDR_LCD0_SMALL_NORM_START  0x10   // Write 1..16 ASCII bytes: Row 0..5 (Normal)
@@ -66,21 +89,37 @@
 #define ADDR_LCD1_LARGE_START       0x38   // Write 1..8 ASCII bytes: LCD 1 Row 0..2
 #define ADDR_LCD1_LARGE_END         0x3A
 
-#define ADDR_EEPROM_CH0_START   0x40   // Read/Write 4 bytes: Ch 0 EEPROM DWORDs (0..31)
-#define ADDR_EEPROM_CH1_START   0x60   // Read/Write 4 bytes: Ch 1 EEPROM DWORDs (32..63)
+// EEPROM DWORDs: write exactly 4 data bytes + CRC; reads return 4 data bytes + CRC.
+// CRC-8 (poly 0x07, init 0xFF, MSB first, no final XOR) over the address byte
+// (0x40..0x7F, read bit cleared) and the 4 data bytes. Bad writes are ignored.
+#define ADDR_EEPROM_CH0_START   0x40   // Read/Write: Ch 0 EEPROM DWORDs (0..31)
+#define ADDR_EEPROM_CH1_START   0x60   // Read/Write: Ch 1 EEPROM DWORDs (32..63)
+#define EEPROM_FRAME_LEN        5      // 4 data bytes + CRC
 #define ADDR_EEPROM_START       0x40
 #define ADDR_EEPROM_END         0x7F
 #define TOTAL_CONFIG_DWORDS     0x40   // 64 DWORDs = 256 bytes (100% of EEPROM)
+#define TOTAL_CONFIG_BYTES      (TOTAL_CONFIG_DWORDS * 4U)
 
-// device addresses
-#define LED_VU_LOW				0
-#define LED_DIR_LOW				2
-#define LED_VU_HIGH				3
-#define LED_DIR_HIGH			5
-#define LED_STATE				6
+// =====================================================================================
+// LED latch addresses (74LS138 outputs Y0..Y6)
+// =====================================================================================
+#define LED_VU_LOW              0      // Latches 0 (LSB) & 1 (MSB)
+#define LED_DIR_LOW             2
+#define LED_VU_HIGH             3      // Latches 3 (LSB) & 4 (MSB)
+#define LED_DIR_HIGH            5
+#define LED_STATE               6
+#define LED_LATCH_COUNT         7
 
+// Status latch bits
+#define STATE_FPGA_MASK         0x0F   // [3:0] FPGA status LEDs (ADDR_GENERIC_LEDS)
+#define STATE_MCU_ALIVE         0x10   // [4]   MCU heartbeat
+#define STATE_SPI_COMM          0x20   // [5]   SPI activity
+#define STATE_ERR_CH0           0x40   // [6]   Ch 0 error (DIR_LOW_ERR), PWM
+#define STATE_ERR_CH1           0x80   // [7]   Ch 1 error (DIR_HIGH_ERR), PWM
 
-// --- Lookup Tables (Stored in Program Flash) ---
+// =====================================================================================
+// Lookup Tables (Program Flash)
+// =====================================================================================
 // 16-LED cumulative thermometer bargraph lookup (0..16 lit LEDs)
 static const uint16_t vu_bar_lut[] = {
     0x0000, 0x0001, 0x0003, 0x0007,
@@ -90,8 +129,7 @@ static const uint16_t vu_bar_lut[] = {
     0xFFFF
 };
 
-// --- 4x5 Matrix to ASCII / Key-Code Lookup Table (Stored in Flash) ---
-// Non-ASCII keys use bit 7 = 1 so they never collide with standard ASCII:
+// 4x5 Matrix to ASCII / Key-Code lookup. Non-ASCII keys use bit 7 = 1:
 //   0x81 = UP, 0x82 = DOWN, 0x83 = RIGHT, 0x84 = LEFT, 0x91 = F1, 0x92 = F2
 static const uint8_t keymap_lut[4][5] = {
     // Col 0 (RC0), Col 1 (RC1), Col 2 (RC6), Col 3 (RC7), Col 4 (RE0)
@@ -104,68 +142,97 @@ static const uint8_t keymap_lut[4][5] = {
 // Maps 15-degree compass blend (0 = 0 deg, 1 = 15 deg, 2 = 30 deg) to 7-step PWM duty
 static const uint8_t blend_duty_lut[] = {0, 2, 5, 5};
 
-// --- Key Ring Buffer ---
+// =====================================================================================
+// State shared between ISR and main()  (everything here is volatile)
+// =====================================================================================
+
+// --- Key ring buffer: main() pushes, ISR pops (ADDR_KEY_CODE read) ---
 #define KEY_BUF_SIZE 16
 static volatile uint8_t key_buf[KEY_BUF_SIZE];
-static volatile uint8_t key_head = 0;
-static volatile uint8_t key_tail = 0;
+static volatile uint8_t key_head = 0;   // written by main()
+static volatile uint8_t key_tail = 0;   // written by ISR
 
 // Macro avoids XC8 advisory (1510) for shared call graphs between main() and isr()
 #define key_available() (key_head != key_tail)
 
-// --- Compass & Error PWM State (Updated in ISR, Driven in main() @ 62.5 kHz) ---
-static volatile uint8_t comp_sec[]   = {0, 0}; // Primary LED index (0..7)
-static volatile uint8_t comp_duty[]  = {0, 0}; // Next-LED duty (0, 2, or 5 out of 7)
-static volatile uint8_t err_duty[]   = {0, 0}; // Error LED duty (0..7 out of 7)
+// Set at boot, cleared when the FPGA reads ADDR_PIC_STATUS (tells it to resend state)
+static volatile bool pic_reset_pending = true;
 
-static volatile uint8_t fpga_op_leds   = 0x00; // Bits [3:2] from FPGA (ADDR_GENERIC_LEDS = 0x10)
-static volatile uint8_t mcu_alive_led  = 0x00; // Bit 4 (0x10 when ON, 0x00 when OFF)
-static volatile uint8_t spi_comm_led   = 0x00; // Bit 5 (0x20 when ON, 0x00 when OFF)
-static volatile uint8_t spi_comm_ticks = 0;    // Retriggerable ~100 ms hold counter (in 5 ms units)
+// Idle MISO level: "read my status" (key pending or restarted)
+#define attention() (key_available() || pic_reset_pending)
 
-// --- RAM-Cached EEPROM Configuration (256 Bytes) ---
-static volatile uint32_t config_ram[TOTAL_CONFIG_DWORDS];
-static volatile uint64_t config_dirty_mask = 0ULL;
+// --- RAM-cached EEPROM configuration: main() writes (with GIE off), ISR reads ---
+static volatile uint8_t config_ram[TOTAL_CONFIG_BYTES];
+static volatile uint8_t config_crc[TOTAL_CONFIG_DWORDS];  // CRC per DWORD, for read replies
 
-// Screen character buffer: 2 LCDs x 6 slots x 16 chars = 192 bytes RAM
-// slot_mode: 0 = blank, 1 = 8x10 small row, 2 = 16x20 large top half, 3 = 16x20 large bottom half
-static volatile uint8_t lcd_slot_mode[2][6];
-static volatile char    lcd_text_buf[2][6][16];
-static volatile uint8_t lcd_dirty_pages[2] = {0, 0}; // Bitmask of KS0108 pages (0..7) needing flush
-static volatile uint8_t lcd_inv_mask[2] = {0, 0};
+// --- SPI write-frame FIFO: ISR produces, main() consumes ---
+// Each committed frame is stored as: [data_len] [cmd] [data_0 .. data_len-1]
+#define SPI_MAX_DATA      16
+#define SPI_FIFO_SIZE     64                   // Power of two
+#define SPI_FIFO_MASK     (SPI_FIFO_SIZE - 1)
+static volatile uint8_t spi_fifo[SPI_FIFO_SIZE];
+static volatile uint8_t spi_fifo_commit = 0;  // End of last complete frame (written by ISR)
+static volatile uint8_t spi_fifo_tail   = 0;  // Read position (written by main)
 
-// --- SPI Client State Machine ---
-typedef enum 
+static volatile bool    spi_activity = false; // Set by ISR on each CS assertion
+
+// --- SPI ISR-private state ---
+static uint8_t spi_cmd;
+static uint8_t spi_byte_idx;                   // Bytes received in this frame (cmd = 0)
+static uint8_t spi_tx_buf[EEPROM_FRAME_LEN];   // EEPROM DWORD + CRC snapshot for reads
+static uint8_t spi_fifo_wr;                    // Write position of the frame in progress
+static uint8_t spi_frame_start;                // Header position of the frame in progress
+static bool    spi_frame_overflow;
+
+// =====================================================================================
+// State owned by main()  (never touched by the ISR, so not volatile)
+// =====================================================================================
+
+// --- Compass & error PWM state ---
+static uint8_t comp_sec[]  = {0, 0}; // Primary LED index (0..7)
+static uint8_t comp_duty[] = {0, 0}; // Next-LED duty (0, 2, or 5 out of 7)
+static uint8_t err_duty[]  = {0, 0}; // Error LED level (0 = off .. 7 = on, see err_duty_lut)
+
+static uint8_t fpga_op_leds   = 0x00; // STATE_FPGA_MASK bits from ADDR_GENERIC_LEDS
+static uint8_t mcu_alive_led  = 0x00; // STATE_MCU_ALIVE when on
+static uint8_t spi_comm_led   = 0x00; // STATE_SPI_COMM when on
+static uint8_t spi_comm_ticks = 0;    // Retriggerable ~100 ms hold counter (in 5 ms units)
+
+// --- EEPROM write-back: one bit per config byte that still needs writing ---
+static uint8_t config_dirty[TOTAL_CONFIG_BYTES / 8];
+static bool    config_pending = false; // Some config_dirty bit may be set (skips the scan)
+
+// --- Screen character buffer: 2 LCDs x 6 slots x 16 chars ---
+#define LCD_MODE_BLANK        0
+#define LCD_MODE_SMALL        1   // 8x10 row
+#define LCD_MODE_LARGE        2   // 16x20 row, top half
+#define LCD_MODE_LARGE_LOWER  3   // 16x20 row, bottom half (reserved, not drawn)
+
+static uint8_t lcd_slot_mode[2][6];
+static char    lcd_text_buf[2][6][16];
+static uint8_t lcd_dirty_pages[2] = {0, 0}; // Bitmask of KS0108 pages (0..7) needing flush
+static uint8_t lcd_inv_mask[2]    = {0, 0};
+
+// =====================================================================================
+// SPI client (interrupt context)
+// =====================================================================================
+
+static inline void spi_fifo_push_isr(uint8_t b)
 {
-    SPI_STATE_CMD = 0,
-    SPI_STATE_DATA
-} spi_state_t;
-
-static volatile spi_state_t spi_state = SPI_STATE_CMD;
-static volatile uint8_t spi_cmd = 0;
-static volatile uint8_t spi_byte_idx = 0;
-static volatile uint8_t spi_tx_buf[4];
-static volatile uint8_t spi_rx_buf[4];
-
-// --- Key Queue Helpers ---
-static void key_push(uint8_t keycode) 
-{
-    uint8_t next = (uint8_t)((key_head + 1) & (KEY_BUF_SIZE - 1));
-    if (next != key_tail) 
-	{
-        key_buf[key_head] = keycode;
-        key_head = next;
+    uint8_t next = (uint8_t)((spi_fifo_wr + 1) & SPI_FIFO_MASK);
+    if (next == spi_fifo_tail)
+    {
+        spi_frame_overflow = true; // Frame will be dropped at CS rising
+        return;
     }
-    if (CS_PIN == 1 && SSP1CON1bits.SSPEN == 0) 
-	{
-        MISO_LAT = key_available() ? 1 : 0;
-    }
+    spi_fifo[spi_fifo_wr] = b;
+    spi_fifo_wr = next;
 }
 
-static inline uint8_t key_pop_isr(void) 
+static inline uint8_t key_pop_isr(void)
 {
-    if (key_head == key_tail) 
-	{
+    if (key_head == key_tail)
+    {
         return 0x00;
     }
     uint8_t k = key_buf[key_tail];
@@ -173,42 +240,169 @@ static inline uint8_t key_pop_isr(void)
     return k;
 }
 
-// --- Write 8-bit Value to LED Output Latch (0..7) ---
-static inline void latch_write_isr(uint8_t latch_addr, uint8_t data) 
+// CS falling: arm MSSP1 for a new frame
+static inline void spi_frame_begin_isr(void)
+{
+    spi_byte_idx = 0;
+    spi_cmd      = 0;
+    SSP1CON1bits.SSPOV = 0;
+    SSP1CON1bits.WCOL  = 0;
+    SSP1BUF = 0x00;
+    SSP1CON1bits.SSPEN = 1; // Hands RC4 (MISO) to MSSP1 SDO1
+    PIR3bits.SSP1IF = 0;
+    PIE3bits.SSP1IE = 1;
+    spi_activity = true;
+}
+
+// One byte received: answer reads now, queue writes for main()
+static void spi_byte_isr(void)
+{
+    PIR3bits.SSP1IF = 0;
+    uint8_t rx = SSP1BUF;
+    uint8_t n  = spi_byte_idx;
+    uint8_t tx = 0x00;
+
+    if (n == 0)
+    {
+        // Command byte
+        spi_cmd = rx;
+        if (rx & CMD_READ_BIT)
+        {
+            uint8_t addr = rx & 0x7F;
+            if (addr == ADDR_KEY_CODE)
+            {
+                tx = key_pop_isr();
+            }
+            else if (addr == ADDR_DEVICE_ID)
+            {
+                tx = DEVICE_ID_MAGIC;
+            }
+            else if (addr == ADDR_PIC_STATUS)
+            {
+                tx = (uint8_t)((pic_reset_pending ? PIC_STATUS_RESET : 0) |
+                               (key_available() ? PIC_STATUS_KEY : 0));
+                pic_reset_pending = false;
+            }
+            else if (addr >= ADDR_EEPROM_START)
+            {
+                // Snapshot the DWORD so a concurrent update can't tear the reply
+                uint8_t base = (uint8_t)((addr - ADDR_EEPROM_START) * 4U);
+                spi_tx_buf[0] = config_ram[base + 0];
+                spi_tx_buf[1] = config_ram[base + 1];
+                spi_tx_buf[2] = config_ram[base + 2];
+                spi_tx_buf[3] = config_ram[base + 3];
+                spi_tx_buf[4] = config_crc[addr - ADDR_EEPROM_START];
+                tx = spi_tx_buf[0];
+            }
+            else
+            {
+                tx = 0xFF;
+            }
+        }
+        else
+        {
+            spi_fifo_wr        = spi_fifo_commit;
+            spi_frame_start    = spi_fifo_wr;
+            spi_frame_overflow = false;
+            spi_fifo_push_isr(0);  // Length placeholder, filled in on CS rising
+            spi_fifo_push_isr(rx);
+        }
+    }
+    else if (spi_cmd & CMD_READ_BIT)
+    {
+        // Read data phase: only EEPROM reads return more than one byte
+        if ((spi_cmd & 0x7F) >= ADDR_EEPROM_START && n < EEPROM_FRAME_LEN)
+        {
+            tx = spi_tx_buf[n];
+        }
+    }
+    else if (n <= SPI_MAX_DATA)
+    {
+        spi_fifo_push_isr(rx);
+    }
+
+    if (n != 0xFF)
+    {
+        spi_byte_idx = (uint8_t)(n + 1);
+    }
+    SSP1BUF = tx;
+}
+
+// CS rising: release MISO and hand a completed write frame to main()
+static inline void spi_frame_end_isr(void)
+{
+    // The last byte may complete just before CS rises; don't lose it
+    if (PIE3bits.SSP1IE && PIR3bits.SSP1IF)
+    {
+        spi_byte_isr();
+    }
+    PIE3bits.SSP1IE = 0;
+    SSP1CON1bits.SSPEN = 0; // Returns RC4 (MISO) to GPIO LATC4
+    MISO_LAT = attention() ? 1 : 0;
+
+    if (spi_byte_idx != 0 && !(spi_cmd & CMD_READ_BIT) && !spi_frame_overflow)
+    {
+        spi_fifo[spi_frame_start] = (uint8_t)((spi_fifo_wr - spi_frame_start - 2) & SPI_FIFO_MASK);
+        spi_fifo_commit = spi_fifo_wr;
+    }
+}
+
+void __interrupt() isr(void)
+{
+    if (PIE3bits.SSP1IE && PIR3bits.SSP1IF)
+    {
+        spi_byte_isr();
+    }
+
+    if (PIE0bits.IOCIE && IOCCFbits.IOCCF2)
+    {
+        IOCCFbits.IOCCF2 = 0;
+        if (CS_PIN == 0)
+        {
+            spi_frame_begin_isr();
+        }
+        else
+        {
+            spi_frame_end_isr();
+        }
+    }
+}
+
+// =====================================================================================
+// Low-level bus drivers (main context only)
+// =====================================================================================
+
+// Write an 8-bit value to LED output latch 0..6
+static void latch_write(uint8_t latch_addr, uint8_t data)
 {
     LATCH_DATA_LAT = data;
-    // Set A0-A2 on RA0-RA2 while preserving LCD control bits (RA5-RA7) and keeping WR (RA4) HIGH
-    LATCH_ADDR_LAT = (uint8_t)((LATCH_ADDR_LAT & 0xE0) | (latch_addr & 0x07) | 0x10);
+    // Set A0-A2 on RA0-RA2 while preserving LCD control bits (RA5-RA7), with WR (RA4) LOW.
+    // WR low disables the 74LS138, so all latch clocks stay high and changing the address
+    // cannot produce a clock edge on any latch.
+    LATCH_ADDR_LAT = (uint8_t)((LATCH_ADDR_LAT & 0xE0) | (latch_addr & 0x07));
     NOP();              // Address/Data setup (~125 ns)
-    LATCH_WR_LAT = 0;   // Assert WR low
+    LATCH_WR_LAT = 1;   // Enable the 138: the selected latch clock goes low
     NOP();
-    LATCH_WR_LAT = 1;   // Latch on rising edge
+    LATCH_WR_LAT = 0;   // Disable: that clock rises and the latch captures the data
 }
 
-// Thread-safe latch write wrapper for main() loop
-static inline void latch_write_main(uint8_t latch_addr, uint8_t data) 
+// Write a 16-LED cumulative dB bargraph (0..16 LEDs)
+static void meter_write(uint8_t base_latch, uint8_t led_count)
 {
-    uint8_t gie_state = INTCONbits.GIE;
-    INTCONbits.GIE = 0;
-    latch_write_isr(latch_addr, data);
-    INTCONbits.GIE = gie_state;
-}
-
-// --- Write 16-LED Cumulative dB Bargraph (0..16 LEDs) ---
-static inline void meter_write_isr(uint8_t base_latch, uint8_t led_count) 
-{
-    if (led_count > 16) 
-	{
+    if (led_count > 16)
+    {
         led_count = 16;
     }
     uint16_t mask = vu_bar_lut[led_count];
-    latch_write_isr(base_latch,     (uint8_t)(mask & 0xFF));
-    latch_write_isr(base_latch + 1, (uint8_t)(mask >> 8));
+    latch_write(base_latch,     (uint8_t)(mask & 0xFF));
+    latch_write(base_latch + 1, (uint8_t)(mask >> 8));
 }
 
-// --- Write 8-bit Command/Data to KS0108 Graphic LCD (1.0 us E Strobe) ---
-static inline void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, uint8_t data) 
+// Write an 8-bit command/data byte to a KS0108 graphic LCD
+// ctrl: bit 0 = CS1, bit 1 = CS2, bit 2 = D/I (0 = Command, 1 = Data)
+static void lcd_write(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
 {
+    // 1. Assert active-HIGH CS1 / CS2 (1 = selected) and D/I
     LCD_CS1_LAT = (ctrl & 0x01) ? 1 : 0;
     LCD_CS2_LAT = (ctrl & 0x02) ? 1 : 0;
     LCD_DI_LAT  = (ctrl & 0x04) ? 1 : 0;
@@ -218,29 +412,38 @@ static inline void lcd_write_isr(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
     NOP();
     NOP();
 
-    // Pulse Enable (E) HIGH for 1.0 us (8 NOPs at 32 MHz)
-    if (lcd_id == 0) 
-	{
+    // 2. Pulse Enable (E) HIGH for 1.5 us (12 NOPs at 32 MHz)
+    if (lcd_id == 0)
+    {
         LCD0_E_LAT = 1;
         NOP(); NOP(); NOP(); NOP();
         NOP(); NOP(); NOP(); NOP();
+        NOP(); NOP(); NOP(); NOP();
         LCD0_E_LAT = 0;
-    } 
-	else 
-	{
+    }
+    else
+    {
         LCD1_E_LAT = 1;
+        NOP(); NOP(); NOP(); NOP();
         NOP(); NOP(); NOP(); NOP();
         NOP(); NOP(); NOP(); NOP();
         LCD1_E_LAT = 0;
     }
 
-    // Hold time tAH / tDHW (>= 20 ns required -> 2 NOPs = 250 ns)
+    // Hold time tAH / tDHW (>= 20 ns -> 2 NOPs = 250 ns)
     NOP();
     NOP();
+
+    // 3. Deselect both CS1 and CS2 (idle LOW)
+    LCD_CS1_LAT = 0;
+    LCD_CS2_LAT = 0;
 }
 
-// --- EEPROM Access (PIC16F18875 256-Byte Data EEPROM at 0x7000) ---
-static uint8_t eeprom_read_byte(uint8_t addr) 
+// =====================================================================================
+// EEPROM-backed configuration (PIC16F18875 256-byte data EEPROM at 0x7000)
+// =====================================================================================
+
+static uint8_t eeprom_read_byte(uint8_t addr)
 {
     NVMADRH = 0x70;
     NVMADRL = addr;
@@ -249,7 +452,8 @@ static uint8_t eeprom_read_byte(uint8_t addr)
     return NVMDATL;
 }
 
-static void eeprom_write_byte(uint8_t addr, uint8_t data) 
+// Starts a write and returns at once; the CPU keeps running while NVMCON1bits.WR is set
+static void eeprom_write_start(uint8_t addr, uint8_t data)
 {
     NVMADRH = 0x70;
     NVMADRL = addr;
@@ -257,736 +461,854 @@ static void eeprom_write_byte(uint8_t addr, uint8_t data)
     NVMCON1bits.NVMREGS = 1;
     NVMCON1bits.WREN = 1;
 
-    uint8_t gie_state = INTCONbits.GIE;
     INTCONbits.GIE = 0;
     NVMCON2 = 0x55;
     NVMCON2 = 0xAA;
     NVMCON1bits.WR = 1;
-    INTCONbits.GIE = gie_state;
-
-    while (NVMCON1bits.WR);
-    NVMCON1bits.WREN = 0;
+    INTCONbits.GIE = 1;
 }
 
-static void config_load_from_eeprom(void) 
+// CRC-8, poly 0x07, init 0xFF over [address, d0..d3] (see ADDR_EEPROM_CH0_START)
+static uint8_t config_crc_calc(uint8_t idx, const uint8_t *d)
 {
-    for (uint8_t i = 0; i < TOTAL_CONFIG_DWORDS; i++) 
-	{
-        uint8_t base = (uint8_t)(i * 4U);
-        uint32_t val = 0;
-        val |= ((uint32_t)eeprom_read_byte(base + 0)) << 0;
-        val |= ((uint32_t)eeprom_read_byte(base + 1)) << 8;
-        val |= ((uint32_t)eeprom_read_byte(base + 2)) << 16;
-        val |= ((uint32_t)eeprom_read_byte(base + 3)) << 24;
-        config_ram[i] = val;
+    uint8_t crc = 0xFF;
+    uint8_t b   = (uint8_t)(ADDR_EEPROM_START + idx);
+    uint8_t n   = 0;
+
+    for (;;)
+    {
+        crc ^= b;
+        for (uint8_t i = 0; i < 8; i++)
+        {
+            crc = (crc & 0x80) ? (uint8_t)((crc << 1) ^ 0x07) : (uint8_t)(crc << 1);
+        }
+        if (n == 4)
+        {
+            return crc;
+        }
+        b = d[n++];
     }
 }
 
-static void config_flush_dirty_to_eeprom(void) 
+// Runs before interrupts are enabled
+static void config_load_from_eeprom(void)
 {
-    for (uint8_t i = 0; i < TOTAL_CONFIG_DWORDS; i++) 
-	{
-        uint64_t bit_mask = (1ULL << i);
-        if (config_dirty_mask & bit_mask) 
-		{
-            INTCONbits.GIE = 0;
-            uint32_t val = config_ram[i];
-            config_dirty_mask &= ~bit_mask;
-            INTCONbits.GIE = 1;
+    uint8_t i = 0;
+    do
+    {
+        config_ram[i] = eeprom_read_byte(i);
+    } while (++i != 0);
 
-            uint8_t base = (uint8_t)(i * 4U);
-            eeprom_write_byte(base + 0, (uint8_t)(val >> 0));
-            eeprom_write_byte(base + 1, (uint8_t)(val >> 8));
-            eeprom_write_byte(base + 2, (uint8_t)(val >> 16));
-            eeprom_write_byte(base + 3, (uint8_t)(val >> 24));
+    for (i = 0; i < TOTAL_CONFIG_DWORDS; i++)
+    {
+        config_crc[i] = config_crc_calc(i, (const uint8_t *)&config_ram[i * 4U]);
+    }
+}
+
+// Updates one config DWORD in RAM and queues it for EEPROM write-back
+static void config_write_dword(uint8_t idx, const uint8_t *src)
+{
+    uint8_t base = (uint8_t)(idx * 4U);
+    uint8_t crc  = config_crc_calc(idx, src);
+
+    INTCONbits.GIE = 0; // ISR may be snapshotting this DWORD for a read
+    config_ram[base + 0] = src[0];
+    config_ram[base + 1] = src[1];
+    config_ram[base + 2] = src[2];
+    config_ram[base + 3] = src[3];
+    config_crc[idx]      = crc;
+    INTCONbits.GIE = 1;
+
+    config_dirty[idx >> 1] |= (idx & 1) ? 0xF0 : 0x0F;
+    config_pending = true;
+}
+
+// Writes at most one dirty byte per call, without waiting for the ~4 ms write cycle
+static void config_flush_task(void)
+{
+    if (!config_pending || NVMCON1bits.WR)
+    {
+        return; // Previous write still in progress
+    }
+    NVMCON1bits.WREN = 0;
+
+    for (uint8_t i = 0; i < sizeof(config_dirty); i++)
+    {
+        uint8_t m = config_dirty[i];
+        if (m == 0)
+        {
+            continue;
+        }
+
+        uint8_t bit = 0;
+        while (!(m & 1))
+        {
+            m >>= 1;
+            bit++;
+        }
+        config_dirty[i] &= (uint8_t)~(1U << bit);
+
+        uint8_t addr = (uint8_t)((i << 3) | bit);
+        uint8_t val  = config_ram[addr];
+        if (eeprom_read_byte(addr) != val)
+        {
+            eeprom_write_start(addr, val);
+        }
+        return;
+    }
+    config_pending = false; // Scanned everything: nothing left to write
+}
+
+// =====================================================================================
+// LCD text model and renderer
+// =====================================================================================
+
+// Sets the mode, highlight and text of one slot and marks its pages dirty.
+// text is copied up to len bytes or a NUL, and the rest of the row is padded with spaces.
+static void lcd_set_row(uint8_t lcd_id, uint8_t slot, uint8_t mode, bool inv,
+                        const char *text, uint8_t len)
+{
+    uint8_t bit    = (uint8_t)(1U << slot);
+    uint8_t max_c  = (mode == LCD_MODE_LARGE) ? 8 : 16;
+    // Redraw 20 px if the slot holds or held a large row, so no stale bottom half remains
+    uint8_t height = (mode == LCD_MODE_LARGE || lcd_slot_mode[lcd_id][slot] == LCD_MODE_LARGE) ? 20 : 10;
+
+    lcd_slot_mode[lcd_id][slot] = mode;
+    if (inv)
+    {
+        lcd_inv_mask[lcd_id] |= bit;
+    }
+    else
+    {
+        lcd_inv_mask[lcd_id] &= (uint8_t)~bit;
+    }
+
+    if (mode == LCD_MODE_LARGE && slot < 5)
+    {
+        lcd_slot_mode[lcd_id][slot + 1] = LCD_MODE_LARGE_LOWER; // Reserve lower 10 px
+        lcd_inv_mask[lcd_id] &= (uint8_t)~(bit << 1);
+    }
+
+    for (uint8_t c = 0; c < max_c; c++)
+    {
+        char ch = ' ';
+        if (c < len && *text)
+        {
+            ch = *text++;
+        }
+        lcd_text_buf[lcd_id][slot][c] = ch;
+    }
+
+    // Mark the KS0108 pages covered by pixel rows y0..y1 (2 px top margin, 10 px per slot)
+    uint8_t y0 = (uint8_t)(2 + slot * 10);
+    uint8_t y1 = (uint8_t)(y0 + height - 1);
+    if (y1 > 63)
+    {
+        y1 = 63;
+    }
+    lcd_dirty_pages[lcd_id] |= (uint8_t)(0xFF << (y0 >> 3)) & (uint8_t)(0xFF >> (7 - (y1 >> 3)));
+}
+
+static void lcd_clear(uint8_t lcd_id)
+{
+    for (uint8_t s = 0; s < 6; s++)
+    {
+        lcd_slot_mode[lcd_id][s] = LCD_MODE_BLANK;
+    }
+    lcd_inv_mask[lcd_id]    = 0;
+    lcd_dirty_pages[lcd_id] = 0xFF; // Mark all 8 KS0108 pages dirty
+}
+
+// ---- LCD write pacing -------------------------------------------------------------
+// The NT7108 is busy for up to 3/fCLK after every write and ignores anything written
+// meanwhile; with fCLK >= 50 kHz (tCY <= 20 us) that is at most 60 us. Bytes are sent from
+// the 16 us Timer2 tick, one step per LCD_TICKS_PER_WRITE ticks.
+// Ticks are polled, so two can be seen back to back: the "+ 1" keeps the real gap
+// >= (LCD_TICKS_PER_WRITE - 1) * 16 us.
+// Each controller is only busy after its own write, so both halves of a page are sent
+// together: one step writes column x to CS1 and then to CS2, and both busy times overlap
+// in the same wait. Set Page / Set Y are identical for both halves and go to CS1 and CS2
+// in a single write.
+#define LCD_BUSY_US           60
+#define LCD_TICKS_PER_WRITE   ((LCD_BUSY_US + 15) / 16 + 1)
+
+#define LCD_TX_IDLE           0xFF
+#define LCD_TX_DATA_FIRST     2      // pos 0 = set page, pos 1 = set Y, pos 2..65 = data
+#define LCD_TX_DATA_END       (LCD_TX_DATA_FIRST + 64)
+
+static uint8_t lcd_strip[2][64];     // Pixel columns of one page: [0] = CS1 (X 0..63), [1] = CS2 (X 64..127)
+static uint8_t lcd_tx_id;
+static uint8_t lcd_tx_page;
+static uint8_t lcd_tx_pos = LCD_TX_IDLE;
+
+// Blocking wait (init only) for the worst-case controller busy time
+static void lcd_wait_busy(void)
+{
+    __delay_us(LCD_BUSY_US);
+}
+
+// Composes one controller half (64 columns) of one 8-pixel-tall page into lcd_strip[half]
+static void lcd_compose_half(uint8_t lcd_id, uint8_t page, uint8_t half)
+{
+    uint8_t *strip  = lcd_strip[half];
+    uint8_t page_y0 = (uint8_t)(page * 8);
+    uint8_t page_y1 = (uint8_t)(page_y0 + 7);
+
+    for (uint8_t x = 0; x < 64; x++)
+    {
+        strip[x] = 0x00;
+    }
+
+    for (uint8_t slot = 0; slot < 6; slot++)
+    {
+        uint8_t mode = lcd_slot_mode[lcd_id][slot];
+        if (mode == LCD_MODE_BLANK || mode == LCD_MODE_LARGE_LOWER)
+        {
+            continue;
+        }
+
+        uint8_t row_y0 = (uint8_t)(2 + slot * 10); // 2 px top margin, 10 px per slot
+        uint8_t row_h  = (mode == LCD_MODE_LARGE) ? 20 : 10;
+        uint8_t row_y1 = (uint8_t)(row_y0 + row_h - 1);
+
+        if (row_y1 < page_y0 || row_y0 > page_y1)
+        {
+            continue;
+        }
+
+        if (mode == LCD_MODE_SMALL)
+        {
+            // 8 characters per half (half=0 -> chars 0..7, half=1 -> chars 8..15)
+            uint8_t c_start  = (uint8_t)(half * 8);
+            uint8_t row_mask = (row_y0 >= page_y0)
+                ? (uint8_t)(0x3FFU << (row_y0 - page_y0))
+                : (uint8_t)(0x3FFU >> (page_y0 - row_y0));
+            bool is_inv = (lcd_inv_mask[lcd_id] & (1U << slot)) != 0;
+
+            for (uint8_t i = 0; i < 8; i++)
+            {
+                uint8_t ch     = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
+                uint8_t idx    = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
+                uint8_t x_cell = (uint8_t)(i * 8);
+
+                // Draw 5 active glyph columns (with 1 px left pad)
+                for (uint8_t col = 0; col < 5; col++)
+                {
+                    uint16_t glyph = font8x10[idx][col];
+                    uint8_t bits = (row_y0 >= page_y0)
+                        ? (uint8_t)(glyph << (row_y0 - page_y0))
+                        : (uint8_t)(glyph >> (page_y0 - row_y0));
+                    strip[x_cell + 1 + col] |= bits;
+                }
+
+                // Invert all 8 columns of the cell across the 10-px row height if selected
+                if (is_inv)
+                {
+                    for (uint8_t col = 0; col < 8; col++)
+                    {
+                        strip[x_cell + col] ^= row_mask;
+                    }
+                }
+            }
+        }
+        else
+        {
+            // 4 characters per half (half=0 -> chars 0..3, half=1 -> chars 4..7)
+            uint8_t c_start = (uint8_t)(half * 4);
+            for (uint8_t i = 0; i < 4; i++)
+            {
+                uint8_t ch     = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
+                uint8_t idx    = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
+                uint8_t x_base = (uint8_t)(i * 16 + 3);
+
+                for (uint8_t col = 0; col < 10; col++)
+                {
+                    uint32_t glyph20 = ((uint32_t)font16x20[idx][col][0]) |
+                                       ((uint32_t)font16x20[idx][col][1] << 8) |
+                                       ((uint32_t)font16x20[idx][col][2] << 16);
+                    uint8_t bits = (row_y0 >= page_y0)
+                        ? (uint8_t)(glyph20 << (row_y0 - page_y0))
+                        : (uint8_t)(glyph20 >> (page_y0 - row_y0));
+                    strip[x_base + col] |= bits;
+                }
+            }
         }
     }
 }
 
-// Called in isr() during SPI_STATE_CMD (when !is_read) to pre-pad the target row with spaces
-static inline void lcd_prepare_text_row_isr(uint8_t addr) 
+// Called on every Timer2 tick: sends at most one step (a command to both controllers, or
+// one data byte to each), paced for the controller busy time
+static void lcd_tx_tick(void)
 {
-    uint8_t lcd_id = 0, slot = 0, mode = 0, max_c = 0;
-    bool is_inv = false;
+    static uint8_t wait = 0;   // Ticks left before the next write is allowed
 
-    if (addr >= ADDR_LCD0_SMALL_NORM_START && addr <= ADDR_LCD0_SMALL_NORM_END) 
+    if (wait != 0)
     {
-        lcd_id = 0; 
-        slot = (uint8_t)(addr - ADDR_LCD0_SMALL_NORM_START); 
-        mode = 1; 
-        max_c = 16;
-    } 
-    else if (addr >= ADDR_LCD0_SMALL_INV_START && addr <= ADDR_LCD0_SMALL_INV_END) 
-    {
-        lcd_id = 0; 
-        slot = (uint8_t)(addr - ADDR_LCD0_SMALL_INV_START);  
-        mode = 1; 
-        max_c = 16; 
-        is_inv = true;
-    } 
-    else if (addr >= ADDR_LCD1_SMALL_NORM_START && addr <= ADDR_LCD1_SMALL_NORM_END) 
-    {
-        lcd_id = 1; 
-        slot = (uint8_t)(addr - ADDR_LCD1_SMALL_NORM_START); 
-        mode = 1; 
-        max_c = 16;
-    } 
-    else if (addr >= ADDR_LCD1_SMALL_INV_START && addr <= ADDR_LCD1_SMALL_INV_END) 
-    {
-        lcd_id = 1; 
-        slot = (uint8_t)(addr - ADDR_LCD1_SMALL_INV_START);  
-        mode = 1; 
-        max_c = 16; 
-        is_inv = true;
-    } 
-    else if (addr >= ADDR_LCD0_LARGE_START && addr <= ADDR_LCD0_LARGE_END) 
-    {
-        lcd_id = 0; 
-        slot = (uint8_t)((addr - ADDR_LCD0_LARGE_START) * 2); 
-        mode = 2; 
-        max_c = 8;
-    } 
-    else if (addr >= ADDR_LCD1_LARGE_START && addr <= ADDR_LCD1_LARGE_END) 
-    {
-        lcd_id = 1; 
-        slot = (uint8_t)((addr - ADDR_LCD1_LARGE_START) * 2); 
-        mode = 2; 
-        max_c = 8;
-    } 
-    else 
+        wait--;
+        return;
+    }
+    if (lcd_tx_pos == LCD_TX_IDLE)
     {
         return;
     }
 
-    lcd_slot_mode[lcd_id][slot] = mode;
-    if (is_inv) 
+    // ctrl bit 0 = CS1, bit 1 = CS2, bit 2 = data
+    if (lcd_tx_pos == 0)
     {
-        lcd_inv_mask[lcd_id] |= (uint8_t)(1U << slot);
-    } 
-    else 
-    {
-        lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << slot);
+        lcd_write(lcd_tx_id, 0x03, (uint8_t)(0xB8 | lcd_tx_page)); // Set Page (X address)
     }
-
-    if (mode == 2 && slot < 5) 
+    else if (lcd_tx_pos == 1)
     {
-        lcd_slot_mode[lcd_id][slot + 1] = 3; // Reserve lower 10px slot for 20px tall font
-        lcd_inv_mask[lcd_id] &= (uint8_t)~(1U << (slot + 1));
+        lcd_write(lcd_tx_id, 0x03, 0x40);                          // Set Y address = 0
     }
-
-    for (uint8_t c = 0; c < max_c; c++) 
+    else
     {
-        lcd_text_buf[lcd_id][slot][c] = ' ';
+        uint8_t x = (uint8_t)(lcd_tx_pos - LCD_TX_DATA_FIRST);
+        lcd_write(lcd_tx_id, 0x05, lcd_strip[0][x]);
+        lcd_write(lcd_tx_id, 0x06, lcd_strip[1][x]);
+    }
+    wait = LCD_TICKS_PER_WRITE - 1;
+
+    if (++lcd_tx_pos == LCD_TX_DATA_END)
+    {
+        lcd_tx_pos = LCD_TX_IDLE;
     }
 }
 
-// Called in isr() during SPI_STATE_DATA (when !is_read) to store incoming text/clear bytes
-// Called in isr() during SPI_STATE_DATA (when !is_read) to store incoming text/clear bytes
-static inline bool lcd_handle_text_write_isr(uint8_t addr, uint8_t rx) 
+// Starts sending the next dirty KS0108 page once the previous one is finished
+static void lcd_render_dirty_task(void)
 {
-    if (addr == ADDR_LCD_CLEAR) 
+    if (lcd_tx_pos != LCD_TX_IDLE)
     {
-        for (uint8_t id = 0; id < 2; id++) 
+        return;
+    }
+
+    for (uint8_t id = 0; id < 2; id++)
+    {
+        uint8_t mask = lcd_dirty_pages[id];
+        if (mask == 0)
         {
-            if (rx & (1U << id)) 
+            continue;
+        }
+        for (uint8_t p = 0; p < 8; p++)
+        {
+            uint8_t bit = (uint8_t)(1U << p);
+            if (mask & bit)
             {
-                for (uint8_t s = 0; s < 6; s++) 
-                {
-                    lcd_slot_mode[id][s] = 0;
-                }
-                lcd_inv_mask[id]    = 0;
-                lcd_dirty_pages[id] = 0xFF; // Mark all 8 KS0108 pages dirty
+                // Clear first: a change made while sending marks the page dirty again
+                lcd_dirty_pages[id] &= (uint8_t)~bit;
+                lcd_tx_id   = id;
+                lcd_tx_page = p;
+                lcd_compose_half(id, p, 0);
+                lcd_compose_half(id, p, 1);
+                lcd_tx_pos  = 0;
+                return;
             }
         }
-        return true;
     }
-
-    if ((addr >= ADDR_LCD0_SMALL_NORM_START && addr <= ADDR_LCD0_SMALL_NORM_END) ||
-        (addr >= ADDR_LCD0_SMALL_INV_START  && addr <= ADDR_LCD0_SMALL_INV_END)) 
-    {
-        uint8_t slot = (uint8_t)(addr & 0x07);
-        if (spi_byte_idx < 16) 
-        {
-            lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
-        }
-        lcd_dirty_pages[0] |= (uint8_t)(0x07 << slot);
-        return true;
-    }
-
-    if ((addr >= ADDR_LCD1_SMALL_NORM_START && addr <= ADDR_LCD1_SMALL_NORM_END) ||
-        (addr >= ADDR_LCD1_SMALL_INV_START  && addr <= ADDR_LCD1_SMALL_INV_END)) 
-    {
-        uint8_t slot = (uint8_t)(addr & 0x07);
-        if (spi_byte_idx < 16) 
-        {
-            lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
-        }
-        lcd_dirty_pages[1] |= (uint8_t)(0x07 << slot);
-        return true;
-    }
-
-    if (addr >= ADDR_LCD0_LARGE_START && addr <= ADDR_LCD0_LARGE_END) 
-    {
-        uint8_t row  = (uint8_t)(addr - ADDR_LCD0_LARGE_START);
-        uint8_t slot = (uint8_t)(row * 2);
-        if (spi_byte_idx < 8) 
-        {
-            lcd_text_buf[0][slot][spi_byte_idx++] = (char)rx;
-        }
-        lcd_dirty_pages[0] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
-        return true;
-    }
-
-    if (addr >= ADDR_LCD1_LARGE_START && addr <= ADDR_LCD1_LARGE_END) 
-    {
-        uint8_t row  = (uint8_t)(addr - ADDR_LCD1_LARGE_START);
-        uint8_t slot = (uint8_t)(row * 2);
-        if (spi_byte_idx < 8) 
-        {
-            lcd_text_buf[1][slot][spi_byte_idx++] = (char)rx;
-        }
-        lcd_dirty_pages[1] |= (row == 0) ? 0x07 : ((row == 1) ? 0x3C : 0xE0);
-        return true;
-    }
-
-    return false;
 }
 
-// --- Interrupt Service Routine (CS Pin Change + SPI Byte Complete) ---
-void __interrupt() isr(void) 
+// =====================================================================================
+// SPI write-frame processing (main context)
+// =====================================================================================
+
+typedef struct
 {
-    // 1. CS Pin Change Interrupt (RC2)
-    if (PIE0bits.IOCIE && IOCCFbits.IOCCF2) 
-	{
-        IOCCFbits.IOCCF2 = 0;
+    uint8_t cmd;
+    uint8_t len;
+    uint8_t data[SPI_MAX_DATA];
+} spi_frame_t;
 
-        if (CS_PIN == 0) 
-		{
-            spi_state = SPI_STATE_CMD;
-            spi_byte_idx = 0;
-            SSP1CON1bits.SSPOV = 0;
-            SSP1CON1bits.WCOL = 0;
-            SSP1BUF = 0x00;
-            SSP1CON1bits.SSPEN = 1; // Hands RC4 (MISO) to MSSP1 SDO1
-            PIR3bits.SSP1IF = 0;
-            PIE3bits.SSP1IE = 1;
-
-			spi_comm_ticks = 20; // Hold Bit 5 LED ON for 20 * 5 ms = 100 ms per SPI frame
-        } 
-		else 
-		{
-            PIE3bits.SSP1IE = 0;
-            SSP1CON1bits.SSPEN = 0; // Returns RC4 (MISO) to GPIO LATC4
-            MISO_LAT = key_available() ? 1 : 0;
-        }
+// Takes the oldest committed write frame from the FIFO. Returns false if none.
+static bool spi_frame_pop(spi_frame_t *f)
+{
+    uint8_t t = spi_fifo_tail;
+    if (t == spi_fifo_commit)
+    {
+        return false;
     }
 
-    // 2. MSSP1 SPI Byte Complete Interrupt
-    if (PIE3bits.SSP1IE && PIR3bits.SSP1IF) 
-	{
-        PIR3bits.SSP1IF = 0;
-        uint8_t rx = SSP1BUF;
+    f->len = spi_fifo[t];
+    t = (uint8_t)((t + 1) & SPI_FIFO_MASK);
+    f->cmd = spi_fifo[t];
+    t = (uint8_t)((t + 1) & SPI_FIFO_MASK);
+    for (uint8_t i = 0; i < f->len; i++)
+    {
+        f->data[i] = spi_fifo[t];
+        t = (uint8_t)((t + 1) & SPI_FIFO_MASK);
+    }
 
-        if (spi_state == SPI_STATE_CMD) 
-		{
-            spi_cmd = rx;
-            spi_byte_idx = 0;
-            spi_state = SPI_STATE_DATA;
+    spi_fifo_tail = t; // Single-byte store frees the space for the ISR
+    return true;
+}
 
-            bool is_read = (spi_cmd & CMD_READ_BIT) != 0;
-            uint8_t addr = spi_cmd & 0x7F;
+static void status_write(uint8_t ch, uint8_t v)
+{
+    comp_sec[ch]  = (v >> 5) & 0x07;
+    comp_duty[ch] = blend_duty_lut[(v >> 3) & 0x03];
+    err_duty[ch]  = v & 0x07;
+}
 
-            if (is_read) 
-			{
-                if (addr == ADDR_KEY_CODE) 
-				{
-                    SSP1BUF = key_pop_isr();
-				} 
-				else if (addr == ADDR_DEVICE_ID) 
-				{
-					SSP1BUF = DEVICE_ID_MAGIC; // 0xA5 diagnostic ping
-				} 
-				else if (addr >= ADDR_EEPROM_START && addr <= ADDR_EEPROM_END) 
-				{
-					uint8_t idx = (uint8_t)(addr - ADDR_EEPROM_START);
-					uint32_t val = config_ram[idx];
-					spi_tx_buf[0] = (uint8_t)(val >> 0);
-					spi_tx_buf[1] = (uint8_t)(val >> 8);
-					spi_tx_buf[2] = (uint8_t)(val >> 16);
-					spi_tx_buf[3] = (uint8_t)(val >> 24);
-					SSP1BUF = spi_tx_buf[0];
-				} 
-				else 
-				{
-					SSP1BUF = 0xFF;
-				}
-			} 
-			else 
-			{
-                lcd_prepare_text_row_isr(addr);
-                SSP1BUF = 0x00;
-			}
-		} 
-		else 
-		{
-			bool is_read = (spi_cmd & CMD_READ_BIT) != 0;
-			uint8_t addr = spi_cmd & 0x7F;
-			if (is_read) 
-			{
-				spi_byte_idx++;
-				if (addr >= ADDR_EEPROM_START && addr <= ADDR_EEPROM_END && spi_byte_idx < 4) 
-				{
-					SSP1BUF = spi_tx_buf[spi_byte_idx];
-				} 
-				else 
-				{
-					SSP1BUF = 0x00;
-				}
-			} 
-			else 
-			{
-				if (addr == ADDR_METER_CH0) 
-				{
-					meter_write_isr(LED_VU_LOW, rx); // Latches 0 & 1
-				} 
-				else if (addr == ADDR_METER_CH1) 
-				{
-					meter_write_isr(LED_VU_HIGH, rx); // Latches 4 & 5
-				} 
-				else if (addr == ADDR_STATUS_CH0) 
-				{
-					comp_sec[0]  = (rx >> 5) & 0x07;
-					comp_duty[0] = blend_duty_lut[(rx >> 3) & 0x03];
-					err_duty[0]  = rx & 0x07;
-				} 
-				else if (addr == ADDR_STATUS_CH1) 
-				{
-					comp_sec[1]  = (rx >> 5) & 0x07;
-					comp_duty[1] = blend_duty_lut[(rx >> 3) & 0x03];
-					err_duty[1]  = rx & 0x07;
-				} 
-				else if (addr == ADDR_GENERIC_LEDS) 
-				{
-                    fpga_op_leds = rx & 0x0F; // Bits [3:0] from SPI
-				}
-                else if (lcd_handle_text_write_isr(addr, rx)) 
+static void spi_frame_process(const spi_frame_t *f)
+{
+    uint8_t addr = f->cmd & 0x7F;
+    uint8_t d0   = f->data[0];
+
+    if (f->len == 0)
+    {
+        return;
+    }
+
+    if (addr >= ADDR_EEPROM_START)
+    {
+        // Exact length and a matching CRC: noise on the link must not change the config
+        uint8_t idx = (uint8_t)(addr - ADDR_EEPROM_START);
+        if (f->len == EEPROM_FRAME_LEN && config_crc_calc(idx, f->data) == f->data[4])
+        {
+            config_write_dword(idx, f->data);
+        }
+    }
+    else if (addr >= ADDR_LCD0_SMALL_NORM_START)
+    {
+        // LCD text rows. Small: 0x10-0x2D (bit 5 = LCD, bit 3 = inverted, bits 2:0 = row)
+        //                Large: 0x30-0x3A (bit 3 = LCD, bits 2:0 = row)
+        uint8_t row = addr & 0x07;
+        if (addr <= ADDR_LCD1_SMALL_INV_END)
+        {
+            if (row <= 5)
+            {
+                lcd_set_row((addr >> 5) & 0x01, row, LCD_MODE_SMALL, (addr & 0x08) != 0,
+                            (const char *)f->data, f->len);
+            }
+        }
+        else if (addr <= ADDR_LCD1_LARGE_END)
+        {
+            if (row <= 2)
+            {
+                lcd_set_row((addr >> 3) & 0x01, (uint8_t)(row * 2), LCD_MODE_LARGE, false,
+                            (const char *)f->data, f->len);
+            }
+        }
+    }
+    else if (addr == ADDR_METER_CH0)
+    {
+        meter_write(LED_VU_LOW, d0);
+    }
+    else if (addr == ADDR_METER_CH1)
+    {
+        meter_write(LED_VU_HIGH, d0);
+    }
+    else if (addr == ADDR_STATUS_CH0)
+    {
+        status_write(0, d0);
+    }
+    else if (addr == ADDR_STATUS_CH1)
+    {
+        status_write(1, d0);
+    }
+    else if (addr == ADDR_GENERIC_LEDS)
+    {
+        fpga_op_leds = d0 & STATE_FPGA_MASK;
+    }
+    else if (addr == ADDR_LCD_CLEAR)
+    {
+        if (d0 & 0x01) lcd_clear(0);
+        if (d0 & 0x02) lcd_clear(1);
+    }
+}
+
+// =====================================================================================
+// LEDs and keypad (main context)
+// =====================================================================================
+
+// Error LED level (0..7) -> on-time out of 64 PWM phases. Perceived brightness is roughly
+// logarithmic, so each level doubles the duty: 0, 1.6, 3, 6, 12, 25, 50, 100 %.
+static const uint8_t err_duty_lut[8] = {0, 1, 2, 4, 8, 16, 32, 64};
+
+// Polled PWM: compasses use 7 steps (62.5 kHz / 7 = 8.93 kHz), error LEDs 64 steps
+// (62.5 kHz / 64 = 977 Hz)
+static void pwm_led_update_task(void)
+{
+    static uint8_t pwm_phase = 0;
+    static uint8_t err_phase = 0;
+    uint8_t s;
+    uint8_t n;
+    uint8_t led;
+
+    if (++pwm_phase >= 7)
+    {
+        pwm_phase = 0; // Counts 0..6: duty=0 -> 0% off, duty=7 -> 100% solid on
+    }
+    err_phase = (uint8_t)((err_phase + 1) & 0x3F); // Counts 0..63
+
+    // Channel 0 compass
+    s   = comp_sec[0];
+    n   = (uint8_t)((s + 1) & 0x07);
+    led = (pwm_phase >= comp_duty[0]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
+    latch_write(LED_DIR_LOW, led);
+
+    // Channel 1 compass
+    s   = comp_sec[1];
+    n   = (uint8_t)((s + 1) & 0x07);
+    led = (pwm_phase >= comp_duty[1]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
+    latch_write(LED_DIR_HIGH, led);
+
+    // Status latch
+    led = (uint8_t)((fpga_op_leds & STATE_FPGA_MASK) | spi_comm_led | mcu_alive_led);
+    if (err_phase < err_duty_lut[err_duty[0]]) led |= STATE_ERR_CH0;
+    if (err_phase < err_duty_lut[err_duty[1]]) led |= STATE_ERR_CH1;
+    latch_write(LED_STATE, led);
+}
+
+static void key_push(uint8_t keycode)
+{
+    uint8_t next = (uint8_t)((key_head + 1) & (KEY_BUF_SIZE - 1));
+    if (next != key_tail)
+    {
+        key_buf[key_head] = keycode;
+        key_head = next;
+    }
+    // While idle, MISO doubles as an attention flag for the FPGA
+    if (CS_PIN == 1 && SSP1CON1bits.SSPEN == 0)
+    {
+        MISO_LAT = attention() ? 1 : 0;
+    }
+}
+
+// A press or release is accepted once the scan has read the same result for this many
+// 5 ms ticks after the change: 2 -> 10..15 ms from contact to key code.
+#define KEY_DEBOUNCE_TICKS 2
+
+// 4x5 debounced keypad matrix scanner
+static void keypad_scan_task(void)
+{
+    static uint8_t last_raw = 0xFF;
+    static uint8_t stable_count = 0;
+    static bool key_held = false;
+    uint8_t detected = 0xFF;
+
+    for (uint8_t row = 0; row < 4; row++)
+    {
+        LATB = (uint8_t)((LATB | 0x0F) & ~(1U << row));
+        __delay_us(5);
+        uint8_t cols = 0;
+        if (!PORTCbits.RC0) cols |= (1U << 0);
+        if (!PORTCbits.RC1) cols |= (1U << 1);
+        if (!PORTCbits.RC6) cols |= (1U << 2);
+        if (!PORTCbits.RC7) cols |= (1U << 3);
+        if (!PORTEbits.RE0) cols |= (1U << 4);
+
+        if (cols != 0)
+        {
+            for (uint8_t col = 0; col < 5; col++)
+            {
+                if (cols & (1U << col))
                 {
+                    detected = keymap_lut[row][col];
+                    break;
                 }
-				else if (addr >= ADDR_EEPROM_START && addr <= ADDR_EEPROM_END) 
-				{
-                    // Config EEPROM DWORD write (4 bytes)
-					if (spi_byte_idx < 4) 
-					{
-						spi_rx_buf[spi_byte_idx++] = rx;
-						if (spi_byte_idx == 4) 
-						{
-							uint8_t idx = (uint8_t)(addr - ADDR_EEPROM_START);
-							uint32_t val = ((uint32_t)spi_rx_buf[0] << 0)  |
-											((uint32_t)spi_rx_buf[1] << 8)  |
-											((uint32_t)spi_rx_buf[2] << 16) |
-											((uint32_t)spi_rx_buf[3] << 24);
-							config_ram[idx] = val;
-							config_dirty_mask |= (1ULL << idx);
-						}
-					}
-				}
-				SSP1BUF = 0x00;
-			}
-		}
-	}
-}
-
-// Thread-safe LCD write wrapper for main() loop (protects LATD & LATA from SPI ISR)
-static inline void lcd_write_main(uint8_t lcd_id, uint8_t ctrl, uint8_t data) 
-{
-    uint8_t gie_state = INTCONbits.GIE;
-    INTCONbits.GIE = 0;
-    lcd_write_isr(lcd_id, ctrl, data);
-    INTCONbits.GIE = gie_state;
-}
-
-static void ks0108_set_cursor(uint8_t lcd_id, uint8_t chip, uint8_t page, uint8_t col) 
-{
-    // chip: 1 = CS1 (left 64 px), 2 = CS2 (right 64 px)
-    // ctrl: bit 0 = CS1, bit 1 = CS2, bit 2 = D/I (0 = Command, 1 = Data)
-    uint8_t ctrl_cmd = chip & 0x03;
-    lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0xB8 | (page & 0x07))); // Set Page (0..7)
-    lcd_write_main(lcd_id, ctrl_cmd, (uint8_t)(0x40 | (col & 0x3F)));  // Set Y Address (0..63)
-}
-
-// Call once at the end of hardware_init() (after LCD_RST_N_LAT = 1)
-static void ks0108_init_both(void) 
-{
-    for (uint8_t id = 0; id < 2; id++) 
-    {
-        lcd_write_main(id, 0x03, 0x3F); // Display ON on both CS1 & CS2
-        lcd_write_main(id, 0x03, 0xC0); // Display Start Line = 0
-        for (uint8_t s = 0; s < 6; s++) 
-        {
-            lcd_slot_mode[id][s] = 0;
+            }
         }
-        lcd_inv_mask[id]    = 0;
-        lcd_dirty_pages[id] = 0xFF; // Clear all 8 pages on first main() pass
+    }
+    LATB |= 0x0F;
+
+    if (detected == last_raw)
+    {
+        if (stable_count < KEY_DEBOUNCE_TICKS && ++stable_count == KEY_DEBOUNCE_TICKS)
+        {
+            if (detected == 0xFF)
+            {
+                key_held = false;
+            }
+            else if (!key_held)
+            {
+                key_held = true;
+                key_push(detected);
+            }
+        }
+    }
+    else
+    {
+        last_raw = detected;
+        stable_count = 0;
     }
 }
 
-// --- Hardware Initialization ---
-static void hardware_init(void) 
+// Runs every ~5 ms: keypad, heartbeat and SPI activity LED
+static void slow_tick_task(void)
 {
-	ANSELA = 0x00;
-	ANSELB = 0x00;
-	ANSELC = 0x00;
-	ANSELD = 0x00;
-	ANSELE = 0x00;
-	
-// PORTA: RA0-RA2 (A0-A2), RA3 unused (output low), RA4 (WR=1), RA5-RA7 (LCD_DI, CS1, CS2)
-	LATA  = 0x10;
-	TRISA = 0x00; // All PORTA pins outputs (no external resistor needed on RA3)
+    static uint8_t heartbeat_cnt = 0;
 
-// PORTD: RD0-RD7 shared data bus
-	LATD  = 0x00;
-	TRISD = 0x00;
+    keypad_scan_task();
 
-// PORTE: RE0 keypad col 4 (input w/ pull-up), RE1 (LCD0_E=0), RE2 (LCD1_E=0)
-	LATE  = 0x00;
-	TRISE = 0x01;
-	WPUE  = 0x01;
+#if STANDALONE_TEST
+    // VU scan, both bands in step: one LED at a time, bit 0 (LSB latch) .. bit 15 (MSB latch), moving on
+    // every 400 * 5 ms = 2 s (0.5 Hz), then starting over. The direction LEDs scan with it: one
+    // LED at a time, bit 0 .. bit 7 of latches 2 and 5, solid (no blend), twice per VU pass.
+    static uint16_t vu_scan_cnt = 399; // Light the first LED on the first tick
+    static uint8_t  vu_scan_led = 15;
+    if (++vu_scan_cnt >= 400)
+    {
+        vu_scan_cnt = 0;
+        vu_scan_led = (uint8_t)((vu_scan_led + 1) & 0x0F);
+        uint16_t mask = (uint16_t)(1U << vu_scan_led);
+        latch_write(LED_VU_LOW,      (uint8_t)(mask & 0xFF));
+        latch_write(LED_VU_LOW + 1,  (uint8_t)(mask >> 8));
+        latch_write(LED_VU_HIGH,     (uint8_t)(mask & 0xFF));
+        latch_write(LED_VU_HIGH + 1, (uint8_t)(mask >> 8));
+        comp_sec[0]  = (uint8_t)(vu_scan_led & 0x07);
+        comp_sec[1]  = (uint8_t)(vu_scan_led & 0x07);
+        comp_duty[0] = 0; // 0 = only the primary LED, fully on
+        comp_duty[1] = 0;
+    }
+#endif
 
- // PORTB:
+    // MCU heartbeat (toggles every 50 * 5 ms = 250 ms -> 2 Hz blink)
+    if (++heartbeat_cnt >= 50)
+    {
+        heartbeat_cnt = 0;
+        mcu_alive_led ^= STATE_MCU_ALIVE;
+#if STANDALONE_TEST
+        // Error LED ramp: both step together on every D9 change, 0 (off) .. 7 (fully on),
+        // then back to off: 8 steps x 250 ms = 2 s per ramp
+        uint8_t d = (uint8_t)((err_duty[0] + 1) & 0x07);
+        err_duty[0] = d;
+        err_duty[1] = d;
+#endif
+    }
+
+    // Retriggerable 100 ms pulse stretcher for FPGA SPI activity
+    if (spi_activity)
+    {
+        spi_activity = false;
+        spi_comm_ticks = 20;
+    }
+    if (spi_comm_ticks > 0)
+    {
+        spi_comm_ticks--;
+        spi_comm_led = STATE_SPI_COMM;
+    }
+    else
+    {
+        spi_comm_led = 0x00;
+    }
+}
+
+// =====================================================================================
+// Standalone hardware test
+// =====================================================================================
+#if STANDALONE_TEST
+static void run_standalone_test_step(void)
+{
+    static bool init_done = false;
+
+    if (!init_done)
+    {
+        init_done = true;
+        // LCD 0: Large header + normal & highlighted menu items
+        lcd_set_row(0, 0, LCD_MODE_LARGE, false, "CH0 TEST", 16);
+        lcd_set_row(0, 2, LCD_MODE_SMALL, false, "1. FREQUENCY    ", 16);
+        lcd_set_row(0, 3, LCD_MODE_SMALL, true,  "2. GAIN [ACTIVE]", 16); // Reversed highlight bar
+        lcd_set_row(0, 4, LCD_MODE_SMALL, false, "3. SQUELCH      ", 16);
+        lcd_set_row(0, 5, LCD_MODE_SMALL, false, "KEY: 0123       ", 16);
+
+        // LCD 1: Status readout
+        lcd_set_row(1, 0, LCD_MODE_LARGE, false, "145.800 ", 16);
+        lcd_set_row(1, 2, LCD_MODE_SMALL, false, "LCD1 OK - READY ", 16);
+        lcd_set_row(1, 3, LCD_MODE_SMALL, true,  "INVERTED LINE 3 ", 16);
+        fpga_op_leds = STATE_FPGA_MASK; // Turn on all 4 SPI status LEDs
+    }
+
+    if (!key_available())
+    {
+        return;
+    }
+
+    // Pop the key here (the ISR is the other consumer, so mask it briefly)
+    INTCONbits.GIE = 0;
+    uint8_t k = key_buf[key_tail];
+    key_tail = (uint8_t)((key_tail + 1) & (KEY_BUF_SIZE - 1));
+    INTCONbits.GIE = 1;
+
+    // Display its hex/ASCII code
+    char buf[17] = "KEY: 0x00 ( )   ";
+    const char hex[] = "0123456789ABCDEF";
+    buf[7]  = hex[(k >> 4) & 0x0F];
+    buf[8]  = hex[k & 0x0F];
+    buf[11] = (k >= 0x20 && k <= 0x7E) ? (char)k : '?';
+    lcd_set_row(0, 5, LCD_MODE_SMALL, false, buf, 16);
+
+    // The VU meters, direction LEDs and error LEDs are all stepped by slow_tick_task()
+}
+#endif
+
+// =====================================================================================
+// Initialization
+// =====================================================================================
+
+static void ks0108_init_both(void)
+{
+    for (uint8_t id = 0; id < 2; id++)
+    {
+        lcd_wait_busy();
+        lcd_write(id, 0x03, 0x3F); // Display ON on both CS1 & CS2
+        lcd_wait_busy();
+        lcd_write(id, 0x03, 0xC0); // Display Start Line = 0
+        lcd_clear(id);             // Clear all 8 pages on first main() pass
+    }
+}
+
+static void hardware_init(void)
+{
+    ANSELA = 0x00;
+    ANSELB = 0x00;
+    ANSELC = 0x00;
+    ANSELD = 0x00;
+    ANSELE = 0x00;
+
+    // PORTA: RA0-RA2 (A0-A2), RA3 (unused, output low),
+    //        RA4 (WR = 0: 138 disabled), RA5-RA7 (LCD_DI, CS1 = 0, CS2 = 0: LCD controllers deselected)
+    LATA  = 0x00;
+    TRISA = 0x00;
+
+    // PORTD: RD0-RD7 shared data bus
+    LATD  = 0x00;
+    TRISD = 0x00;
+
+    // PORTE: RE0 keypad col 4 (input w/ pull-up), RE1 (LCD0_E=0), RE2 (LCD1_E=0)
+    LATE  = 0x00;
+    TRISE = 0x01;
+    WPUE  = 0x01;
+
+    // PORTB:
     //   RB0-RB3 = keypad rows (outputs, idle HIGH)
     //   RB4     = LATCH_OE_N (output, starts HIGH = outputs disabled)
     //   RB5     = LCD_RST_N  (output, starts LOW  = LCDs held in reset)
     //   RB6-RB7 = ICSP inputs (weak pull-ups enabled)
-    LATB  = 0x1F; // RB0-RB4 = 1, RB5 = 0
-    TRISB = 0xC0; // RB0-RB5 outputs, RB6-RB7 inputs
-    WPUB  = 0xC0; // Weak pull-ups on RB6/RB7
+    LATB  = 0x1F;
+    TRISB = 0xC0;
+    WPUB  = 0xC0;
 
-// PORTC: RC2=CS (in), RC3=SCK (in), RC4=MISO (out), RC5=MOSI (in)
-//        RC0, RC1, RC6, RC7 = keypad cols 0..3 (inputs w/ pull-ups)
-	LATC  = 0x00;
-	TRISC = 0xEF;
-	WPUC  = 0xC3;
+    // PORTC: RC2=CS (in), RC3=SCK (in), RC4=MISO (out), RC5=MOSI (in)
+    //        RC0, RC1, RC6, RC7 = keypad cols 0..3 (inputs w/ pull-ups)
+    LATC  = 0x00;
+    TRISC = 0xEF;
+    WPUC  = 0xC3;
 
-// Clear all 8 LED latches at boot
-	for (uint8_t i = 0; i < 7; i++) 
-	{
-		latch_write_isr(i, 0x00);
-	}
+    // Clear all LED latches at boot
+    for (uint8_t i = 0; i < LED_LATCH_COUNT; i++)
+    {
+        latch_write(i, 0x00);
+    }
 
-// Hold LCDs in reset for 5 ms, then release LCD_RST_N and enable 74HCT574 outputs
+    // Hold LCDs in reset for 5 ms, then release LCD_RST_N and enable 74HCT574 outputs
     __delay_ms(5);
-    LCD_RST_N_LAT  = 1; // Release both NHD-12864MZ LCDs from reset
-    LATCH_OE_N_LAT = 0; // Enable 74HCT574 outputs (all LEDs guaranteed 0x00)
-		
-// PPS Setup for MSSP1 SPI Client
-	bool state = INTCONbits.GIE;
-	INTCONbits.GIE = 0;
-	PPSLOCK = 0x55;
-	PPSLOCK = 0xAA;
-	PPSLOCKbits.PPSLOCKED = 0;
-	SSP1CLKPPS = 0x13; // RC3 -> SCK1
-	SSP1DATPPS = 0x15; // RC5 -> SDI1 (MOSI)
-	SSP1SSPPS  = 0x12; // RC2 -> SS1 (CS)
-	RC4PPS     = 0x15; // SDO1 (MISO) -> RC4
-	PPSLOCK = 0x55;
-	PPSLOCK = 0xAA;
-	PPSLOCKbits.PPSLOCKED = 1;
-	INTCONbits.GIE = state;
+    LCD_RST_N_LAT  = 1;
+    LATCH_OE_N_LAT = 0;
 
-// MSSP1: SPI Mode 0 Client with SS enabled (SSPEN starts 0)
-	SSP1STAT = 0x40;
-	SSP1CON1 = 0x04;
+    // The NT7108 ignores instructions until its internal reset finishes. Without R/W the
+    // RESET status bit cannot be polled and the datasheet gives no duration: wait 10 ms.
+    __delay_ms(10);
 
-// Timer2: 16.0 us period (62.5 kHz tick -> 8.93 kHz 7-step PWM, polled in main)
-	T2CLKCON = 0x01; // Fosc/4 = 8 MHz
-	T2CON    = 0x80; // TMR2 ON, Prescaler 1:1, Postscaler 1:1
-	T2PR     = 127;  // 128 * 125 ns = 16.0 us
-	PIR4bits.TMR2IF = 0;
-	PIE4bits.TMR2IE = 0;
+    // PPS setup for MSSP1 SPI client (interrupts are still off here)
+    PPSLOCK = 0x55;
+    PPSLOCK = 0xAA;
+    PPSLOCKbits.PPSLOCKED = 0;
+    SSP1CLKPPS = 0x13; // RC3 -> SCK1
+    SSP1DATPPS = 0x15; // RC5 -> SDI1 (MOSI)
+    SSP1SSPPS  = 0x12; // RC2 -> SS1 (CS)
+    RC4PPS     = 0x15; // SDO1 (MISO) -> RC4
+    PPSLOCK = 0x55;
+    PPSLOCK = 0xAA;
+    PPSLOCKbits.PPSLOCKED = 1;
 
-// IOC on RC2 (CS) both edges
-	IOCCPbits.IOCCP2 = 1;
-	IOCCNbits.IOCCN2 = 1;
-	IOCCFbits.IOCCF2 = 0;
-	PIE0bits.IOCIE = 1;
-	INTCONbits.PEIE = 1;
-	INTCONbits.GIE = 1;
+    // MSSP1: SPI Mode 0 client with SS enabled (SSPEN starts 0)
+    SSP1STAT = 0x40;
+    SSP1CON1 = 0x04;
+
+    // Timer2: 16.0 us period (62.5 kHz tick -> 8.93 kHz 7-step PWM, polled in main)
+    T2CLKCON = 0x01; // Fosc/4 = 8 MHz
+    T2CON    = 0x80; // TMR2 ON, Prescaler 1:1, Postscaler 1:1
+    T2PR     = 127;  // 128 * 125 ns = 16.0 us
+    PIR4bits.TMR2IF = 0;
+    PIE4bits.TMR2IE = 0;
+
+    // Timer1: free-running 1 us timebase for the 5 ms tick. Timer2 overflows are polled and
+    // get lost whenever a main-loop pass takes longer than 16 us, so they can't keep time.
+    T1CLK = 0x01;    // Fosc/4 = 8 MHz
+    T1GCON = 0x00;   // No gate
+    T1CON = 0x33;    // Prescaler 1:8 (1 MHz), RD16 (TMR1H buffered on TMR1L read), ON
 
     ks0108_init_both();
+    config_load_from_eeprom();
+    MISO_LAT = attention() ? 1 : 0;
+
+    // IOC on RC2 (CS) both edges; enable interrupts last
+    IOCCPbits.IOCCP2 = 1;
+    IOCCNbits.IOCCN2 = 1;
+    IOCCFbits.IOCCF2 = 0;
+    PIE0bits.IOCIE = 1;
+    INTCONbits.PEIE = 1;
+    INTCONbits.GIE = 1;
 }
 
-// --- Polled 7-Step PWM Task (62.5 kHz / 7 = 8.93 kHz Refresh Rate) ---
-static void pwm_led_update_task(void) 
-{	
-	static uint8_t pwm_phase = 0;
-	uint8_t s;
-	uint8_t n;
-	uint8_t led;
+// =====================================================================================
+// Main loop
+// =====================================================================================
+#define SLOW_TICK_US 5000U
 
-	if (++pwm_phase >= 7) 
-	{
-		pwm_phase = 0; // Counts 0..6: duty=0 -> 0% off, duty=7 -> 100% solid on
-	}
-
-// Channel 0 Compass (Latch 4)
-	s   = comp_sec[0];
-	n   = (uint8_t)((s + 1) & 0x07);
-	led = (pwm_phase >= comp_duty[0]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
-	latch_write_main(LED_DIR_LOW, led);
-
-// Channel 1 Compass (Latch 5)
-	s   = comp_sec[1];
-	n   = (uint8_t)((s + 1) & 0x07);
-	led = (pwm_phase >= comp_duty[1]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
-	latch_write_main(LED_DIR_HIGH, led);
-    
-    latch_write_main(LED_STATE, led);
-
-// State latch: [5]=SPI Comm, [4]=MCU Heartbeat, [3]=Ch1 Op, [2]=Ch0 Op, [1]=Ch1 Err, [0]=Ch0 Err
-    led = (fpga_op_leds & 0x0F) | spi_comm_led | mcu_alive_led;
-    if (pwm_phase < err_duty[0]) led |= 0x40;
-    if (pwm_phase < err_duty[1]) led |= 0x80;
-	latch_write_main(LED_STATE, led);
-}
-
-// --- 4x5 Debounced Keypad Matrix Scanner ---
-static void keypad_scan_task(void) 
+// Timer1 count in us (RD16: reading TMR1L latches TMR1H, so the two bytes match)
+static uint16_t timer1_read(void)
 {
-	static uint8_t last_raw = 0xFF;
-	static uint8_t stable_count = 0;
-	static bool key_held = false;
-	uint8_t detected = 0xFF;
-
-	for (uint8_t row = 0; row < 4; row++) 
-	{
-		LATB = (uint8_t)((LATB | 0x0F) & ~(1U << row));
-		__delay_us(5);
-		uint8_t cols = 0;
-		if (!PORTCbits.RC0) cols |= (1U << 0);
-		if (!PORTCbits.RC1) cols |= (1U << 1);
-		if (!PORTCbits.RC6) cols |= (1U << 2);
-		if (!PORTCbits.RC7) cols |= (1U << 3);
-		if (!PORTEbits.RE0) cols |= (1U << 4);
-
-		if (cols != 0) 
-		{
-			for (uint8_t col = 0; col < 5; col++) 
-			{
-				if (cols & (1U << col)) 
-				{
-                    detected = keymap_lut[row][col];
-					break;
-				}
-			}
-		}
-	}
-	LATB |= 0x0F;
-
-	if (detected == last_raw) 
-	{
-		if (stable_count < 4) 
-		{
-			stable_count++;
-		} 
-		else if (detected != 0xFF && !key_held) 
-		{
-			key_held = true;
-			key_push(detected);
-		} 
-		else if (detected == 0xFF) 
-		{
-			key_held = false;
-		}
-	} 
-	else 
-	{
-		last_raw = detected;
-		stable_count = 0;
-	}
+    uint8_t lo = TMR1L;
+    uint8_t hi = TMR1H;
+    return (uint16_t)(((uint16_t)hi << 8) | lo);
 }
 
-
-
-// Composes and writes a single 8-pixel-tall KS0108 page (0..7) for lcd_id
-static void lcd_flush_page(uint8_t lcd_id, uint8_t page) 
+void main(void)
 {
-    uint8_t strip[64]; // 64 bytes fits inside a single 80-byte PIC16 RAM bank
+    spi_frame_t frame;
 
-    uint8_t page_y0 = (uint8_t)(page * 8);
-    uint8_t page_y1 = (uint8_t)(page_y0 + 7);
+    hardware_init();
 
-    // Loop half = 0 (CS1, X = 0..63), half = 1 (CS2, X = 64..127)
-    for (uint8_t half = 0; half < 2; half++) 
+    uint16_t slow_tick_last = timer1_read();
+
+    while (1)
     {
-        for (uint8_t x = 0; x < 64; x++) 
-        {
-            strip[x] = 0x00;
-        }
-
-        for (uint8_t slot = 0; slot < 6; slot++) 
-        {
-            uint8_t mode = lcd_slot_mode[lcd_id][slot];
-            if (mode == 0 || mode == 3) 
-            {
-                continue;
-            }
-
-            uint8_t row_y0 = (uint8_t)(2 + slot * 10); // 2 px top margin, 10 px per slot
-            uint8_t row_h  = (mode == 2) ? 20 : 10;
-            uint8_t row_y1 = (uint8_t)(row_y0 + row_h - 1);
-
-            if (row_y1 < page_y0 || row_y0 > page_y1) 
-            {
-                continue;
-            }
-
-            if (mode == 1) 
-            {
-                // 8 characters per half (half=0 -> chars 0..7, half=1 -> chars 8..15)
-                uint8_t c_start  = (uint8_t)(half * 8);
-                uint8_t row_mask = (row_y0 >= page_y0)
-                    ? (uint8_t)(0x3FFU << (row_y0 - page_y0))
-                    : (uint8_t)(0x3FFU >> (page_y0 - row_y0));
-                bool is_inv = (lcd_inv_mask[lcd_id] & (1U << slot)) != 0;
-
-                for (uint8_t i = 0; i < 8; i++) 
-                {
-                    uint8_t ch     = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
-                    uint8_t idx    = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
-                    uint8_t x_cell = (uint8_t)(i * 8);
-
-                    // Draw 5 active glyph columns (with 1 px left pad)
-                    for (uint8_t col = 0; col < 5; col++) 
-                    {
-                        uint16_t glyph = font8x10[idx][col];
-                        uint8_t bits = (row_y0 >= page_y0)
-                            ? (uint8_t)(glyph << (row_y0 - page_y0))
-                            : (uint8_t)(glyph >> (page_y0 - row_y0));
-                        strip[x_cell + 1 + col] |= bits;
-                    }
-
-                    // Invert all 8 columns of the cell across the 10-px row height if selected
-                    if (is_inv) 
-                    {
-                        for (uint8_t col = 0; col < 8; col++) {
-                            strip[x_cell + col] ^= row_mask;
-                        }
-                    }
-                }
-            } 
-            else if (mode == 2) 
-            {
-                // 4 characters per half (half=0 -> chars 0..3, half=1 -> chars 4..7)
-                uint8_t c_start = (uint8_t)(half * 4);
-                for (uint8_t i = 0; i < 4; i++) 
-                {
-                    uint8_t ch     = (uint8_t)lcd_text_buf[lcd_id][slot][c_start + i];
-                    uint8_t idx    = (ch >= 0x20 && ch <= 0x7F) ? (uint8_t)(ch - 0x20) : 0;
-                    uint8_t x_base = (uint8_t)(i * 16 + 3);
-
-                    for (uint8_t col = 0; col < 10; col++) 
-                    {
-                        uint32_t glyph20 = ((uint32_t)font16x20[idx][col][0]) |
-                                           ((uint32_t)font16x20[idx][col][1] << 8) |
-                                           ((uint32_t)font16x20[idx][col][2] << 16);
-                        uint8_t bits = (row_y0 >= page_y0)
-                            ? (uint8_t)(glyph20 << (row_y0 - page_y0))
-                            : (uint8_t)(glyph20 >> (page_y0 - row_y0));
-                        strip[x_base + col] |= bits;
-                    }
-                }
-            }
-        }
-
-        // Write 64 bytes to CS1 (half=0 -> chip=1, ctrl=0x05) or CS2 (half=1 -> chip=2, ctrl=0x06)
-        uint8_t chip = (uint8_t)(half + 1);
-        uint8_t ctrl = (uint8_t)(0x04 | chip);
-        ks0108_set_cursor(lcd_id, chip, page, 0);
-        for (uint8_t x = 0; x < 64; x++) 
-        {
-            lcd_write_main(lcd_id, ctrl, strip[x]);
-        }
-    }
-}
-
-// Call in main() while(1) loop: flushes 1 dirty KS0108 page per iteration
-static void lcd_render_dirty_task(void) 
-{
-    if (CS_PIN == 0) 
-    {
-        return; // Wait until active SPI frame finishes receiving bytes
-    }
-
-    for (uint8_t id = 0; id < 2; id++) 
-    {
-        uint8_t mask = lcd_dirty_pages[id];
-        if (mask != 0) 
-        {
-            for (uint8_t p = 0; p < 8; p++) 
-            {
-                uint8_t bit = (uint8_t)(1U << p);
-                if (mask & bit) 
-                {
-                    INTCONbits.GIE = 0;
-                    lcd_dirty_pages[id] &= ~bit;
-                    INTCONbits.GIE = 1;
-                    lcd_flush_page(id, p);
-                    return; // One page per call keeps 8.93 kHz PWM smooth
-                }
-            }
-        }
-    }
-}
-
-void main(void) 
-{
-	hardware_init();
-	config_load_from_eeprom();
-
-	if (CS_PIN == 1) 
-	{
-		MISO_LAT = key_available() ? 1 : 0;
-	}
-	
-	uint16_t tick_5ms = 0;
-    static uint8_t heartbeat_cnt = 0;
-
-	while (1) 
-	{
         // Poll Timer2 every 16.0 us (62.5 kHz -> 8.93 kHz 7-step PWM)
-		if (PIR4bits.TMR2IF) 
-		{
-			PIR4bits.TMR2IF = 0;
-			pwm_led_update_task();
+        if (PIR4bits.TMR2IF)
+        {
+            PIR4bits.TMR2IF = 0;
+            pwm_led_update_task();
+            lcd_tx_tick();
+        }
 
-// Every 312 ticks (~5.0 ms), scan the 4x5 keypad matrix
-			if (++tick_5ms >= 312) 
-			{ // Every ~5.0 ms
-				tick_5ms = 0;
-				keypad_scan_task();
+        // 5 ms tick from Timer1. After a long pass (e.g. composing an LCD page) it catches
+        // up by one tick per pass; if far behind (>= 4 ticks) it resynchronizes instead.
+        uint16_t elapsed = (uint16_t)(timer1_read() - slow_tick_last);
+        if (elapsed >= SLOW_TICK_US)
+        {
+            if (elapsed >= 4 * SLOW_TICK_US)
+            {
+                slow_tick_last = (uint16_t)(slow_tick_last + elapsed);
+            }
+            else
+            {
+                slow_tick_last = (uint16_t)(slow_tick_last + SLOW_TICK_US);
+            }
+            slow_tick_task();
+        }
 
-// 1. MCU Heartbeat on Bit 4 (toggles every 50 * 5 ms = 250 ms -> 2 Hz blink)
-				if (++heartbeat_cnt >= 50) 
-				{
-					heartbeat_cnt = 0;
-					mcu_alive_led ^= 0x10;
-				}
+        // Apply everything the FPGA has written
+        while (spi_frame_pop(&frame))
+        {
+            spi_frame_process(&frame);
+        }
 
-// 2. Retriggerable 100 ms pulse stretcher for FPGA SPI Activity on Bit 5
-				if (spi_comm_ticks > 0) 
-				{
-					spi_comm_ticks--;
-					spi_comm_led = 0x20;
-				} 
-				else 
-				{
-					spi_comm_led = 0x00;
-				}
-			}
-		}
-	
-// Flush any modified config DWORDs to physical EEPROM in the background
+#if STANDALONE_TEST
+        run_standalone_test_step();
+#endif
         lcd_render_dirty_task();
-		config_flush_dirty_to_eeprom();
-	}
+        config_flush_task();
+    }
 }
