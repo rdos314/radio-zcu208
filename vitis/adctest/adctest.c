@@ -402,7 +402,11 @@ int main()
     double a;
     int val;
 
-//    SetGain(1, 0);
+    WriteSim(0x80, 0, 0);
+    WriteSim(0, 0x80, 0);
+    WriteSim(0, 0, 0x80);
+
+    SetGain(1, 0);
     
     val = GetGain(1, 0);
     val = GetGain(1, 1);
