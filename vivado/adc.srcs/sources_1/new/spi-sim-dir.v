@@ -35,6 +35,7 @@ module spi_sim_dir(
 	reg prev;
 	reg start;
 	reg busy;
+	reg tail;
 	reg curr_clk;
 	reg curr_out;
 	reg [4:0] counter;
@@ -93,10 +94,20 @@ generate
 	           shift_data <= axi_in[22:0];
 	           counter <= 23;
 	           busy <= 1;
+	           tail <= 0;
     	   end
 	       else
 	       begin
-	           if (toggle_clk)
+	           if (toggle_clk & tail)
+	           begin
+	               // Keep CS low for one half-period after the 24th falling
+	               // clock edge, so the 4024 on sim_spi reaches 24 and pulls
+	               // RCLK low. Raising CS then clears the counter, and RCLK
+	               // rises and latches the 595s.
+	               tail <= 0;
+	               busy <= 0;
+	           end
+	           else if (toggle_clk)
     	       begin
     	           curr_clk <= ~curr_clk;
 	   		       if (curr_clk)
@@ -108,7 +119,7 @@ generate
 				        if (counter)
 				            counter <= counter - 1;
     				    else
-	   			            busy <= 0;
+	   			            tail <= 1;
     				end
                 end
             end
@@ -116,6 +127,7 @@ generate
         else
         begin
             busy <= 0;
+            tail <= 0;
             counter <= 0;
             curr_clk <= 0;
             curr_out <= 0;
