@@ -380,6 +380,16 @@ void WriteSim(uint8_t n, uint8_t e, uint8_t w)
 
     XGpio_WriteReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA_OFFSET, data | 0x80000000);
     XGpio_WriteReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA_OFFSET, data);
+
+    /* busy reaches GPIO2 a few FPGA clocks after the start pulse. Wait for it
+       to rise and then fall, so the next call cannot restart a frame that is
+       still running (which would keep CS low across two frames). */
+    for (int i = 0; i < 1000; i++)
+        if ((XGpio_ReadReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA2_OFFSET) & 0x80000000) != 0)
+            break;
+
+    while ((XGpio_ReadReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA2_OFFSET) & 0x80000000) != 0)
+        ;
 }
 
 void WriteLcd(uint8_t address, uint8_t val)
