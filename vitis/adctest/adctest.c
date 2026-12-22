@@ -412,9 +412,11 @@ int main()
     double a;
     int val;
 
-    WriteSim(0x80, 0, 0);
-    WriteSim(0, 0x80, 0);
-    WriteSim(0, 0, 0x80);
+    for (;;)
+        WriteSim(0x55, 0xAA, 0x55);
+    
+    WriteSim(0, 0x7F, 0);
+    WriteSim(0, 0, 0x7F);
 
     SetGain(1, 0);
     

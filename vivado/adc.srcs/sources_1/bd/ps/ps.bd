@@ -8177,6 +8177,22 @@
             "left": "15",
             "right": "0"
           },
+          "fifo_dout": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "fifo_empty": {
+            "direction": "I"
+          },
+          "fifo_rd_en": {
+            "direction": "O"
+          },
+          "status_led": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
           "spi_clk": {
             "type": "clk",
             "direction": "O"
@@ -9421,10 +9437,10 @@
           "adc_control_0/resetn",
           "axi_rf_gain/s_axi_aresetn",
           "axi_sim_dir/s_axi_aresetn",
-          "spi_sim_dir_0/resetn",
           "axi_lcd/s_axi_aresetn",
-          "spi_lcd_0/resetn",
-          "spi_gain_0/resetn"
+          "spi_sim_dir_0/resetn",
+          "spi_gain_0/resetn",
+          "spi_lcd_0/resetn"
         ]
       },
       "spi_gain_0_axi_out": {
@@ -9620,10 +9636,10 @@
           "ana_low/config_clk",
           "axi_sim_dir/s_axi_aclk",
           "mts_0/axi_clk",
-          "spi_sim_dir_0/clk",
           "axi_lcd/s_axi_aclk",
-          "spi_lcd_0/clk",
-          "spi_gain_0/clk"
+          "spi_sim_dir_0/clk",
+          "spi_gain_0/clk",
+          "spi_lcd_0/clk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {
