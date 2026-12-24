@@ -3,6 +3,7 @@
 
 #include "xparameters.h"
 #include "xtmrctr.h"
+#include "sleep.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -415,6 +416,7 @@ int main()
     for (i = 0; i < 256; i++)
     {
         WriteSim(i, 0, 0);
+        sleep(1);
     }
     
     WriteSim(0, 0x7F, 0);
