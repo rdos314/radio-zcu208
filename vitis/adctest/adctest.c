@@ -21,7 +21,7 @@
 #define FS              4000.0
 
 // Simulator delay line: 8 binary-weighted bits per channel
-#define SIM_MAX_DELAY   9.0 // ns, measured with all bits set
+#define SIM_MAX_DELAY   9.35 // ns, measured with all bits set
 #define SIM_DELAY_STEP  (SIM_MAX_DELAY / 255.0) // ns, about 0.035
 
 #define CMD_LOAD		1
@@ -384,14 +384,13 @@ static uint8_t SimDelayToCode(double ns)
     return (uint8_t)(ns / SIM_DELAY_STEP + 0.5);
 }
 
-/* Set the delay of each channel in ns, 0 to SIM_MAX_DELAY */
-void WriteSim(double n, double e, double w)
+void WriteSim(uint8_t n, uint8_t e, uint8_t w)
 {
     int data = 0;
 
-    data |= SimDelayToCode(n);
-    data |= SimDelayToCode(e) << 8;
-    data |= SimDelayToCode(w) << 16;
+    data |= n;
+    data |= e << 8;
+    data |= w << 16;
 
     while ((XGpio_ReadReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA2_OFFSET) & 0x80000000) != 0)
         ;
@@ -399,15 +398,14 @@ void WriteSim(double n, double e, double w)
     XGpio_WriteReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA_OFFSET, data | 0x80000000);
     XGpio_WriteReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA_OFFSET, data);
 
-    /* busy reaches GPIO2 a few FPGA clocks after the start pulse. Wait for it
-       to rise and then fall, so the next call cannot restart a frame that is
-       still running (which would keep CS low across two frames). */
-    for (int i = 0; i < 1000; i++)
-        if ((XGpio_ReadReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA2_OFFSET) & 0x80000000) != 0)
-            break;
-
     while ((XGpio_ReadReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA2_OFFSET) & 0x80000000) != 0)
         ;
+}
+
+/* Set the delay of each channel in ns, 0 to SIM_MAX_DELAY */
+void SetSim(double n, double e, double w)
+{
+    WriteSim(SimDelayToCode(n), SimDelayToCode(e), SimDelayToCode(w));
 }
 
 void WriteLcd(uint8_t address, uint8_t val)
@@ -430,28 +428,26 @@ int main()
     double a;
     int val;
 
-    for (i = 0; i < 256; i++)
+    for (i = 0; i < 18; i++)
     {
-        WriteSim(i * SIM_DELAY_STEP, 0, 0);
+        SetSim((double)i * 0.5, 0, 0);
         sleep(1);
     }
 
-    for (i = 0; i < 256; i++)
+    for (i = 0; i < 18; i++)
     {
-        WriteSim(0, i * SIM_DELAY_STEP, 0);
+        SetSim(0, (double)i * 0.5, 0);
         sleep(1);
     }
 
-    for (i = 0; i < 256; i++)
+    for (i = 0; i < 18; i++)
     {
-        WriteSim(0, 0, i * SIM_DELAY_STEP);
+        SetSim(0, 0, (double)i * 0.5);
         sleep(1);
     }
-    
-    
-    
-    WriteSim(0, 127 * SIM_DELAY_STEP, 0);
-    WriteSim(0, 0, 127 * SIM_DELAY_STEP);
+
+    for (;;)
+        ;    
 
     SetGain(1, 0);
     
