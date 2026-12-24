@@ -418,6 +418,20 @@ int main()
         WriteSim(i, 0, 0);
         sleep(1);
     }
+
+    for (i = 0; i < 256; i++)
+    {
+        WriteSim(0, i, 0);
+        sleep(1);
+    }
+
+    for (i = 0; i < 256; i++)
+    {
+        WriteSim(0, 0, i);
+        sleep(1);
+    }
+    
+    
     
     WriteSim(0, 0x7F, 0);
     WriteSim(0, 0, 0x7F);
