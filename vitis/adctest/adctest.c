@@ -20,6 +20,10 @@
 #define HIGH_DIST       0.5 // m
 #define FS              4000.0
 
+// Simulator delay line: 8 binary-weighted bits per channel
+#define SIM_MAX_DELAY   9.0 // ns, measured with all bits set
+#define SIM_DELAY_STEP  (SIM_MAX_DELAY / 255.0) // ns, about 0.035
+
 #define CMD_LOAD		1
 #define CMD_START_ADC	2
 #define CMD_START_SIM	3
@@ -368,13 +372,26 @@ int GetGain(int band, int device)
     return val;
 }
 
-void WriteSim(uint8_t n, uint8_t e, uint8_t w)
+/* Convert a delay in ns to the nearest delay line setting */
+static uint8_t SimDelayToCode(double ns)
+{
+    if (ns <= 0.0)
+        return 0;
+
+    if (ns >= SIM_MAX_DELAY)
+        return 255;
+
+    return (uint8_t)(ns / SIM_DELAY_STEP + 0.5);
+}
+
+/* Set the delay of each channel in ns, 0 to SIM_MAX_DELAY */
+void WriteSim(double n, double e, double w)
 {
     int data = 0;
 
-    data |= n;
-    data |= e << 8;
-    data |= w << 16;
+    data |= SimDelayToCode(n);
+    data |= SimDelayToCode(e) << 8;
+    data |= SimDelayToCode(w) << 16;
 
     while ((XGpio_ReadReg(XPAR_AXI_SIM_DIR_BASEADDR, XGPIO_DATA2_OFFSET) & 0x80000000) != 0)
         ;
@@ -415,26 +432,26 @@ int main()
 
     for (i = 0; i < 256; i++)
     {
-        WriteSim(i, 0, 0);
+        WriteSim(i * SIM_DELAY_STEP, 0, 0);
         sleep(1);
     }
 
     for (i = 0; i < 256; i++)
     {
-        WriteSim(0, i, 0);
+        WriteSim(0, i * SIM_DELAY_STEP, 0);
         sleep(1);
     }
 
     for (i = 0; i < 256; i++)
     {
-        WriteSim(0, 0, i);
+        WriteSim(0, 0, i * SIM_DELAY_STEP);
         sleep(1);
     }
     
     
     
-    WriteSim(0, 0x7F, 0);
-    WriteSim(0, 0, 0x7F);
+    WriteSim(0, 127 * SIM_DELAY_STEP, 0);
+    WriteSim(0, 0, 127 * SIM_DELAY_STEP);
 
     SetGain(1, 0);
     
