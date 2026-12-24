@@ -412,8 +412,10 @@ int main()
     double a;
     int val;
 
-    for (;;)
-        WriteSim(0x55, 0xAA, 0x55);
+    for (i = 0; i < 256; i++)
+    {
+        WriteSim(i, 0, 0);
+    }
     
     WriteSim(0, 0x7F, 0);
     WriteSim(0, 0, 0x7F);
