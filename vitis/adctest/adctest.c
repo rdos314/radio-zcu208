@@ -67,6 +67,7 @@ int GenerateMorlet(double f, double periods, int16_t amp, double mdiff)
     double i, r;
     double diff;
 
+    // Extra path length in samples, positive arrives later
     diff = 1000000.0 * FS / SPEED_OF_LIGHT * mdiff;
 
     incr = 2.0 * PI * f / FS;
@@ -83,12 +84,12 @@ int GenerateMorlet(double f, double periods, int16_t amp, double mdiff)
 
     for (p = 0; p <= size; p++)
     {
-        dval = (double)p + diff;
+        dval = (double)p - diff;
         gaus = exp(mult * dval * dval);
         r = gaus * cos(dval * incr);
         sample_arr[size+p] = (int16_t)(r * amp);
 
-        dval = -(double)p + diff;
+        dval = -(double)p - diff;
         gaus = exp(mult * dval * dval);
         r = gaus * cos(dval * incr);
         sample_arr[size-p] = (int16_t)(r * amp);
@@ -103,6 +104,10 @@ int GenerateCos(double f, double periods, int16_t amp, double mdiff)
     double dval;
     double incr;
     double r;
+    double diff;
+
+    // Extra path length in samples, positive arrives later
+    diff = 1000000.0 * FS / SPEED_OF_LIGHT * mdiff;
 
     incr = 2.0 * PI * f / FS;
 
@@ -111,7 +116,7 @@ int GenerateCos(double f, double periods, int16_t amp, double mdiff)
 
     for (p = 0; p < size; p++)
     {
-        dval = (double)p + mdiff;
+        dval = (double)p - diff;
         r = cos(dval * incr);
         sample_arr[p] = (int16_t)(r * amp);
     }
@@ -133,7 +138,11 @@ int GenerateZero(double f, double periods)
 	return size;
 }
 
-void CalcLowDist(double compass_deg, double dist[3])
+/* Relative path length in m to the N, E and W antennas, for a signal coming
+   from the given compass direction. The antennas form an equilateral triangle
+   with side antenna_dist. The antenna closest to the source gets the lowest
+   value, and the average is zero. */
+void CalcDist(double compass_deg, double antenna_dist, double dist[3])
 {
     double angle_rad = compass_deg * DEG2RAD;
     double xc = sin(angle_rad);
@@ -145,9 +154,9 @@ void CalcLowDist(double compass_deg, double dist[3])
     double avg;
 
     xp[0] = 0.0;
-    yp[0] = LOW_DIST / sqrt(3.0);
+    yp[0] = antenna_dist / sqrt(3.0);
     
-    xp[1] = 0.5 * LOW_DIST;
+    xp[1] = 0.5 * antenna_dist;
     yp[1] = -0.5 * yp[0];
     
     xp[2] = -xp[1];
@@ -167,38 +176,14 @@ void CalcLowDist(double compass_deg, double dist[3])
         dist[i] -= avg;    
 }
 
+void CalcLowDist(double compass_deg, double dist[3])
+{
+    CalcDist(compass_deg, LOW_DIST, dist);
+}
+
 void CalcHighDist(double compass_deg, double dist[3])
 {
-    double angle_rad = compass_deg * DEG2RAD;
-    double xc = sin(angle_rad);
-    double yc = cos(angle_rad);
-    double xp[3];
-    double yp[3];
-    int i;
-    double val;
-    double avg;
-
-    xp[0] = 0.0;
-    yp[0] = HIGH_DIST / sqrt(3.0);
-    
-    xp[1] = 0.5 * HIGH_DIST;
-    yp[1] = -0.5 * yp[0];
-    
-    xp[2] = -xp[1];
-    yp[2] =  yp[1];
-
-    avg = 0.0;
-    for (i = 0; i < 3; i++)
-    {
-        val = -(xc * xp[i] + yc * yp[i]);
-        avg += val;
-        dist[i] = val;
-    }
-    
-    avg = avg / 3.0;
-
-    for (i = 0; i < 3; i++)
-        dist[i] -= avg;    
+    CalcDist(compass_deg, HIGH_DIST, dist);
 }
 
 void LoadLowZero(double f, double periods)
@@ -408,6 +393,29 @@ void SetSim(double n, double e, double w)
     WriteSim(SimDelayToCode(n), SimDelayToCode(e), SimDelayToCode(w));
 }
 
+/* Set the delays for a signal coming from the given compass direction, with
+   antenna_dist m between the antennas. The antenna closest to the source gets
+   zero delay. antenna_dist can be at most 2.8 m, or the delays will saturate. */
+void SetSimAngle(double compass_deg, double antenna_dist)
+{
+    double dist[3];
+    double ns[3];
+    double min;
+    int i;
+
+    CalcDist(compass_deg, antenna_dist, dist);
+
+    min = dist[0];
+    for (i = 1; i < 3; i++)
+        if (dist[i] < min)
+            min = dist[i];
+
+    for (i = 0; i < 3; i++)
+        ns[i] = (dist[i] - min) * 1.0e9 / SPEED_OF_LIGHT;
+
+    SetSim(ns[0], ns[1], ns[2]);
+}
+
 void WriteLcd(uint8_t address, uint8_t val)
 {
     int data = 0;
@@ -428,26 +436,14 @@ int main()
     double a;
     int val;
 
-    for (i = 0; i < 18; i++)
-    {
-        SetSim((double)i * 0.5, 0, 0);
-        sleep(1);
-    }
-
-    for (i = 0; i < 18; i++)
-    {
-        SetSim(0, (double)i * 0.5, 0);
-        sleep(1);
-    }
-
-    for (i = 0; i < 18; i++)
-    {
-        SetSim(0, 0, (double)i * 0.5);
-        sleep(1);
-    }
-
     for (;;)
-        ;    
+    {
+        for (i = 0; i < 36; i++)
+        {
+            SetSimAngle((double)i * 10.0, LOW_DIST);
+            sleep(1);
+        }
+    }
 
     SetGain(1, 0);
     
