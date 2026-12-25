@@ -711,7 +711,9 @@
       "lna"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "BAND": "BAND NOT SET"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0
