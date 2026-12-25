@@ -61,10 +61,12 @@
 #define ADDR_DEVICE_ID          0x01   // Read 1 byte: returns 0xA5 (wire = 0x81)
 #define DEVICE_ID_MAGIC         0xA5
 
-#define ADDR_METER_CH0          0x02   // Write 1 byte (0..16): Ch 0 16-LED dB bar (Latches 0 & 1)
-#define ADDR_METER_CH1          0x03   // Write 1 byte (0..16): Ch 1 16-LED dB bar (Latches 3 & 4)
-#define ADDR_STATUS_CH0         0x04   // Write 1 byte: [7:5]=sec, [4:3]=blend(0..2), [2:0]=err(0..7)
-#define ADDR_STATUS_CH1         0x05   // Write 1 byte: [7:5]=sec, [4:3]=blend(0..2), [2:0]=err(0..7)
+// Real-time LEDs of one channel, 2 bytes in one frame (other lengths are ignored):
+//   byte 0: [7:3] = VU bar (0..16 LEDs), [2:0] = error level (0..7)
+//   byte 1: direction, 256 steps per turn (1.4 deg): [7:5] = LED, [4:0] = blend to the next LED
+#define ADDR_REALTIME_CH0       0x02   // Write 2 bytes: Ch 0 (low band,  latches 0, 1, 2)
+#define ADDR_REALTIME_CH1       0x03   // Write 2 bytes: Ch 1 (high band, latches 3, 4, 5)
+#define REALTIME_FRAME_LEN      2
 #define ADDR_GENERIC_LEDS       0x06   // Write 1 byte: Bits [3:0] = 4 FPGA status LEDs on Latch 6
 #define ADDR_LCD_CLEAR          0x07   // Write 1 byte: Bit 0 = Clear LCD 0, Bit 1 = Clear LCD 1
 #define ADDR_PIC_STATUS         0x08   // Read 1 byte (wire = 0x88): PIC_STATUS_* bits; clears RESET
@@ -139,9 +141,6 @@ static const uint8_t keymap_lut[4][5] = {
     { 0x91, 0x1B, 0x83, 0x0D,  0x92 } // Row 3 (RB3): F1, ESC, RIGHT, END, F2
 };
 
-// Maps 15-degree compass blend (0 = 0 deg, 1 = 15 deg, 2 = 30 deg) to 7-step PWM duty
-static const uint8_t blend_duty_lut[] = {0, 2, 5, 5};
-
 // =====================================================================================
 // State shared between ISR and main()  (everything here is volatile)
 // =====================================================================================
@@ -190,7 +189,7 @@ static bool    spi_frame_overflow;
 
 // --- Compass & error PWM state ---
 static uint8_t comp_sec[]  = {0, 0}; // Primary LED index (0..7)
-static uint8_t comp_duty[] = {0, 0}; // Next-LED duty (0, 2, or 5 out of 7)
+static uint8_t comp_duty[] = {0, 0}; // Next-LED duty (0..31 out of 32)
 static uint8_t err_duty[]  = {0, 0}; // Error LED level (0 = off .. 7 = on, see err_duty_lut)
 
 static uint8_t fpga_op_leds   = 0x00; // STATE_FPGA_MASK bits from ADDR_GENERIC_LEDS
@@ -842,11 +841,12 @@ static bool spi_frame_pop(spi_frame_t *f)
     return true;
 }
 
-static void status_write(uint8_t ch, uint8_t v)
+static void realtime_write(uint8_t ch, uint8_t vu_err, uint8_t dir)
 {
-    comp_sec[ch]  = (v >> 5) & 0x07;
-    comp_duty[ch] = blend_duty_lut[(v >> 3) & 0x03];
-    err_duty[ch]  = v & 0x07;
+    comp_sec[ch]  = (uint8_t)(dir >> 5);
+    comp_duty[ch] = dir & 0x1F;
+    err_duty[ch]  = vu_err & 0x07;
+    meter_write(ch ? LED_VU_HIGH : LED_VU_LOW, (uint8_t)(vu_err >> 3));
 }
 
 static void spi_frame_process(const spi_frame_t *f)
@@ -890,21 +890,12 @@ static void spi_frame_process(const spi_frame_t *f)
             }
         }
     }
-    else if (addr == ADDR_METER_CH0)
+    else if (addr == ADDR_REALTIME_CH0 || addr == ADDR_REALTIME_CH1)
     {
-        meter_write(LED_VU_LOW, d0);
-    }
-    else if (addr == ADDR_METER_CH1)
-    {
-        meter_write(LED_VU_HIGH, d0);
-    }
-    else if (addr == ADDR_STATUS_CH0)
-    {
-        status_write(0, d0);
-    }
-    else if (addr == ADDR_STATUS_CH1)
-    {
-        status_write(1, d0);
+        if (f->len == REALTIME_FRAME_LEN)
+        {
+            realtime_write(addr & 0x01, d0, f->data[1]);
+        }
     }
     else if (addr == ADDR_GENERIC_LEDS)
     {
@@ -925,21 +916,18 @@ static void spi_frame_process(const spi_frame_t *f)
 // logarithmic, so each level doubles the duty: 0, 1.6, 3, 6, 12, 25, 50, 100 %.
 static const uint8_t err_duty_lut[8] = {0, 1, 2, 4, 8, 16, 32, 64};
 
-// Polled PWM: compasses use 7 steps (62.5 kHz / 7 = 8.93 kHz), error LEDs 64 steps
+// Polled PWM: compasses use 32 steps (62.5 kHz / 32 = 1.95 kHz), error LEDs 64 steps
 // (62.5 kHz / 64 = 977 Hz)
 static void pwm_led_update_task(void)
 {
-    static uint8_t pwm_phase = 0;
     static uint8_t err_phase = 0;
+    uint8_t pwm_phase;
     uint8_t s;
     uint8_t n;
     uint8_t led;
 
-    if (++pwm_phase >= 7)
-    {
-        pwm_phase = 0; // Counts 0..6: duty=0 -> 0% off, duty=7 -> 100% solid on
-    }
     err_phase = (uint8_t)((err_phase + 1) & 0x3F); // Counts 0..63
+    pwm_phase = err_phase & 0x1F;                  // Counts 0..31: duty 0 -> primary LED only
 
     // Channel 0 compass
     s   = comp_sec[0];
@@ -1226,7 +1214,7 @@ static void hardware_init(void)
     SSP1STAT = 0x40;
     SSP1CON1 = 0x04;
 
-    // Timer2: 16.0 us period (62.5 kHz tick -> 8.93 kHz 7-step PWM, polled in main)
+    // Timer2: 16.0 us period (62.5 kHz tick for the LED PWM, polled in main)
     T2CLKCON = 0x01; // Fosc/4 = 8 MHz
     T2CON    = 0x80; // TMR2 ON, Prescaler 1:1, Postscaler 1:1
     T2PR     = 127;  // 128 * 125 ns = 16.0 us
@@ -1275,7 +1263,7 @@ void main(void)
 
     while (1)
     {
-        // Poll Timer2 every 16.0 us (62.5 kHz -> 8.93 kHz 7-step PWM)
+        // Poll Timer2 every 16.0 us (62.5 kHz, LED PWM)
         if (PIR4bits.TMR2IF)
         {
             PIR4bits.TMR2IF = 0;

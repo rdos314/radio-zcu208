@@ -3,9 +3,9 @@
 // Module Name: spi_lcd
 // Description: SPI master for the PIC16F18875 front panel controller (pic/debug.c).
 //              Frame sources sharing the bus:
-//              - FIFO (100 MHz read side of the 500 MHz data): single-byte writes
-//                {cmd, data}, sent as a 2-byte frame. Only cmd 0x02..0x05 (meters,
-//                status) is sent; other entries are discarded.
+//              - Internal FIFO, written with wr: real-time LEDs of one band, sent as
+//                one 3-byte frame: cmd 0x02 (low) or 0x03 (high), {meter, error},
+//                angle.
 //              - PIC status read (0x88), issued by this module when the PIC's
 //                attention flag rises. If the PIC reports a restart, the status
 //                LEDs are resent and the R5 gets a resend event.
@@ -35,14 +35,19 @@
 //           module was reset; ack with axi_in[14], then resend the LCD text
 //   [7:0]   Byte received during the last R5 transfer
 //
-// FIFO: first-word-fall-through (dout valid while !empty), fifo_dout = {cmd, data}.
+// Real-time LEDs (all synchronous to clk): each cycle with wr = 1 queues one update.
+//   band         0 = low, 1 = high
+//   meter        VU bar, 0..16 LEDs
+//   error_level  Error LED, 0 (off) .. 7 (fully on)
+//   angle        Direction, 256 steps per turn (angle[15:8] from doa_calc)
+//   The FIFO holds 16 updates; writes are ignored while it is full.
 //
 // Timing (clk = 100 MHz):
 //   SCK 100 kHz; >= 20 us from CS low, or from the previous byte, to the first
 //   SCK edge, so the PIC interrupt can arm MSSP1 and load read replies;
 //   CS stays high >= 50 us between frames so the PIC sees every frame end and
 //   has driven the attention level onto MISO before it is sampled.
-//   A FIFO frame takes ~0.25 ms, so at most ~4000 FIFO entries/s are drained;
+//   A FIFO frame takes ~0.36 ms, so at most ~2800 FIFO entries/s are drained;
 //   the R5 only gets the bus when the FIFO is empty.
 //   status_led should change slowly (each change costs one ~0.25 ms frame).
 //////////////////////////////////////////////////////////////////////////////////
@@ -57,9 +62,11 @@ module spi_lcd #(
     input wire resetn,
     input wire [15:0] axi_in,
     output wire [15:0] axi_out,
-    input wire [15:0] fifo_dout,
-    input wire fifo_empty,
-    output reg fifo_rd_en,
+    input wire wr,
+    input wire band,
+    input wire [4:0] meter,
+    input wire [2:0] error_level,
+    input wire [7:0] angle,
     input wire [3:0] status_led,
     output reg spi_clk,
     input wire spi_in,
@@ -72,13 +79,13 @@ module spi_lcd #(
                      ST_HIGH  = 3'd2,  // SCK high
                      ST_LOW   = 3'd3,  // SCK low between bits
                      ST_HOLD  = 3'd4,  // After the last byte, before CS high
-                     ST_GAP   = 3'd5,  // CS high, minimum idle time
-                     ST_SKIP  = 3'd6;  // Discarded FIFO entry: waiting for the pop
+                     ST_GAP   = 3'd5;  // CS high, minimum idle time
 
     localparam [1:0] OWN_NONE = 2'd0,  // FIFO / LED frames (writes, reply ignored)
                      OWN_R5   = 2'd1,  // R5 byte: reply goes to rx_byte
                      OWN_STAT = 2'd2;  // Status read: reply checked for PIC restart
 
+    localparam [7:0] CMD_REALTIME    = 8'h02;  // + 1 for the high band
     localparam [7:0] CMD_LEDS        = 8'h06;
     localparam [7:0] CMD_STATUS_READ = 8'h88;  // ADDR_PIC_STATUS | read
     localparam integer STATUS_RESET_BIT = 7;   // PIC_STATUS_RESET
@@ -88,14 +95,25 @@ module spi_lcd #(
     (* ASYNC_REG = "TRUE" *) reg [3:0] led_1;
     (* ASYNC_REG = "TRUE" *) reg [3:0] led_2;
 
+    // Real-time LED FIFO: {band, meter, error_level, angle}. The pointers have one
+    // extra bit to tell full from empty.
+    (* ram_style = "distributed" *) reg [16:0] fifo_mem [0:15];
+    reg [4:0]  fifo_wp;
+    reg [4:0]  fifo_rp;
+    reg        fifo_rd_en;
+
+    wire        fifo_empty = (fifo_wp == fifo_rp);
+    wire        fifo_full  = (fifo_wp == {~fifo_rp[4], fifo_rp[3:0]});
+    wire [16:0] fifo_dout  = fifo_mem[fifo_rp[3:0]];
+
     reg        prev_start;
     reg        prev_ack;
     reg        r5_pend;   // R5 byte queued, not yet started
     reg [7:0]  r5_data;
     reg        r5_last;
     reg [1:0]  owner;     // Owner of the byte in flight
-    reg        wr_next;   // Data byte of a FIFO or LED frame still to send
-    reg [7:0]  wr_data;
+    reg [1:0]  wr_left;   // Data bytes of a FIFO or LED frame still to send
+    reg [15:0] wr_data;   // Next byte in [15:8]
     reg        stat_next; // Reply byte of a status read still to clock
     reg        stat_req;  // Attention rose: read the PIC status
     reg        reset_evt; // PIC restarted; cleared by the R5 ack
@@ -114,9 +132,6 @@ module spi_lcd #(
     reg        attn;      // MISO level sampled while idle
     reg        attn_q;
 
-    // 500 MHz side may only send meters (0x02, 0x03) and status (0x04, 0x05)
-    wire fifo_cmd_ok = (fifo_dout[15:8] >= 8'h02) && (fifo_dout[15:8] <= 8'h05);
-
     wire attn_rise = attn & ~attn_q;
 
     wire led_pend = led_force | (led_2 != led_sent);
@@ -134,7 +149,7 @@ module spi_lcd #(
         .probe1(fifo_rd_en),              // [0:0]
         .probe2(busy),                    // [0:0]
         .probe3(stat_req),                // [0:0]
-        .probe4(wr_next),                 // [0:0]
+        .probe4(wr_left != 0),            // [0:0]
         .probe5(spi_in_2),                // [0:0]
         .probe6(reset_evt),               // [0:0]
         .probe7({owner[1], state}),       // [3:0]
@@ -162,6 +177,25 @@ module spi_lcd #(
             spi_in_2 <= 0;
             led_1    <= 0;
             led_2    <= 0;
+        end
+    end
+
+    always @(posedge clk)
+    begin
+        if (resetn)
+        begin
+            if (wr && !fifo_full)
+            begin
+                fifo_mem[fifo_wp[3:0]] <= {band, meter, error_level, angle};
+                fifo_wp <= fifo_wp + 1;
+            end
+            if (fifo_rd_en)
+                fifo_rp <= fifo_rp + 1;
+        end
+        else
+        begin
+            fifo_wp <= 0;
+            fifo_rp <= 0;
         end
     end
 
@@ -210,10 +244,11 @@ module spi_lcd #(
 
             case (state)
             ST_IDLE:
-                if (wr_next)
+                if (wr_left != 0)
                 begin
-                    wr_next <= 0;
-                    begin_byte(wr_data, 1'b1, OWN_NONE);
+                    wr_left <= wr_left - 1;
+                    wr_data <= {wr_data[7:0], 8'h00};
+                    begin_byte(wr_data[15:8], wr_left == 1, OWN_NONE);
                 end
                 else if (stat_next)
                 begin
@@ -229,24 +264,16 @@ module spi_lcd #(
                 else if (spi_cs && !fifo_empty)
                 begin
                     fifo_rd_en <= 1;
-                    if (fifo_cmd_ok)
-                    begin
-                        wr_next <= 1;
-                        wr_data <= fifo_dout[7:0];
-                        begin_byte(fifo_dout[15:8], 1'b0, OWN_NONE);
-                    end
-                    else
-                    begin
-                        cnt   <= 1; // rd_en is registered: next entry shows 2 cycles later
-                        state <= ST_SKIP;
-                    end
+                    wr_left    <= 2;
+                    wr_data    <= fifo_dout[15:0];
+                    begin_byte(CMD_REALTIME | {7'b0, fifo_dout[16]}, 1'b0, OWN_NONE);
                 end
                 else if (spi_cs && led_pend)
                 begin
                     led_force <= 0;
                     led_sent  <= led_2;
-                    wr_next   <= 1;
-                    wr_data   <= {4'b0, led_2};
+                    wr_left   <= 1;
+                    wr_data   <= {4'b0, led_2, 8'h00};
                     begin_byte(CMD_LEDS, 1'b0, OWN_NONE);
                 end
                 else if (r5_pend)
@@ -254,10 +281,6 @@ module spi_lcd #(
                     r5_pend <= 0;
                     begin_byte(r5_data, r5_last, OWN_R5);
                 end
-
-            ST_SKIP:
-                if (cnt == 0)
-                    state <= ST_IDLE;
 
             ST_SETUP, ST_LOW:
                 if (cnt == 0)
@@ -328,7 +351,7 @@ module spi_lcd #(
             r5_data    <= 0;
             r5_last    <= 0;
             owner      <= OWN_R5; // R5 sees busy until attention is first sampled
-            wr_next    <= 0;
+            wr_left    <= 0;
             wr_data    <= 0;
             stat_next  <= 0;
             stat_req   <= 0;
