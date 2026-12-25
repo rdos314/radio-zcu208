@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xB40A4A19EEBFCFB",
+      "boundary_crc": "0x34A33C2C8D4008A8",
       "device": "xczu48dr-fsvg1517-2-e",
       "gen_directory": "../../../../adc.gen/sources_1/bd/ps",
       "name": "ps",
@@ -425,29 +425,48 @@
           "FREQ_HZ": {
             "value": "2000000000.0"
           }
-        },
-        "port_maps": {
-          "CLK_N": {
-            "physical_name": "dac0_clk_clk_n",
-            "direction": "I"
-          },
-          "CLK_P": {
-            "physical_name": "dac0_clk_clk_p",
-            "direction": "I"
-          }
         }
       },
       "vout00": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:diff_analog_io:1.0",
+        "vlnv": "xilinx.com:interface:diff_analog_io_rtl:1.0"
+      },
+      "dac2_clk": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:diff_clock:1.0",
+        "vlnv": "xilinx.com:interface:diff_clock_rtl:1.0",
+        "parameters": {
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "4000000000.0"
+          }
+        },
+        "port_maps": {
+          "CLK_N": {
+            "physical_name": "dac2_clk_clk_n",
+            "direction": "I"
+          },
+          "CLK_P": {
+            "physical_name": "dac2_clk_clk_p",
+            "direction": "I"
+          }
+        }
+      },
+      "vout20": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:diff_analog_io:1.0",
         "vlnv": "xilinx.com:interface:diff_analog_io_rtl:1.0",
         "port_maps": {
           "V_N": {
-            "physical_name": "vout00_v_n",
+            "physical_name": "vout20_v_n",
             "direction": "O"
           },
           "V_P": {
-            "physical_name": "vout00_v_p",
+            "physical_name": "vout20_v_p",
             "direction": "O"
           }
         }
@@ -4354,13 +4373,16 @@
           "Axiclk_Freq": {
             "value": "100"
           },
-          "DAC0_Sampling_Rate": {
+          "DAC2_Sampling_Rate": {
             "value": "2"
           },
-          "DAC_Data_Width00": {
+          "DAC_Data_Width20": {
             "value": "4"
           },
           "DAC_Slice00_Enable": {
+            "value": "false"
+          },
+          "DAC_Slice20_Enable": {
             "value": "true"
           },
           "RF_Analyzer": {
@@ -8348,10 +8370,10 @@
           "clk104_mux/GPIO"
         ]
       },
-      "dac0_clk_1": {
+      "dac2_clk_1": {
         "interface_ports": [
-          "dac0_clk",
-          "usp_rf_data_converter_0/dac0_clk"
+          "dac2_clk",
+          "usp_rf_data_converter_0/dac2_clk"
         ]
       },
       "ddr4_0_C0_DDR4": {
@@ -8378,10 +8400,10 @@
           "usp_rf_data_converter_0/sysref_in"
         ]
       },
-      "usp_rf_data_converter_0_vout00": {
+      "usp_rf_data_converter_0_vout20": {
         "interface_ports": [
-          "vout00",
-          "usp_rf_data_converter_0/vout00"
+          "vout20",
+          "usp_rf_data_converter_0/vout20"
         ]
       },
       "vin0_01_1": {
@@ -8880,7 +8902,7 @@
         "ports": [
           "comp_low/active",
           "comp_ana_low/fifo_active",
-          "usp_rf_data_converter_0/s00_axis_tvalid"
+          "usp_rf_data_converter_0/s20_axis_tvalid"
         ]
       },
       "comp_low_angle": {
@@ -8898,7 +8920,7 @@
       "comp_low_comp": {
         "ports": [
           "comp_low/comp",
-          "usp_rf_data_converter_0/s00_axis_tdata"
+          "usp_rf_data_converter_0/s20_axis_tdata"
         ]
       },
       "comp_low_doa_error": {
@@ -9253,14 +9275,12 @@
         "ports": [
           "mts_0/comp0_clk",
           "comp_ana_low/fifo_clk",
-          "usp_rf_data_converter_0/s0_axis_aclk",
           "comp_low/clk"
         ]
       },
       "mts_0_comp0_reset": {
         "ports": [
           "mts_0/comp0_reset",
-          "usp_rf_data_converter_0/s0_axis_aresetn",
           "comp_low/reset"
         ]
       },
@@ -9320,7 +9340,8 @@
           "comp_high/raw_fifo_clk",
           "freq_low_46_0/fifo_clk",
           "freq_high_189_0/fifo_clk",
-          "comp_low/raw_fifo_clk"
+          "comp_low/raw_fifo_clk",
+          "usp_rf_data_converter_0/s2_axis_aclk"
         ]
       },
       "mts_0_deci_resetn": {
@@ -9331,7 +9352,8 @@
           "usp_rf_data_converter_0/m2_axis_aresetn",
           "usp_rf_data_converter_0/m3_axis_aresetn",
           "deci_high/resetn",
-          "deci_low/resetn"
+          "deci_low/resetn",
+          "usp_rf_data_converter_0/s2_axis_aresetn"
         ]
       },
       "mts_0_deci_sim_active": {
