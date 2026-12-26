@@ -8869,7 +8869,6 @@
           "adc_control_0/config_high_wr",
           "ana_high/config_wr",
           "comp_ana_high/config_wr",
-          "mon_rtdata_low/config_wr",
           "mon_rtdata_high/config_wr"
         ]
       },
@@ -8877,7 +8876,8 @@
         "ports": [
           "adc_control_0/config_low_wr",
           "ana_low/config_wr",
-          "comp_ana_low/config_wr"
+          "comp_ana_low/config_wr",
+          "mon_rtdata_low/config_wr"
         ]
       },
       "adc_control_0_data_out": {
