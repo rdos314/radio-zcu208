@@ -142,7 +142,16 @@ module comp_high(
   reg [19:0] deci_2;
   reg [19:0] deci_3;
   
-  wire [63:0] fir_in = {deci_3[15:0], deci_2[15:0], deci_1[15:0], deci_0[15:0]};
+  // Three antennas near full scale add up to more than 16 bits: limit, don't wrap
+  reg deci_valid;
+  reg [63:0] fir_in;
+
+  function [15:0] limit(input [19:0] d);
+    if (d[19:15] == 5'b00000 || d[19:15] == 5'b11111)
+      limit = d[15:0];
+    else
+      limit = d[19] ? 16'h8001 : 16'h7FFF;
+  endfunction
   
   wire [159:0] re_data;
   wire [159:0] im_data;
@@ -475,53 +484,55 @@ generate
 
     always @(posedge clk) 
 	begin
-        fir_run <= deci_active;
+        deci_valid <= deci_active;
+        fir_run <= deci_valid;
+        fir_in <= {limit(deci_3), limit(deci_2), limit(deci_1), limit(deci_0)};
     end
 
     always @(posedge clk) 
 	begin
-	    if (re_out_0[16])
-            re_0 <= re_out_0[36:17] + 1;
+	    if (re_out_0[18])
+            re_0 <= re_out_0[38:19] + 1;
         else
-            re_0 <= re_out_0[36:17];
+            re_0 <= re_out_0[38:19];
 
-	    if (re_out_1[16])
-            re_1 <= re_out_1[36:17] + 1;
+	    if (re_out_1[18])
+            re_1 <= re_out_1[38:19] + 1;
         else
-            re_1 <= re_out_1[36:17];
+            re_1 <= re_out_1[38:19];
 
-	    if (re_out_2[16])
-            re_2 <= re_out_2[36:17] + 1;
+	    if (re_out_2[18])
+            re_2 <= re_out_2[38:19] + 1;
         else
-            re_2 <= re_out_2[36:17];
+            re_2 <= re_out_2[38:19];
 
-	    if (re_out_3[16])
-            re_3 <= re_out_3[36:17] + 1;
+	    if (re_out_3[18])
+            re_3 <= re_out_3[38:19] + 1;
         else
-            re_3 <= re_out_3[36:17];
+            re_3 <= re_out_3[38:19];
     end
 
     always @(posedge clk) 
 	begin
-	    if (im_out_0[16])
-            im_0 <= im_out_0[36:17] + 1;
+	    if (im_out_0[18])
+            im_0 <= im_out_0[38:19] + 1;
         else
-            im_0 <= im_out_0[36:17];
+            im_0 <= im_out_0[38:19];
 
-	    if (im_out_1[16])
-            im_1 <= im_out_1[36:17] + 1;
+	    if (im_out_1[18])
+            im_1 <= im_out_1[38:19] + 1;
         else
-            im_1 <= im_out_1[36:17];
+            im_1 <= im_out_1[38:19];
 
-	    if (im_out_2[16])
-            im_2 <= im_out_2[36:17] + 1;
+	    if (im_out_2[18])
+            im_2 <= im_out_2[38:19] + 1;
         else
-            im_2 <= im_out_2[36:17];
+            im_2 <= im_out_2[38:19];
 
-	    if (im_out_3[16])
-            im_3 <= im_out_3[36:17] + 1;
+	    if (im_out_3[18])
+            im_3 <= im_out_3[38:19] + 1;
         else
-            im_3 <= im_out_3[36:17];
+            im_3 <= im_out_3[38:19];
     end
 
     always @(posedge clk) 

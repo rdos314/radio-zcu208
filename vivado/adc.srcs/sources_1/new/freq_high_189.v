@@ -198,8 +198,8 @@ fir_doa_high_im_189 fir_doa_high_im_W_i (
 morlet_to_phase_env freq_N_i (
   .clk(clk),                               // input wire aclk
   .active(morlet_active),
-  .re(fir_re_N[34:11]),
-  .im(fir_im_N[34:11]),
+  .re(fir_re_N[36:13]),
+  .im(fir_im_N[36:13]),
   .valid(valid_N),
   .env(loc_env_N),
   .phase(loc_phase_N)
@@ -208,8 +208,8 @@ morlet_to_phase_env freq_N_i (
 morlet_to_phase_env freq_E_i (
   .clk(clk),                               // input wire aclk
   .active(morlet_active),
-  .re(fir_re_E[34:11]),
-  .im(fir_im_E[34:11]),
+  .re(fir_re_E[36:13]),
+  .im(fir_im_E[36:13]),
   .valid(valid_E),
   .env(loc_env_E),
   .phase(loc_phase_E)
@@ -218,8 +218,8 @@ morlet_to_phase_env freq_E_i (
 morlet_to_phase_env freq_W_i (
   .clk(clk),                               // input wire aclk
   .active(morlet_active),
-  .re(fir_re_W[34:11]),
-  .im(fir_im_W[34:11]),
+  .re(fir_re_W[36:13]),
+  .im(fir_im_W[36:13]),
   .valid(valid_W),
   .env(loc_env_W),
   .phase(loc_phase_W)
@@ -302,7 +302,7 @@ generate
 	begin
 	  if (freq_fifo_valid)
 	  begin
-	    if (start_delay == 86)
+	    if (start_delay == 176)
 	      morlet_active <= 1;
 	    else
 	    begin
@@ -315,7 +315,7 @@ generate
 	  begin
 	    if (start_delay)
 	    begin
-  	      if (start_delay == 86)
+  	      if (start_delay == 176)
 	      begin
   	        if (curr_delay)
 	        begin
