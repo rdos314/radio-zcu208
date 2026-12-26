@@ -302,7 +302,7 @@ generate
 	begin
 	  if (freq_fifo_valid)
 	  begin
-	    if (start_delay == 176)
+	    if (start_delay == 87)
 	      morlet_active <= 1;
 	    else
 	    begin
@@ -315,7 +315,7 @@ generate
 	  begin
 	    if (start_delay)
 	    begin
-  	      if (start_delay == 176)
+  	      if (start_delay == 87)
 	      begin
   	        if (curr_delay)
 	        begin
