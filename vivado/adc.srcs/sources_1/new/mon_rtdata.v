@@ -21,9 +21,21 @@
 
 
 module mon_rtdata(
+	input wire sample_clk,
+	input wire sample_wr,
+	input wire sample_ok,
+	input wire [31:0] sample_power,
+	input wire [15:0] sample_direction,
+	
+	input wire clk,
+    input wire config_wr,
+    input wire [7:0] config_adr,
+    input wire [31:0] config_data,
 
-    input config_wr,
-    input [7:0] config_adr,
-    input [31:0] config_data
+    output reg wr,
+    output reg [4:0] meter,
+    output reg [2:0] error_level,
+    output reg [7:0] angle,
+    output reg [3:0] status_led
     );
 endmodule
