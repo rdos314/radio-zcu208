@@ -8199,16 +8199,26 @@
             "left": "15",
             "right": "0"
           },
-          "fifo_dout": {
-            "direction": "I",
-            "left": "15",
-            "right": "0"
-          },
-          "fifo_empty": {
+          "wr": {
             "direction": "I"
           },
-          "fifo_rd_en": {
-            "direction": "O"
+          "band": {
+            "direction": "I"
+          },
+          "meter": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "error_level": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "angle": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
           },
           "status_led": {
             "direction": "I",
