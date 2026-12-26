@@ -49,8 +49,20 @@ module comp_ana(
 	input wire axi_full,
 	output reg axi_pending,
 	output reg [21:0] axi_timestamp,
-	output reg [255:0] axi_data
+	output reg [255:0] axi_data,
+
+	// Real-time monitor (clk): the pulses, four samples per clock
+	output reg mon_active,          // Samples are arriving, also between pulses
+	output reg mon_pulse,           // High from the first to the last word of a pulse,
+	                                // low for at least one clock between pulses
+	output reg [15:0] mon_env_0,
+	output reg [15:0] mon_env_1,
+	output reg [15:0] mon_env_2,
+	output reg [15:0] mon_env_3,
+	output reg [15:0] mon_angle     // Direction of the pulse, valid while mon_pulse = 1
 );
+
+    reg [8:0] mon_count;
 
     reg local_config_wr;
     reg [7:0] local_config_adr;
@@ -1118,6 +1130,42 @@ generate
 					stat_wr <= 0;
 					count <= 0;
 				end
+            end
+        end
+	end
+
+    // Monitor output. It has its own counter, because pulses are also reported when
+    // all statistics units are busy (curr_error).
+    always @(posedge clk) 
+	begin
+        mon_active <= valid[0];
+
+        if (reset_int)
+        begin
+            mon_count <= 0;
+            mon_pulse <= 0;
+        end
+        else
+        begin
+            if (ana_trig & !ana_empty)
+            begin
+                mon_count <= ana_out_data[24:16];
+                mon_pulse <= 0;
+            end
+            else
+            begin
+                if (mon_count)
+                begin
+                    mon_count <= mon_count - 1;
+                    mon_pulse <= 1;
+                    mon_env_0 <= env_0;
+                    mon_env_1 <= env_1;
+                    mon_env_2 <= env_2;
+                    mon_env_3 <= env_3;
+                    mon_angle <= pend_angle;
+                end
+                else
+                    mon_pulse <= 0;
             end
         end
 	end

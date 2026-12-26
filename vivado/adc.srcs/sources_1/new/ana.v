@@ -42,6 +42,7 @@ module ana(
     input wire reset,
     
     output reg comp_wr,
+    output reg doa_fail,        // One cycle per burst whose direction calculation failed
     output reg [15:0] sample,
     output reg [8:0] size,
     output reg [19:0] freq,
@@ -86,6 +87,8 @@ module ana(
 
   wire [1:0] save_pair_error;
   wire [1:0] save_phase_error;
+  wire [1:0] save_error = save_pair_error | save_phase_error;
+  reg [1:0] prev_error;
   
   reg [15:0] sample_0;
   reg [8:0] size_0;
@@ -345,6 +348,21 @@ generate
             
             if (reset)
                 curr_doa <= 0;
+        end
+    end
+
+    // pair_error stays high for a few cycles, so only its rising edge counts
+    always @(posedge clk) 
+	begin
+        if (reset)
+        begin
+            prev_error <= 2'b11;
+            doa_fail <= 0;
+        end
+        else
+        begin
+            prev_error <= save_error;
+            doa_fail <= |(save_error & ~prev_error);
         end
     end
 

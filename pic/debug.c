@@ -64,10 +64,13 @@
 // Real-time LEDs of one channel, 2 bytes in one frame (other lengths are ignored):
 //   byte 0: [7:3] = VU bar (0..16 LEDs), [2:0] = error level (0..7)
 //   byte 1: direction, 256 steps per turn (1.4 deg): [7:5] = LED, [4:0] = blend to the next LED
+//           Ignored when the VU bar is 0: without a signal there is no direction, so all
+//           direction LEDs of the channel are off.
 #define ADDR_REALTIME_CH0       0x02   // Write 2 bytes: Ch 0 (low band,  latches 0, 1, 2)
 #define ADDR_REALTIME_CH1       0x03   // Write 2 bytes: Ch 1 (high band, latches 3, 4, 5)
 #define REALTIME_FRAME_LEN      2
 #define ADDR_GENERIC_LEDS       0x06   // Write 1 byte: Bits [3:0] = 4 FPGA status LEDs on Latch 6
+                                       //   0 = ON_LOW, 1 = ON_HIGH (channel operating), 2 = AUX1, 3 = AUX2
 #define ADDR_LCD_CLEAR          0x07   // Write 1 byte: Bit 0 = Clear LCD 0, Bit 1 = Clear LCD 1
 #define ADDR_PIC_STATUS         0x08   // Read 1 byte (wire = 0x88): PIC_STATUS_* bits; clears RESET
 #define PIC_STATUS_RESET        0x80   // [7] PIC has (re)started since the last status read
@@ -188,6 +191,7 @@ static bool    spi_frame_overflow;
 // =====================================================================================
 
 // --- Compass & error PWM state ---
+static bool    comp_on[]   = {false, false}; // false = all direction LEDs off (VU bar is 0)
 static uint8_t comp_sec[]  = {0, 0}; // Primary LED index (0..7)
 static uint8_t comp_duty[] = {0, 0}; // Next-LED duty (0..31 out of 32)
 static uint8_t err_duty[]  = {0, 0}; // Error LED level (0 = off .. 7 = on, see err_duty_lut)
@@ -843,10 +847,13 @@ static bool spi_frame_pop(spi_frame_t *f)
 
 static void realtime_write(uint8_t ch, uint8_t vu_err, uint8_t dir)
 {
+    uint8_t vu = (uint8_t)(vu_err >> 3);
+
+    comp_on[ch]   = (vu != 0); // No amplitude: the direction is meaningless
     comp_sec[ch]  = (uint8_t)(dir >> 5);
     comp_duty[ch] = dir & 0x1F;
     err_duty[ch]  = vu_err & 0x07;
-    meter_write(ch ? LED_VU_HIGH : LED_VU_LOW, (uint8_t)(vu_err >> 3));
+    meter_write(ch ? LED_VU_HIGH : LED_VU_LOW, vu);
 }
 
 static void spi_frame_process(const spi_frame_t *f)
@@ -933,13 +940,13 @@ static void pwm_led_update_task(void)
     s   = comp_sec[0];
     n   = (uint8_t)((s + 1) & 0x07);
     led = (pwm_phase >= comp_duty[0]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
-    latch_write(LED_DIR_LOW, led);
+    latch_write(LED_DIR_LOW, comp_on[0] ? led : 0);
 
     // Channel 1 compass
     s   = comp_sec[1];
     n   = (uint8_t)((s + 1) & 0x07);
     led = (pwm_phase >= comp_duty[1]) ? (uint8_t)(1U << s) : (uint8_t)(1U << n);
-    latch_write(LED_DIR_HIGH, led);
+    latch_write(LED_DIR_HIGH, comp_on[1] ? led : 0);
 
     // Status latch
     led = (uint8_t)((fpga_op_leds & STATE_FPGA_MASK) | spi_comm_led | mcu_alive_led);
@@ -1044,6 +1051,8 @@ static void slow_tick_task(void)
         latch_write(LED_VU_LOW + 1,  (uint8_t)(mask >> 8));
         latch_write(LED_VU_HIGH,     (uint8_t)(mask & 0xFF));
         latch_write(LED_VU_HIGH + 1, (uint8_t)(mask >> 8));
+        comp_on[0]   = true;
+        comp_on[1]   = true;
         comp_sec[0]  = (uint8_t)(vu_scan_led & 0x07);
         comp_sec[1]  = (uint8_t)(vu_scan_led & 0x07);
         comp_duty[0] = 0; // 0 = only the primary LED, fully on

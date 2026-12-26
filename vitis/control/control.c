@@ -20,6 +20,7 @@ void TestGain(uint16_t val);
 #define LOW_DIST        2.0 // m
 #define HIGH_DIST       0.5 // m
 #define FS              4000.0
+#define MONITOR_US      1000
 
 #define LOW_GAIN        0
 #define HIGH_GAIN       0
@@ -37,6 +38,7 @@ void TestGain(uint16_t val);
 #define CONFIG_SAMPLE_DIST         8
 #define CONFIG_ANTENNA_PROMILLE    9
 #define CONFIG_MAX_ANTENNA_ERROR  10
+#define CONFIG_MONITOR_US         11
 
 struct bram_config_t
 {
@@ -264,6 +266,8 @@ int main(void)
     SetConfig(CONFIG_SAMPLE_DIST, CalcSampleDistance(LOW_DIST, 8), CalcSampleDistance(HIGH_DIST, 8));
     SetConfig(CONFIG_ANTENNA_PROMILLE, CalcAntennaPromille(LOW_DIST, 8), CalcAntennaPromille(HIGH_DIST, 8));
     SetConfig(CONFIG_MAX_ANTENNA_ERROR, 50, 100);
+    SetConfig(CONFIG_MONITOR_US, MONITOR_US, MONITOR_US);
+
     LoadConfig();
 
     XTmrCtr_SetOptions(&TimerCounterInst, 0, XTC_INT_MODE_OPTION);

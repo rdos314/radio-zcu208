@@ -3,17 +3,20 @@
 // Module Name: spi_lcd
 // Description: SPI master for the PIC16F18875 front panel controller (pic/debug.c).
 //              Frame sources sharing the bus:
-//              - Internal FIFO, written with wr: real-time LEDs of one band, sent as
-//                one 3-byte frame: cmd 0x02 (low) or 0x03 (high), {meter, error},
-//                angle.
+//              - Two internal FIFOs, written with low_wr / high_wr: real-time LEDs
+//                of one band, sent as one 3-byte frame: cmd 0x02 (low) or 0x03
+//                (high), {meter, error}, angle.
 //              - PIC status read (0x88), issued by this module when the PIC's
 //                attention flag rises. If the PIC reports a restart, the status
 //                LEDs are resent and the R5 gets a resend event.
-//              - status_led[3:0] (any clock domain): sent as cmd 0x06 after reset,
-//                after a PIC restart and whenever the synchronized value changes.
+//              - low_on, high_on (any clock domain): "channel operating" LEDs under
+//                the compasses, sent as cmd 0x06 (bit 0 = low, bit 1 = high; bits 2
+//                and 3, AUX1 and AUX2, are unused and off) after reset, after a PIC
+//                restart and whenever a synchronized value changes.
 //              - R5 (AXI GPIO): any frame, one byte at a time (LCD text, EEPROM,
 //                keypad reads). The R5 builds the PIC protocol frames.
-//              Between frames the order is: status read, FIFO, status LEDs, R5.
+//              Between frames the order is: status read, FIFOs, status LEDs, R5.
+//              When both FIFOs hold data the bands take turns.
 //              Nothing starts inside an open R5 frame.
 //
 // SPI: mode 0 (SCK idle low, MOSI changes on falling edge, both sides sample on
@@ -35,21 +38,21 @@
 //           module was reset; ack with axi_in[14], then resend the LCD text
 //   [7:0]   Byte received during the last R5 transfer
 //
-// Real-time LEDs (all synchronous to clk): each cycle with wr = 1 queues one update.
-//   band         0 = low, 1 = high
-//   meter        VU bar, 0..16 LEDs
-//   error_level  Error LED, 0 (off) .. 7 (fully on)
-//   angle        Direction, 256 steps per turn (angle[15:8] from doa_calc)
-//   The FIFO holds 16 updates; writes are ignored while it is full.
+// Real-time LEDs, one port per band (low_*, high_*), all synchronous to clk. Each
+// cycle with *_wr = 1 queues one update; both bands may write in the same cycle.
+//   *_meter        VU bar, 0..16 LEDs; at 0 the PIC turns the direction LEDs off
+//   *_error_level  Error LED, 0 (off) .. 7 (fully on)
+//   *_angle        Direction, 256 steps per turn (angle[15:8] from doa_calc)
+//   Each FIFO holds 16 updates; writes to a full FIFO are ignored.
 //
 // Timing (clk = 100 MHz):
 //   SCK 100 kHz; >= 20 us from CS low, or from the previous byte, to the first
 //   SCK edge, so the PIC interrupt can arm MSSP1 and load read replies;
 //   CS stays high >= 50 us between frames so the PIC sees every frame end and
 //   has driven the attention level onto MISO before it is sampled.
-//   A FIFO frame takes ~0.36 ms, so at most ~2800 FIFO entries/s are drained;
-//   the R5 only gets the bus when the FIFO is empty.
-//   status_led should change slowly (each change costs one ~0.25 ms frame).
+//   A FIFO frame takes ~0.36 ms, so at most ~2800 updates/s are drained, both
+//   bands together; the R5 only gets the bus when both FIFOs are empty.
+//   low_on / high_on should change slowly (each change costs one ~0.25 ms frame).
 //////////////////////////////////////////////////////////////////////////////////
 
 module spi_lcd #(
@@ -62,12 +65,16 @@ module spi_lcd #(
     input wire resetn,
     input wire [15:0] axi_in,
     output wire [15:0] axi_out,
-    input wire wr,
-    input wire band,
-    input wire [4:0] meter,
-    input wire [2:0] error_level,
-    input wire [7:0] angle,
-    input wire [3:0] status_led,
+    input wire low_wr,
+    input wire [4:0] low_meter,
+    input wire [2:0] low_error_level,
+    input wire [7:0] low_angle,
+    input wire high_wr,
+    input wire [4:0] high_meter,
+    input wire [2:0] high_error_level,
+    input wire [7:0] high_angle,
+    input wire low_on,
+    input wire high_on,
     output reg spi_clk,
     input wire spi_in,
     output reg spi_out,
@@ -95,16 +102,26 @@ module spi_lcd #(
     (* ASYNC_REG = "TRUE" *) reg [3:0] led_1;
     (* ASYNC_REG = "TRUE" *) reg [3:0] led_2;
 
-    // Real-time LED FIFO: {band, meter, error_level, angle}. The pointers have one
-    // extra bit to tell full from empty.
-    (* ram_style = "distributed" *) reg [16:0] fifo_mem [0:15];
-    reg [4:0]  fifo_wp;
-    reg [4:0]  fifo_rp;
-    reg        fifo_rd_en;
+    // Real-time LED FIFOs, one per band: {meter, error_level, angle}. The pointers
+    // have one extra bit to tell full from empty.
+    (* ram_style = "distributed" *) reg [15:0] low_mem [0:15];
+    (* ram_style = "distributed" *) reg [15:0] high_mem [0:15];
+    reg [4:0]  low_wp;
+    reg [4:0]  low_rp;
+    reg        low_rd_en;
+    reg [4:0]  high_wp;
+    reg [4:0]  high_rp;
+    reg        high_rd_en;
+    reg        last_high; // The last FIFO frame was for the high band
 
-    wire        fifo_empty = (fifo_wp == fifo_rp);
-    wire        fifo_full  = (fifo_wp == {~fifo_rp[4], fifo_rp[3:0]});
-    wire [16:0] fifo_dout  = fifo_mem[fifo_rp[3:0]];
+    wire        low_empty  = (low_wp == low_rp);
+    wire        low_full   = (low_wp == {~low_rp[4], low_rp[3:0]});
+    wire        high_empty = (high_wp == high_rp);
+    wire        high_full  = (high_wp == {~high_rp[4], high_rp[3:0]});
+
+    // Next FIFO to send: take turns when both hold data
+    wire        sel_high   = ~high_empty & (low_empty | ~last_high);
+    wire [15:0] fifo_dout  = sel_high ? high_mem[high_rp[3:0]] : low_mem[low_rp[3:0]];
 
     reg        prev_start;
     reg        prev_ack;
@@ -146,7 +163,7 @@ module spi_lcd #(
     ila_3 ila_i (
         .clk(clk),
         .probe0(r5_pend),                 // [0:0]
-        .probe1(fifo_rd_en),              // [0:0]
+        .probe1(low_rd_en | high_rd_en),  // [0:0]
         .probe2(busy),                    // [0:0]
         .probe3(stat_req),                // [0:0]
         .probe4(wr_left != 0),            // [0:0]
@@ -168,7 +185,7 @@ module spi_lcd #(
         begin
             spi_in_1 <= spi_in;
             spi_in_2 <= spi_in_1;
-            led_1    <= status_led;
+            led_1    <= {2'b00, high_on, low_on};
             led_2    <= led_1;
         end
         else
@@ -184,18 +201,28 @@ module spi_lcd #(
     begin
         if (resetn)
         begin
-            if (wr && !fifo_full)
+            if (low_wr && !low_full)
             begin
-                fifo_mem[fifo_wp[3:0]] <= {band, meter, error_level, angle};
-                fifo_wp <= fifo_wp + 1;
+                low_mem[low_wp[3:0]] <= {low_meter, low_error_level, low_angle};
+                low_wp <= low_wp + 1;
             end
-            if (fifo_rd_en)
-                fifo_rp <= fifo_rp + 1;
+            if (low_rd_en)
+                low_rp <= low_rp + 1;
+
+            if (high_wr && !high_full)
+            begin
+                high_mem[high_wp[3:0]] <= {high_meter, high_error_level, high_angle};
+                high_wp <= high_wp + 1;
+            end
+            if (high_rd_en)
+                high_rp <= high_rp + 1;
         end
         else
         begin
-            fifo_wp <= 0;
-            fifo_rp <= 0;
+            low_wp  <= 0;
+            low_rp  <= 0;
+            high_wp <= 0;
+            high_rp <= 0;
         end
     end
 
@@ -220,7 +247,8 @@ module spi_lcd #(
         begin
             prev_start <= axi_in[15];
             prev_ack   <= axi_in[14];
-            fifo_rd_en <= 0;
+            low_rd_en  <= 0;
+            high_rd_en <= 0;
 
             if (cnt != 0)
                 cnt <= cnt - 1;
@@ -261,12 +289,14 @@ module spi_lcd #(
                     stat_next <= 1;
                     begin_byte(CMD_STATUS_READ, 1'b0, OWN_STAT);
                 end
-                else if (spi_cs && !fifo_empty)
+                else if (spi_cs && (!low_empty || !high_empty))
                 begin
-                    fifo_rd_en <= 1;
+                    low_rd_en  <= ~sel_high;
+                    high_rd_en <= sel_high;
+                    last_high  <= sel_high;
                     wr_left    <= 2;
-                    wr_data    <= fifo_dout[15:0];
-                    begin_byte(CMD_REALTIME | {7'b0, fifo_dout[16]}, 1'b0, OWN_NONE);
+                    wr_data    <= fifo_dout;
+                    begin_byte(CMD_REALTIME | {7'b0, sel_high}, 1'b0, OWN_NONE);
                 end
                 else if (spi_cs && led_pend)
                 begin
@@ -358,7 +388,9 @@ module spi_lcd #(
             reset_evt  <= 1;      // R5 resends the LCD text after an FPGA reset too
             led_sent   <= 0;
             led_force  <= 1;
-            fifo_rd_en <= 0;
+            low_rd_en  <= 0;
+            high_rd_en <= 0;
+            last_high  <= 1;      // Low band first
             state      <= ST_GAP; // Enforce the CS high time after reset too
             cnt        <= IDLE_CLKS - 1;
             bit_cnt    <= 0;
