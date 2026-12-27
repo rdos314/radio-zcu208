@@ -59,7 +59,8 @@ module comp_ana(
 	output reg [15:0] mon_env_1,
 	output reg [15:0] mon_env_2,
 	output reg [15:0] mon_env_3,
-	output reg [15:0] mon_angle     // Direction of the pulse, valid while mon_pulse = 1
+	output reg [15:0] mon_angle,    // Direction of the pulse, valid while mon_pulse = 1
+	output reg [19:0] mon_freq      // Frequency of the pulse, valid while mon_pulse = 1
 );
 
     reg [8:0] mon_count;
@@ -1203,6 +1204,7 @@ generate
                     mon_env_2 <= env_2;
                     mon_env_3 <= env_3;
                     mon_angle <= pend_angle;
+                    mon_freq <= pend_freq;
                 end
                 else
                     mon_pulse <= 0;

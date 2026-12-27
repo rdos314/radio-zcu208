@@ -30,6 +30,8 @@ set(USER_INCLUDE_DIRECTORIES
 )
 set(USER_COMPILE_SOURCES
 "../adctest.c"
+"../../control/src/lcd.c"
+"../../control/src/monitor.c"
 )
 
 # -----------------------------------------

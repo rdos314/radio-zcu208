@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include "math.h"
 #include "memory.h"
+#include "../control/src/monitor.h"
 
 
 #define PI              3.1415926535897932384626433832795028841971693993751
@@ -28,6 +29,24 @@
 #define CMD_START_ADC	2
 #define CMD_START_SIM	3
 #define CMD_STOP		4
+#define CMD_CONFIG		5
+
+// The detector settings must be the same as in control.c
+#define CONFIG_MIN_ENV             0
+#define CONFIG_MIN_INCR            1
+#define CONFIG_MAX_INCR            2
+#define CONFIG_MAX_DOA_DIFF        3
+#define CONFIG_MIN_SAMPLES         4
+#define CONFIG_INV_SAMPLE_DIST     5
+#define CONFIG_SHADOW_ANGLE        6
+#define CONFIG_SAMPLE_FACTOR       7
+#define CONFIG_SAMPLE_DIST         8
+#define CONFIG_ANTENNA_PROMILLE    9
+#define CONFIG_MAX_ANTENNA_ERROR  10
+#define CONFIG_MONITOR_US         11
+
+#define MONITOR_US      1000    // LED interval
+#define LCD_MS          500     // LCD interval
 
 struct bram_control_t
 {
@@ -416,25 +435,225 @@ void SetSimAngle(double compass_deg, double antenna_dist)
     SetSim(ns[0], ns[1], ns[2]);
 }
 
-void WriteLcd(uint8_t address, uint8_t val)
+/*****************************************************************************/
+/* Detector settings, same as in control.c                                   */
+/*****************************************************************************/
+static int config_count = 0;
+static int32_t config_arr[2][32];
+
+void SetConfig(int index, int low_value, int high_value)
 {
-    int data = 0;
+    if (index >= config_count)
+        config_count = index + 1;
 
-    data |= val;
-    data |= address << 8;
-
-    while ((XGpio_ReadReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA2_OFFSET) & 0x8000) != 0)
-        ;
-
-    XGpio_WriteReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA_OFFSET, data | 0x8000);
-    XGpio_WriteReg(XPAR_AXI_LCD_BASEADDR, XGPIO_DATA_OFFSET, data);
+    config_arr[0][index] = low_value;
+    config_arr[1][index] = high_value;
 }
 
-int main()
+void LoadConfig()
+{
+    volatile struct bram_control_t *control = (volatile struct bram_control_t *)XPAR_AXI_BRAM_CTRL_0_BASEADDR;
+    volatile int32_t *data = (volatile int32_t *)control->sample_arr;
+    uint8_t counter;
+    int band;
+    int i;
+
+    for (band = 0; band < 2; band++)
+    {
+        counter = control->status & 0xFF;
+
+        for (i = 0; i < config_count; i++)
+            data[i] = config_arr[band][i];
+
+        control->cmd = CMD_CONFIG | (band << 8) | (config_count << 16);
+
+        while ((control->status & 0xFF) == counter)
+            ;
+
+        control->cmd = 0;
+    }
+}
+
+int CalcIncr(double f, int decimate)
+{
+    return (int)((double)decimate * f / FS * (double)0x100000);
+}
+
+int CalcSamples(double f, double periods)
+{
+    return (int)(FS / f * periods);
+}
+
+/* Distance in samples after decimation */
+double CalcDistSamples(double dist, int decimate)
+{
+    return dist * FS / (double)decimate * 1000.0 * 1000.0 / SPEED_OF_LIGHT;
+}
+
+int CalcSampleDistance(double dist, int decimate)
+{
+    return (int)(CalcDistSamples(dist, decimate) * (1 << 16) + 0.5);
+}
+
+int CalcInvSampleDistance(double dist, int decimate)
+{
+    return (int)(1.0 / CalcDistSamples(dist, decimate) * (1 << 28) + 0.5);
+}
+
+int CalcShadowAngle(double angle)
+{
+    return (int)((1.0 - cos(angle * PI / 180.0)) * (1 << 19) + 0.5);
+}
+
+int CalcSampleFactor(double dist)
+{
+    return (int)(CalcDistSamples(dist, 1) / 3.0 * (1 << 12) + 0.5);
+}
+
+int CalcAntennaPromille(double dist, int decimate)
+{
+    return (int)(SPEED_OF_LIGHT / FS * (double)decimate / 1000.0 / 2.0 / dist * (1 << 4) + 0.5);
+}
+
+void ConfigDetector()
+{
+    SetConfig(CONFIG_MIN_ENV, 100, 100);
+    SetConfig(CONFIG_MIN_INCR, CalcIncr(42.0, 8), CalcIncr(185.0, 8));
+    SetConfig(CONFIG_MAX_INCR, CalcIncr(50.0, 8), CalcIncr(195.0, 8));
+    SetConfig(CONFIG_MAX_DOA_DIFF, 3000, 4000);
+    SetConfig(CONFIG_MIN_SAMPLES, CalcSamples(46.0, 0.6), CalcSamples(189.0, 1.0));
+    SetConfig(CONFIG_INV_SAMPLE_DIST, CalcInvSampleDistance(LOW_DIST, 8), CalcInvSampleDistance(HIGH_DIST, 8));
+    SetConfig(CONFIG_SHADOW_ANGLE, CalcShadowAngle(15.0), CalcShadowAngle(15.0));
+    SetConfig(CONFIG_SAMPLE_FACTOR, CalcSampleFactor(LOW_DIST), CalcSampleFactor(HIGH_DIST));
+    SetConfig(CONFIG_SAMPLE_DIST, CalcSampleDistance(LOW_DIST, 8), CalcSampleDistance(HIGH_DIST, 8));
+    SetConfig(CONFIG_ANTENNA_PROMILLE, CalcAntennaPromille(LOW_DIST, 8), CalcAntennaPromille(HIGH_DIST, 8));
+    SetConfig(CONFIG_MAX_ANTENNA_ERROR, 50, 100);
+    SetConfig(CONFIG_MONITOR_US, MONITOR_US, MONITOR_US);
+    SetConfig(CONFIG_LCD_MS, LCD_MS, LCD_MS);
+
+    LoadConfig();
+}
+
+/*****************************************************************************/
+/* LCD monitor test: loads signals with known values into the simulator and   */
+/* compares them with what mon_lcd reports. The result is also on the LCDs.   */
+/* All signals of a test must fit in the simulator FIFOs (8 us).              */
+/*****************************************************************************/
+#define TEST_SECONDS    3
+
+struct lcd_test_t
+{
+    double low_freq;    // MHz
+    double high_freq;   // MHz
+    int blocks;         // Length in blocks of 0.25 us
+    int16_t amp;
+    double angle;       // Degrees
+};
+
+/* Each block is a whole number of periods, so the blocks fit together */
+static const struct lcd_test_t lcd_tests[] =
+{
+    { 44.0, 188.0,  1,  8000,  30.0 },
+    { 48.0, 192.0,  2,  4000, 120.0 },
+    { 44.0, 192.0,  4,  2000, 210.0 },
+    { 48.0, 188.0, 16,  8000, 300.0 },
+};
+
+#define LCD_TESTS       ((int)(sizeof(lcd_tests) / sizeof(lcd_tests[0])))
+
+/* For the debugger */
+volatile int lcd_test;                              // Current test
+struct monitor_result lcd_result[2];                // Last result
+volatile int lcd_ok[LCD_TESTS][2];                  // Results with the right values
+volatile int lcd_wrong[LCD_TESTS][2];               // Results with wrong values
+volatile int lcd_missing[LCD_TESTS][2];             // Results without a signal
+
+/* A weaker signal from another direction, and then the test signal */
+void LoadLcdTest(const struct lcd_test_t *test)
+{
+    double block = 0.25;    // us
+    int i;
+
+    LoadLowZero(48.0, 48.0 * block);
+    LoadLowCos(48.0, 48.0 * block, test->amp / 4, test->angle + 90.0);
+    LoadLowZero(48.0, 48.0 * 2.0 * block);
+    for (i = 0; i < test->blocks; i++)
+        LoadLowCos(test->low_freq, test->low_freq * block, test->amp, test->angle);
+    LoadLowZero(48.0, 48.0 * 2.0 * block);
+
+    LoadHighZero(188.0, 188.0 * block);
+    LoadHighCos(188.0, 188.0 * block, test->amp / 4, test->angle + 90.0);
+    LoadHighZero(188.0, 188.0 * 2.0 * block);
+    for (i = 0; i < test->blocks; i++)
+        LoadHighCos(test->high_freq, test->high_freq * block, test->amp, test->angle);
+    LoadHighZero(188.0, 188.0 * 2.0 * block);
+}
+
+bool CheckLcdResult(const struct monitor_result *res, double freq, double length, double angle)
+{
+    double diff = fabs(res->angle - angle);
+
+    if (diff > 180.0)
+        diff = 360.0 - diff;
+
+    // The filters of the detector make the pulses a bit longer or shorter
+    return fabs(res->freq - freq) < 0.5 && fabs(res->length - length) < 0.15 && diff < 3.0;
+}
+
+void TestLcd()
+{
+    const struct lcd_test_t *test;
+    struct monitor_result res[2];
+    double freq;
+    int updates;
+    int band;
+
+    ConfigDetector();
+
+    for (;;)
+    {
+        for (lcd_test = 0; lcd_test < LCD_TESTS; lcd_test++)
+        {
+            test = &lcd_tests[lcd_test];
+            updates = 0;
+
+            // Repeat the signals, so there are some in every interval
+            while (updates < TEST_SECONDS * 1000 / LCD_MS)
+            {
+                LoadLcdTest(test);
+                StartSim();
+                usleep(100);
+
+                if (!MonitorUpdate(res))
+                    continue;
+
+                memcpy(lcd_result, res, sizeof(res));
+                updates++;
+
+                // The first interval may have signals from the last test
+                if (updates == 1)
+                    continue;
+
+                for (band = 0; band < 2; band++)
+                {
+                    freq = band ? test->high_freq : test->low_freq;
+
+                    if (!res[band].signal)
+                        lcd_missing[lcd_test][band]++;
+                    else if (CheckLcdResult(&res[band], freq, 0.25 * test->blocks, test->angle))
+                        lcd_ok[lcd_test][band]++;
+                    else
+                        lcd_wrong[lcd_test][band]++;
+                }
+            }
+        }
+    }
+}
+
+/* Turns the direction of the delay line simulator (sim_spi PCB) */
+void TestSimDir()
 {
     int i;
-    double a;
-    int val;
 
     for (;;)
     {
@@ -444,6 +663,11 @@ int main()
             sleep(1);
         }
     }
+}
+
+void TestGain()
+{
+    int val;
 
     SetGain(1, 0);
     
@@ -460,7 +684,14 @@ int main()
     val = GetGain(1, 0);
     val = GetGain(1, 1);
     val = GetGain(1, 2);
+    (void)val;
+}
 
+/* Pulses with different levels and frequencies from all directions */
+void TestPulses()
+{
+    int i;
+    double a;
 
     for (i = 0; i < 36; i++)
     {
@@ -493,6 +724,11 @@ int main()
 
     	StartSim();
     }
+}
+
+int main()
+{
+    TestLcd();
 
     return 0;
 }
