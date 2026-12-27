@@ -295,6 +295,7 @@ module det_signal(
   reg start_proc;
   reg proc_signal;
   reg proc_done;
+  wire burst_end = run[2] & has_signal & sample_count_ok & (err_ov | !valid_count);
   
   reg report_signal;
   reg valid_signal;
@@ -709,7 +710,9 @@ generate
             div_start <= 0;
             div_counter <= 0;
             div_delay <= 0;
-			accept_new_burst <= 1;
+			// A new burst must not start before the results of the last one are saved.
+			// A continuous signal is still valid when a burst ends at the maximum size.
+			accept_new_burst <= !(burst_end | start_proc);
         end
     end
 

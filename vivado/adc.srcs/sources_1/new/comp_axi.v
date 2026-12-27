@@ -80,9 +80,13 @@
 // Header Format (256 bits):
 //
 //      [ 63:  0]  sample identifier / timestamp
-//      [ 71: 64]  number of burst blocks
+//      [ 71: 64]  number of burst blocks, 0 if only the header is sent
 //      [ 79: 72]  flags
-//      [ 95: 80]  burst size (samples)
+//                   bit 7: header
+//                   bit 6: padding (added by axi_int)
+//                   bit 1: part of a continuous signal, only the header is sent
+//                   bit 0: too short, dropped by comp_burst
+//      [ 95: 80]  burst size (samples), at most 1024 for continuous signals
 //      [111: 96]  direction angle
 //      [127:112]  direction error (promille)
 //      [159:128]  mean frequency
@@ -132,6 +136,7 @@ module comp_axi(
     input wire [19:0] freq,
     input wire [15:0] angle,
     input wire [9:0] doa_error,
+    input wire cont,
     input wire [10:0] size,
     input wire [15:0] max_env,
     input wire [10:0] max_pos,
@@ -164,7 +169,7 @@ module comp_axi(
     reg [127:0] data_in;
     reg [255:0] header;
     
-    reg [10:0] size_diff;
+    reg [11:0] size_diff;
     
     reg [8:0] rd_ptr;
     reg [8:0] rd_blocks;
@@ -205,6 +210,7 @@ module comp_axi(
 	reg read_back;
 	reg std_done;
 	reg std_ok;
+	reg header_only;
 
     mul_freq mul_freq_i (
         .CLK(clk),     // input wire CLK
@@ -437,7 +443,7 @@ generate
     begin
         if (freq_delay == 1)
         begin
-            size_diff <= size - min_samples;            
+            size_diff <= {1'b0, size} - {1'b0, min_samples};
             std_done <= 1;
             freq_std <= freq_std_p[34:19];
         end
@@ -449,6 +455,7 @@ generate
     begin
         if (stat_ok)
         begin
+            header_only <= cont;
             header[63:0] <= sample;
             header[95:80] <= {5'b00000, size};
             header[111:96] <= angle;
@@ -467,10 +474,10 @@ generate
         begin
             if (std_done)
             begin
-                if (size_diff[10])
-                    header[79:72] <= 8'b10000001;
+                if (size_diff[11])
+                    header[79:72] <= {6'b100000, header_only, 1'b1};
                 else
-                    header[79:72] <= 8'b10000000;
+                    header[79:72] <= {6'b100000, header_only, 1'b0};
 
                 header[159:128] <= calc_freq;
                 header[223:208] <= env_std;
@@ -485,7 +492,10 @@ generate
     begin
         if (std_ok & !read_back & !wr & !mem_wr & !index)
         begin
-            header[71:64] <= wr_blocks;
+            if (header_only)
+                header[71:64] <= 0;
+            else
+                header[71:64] <= wr_blocks;
             read_back <= 1;
         end
         else
@@ -499,7 +509,7 @@ generate
             active <= 1;
             rd_ptr <= 0;
             data <= header[127:0];
-            rd_blocks <= {wr_blocks, 1'b0};
+            rd_blocks <= {header[71:64], 1'b0};
         end
         else 
         begin

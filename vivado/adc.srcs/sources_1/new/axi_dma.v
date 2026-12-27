@@ -126,7 +126,7 @@ module axi_dma(
     reg [20:0] app_used;
     reg [20:0] app_space;
     reg linux_has_space;
-    reg [6:0] linux_diff;
+    reg [7:0] linux_diff;
     
     reg app_active;
     reg app_done;
@@ -462,9 +462,12 @@ generate
                                 else
                                 begin
                                     mig_blocks <= mig_size;
-                                    mig_cmd_state <= MIG_ST_WAIT_DATA;
+                                    if (mig_size)
+                                        mig_cmd_state <= MIG_ST_WAIT_DATA;
+                                    else
+                                        mig_cmd_state <= MIG_ST_IDLE;    // Only a header, a zero length command is not allowed
                                 end
-                                mig_start_cmd <= 1;
+                                mig_start_cmd <= mig_preview | (mig_size != 0);
                             end
                             else
                                 mig_start_cmd <= 0;

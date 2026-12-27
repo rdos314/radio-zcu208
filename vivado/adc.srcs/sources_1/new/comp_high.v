@@ -307,7 +307,9 @@ generate
     begin
 	   if (raw_empty)
 	   begin
-	       raw_delay <= 10'b1110000000;
+	       // Must be longer than the time to analyse a burst of the maximum size, and
+	       // shorter than the size of the raw FIFO (1024)
+	       raw_delay <= 10'b1111000000;
            raw_rd <= 0;
        end
 	   else

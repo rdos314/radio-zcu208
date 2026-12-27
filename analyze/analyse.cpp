@@ -10,6 +10,9 @@
 #define MAP_SIZE     0x4000000
 #define MAP_ENTRIES  (MAP_SIZE >> 5)
 
+#define FLAG_PAD         0x40
+#define FLAG_CONTINUOUS  0x02
+
 struct AdcEntry
 {
     short int env;
@@ -46,7 +49,7 @@ bool print_one(volatile struct AdcHeader *header)
     int ms;
     int us;
 
-    if (header->flags & 0x40)
+    if (header->flags & FLAG_PAD)
     {
         printf("  pad: %d\n", header->blocks);
         return true;
@@ -84,6 +87,15 @@ bool print_one(volatile struct AdcHeader *header)
     printf("  max_env: %d\n", header->max_env);
     printf("  env_mean: %d\n", header->env_mean);
     printf("  env_std: %d\n", header->env_std);
+    printf("  size: %d\n", header->size);
+    printf("  continuous: %s\n", (header->flags & FLAG_CONTINUOUS) ? "true" : "false");
+
+    // Continuous signals, and pulses when the FPGA buffers are full, have no samples
+    if (header->blocks == 0)
+    {
+        printf("}\n\n");
+        return true;
+    }
 
     entry = (volatile struct AdcEntry *)(header+1);
     printf("  env: [");
@@ -97,6 +109,7 @@ bool print_one(volatile struct AdcHeader *header)
     }
     printf("]\n");
 
+    entry = (volatile struct AdcEntry *)(header+1);
     printf("  phase: [");
     for (i = 0; i < header->size; i++)
     {

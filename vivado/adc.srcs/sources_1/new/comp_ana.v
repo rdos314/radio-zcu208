@@ -185,6 +185,16 @@ module comp_ana(
     reg [19:0] pend_freq;
     reg [15:0] pend_angle;
     reg [9:0] pend_doa_error;
+
+    // Continuous signals are cut into bursts of the maximum size in det_signal.
+    // A burst is part of a continuous signal if it has the maximum size, or if it
+    // starts within 32 clocks of the end of such a burst.
+    // Only the header is sent then, and the statistics use at most the first 256
+    // clocks, so the statistics units can keep up and are available for pulses.
+    reg head_cont;
+    reg pend_cont;
+    reg [5:0] cont_gap;
+    wire curr_cont = head_cont | (pend_cont & !cont_gap[5]);
     
     wire stat_clk_0_raw;
     wire stat_clk_1_raw;
@@ -1071,7 +1081,7 @@ generate
 		begin
 			if (count == 1)
 			begin
-				stat_sample <= pend_sample;
+				stat_sample <= {pend_cont, pend_sample[60:0]};    // bit 61 is the continuous flag
 				stat_freq <= pend_freq;
 				stat_angle <= pend_angle;
 				stat_doa_error <= pend_doa_error;
@@ -1089,7 +1099,10 @@ generate
             ana_rd <= 1;
             run <= 1;
             size <= ana_out_data[24:16];
-            count <= ana_out_data[24:16];
+            if (curr_cont & ana_out_data[24])
+                count <= 9'd256;
+            else
+                count <= ana_out_data[24:16];
             stat_wr <= 0;
 			
             pend_sample <= {sample_counter_3, sample_counter_2, sample_counter_1, sample_counter_0};
@@ -1131,6 +1144,33 @@ generate
 					count <= 0;
 				end
             end
+        end
+	end
+
+    // ana_trig is one clock after the compare, so head_cont belongs to the same burst
+    always @(posedge clk) 
+	begin
+        head_cont <= (ana_out_data[24:20] == 5'b11111);
+	end
+
+    // Uses the monitor counter, because it also runs when all statistics units are busy
+    always @(posedge clk) 
+	begin
+        if (reset_int)
+        begin
+            pend_cont <= 0;
+            cont_gap <= 0;
+        end
+        else
+        begin
+            if (ana_trig & !ana_empty)
+                pend_cont <= curr_cont;
+
+            if (mon_count)
+                cont_gap <= 0;
+            else
+                if (!cont_gap[5])
+                    cont_gap <= cont_gap + 1;
         end
 	end
 
@@ -1457,8 +1497,7 @@ generate
                         if (axi_margin[8])
                         begin
                             axi_has_space <= 0;
-                            axi_curr_data[71:64] <= 0;
-                            axi_curr_data[95:80] <= 0;
+                            axi_curr_data[71:64] <= 0;    // No room for the samples, size is kept
                         end
                         else
                             axi_has_space <= 1;

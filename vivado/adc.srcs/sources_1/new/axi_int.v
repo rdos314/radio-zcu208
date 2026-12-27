@@ -221,11 +221,11 @@ module axi_int(
     reg [7:0] mix_blocks;
     reg [255:0] mix_data;
     
-    reg low_wr_1;
-    reg low_wr_2;
+    // Words are counted when they have passed through the FIFO, so state_blocks is
+    // always valid when pend_blocks is not zero.
+    reg [5:0] low_wr_delay;
 
-    reg high_wr_1;
-    reg high_wr_2;
+    reg [5:0] high_wr_delay;
     
     wire [255:0] mig_data;
     wire mig_full;
@@ -527,42 +527,46 @@ generate
             
     always @(posedge clk) 
     begin
-        low_wr_1 <= u_low_wr;
-        low_wr_2 <= low_wr_1;
+        if (reset)
+            low_wr_delay <= 0;
+        else
+            low_wr_delay <= {low_wr_delay[4:0], u_low_wr};
     end
 
     always @(posedge clk) 
     begin
-        case ({low_empty, low_rd, low_wr_2})
-            3'b000 : ;
-            3'b001 : pend_blocks[0] <= pend_blocks[0] + 1;
-            3'b010 : pend_blocks[0] <= pend_blocks[0] - 1;
-            3'b011 : ;
-            3'b100 : pend_blocks[0] <= 0;
-            3'b101 : pend_blocks[0] <= 0;
-            3'b110 : pend_blocks[0] <= 0;            
-            3'b111 : pend_blocks[0] <= 0;
-        endcase
+        if (reset)
+            pend_blocks[0] <= 0;
+        else
+        begin
+            case ({low_rd, low_wr_delay[5]})
+                2'b01 : pend_blocks[0] <= pend_blocks[0] + 1;
+                2'b10 : pend_blocks[0] <= pend_blocks[0] - 1;
+                default : ;
+            endcase
+        end
     end
     
     always @(posedge clk) 
     begin
-        high_wr_1 <= u_high_wr;
-        high_wr_2 <= high_wr_1;
+        if (reset)
+            high_wr_delay <= 0;
+        else
+            high_wr_delay <= {high_wr_delay[4:0], u_high_wr};
     end
 
     always @(posedge clk) 
     begin
-        case ({high_empty, high_rd, high_wr_2})
-            3'b000 : ;
-            3'b001 : pend_blocks[1] <= pend_blocks[1] + 1;
-            3'b010 : pend_blocks[1] <= pend_blocks[1] - 1;
-            3'b011 : ;
-            3'b100 : pend_blocks[1] <= 0;
-            3'b101 : pend_blocks[1] <= 0;
-            3'b110 : pend_blocks[1] <= 0;            
-            3'b111 : pend_blocks[1] <= 0;
-        endcase
+        if (reset)
+            pend_blocks[1] <= 0;
+        else
+        begin
+            case ({high_rd, high_wr_delay[5]})
+                2'b01 : pend_blocks[1] <= pend_blocks[1] + 1;
+                2'b10 : pend_blocks[1] <= pend_blocks[1] - 1;
+                default : ;
+            endcase
+        end
     end
 
     always @(posedge clk) 

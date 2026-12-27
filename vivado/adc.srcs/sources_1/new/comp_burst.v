@@ -131,7 +131,9 @@
 //
 // Sample indexing:
 // ----------------
-// - Absolute sample index is 62-bit input.
+// - Absolute sample index is 61-bit input.
+// - Bit 61 of rt_sample is set for a part of a continuous signal. Only the header
+//   is sent then.
 // - Internally propagated and adjusted during burst detection.
 // - Output corresponds to detected burst start.
 //
@@ -268,6 +270,7 @@ module comp_burst(
     reg [19:0] in_freq;
     reg [15:0] in_angle;
     reg [9:0] in_doa_error;
+    reg in_cont;
     
     reg [15:0] env_0;
     reg [15:0] env_1;
@@ -285,6 +288,7 @@ module comp_burst(
     reg [19:0] p1_freq;
     reg [15:0] p1_angle;
     reg [9:0] p1_doa_error;
+    reg p1_cont;
 	wire [63:0] p1_sample;
 	wire [10:0] p1_size;
 	wire [10:0] p1_max_pos;
@@ -302,6 +306,7 @@ module comp_burst(
     reg [19:0] p2_freq;
     reg [15:0] p2_angle;    
     reg [9:0] p2_doa_error;
+    reg p2_cont;
 	reg [10:0] p2_size;
 	reg [10:0] p2_max_pos;
 	reg [15:0] p2_max_env;
@@ -324,6 +329,7 @@ module comp_burst(
     wire [19:0] p3_freq;
     reg [15:0] p3_angle;
     reg [9:0] p3_doa_error;
+    reg p3_cont;
 	reg [10:0] p3_size;
 	reg [10:0] p3_max_pos;
 	reg [15:0] p3_max_env;
@@ -427,7 +433,7 @@ module comp_burst(
         .rd_clk(axi_clk),             // input wire rd_clk
         .din(burst_data),             // input wire [127 : 0] din
         .wr_en(burst_wr),             // input wire wr_en
-        .rd_en(axi_wr | axi_get | skip_wr),  // input wire rd_en
+        .rd_en((axi_wr & (blocks != 0)) | axi_get | skip_wr),  // input wire rd_en
         .dout(fifo_data),             // output wire [127 : 0] dout
         .empty(data_empty)            // output wire empty
     );
@@ -542,6 +548,7 @@ module comp_burst(
         .freq(p3_freq),
         .angle(p3_angle),
         .doa_error(p3_doa_error),
+        .cont(p3_cont),
         .size(p3_size),
         .max_env(p3_max_env),
         .max_pos(p3_max_pos),
@@ -678,7 +685,8 @@ generate
 		else
 		begin
 			rt_meta_rd <= 1;
-            in_sample <= rt_meta_out[61:0];
+            in_sample <= {1'b0, rt_meta_out[60:0]};
+            in_cont <= rt_meta_out[61];
             in_freq <= rt_meta_out[81:62];
             in_angle <= rt_meta_out[97:82];
             in_doa_error <= rt_meta_out[107:98];
@@ -698,6 +706,7 @@ generate
                 p1_freq <= in_freq;
                 p1_angle <= in_angle;
                 p1_doa_error <= in_doa_error;
+                p1_cont <= in_cont;
             end
         end
     end
@@ -747,6 +756,7 @@ generate
             p2_freq <= p1_freq;
             p2_angle <= p1_angle;
             p2_doa_error <= p1_doa_error;
+            p2_cont <= p1_cont;
             p2_size <= p1_size;
             p2_max_pos <= p1_max_pos;
             p2_max_env <= p1_max_env;
@@ -766,6 +776,7 @@ generate
             p3_sample <= p2_sample;
             p3_angle <= p2_angle;
             p3_doa_error <= p2_doa_error;
+            p3_cont <= p2_cont;
             p3_size <= p2_size;
             p3_max_pos <= p2_max_pos;
             p3_max_env <= p2_max_env;
