@@ -1,5 +1,6 @@
 # Adds mon_lcd (LCD data for the R5) and its AXI GPIO to the block design, and connects
-# the frequency output of comp_ana. Run it once, in one of these ways:
+# the frequency output of comp_ana. It also clocks the sample side of mon_rtdata with the
+# clock its inputs belong to. Run it once, in one of these ways:
 #   - in the Tcl console, with the project open:  source <path>/add_mon_lcd.tcl
 #   - without the GUI:                            vivado -mode batch -source add_mon_lcd.tcl
 set dir [file dirname [file normalize [info script]]]
@@ -44,6 +45,11 @@ foreach {band n} {low 0 high 1} {
     foreach {from to} {active active pulse pulse env_0 env_0 env_1 env_1 env_2 env_2 env_3 env_3 angle direction freq freq} {
         con comp_ana_$band/mon_$from mon_lcd_0/${band}_$to
     }
+
+    # mon_rtdata (LEDs) used fifo_clk of comp_ana, which comes from another MMCM
+    set pin [get_bd_pins mon_rtdata_$band/sample_clk]
+    disconnect_bd_net [get_bd_nets -of_objects $pin] $pin
+    con mts_0/comp_ana${n}_clk mon_rtdata_$band/sample_clk
 }
 
 assign_bd_address -offset 0x80070000 -range 8K \
