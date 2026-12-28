@@ -54,7 +54,9 @@
       "axi_lcd": "",
       "spi_lcd_0": "",
       "mon_rtdata_low": "",
-      "mon_rtdata_high": ""
+      "mon_rtdata_high": "",
+      "mon_lcd_0": "",
+      "axi_mon_lcd": ""
     },
     "interface_ports": {
       "led_8bits": {
@@ -3882,7 +3884,7 @@
         "has_run_ip_tcl": "true",
         "parameters": {
           "NUM_MI": {
-            "value": "8"
+            "value": "9"
           },
           "NUM_SI": {
             "value": "1"
@@ -3909,11 +3911,12 @@
               "M04_AXI",
               "M05_AXI",
               "M06_AXI",
-              "M07_AXI"
+              "M07_AXI",
+              "M08_AXI"
             ],
             "bd_attributes": {
               "BRIDGES": {
-                "value": "M00_AXI:M01_AXI:M02_AXI:M03_AXI:M04_AXI:M05_AXI:M06_AXI:M07_AXI",
+                "value": "M00_AXI:M01_AXI:M02_AXI:M03_AXI:M04_AXI:M05_AXI:M06_AXI:M07_AXI:M08_AXI",
                 "value_src": "auto"
               },
               "TYPE": {
@@ -4182,6 +4185,43 @@
             }
           },
           "M07_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "1"
+              },
+              "NUM_READ_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_READ_THREADS": {
+                "value": "1"
+              },
+              "NUM_WRITE_OUTSTANDING": {
+                "value": "8"
+              },
+              "NUM_WRITE_THREADS": {
+                "value": "1"
+              },
+              "RUSER_BITS_PER_BYTE": {
+                "value": "0"
+              },
+              "SUPPORTS_NARROW_BURST": {
+                "value": "0"
+              },
+              "WUSER_BITS_PER_BYTE": {
+                "value": "0"
+              }
+            },
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M08_AXI": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
@@ -6449,6 +6489,11 @@
             "direction": "O",
             "left": "15",
             "right": "0"
+          },
+          "mon_freq": {
+            "direction": "O",
+            "left": "19",
+            "right": "0"
           }
         }
       },
@@ -6659,6 +6704,11 @@
           "mon_angle": {
             "direction": "O",
             "left": "15",
+            "right": "0"
+          },
+          "mon_freq": {
+            "direction": "O",
+            "left": "19",
             "right": "0"
           }
         }
@@ -8352,7 +8402,7 @@
                 "value_src": "const_prop"
               },
               "CLK_DOMAIN": {
-                "value": "ps_mts_0_0_comp0_clk",
+                "value": "ps_mts_0_0_comp_ana0_clk",
                 "value_src": "default_prop"
               }
             }
@@ -8488,7 +8538,7 @@
                 "value_src": "const_prop"
               },
               "CLK_DOMAIN": {
-                "value": "ps_mts_0_0_comp1_clk",
+                "value": "ps_mts_0_0_comp_ana1_clk",
                 "value_src": "default_prop"
               }
             }
@@ -8595,6 +8645,191 @@
           },
           "channel_on": {
             "direction": "O"
+          }
+        }
+      },
+      "mon_lcd_0": {
+        "vlnv": "xilinx.com:module_ref:mon_lcd:1.0",
+        "ip_revision": "1",
+        "xci_name": "ps_mon_lcd_0_0",
+        "xci_path": "ip/ps_mon_lcd_0_0/ps_mon_lcd_0_0.xci",
+        "inst_hier_path": "mon_lcd_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "mon_lcd",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "low_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "500000000",
+                "value_src": "const_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "const_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "ps_mts_0_0_comp_ana0_clk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "low_active": {
+            "direction": "I"
+          },
+          "low_pulse": {
+            "direction": "I"
+          },
+          "low_env_0": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "low_env_1": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "low_env_2": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "low_env_3": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "low_direction": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "low_freq": {
+            "direction": "I",
+            "left": "19",
+            "right": "0"
+          },
+          "high_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "500000000",
+                "value_src": "const_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "const_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "ps_mts_0_0_comp_ana1_clk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "high_active": {
+            "direction": "I"
+          },
+          "high_pulse": {
+            "direction": "I"
+          },
+          "high_env_0": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "high_env_1": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "high_env_2": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "high_env_3": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "high_direction": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "high_freq": {
+            "direction": "I",
+            "left": "19",
+            "right": "0"
+          },
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "99999001",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "ps_zynq_ultra_ps_e_0_0_pl_clk0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "config_wr": {
+            "direction": "I"
+          },
+          "config_adr": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "config_data": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "axi_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "axi_out": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "axi_mon_lcd": {
+        "vlnv": "xilinx.com:ip:axi_gpio:2.0",
+        "ip_revision": "37",
+        "xci_name": "ps_axi_mon_lcd_0",
+        "xci_path": "ip/ps_axi_mon_lcd_0/ps_axi_mon_lcd_0.xci",
+        "inst_hier_path": "axi_mon_lcd",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_ALL_INPUTS_2": {
+            "value": "1"
+          },
+          "C_ALL_OUTPUTS": {
+            "value": "1"
+          },
+          "C_GPIO2_WIDTH": {
+            "value": "32"
+          },
+          "C_GPIO_WIDTH": {
+            "value": "16"
+          },
+          "C_IS_DUAL": {
+            "value": "1"
           }
         }
       }
@@ -8726,6 +8961,12 @@
           "axi_lcd/S_AXI"
         ]
       },
+      "axi_smc_M08_AXI": {
+        "interface_ports": [
+          "axi_smc/M08_AXI",
+          "axi_mon_lcd/S_AXI"
+        ]
+      },
       "axis_dwidth_converter_0_M_AXIS": {
         "interface_ports": [
           "axis_dwidth_converter_0/M_AXIS",
@@ -8847,10 +9088,11 @@
           "adc_control_0/config_adr",
           "ana_high/config_adr",
           "ana_low/config_adr",
-          "comp_ana_high/config_adr",
-          "comp_ana_low/config_adr",
           "mon_rtdata_low/config_adr",
-          "mon_rtdata_high/config_adr"
+          "mon_rtdata_high/config_adr",
+          "comp_ana_low/config_adr",
+          "comp_ana_high/config_adr",
+          "mon_lcd_0/config_adr"
         ]
       },
       "adc_control_0_config_data": {
@@ -8858,26 +9100,28 @@
           "adc_control_0/config_data",
           "ana_high/config_data",
           "ana_low/config_data",
-          "comp_ana_high/config_data",
-          "comp_ana_low/config_data",
           "mon_rtdata_low/config_data",
-          "mon_rtdata_high/config_data"
+          "mon_rtdata_high/config_data",
+          "comp_ana_low/config_data",
+          "comp_ana_high/config_data",
+          "mon_lcd_0/config_data"
         ]
       },
       "adc_control_0_config_high_wr": {
         "ports": [
           "adc_control_0/config_high_wr",
           "ana_high/config_wr",
-          "comp_ana_high/config_wr",
-          "mon_rtdata_high/config_wr"
+          "mon_rtdata_high/config_wr",
+          "comp_ana_high/config_wr"
         ]
       },
       "adc_control_0_config_low_wr": {
         "ports": [
           "adc_control_0/config_low_wr",
           "ana_low/config_wr",
+          "mon_rtdata_low/config_wr",
           "comp_ana_low/config_wr",
-          "mon_rtdata_low/config_wr"
+          "mon_lcd_0/config_wr"
         ]
       },
       "adc_control_0_data_out": {
@@ -9160,6 +9404,12 @@
           "spi_lcd_0/axi_in"
         ]
       },
+      "axi_mon_lcd_gpio_io_o": {
+        "ports": [
+          "axi_mon_lcd/gpio_io_o",
+          "mon_lcd_0/axi_in"
+        ]
+      },
       "axi_rf_gain_gpio_io_o": {
         "ports": [
           "axi_rf_gain/gpio_io_o",
@@ -9205,43 +9455,56 @@
       "comp_ana_high_mon_active": {
         "ports": [
           "comp_ana_high/mon_active",
-          "mon_rtdata_high/sample_active"
+          "mon_rtdata_high/sample_active",
+          "mon_lcd_0/high_active"
         ]
       },
       "comp_ana_high_mon_angle": {
         "ports": [
           "comp_ana_high/mon_angle",
-          "mon_rtdata_high/direction"
+          "mon_rtdata_high/direction",
+          "mon_lcd_0/high_direction"
         ]
       },
       "comp_ana_high_mon_env_0": {
         "ports": [
           "comp_ana_high/mon_env_0",
-          "mon_rtdata_high/env_0"
+          "mon_rtdata_high/env_0",
+          "mon_lcd_0/high_env_0"
         ]
       },
       "comp_ana_high_mon_env_1": {
         "ports": [
           "comp_ana_high/mon_env_1",
-          "mon_rtdata_high/env_1"
+          "mon_rtdata_high/env_1",
+          "mon_lcd_0/high_env_1"
         ]
       },
       "comp_ana_high_mon_env_2": {
         "ports": [
           "comp_ana_high/mon_env_2",
-          "mon_rtdata_high/env_2"
+          "mon_rtdata_high/env_2",
+          "mon_lcd_0/high_env_2"
         ]
       },
       "comp_ana_high_mon_env_3": {
         "ports": [
           "comp_ana_high/mon_env_3",
-          "mon_rtdata_high/env_3"
+          "mon_rtdata_high/env_3",
+          "mon_lcd_0/high_env_3"
+        ]
+      },
+      "comp_ana_high_mon_freq": {
+        "ports": [
+          "comp_ana_high/mon_freq",
+          "mon_lcd_0/high_freq"
         ]
       },
       "comp_ana_high_mon_pulse": {
         "ports": [
           "comp_ana_high/mon_pulse",
-          "mon_rtdata_high/pulse"
+          "mon_rtdata_high/pulse",
+          "mon_lcd_0/high_pulse"
         ]
       },
       "comp_ana_low_axi_data": {
@@ -9277,43 +9540,56 @@
       "comp_ana_low_mon_active": {
         "ports": [
           "comp_ana_low/mon_active",
-          "mon_rtdata_low/sample_active"
+          "mon_rtdata_low/sample_active",
+          "mon_lcd_0/low_active"
         ]
       },
       "comp_ana_low_mon_angle": {
         "ports": [
           "comp_ana_low/mon_angle",
-          "mon_rtdata_low/direction"
+          "mon_rtdata_low/direction",
+          "mon_lcd_0/low_direction"
         ]
       },
       "comp_ana_low_mon_env_0": {
         "ports": [
           "comp_ana_low/mon_env_0",
-          "mon_rtdata_low/env_0"
+          "mon_rtdata_low/env_0",
+          "mon_lcd_0/low_env_0"
         ]
       },
       "comp_ana_low_mon_env_1": {
         "ports": [
           "comp_ana_low/mon_env_1",
-          "mon_rtdata_low/env_1"
+          "mon_rtdata_low/env_1",
+          "mon_lcd_0/low_env_1"
         ]
       },
       "comp_ana_low_mon_env_2": {
         "ports": [
           "comp_ana_low/mon_env_2",
-          "mon_rtdata_low/env_2"
+          "mon_rtdata_low/env_2",
+          "mon_lcd_0/low_env_2"
         ]
       },
       "comp_ana_low_mon_env_3": {
         "ports": [
           "comp_ana_low/mon_env_3",
-          "mon_rtdata_low/env_3"
+          "mon_rtdata_low/env_3",
+          "mon_lcd_0/low_env_3"
+        ]
+      },
+      "comp_ana_low_mon_freq": {
+        "ports": [
+          "comp_ana_low/mon_freq",
+          "mon_lcd_0/low_freq"
         ]
       },
       "comp_ana_low_mon_pulse": {
         "ports": [
           "comp_ana_low/mon_pulse",
-          "mon_rtdata_low/pulse"
+          "mon_rtdata_low/pulse",
+          "mon_lcd_0/low_pulse"
         ]
       },
       "comp_high_active": {
@@ -9447,11 +9723,11 @@
           "rst_ps_333M/slowest_sync_clk",
           "axi_datamover_0/m_axi_s2mm_aclk",
           "axi_datamover_0/m_axis_s2mm_cmdsts_awclk",
+          "mts_0/mig_clk",
           "axi_dma_1/clk",
           "axi_int_0/clk",
-          "mts_0/mig_clk",
-          "comp_ana_high/axi_clk",
-          "comp_ana_low/axi_clk"
+          "comp_ana_low/axi_clk",
+          "comp_ana_high/axi_clk"
         ]
       },
       "ddr4_0_c0_init_calib_complete": {
@@ -9700,6 +9976,12 @@
           "axi_smc_1/S00_AXI_awprot"
         ]
       },
+      "mon_lcd_0_axi_out": {
+        "ports": [
+          "mon_lcd_0/axi_out",
+          "axi_mon_lcd/gpio2_io_i"
+        ]
+      },
       "mon_rtdata_high_angle": {
         "ports": [
           "mon_rtdata_high/angle",
@@ -9808,9 +10090,8 @@
       "mts_0_comp0_clk": {
         "ports": [
           "mts_0/comp0_clk",
-          "comp_ana_low/fifo_clk",
-          "mon_rtdata_low/sample_clk",
-          "comp_low/clk"
+          "comp_low/clk",
+          "comp_ana_low/fifo_clk"
         ]
       },
       "mts_0_comp0_reset": {
@@ -9822,9 +10103,8 @@
       "mts_0_comp1_clk": {
         "ports": [
           "mts_0/comp1_clk",
-          "comp_ana_high/fifo_clk",
-          "mon_rtdata_high/sample_clk",
-          "comp_high/clk"
+          "comp_high/clk",
+          "comp_ana_high/fifo_clk"
         ]
       },
       "mts_0_comp1_reset": {
@@ -9836,7 +10116,9 @@
       "mts_0_comp_ana0_clk": {
         "ports": [
           "mts_0/comp_ana0_clk",
-          "comp_ana_low/clk"
+          "comp_ana_low/clk",
+          "mon_lcd_0/low_clk",
+          "mon_rtdata_low/sample_clk"
         ]
       },
       "mts_0_comp_ana0_reset": {
@@ -9848,7 +10130,9 @@
       "mts_0_comp_ana1_clk": {
         "ports": [
           "mts_0/comp_ana1_clk",
-          "comp_ana_high/clk"
+          "comp_ana_high/clk",
+          "mon_lcd_0/high_clk",
+          "mon_rtdata_high/sample_clk"
         ]
       },
       "mts_0_comp_ana1_reset": {
@@ -9874,10 +10158,10 @@
           "deci_high/clk",
           "deci_low/clk",
           "usp_rf_data_converter_0/s2_axis_aclk",
-          "comp_high/raw_fifo_clk",
-          "comp_low/raw_fifo_clk",
           "freq_low_46_0/fifo_clk",
-          "freq_high_189_0/fifo_clk"
+          "freq_high_189_0/fifo_clk",
+          "comp_high/raw_fifo_clk",
+          "comp_low/raw_fifo_clk"
         ]
       },
       "mts_0_deci_resetn": {
@@ -9998,7 +10282,8 @@
           "axi_lcd/s_axi_aresetn",
           "spi_sim_dir_0/resetn",
           "spi_gain_0/resetn",
-          "spi_lcd_0/resetn"
+          "spi_lcd_0/resetn",
+          "axi_mon_lcd/s_axi_aresetn"
         ]
       },
       "spi_gain_0_axi_out": {
@@ -10194,12 +10479,14 @@
           "spi_lcd_0/clk",
           "ana_high/config_clk",
           "ana_low/config_clk",
-          "comp_ana_high/config_clk",
-          "comp_ana_high/pl_clk",
+          "mon_rtdata_low/clk",
+          "mon_rtdata_high/clk",
           "comp_ana_low/config_clk",
           "comp_ana_low/pl_clk",
-          "mon_rtdata_low/clk",
-          "mon_rtdata_high/clk"
+          "comp_ana_high/config_clk",
+          "comp_ana_high/pl_clk",
+          "axi_mon_lcd/s_axi_aclk",
+          "mon_lcd_0/clk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {
@@ -10222,6 +10509,11 @@
               "SEG_axi_lcd_Reg": {
                 "address_block": "/axi_lcd/S_AXI/Reg",
                 "offset": "0x0080030000",
+                "range": "8K"
+              },
+              "SEG_axi_mon_lcd_Reg": {
+                "address_block": "/axi_mon_lcd/S_AXI/Reg",
+                "offset": "0x0080070000",
                 "range": "8K"
               },
               "SEG_axi_rf_gain_Reg": {
