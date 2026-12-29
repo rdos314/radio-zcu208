@@ -4,6 +4,7 @@
 #include "xil_io.h"
 #include "xgpio_l.h"
 #include "xparameters.h"
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,6 +12,7 @@
 #include "monitor.h"
 #include "panel.h"
 #include "settings.h"
+#include "simdir.h"
 
 /* lcd.c */
 bool LcdPresent(void);
@@ -46,12 +48,19 @@ bool LcdWorking(void);
 #define LINE_SETTINGS   1
 #define LINE_SAVE       (LINE_SETTINGS + SETTING_COUNT)
 #define LINE_DEFAULTS   (LINE_SAVE + 1)
-#define LINE_COUNT      (LINE_DEFAULTS + 1)
+#define LINE_DELAY      (LINE_DEFAULTS + 1)
+#define LINE_COUNT      (LINE_DELAY + 1)
 
 #define MENU_ROWS       4           // LCD rows 1 to 4; row 0 = title, row 5 = range or message
 
 #define EDIT_SIZE       7
 #define RETRY_COUNT     1000        // Calls between the attempts to read the EEPROM
+
+/* Delay test */
+#define DELAY_STEP      10          // Degrees
+#define DELAY_RESULTS   2           // The first one may have signals from the last direction
+#define DELAY_MAX_ERROR 10.0        // Degrees
+#define DEGREE          "\x7F"      // Degree sign in the fonts of the PIC (pic/font.h)
 
 static bool adc_on = false;
 static bool loaded = false;         // The EEPROM has been read
@@ -65,6 +74,14 @@ static bool editing = false;
 static bool edit_new = false;       // The first digit replaces the old value
 static char edit[EDIT_SIZE + 1];
 static const char *message = "";
+
+static bool delay_open = false;         // The delay test is on the LCD of the menu
+static bool delay_auto;                 // Turns by itself
+static int delay_set;                   // Degrees
+static int delay_wait;                  // Results left until the direction is valid
+static uint8_t delay_count;             // Number of the last result
+static int delay_ok;
+static int delay_bad;
 
 static const char *adc_error = NULL;    // Set if the ADC does not work
 static bool gain_error[2];
@@ -122,6 +139,18 @@ static void ShowRow(int lcd, int row, bool inverted, const char *text)
     LcdQueueSmall(lcd, row, inverted, line + 1);
 }
 
+static void ShowLarge(int lcd, int row, const char *text)
+{
+    char line[18];
+
+    snprintf(line, sizeof(line), "L%-8.8s", text);
+    if (strcmp(line, shown[lcd][2 * row]) == 0)
+        return;
+
+    strcpy(shown[lcd][2 * row], line);
+    LcdQueueLarge(lcd, row, line + 1);
+}
+
 static void ShowMenu(void)
 {
     int lcd = menu_band;
@@ -148,6 +177,8 @@ static void ShowMenu(void)
             strcpy(text, "Save");
         else if (line == LINE_DEFAULTS)
             strcpy(text, "Set defaults");
+        else if (line == LINE_DELAY)
+            strcpy(text, "Delay test");
         else
         {
             id = line - LINE_SETTINGS;
@@ -218,11 +249,148 @@ static void Apply(void)
     }
 }
 
+/* Error: what row 4 shows; angle < 0 = no direction */
+static void ShowDelay(double angle, const char *error)
+{
+    char text[40];
+
+    snprintf(text, sizeof(text), "Set%4d" DEGREE, delay_set);
+    ShowLarge(menu_band, 0, text);
+
+    if (angle >= 0.0)
+        snprintf(text, sizeof(text), "Got%4d" DEGREE, (int)(angle + 0.5) % 360);
+    else
+        strcpy(text, "Got ---" DEGREE);
+    ShowLarge(menu_band, 1, text);
+
+    ShowRow(menu_band, 4, false, error);
+
+    snprintf(text, sizeof(text), delay_auto ? "OK %d BAD %d" : "PAUSED %d/%d", delay_ok, delay_bad);
+    ShowRow(menu_band, 5, false, text);
+}
+
+static bool SetDelay(void)
+{
+    delay_wait = DELAY_RESULTS;
+    return SimDirSet(delay_set, (double)SettingsGet(menu_band, SETTING_ANT_DIST) / 100.0);
+}
+
+static void ClearMenuLcd(void)
+{
+    LcdQueueClear(menu_band == 0, menu_band == 1);
+    memset(shown, 0, sizeof(shown));
+}
+
+static void OpenDelay(void)
+{
+    delay_set = 0;
+    delay_auto = true;
+    delay_ok = 0;
+    delay_bad = 0;
+
+    if (!SetDelay())
+    {
+        message = "Ant dist > 280";
+        return;
+    }
+
+    delay_open = true;
+    ClearMenuLcd();
+    ShowDelay(-1.0, adc_on ? "" : "ADC is off");
+}
+
+static void CloseDelay(void)
+{
+    if (delay_open)
+    {
+        delay_open = false;
+        SimDirOff();
+        ClearMenuLcd();
+    }
+}
+
+static void DelayKey(uint8_t key)
+{
+    switch (key)
+    {
+        case KEY_LEFT:
+        case KEY_RIGHT:
+            delay_auto = false;
+            delay_set = (delay_set + (key == KEY_RIGHT ? DELAY_STEP : 360 - DELAY_STEP)) % 360;
+            SetDelay();
+            ShowDelay(-1.0, adc_on ? "" : "ADC is off");
+            break;
+
+        case KEY_END:
+            delay_auto = !delay_auto;
+            delay_wait = DELAY_RESULTS;
+            ShowDelay(-1.0, adc_on ? "" : "ADC is off");
+            break;
+
+        case KEY_ESC:
+            CloseDelay();
+            ShowMenu();
+            break;
+    }
+}
+
+/* Called for new results of the monitor */
+static void UpdateDelay(const struct monitor_result *res)
+{
+    char text[40];
+    double error;
+
+    if (res->count == delay_count)
+        return;
+    delay_count = res->count;
+
+    if (!res->samples)
+    {
+        delay_wait = DELAY_RESULTS;
+        ShowDelay(-1.0, adc_on ? "No samples" : "ADC is off");
+        return;
+    }
+
+    if (delay_wait > 1)
+    {
+        delay_wait--;
+        return;
+    }
+
+    if (res->signal)
+    {
+        error = remainder(res->angle - (double)delay_set, 360.0);
+        snprintf(text, sizeof(text), "Error %6.1f" DEGREE, error);
+    }
+    else
+    {
+        error = 360.0;
+        strcpy(text, "No signal");
+    }
+
+    if (delay_auto)
+    {
+        if (fabs(error) <= DELAY_MAX_ERROR)
+            delay_ok++;
+        else
+            delay_bad++;
+    }
+
+    ShowDelay(res->signal ? res->angle : -1.0, text);
+
+    if (delay_auto)
+    {
+        delay_set = (delay_set + DELAY_STEP) % 360;
+        SetDelay();
+    }
+}
+
 /* Opens the menu on the LCD of a band; the other LCD shows the monitor */
 static void OpenMenu(int band)
 {
     bool other = menu_open;
 
+    CloseDelay();
     menu_open = true;
     menu_band = band;
     if (other)
@@ -237,6 +405,7 @@ static void OpenMenu(int band)
 
 static void CloseMenu(void)
 {
+    CloseDelay();
     menu_open = false;
     editing = false;
     LcdQueueFirst(-1);
@@ -324,6 +493,10 @@ static void RunLine(void)
             message = gain_error[menu_band] ? "GAIN FAILED" : "Defaults set";
             break;
 
+        case LINE_DELAY:
+            OpenDelay();
+            break;
+
         default:
             id = menu_line - LINE_SETTINGS;
             FormatValue(id, SettingsGet(menu_band, id), edit, sizeof(edit));
@@ -374,6 +547,8 @@ static void HandleKey(uint8_t key)
         else
             OpenMenu(band);
     }
+    else if (delay_open)
+        DelayKey(key);
     else if (menu_open)
     {
         if (editing)
@@ -381,7 +556,7 @@ static void HandleKey(uint8_t key)
         else
             MenuKey(key);
 
-        if (menu_open)
+        if (menu_open && !delay_open)
             ShowMenu();
     }
     else if (key == KEY_ESC)
@@ -427,6 +602,8 @@ void PanelInit(void)
     gain_seen[1] = false;
     menu_open = false;
     editing = false;
+    delay_open = false;
+    SimDirOff();
 
     loaded = false;
     SettingsDefaults(0);
@@ -462,6 +639,7 @@ void PanelAdcFailed(const char *text)
 
 void PanelUpdate(void)
 {
+    struct monitor_result res[2];
     uint8_t key;
     int band;
 
@@ -479,7 +657,7 @@ void PanelUpdate(void)
     {
         retry = 0;
         LoadSettings();
-        if (loaded && menu_open)
+        if (loaded && menu_open && !delay_open)
             ShowMenu();
     }
 
@@ -492,7 +670,10 @@ void PanelUpdate(void)
             if (menu_open && menu_band == band)
             {
                 memset(shown, 0, sizeof(shown));
-                ShowMenu();
+                if (delay_open)
+                    ShowDelay(-1.0, "");
+                else
+                    ShowMenu();
             }
             else if (gain_error[band] && !gain_seen[band])
                 ShowGainError(band);
@@ -504,5 +685,6 @@ void PanelUpdate(void)
     if (key && LcdWorking())
         HandleKey(key);
 
-    MonitorUpdate(NULL);
+    if (MonitorUpdate(res) && delay_open)
+        UpdateDelay(&res[menu_band]);
 }

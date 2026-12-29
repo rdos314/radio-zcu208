@@ -18,6 +18,14 @@
  * after a restart if it is saved with "Save". "Save" and "Set defaults" are for the band
  * of the menu, and "Start ADC" and "Stop ADC" for both bands.
  *
+ * "Delay test" tests the direction with the delay PCB connected to the band of the menu. It
+ * turns the direction 10 degrees at a time and compares it with the measured one. The ADC
+ * must be on.
+ *
+ *   END           Pauses and continues
+ *   LEFT, RIGHT   Pauses, and turns the direction
+ *   ESC           Back to the menu
+ *
  * If the gain of a band cannot be set, its LCD shows this instead of the monitor until ESC
  * is pressed.
  */

@@ -35,6 +35,7 @@ set(USER_COMPILE_SOURCES
 "../../control/src/monitor.c"
 "../../control/src/panel.c"
 "../../control/src/settings.c"
+"../../control/src/simdir.c"
 )
 
 # -----------------------------------------

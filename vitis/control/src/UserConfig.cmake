@@ -37,6 +37,7 @@ set(USER_COMPILE_SOURCES
 "monitor.c"
 "panel.c"
 "settings.c"
+"simdir.c"
 )
 
 # -----------------------------------------
