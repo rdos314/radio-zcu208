@@ -44,6 +44,10 @@ bool LcdPicRestarted(void);
 #define LINE_COUNT      (LINE_DEFAULTS + 1)
 
 #define MENU_ROWS       4           // LCD rows 1 to 4; row 0 = title, row 5 = range or message
+/* The PIC needs about 40 ms to draw a row. Rows that arrive while it draws are damaged; the
+   cause is not known yet (see TestLink in adctest). */
+#define ROW_US          50000
+
 #define EDIT_SIZE       7
 #define RETRY_COUNT     1000        // Calls between the attempts to read the EEPROM
 
@@ -109,7 +113,7 @@ static void ShowRow(int lcd, int row, bool inverted, const char *text)
 
     strcpy(shown[lcd][row], line);
     LcdWriteSmall(lcd, row, inverted, line + 1);
-    usleep(5000);       // Room in the receive FIFO of the PIC
+    usleep(ROW_US);
 }
 
 static void ShowMenu(void)

@@ -1080,68 +1080,58 @@ void TestPulses()
     }
 }
 
-/* Finds out why text on the LCDs is wrong. A marked row moves down and up on both LCDs, like in
-   the menu, with 5 ms between the rows on LCD 0 (as the menu has) and 50 ms on LCD 1. In
-   between, the link is tested with EEPROM reads, which have a CRC (LCD text has none). Row 5
-   shows the number of bad reads / all reads. Nothing is written to the EEPROM. */
+/* Is the link disturbed while the PIC draws on an LCD? Reads the EEPROM, which has a CRC, with
+   the LCDs idle and while a row is drawn (about 40 ms), and shows bad reads / all reads.
+   Nothing is written to the EEPROM. */
 bool LcdLinkOk(int index);
 
-volatile uint32_t link_reads;
-volatile uint32_t link_bad;
+/* 0 = LCDs idle, 1 = drawing on LCD 0, 2 = drawing on LCD 1 */
+volatile uint32_t link_reads[3];
+volatile uint32_t link_bad[3];
 
 void TestLink()
 {
-    char text[24];
-    int pos = 0;
-    int step = 1;
-    int old;
-    int lcd;
-    int row;
+    static const char *name[3] = { "Idle", "LCD0", "LCD1" };
+    char text[40];
+    int count = 0;
+    int test;
     int i;
 
     LcdClear(true, true);
-    usleep(200000);
-
-    for (lcd = 0; lcd < 2; lcd++)
-    {
-        for (row = 0; row < 5; row++)
-        {
-            snprintf(text, sizeof(text), "Row %d ABCDEFGHIJ", row);
-            LcdWriteSmall(lcd, row, row == 0, text);
-            usleep(50000);
-        }
-    }
+    usleep(300000);
 
     for (;;)
     {
-        for (i = 0; i < 100; i++)
+        for (test = 0; test < 3; test++)
         {
-            link_reads++;
-            if (!LcdLinkOk(i % 64))
-                link_bad++;
-        }
-
-        old = pos;
-        if (pos + step < 0 || pos + step > 4)
-            step = -step;
-        pos += step;
-
-        for (lcd = 0; lcd < 2; lcd++)
-        {
-            // Top row first, like the menu
-            for (row = 0; row < 5; row++)
+            if (test)
             {
-                if (row != old && row != pos)
-                    continue;
-                snprintf(text, sizeof(text), "Row %d ABCDEFGHIJ", row);
-                LcdWriteSmall(lcd, row, row == pos, text);
-                usleep(lcd ? 50000 : 5000);
+                // Inverted and normal in turn, so all pixels of the row change
+                LcdWriteSmall(test - 1, 5, count & 1, "0123456789ABCDEF");
+                usleep(2000);
             }
-            snprintf(text, sizeof(text), "%u/%u", (unsigned)link_bad, (unsigned)link_reads);
-            LcdWriteSmall(lcd, 5, false, text);
-            usleep(50000);
+
+            for (i = 0; i < 40; i++)
+            {
+                link_reads[test]++;
+                if (!LcdLinkOk(i))
+                    link_bad[test]++;
+            }
+            usleep(100000);
         }
-        usleep(300000);
+
+        if (++count % 10 == 0)
+        {
+            for (test = 0; test < 3; test++)
+            {
+                snprintf(text, sizeof(text), "%s %u/%u", name[test],
+                         (unsigned)link_bad[test], (unsigned)link_reads[test]);
+                LcdWriteSmall(0, test, false, text);
+                usleep(100000);
+                LcdWriteSmall(1, test, false, text);
+                usleep(100000);
+            }
+        }
     }
 }
 
