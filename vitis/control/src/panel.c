@@ -20,7 +20,8 @@ void LcdClear(bool lcd0, bool lcd1);
 uint8_t LcdGetKey(void);
 bool LcdPicRestarted(void);
 
-/* Read pointer register of axi_dma.v. Linux also uses it. */
+/* Commands in the read pointer register of axi_dma.v. Linux writes its read position there,
+   without bit 31, which does not start or stop the ADC. */
 #define ADC_STOP        0x80000000
 #define ADC_START       0x80000001
 
@@ -340,6 +341,8 @@ static void LoadSettings(void)
 
 void PanelInit(void)
 {
+    PanelAdc(false);    // It may still be running from before a restart of the R5
+
     loaded = false;
     SettingsDefaults(0);
     SettingsDefaults(1);

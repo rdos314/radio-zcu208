@@ -135,7 +135,7 @@ int main()
     char* data_buf;
     int* regs;
     bool ok;
-    int pos;
+    int pos = 0;
     struct AdcHeader *header;
     volatile int* write_ptr_reg; // Input from PL
     volatile int* read_ptr_reg; // Output to PL
@@ -155,14 +155,15 @@ int main()
         write_ptr_reg = &regs[0];
         read_ptr_reg  = &regs[2];
 
+        // The front panel starts and stops the ADC, so it may have been running for a while.
+        // Skip the old data. The write pointer is always at the start of a block.
+        pos = *write_ptr_reg;
+        *read_ptr_reg = pos;
+
         ok = true;
     }
     else
         ok = false;
-
-    *read_ptr_reg = 0x80000001;
-    pos = 0;
-    *read_ptr_reg = pos;
 
     while (ok)
     {
@@ -176,6 +177,9 @@ int main()
             if (pos == *write_ptr_reg) {
                 poll(fds, 1, -1);
             }
+
+            // Check the pointer again; there may be no data while the ADC is stopped
+            continue;
         }
     
         header = (struct AdcHeader *)(data_buf + (pos << 5));

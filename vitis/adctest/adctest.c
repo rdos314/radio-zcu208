@@ -865,7 +865,7 @@ void TestPanel()
 /* the LCDs. Run control first, it sets up the clocks, the converters and the  */
 /* gain. The samples go on until the FPGA is reset.                           */
 /*****************************************************************************/
-#define ADC_START       0x80000001  // To the read pointer register, like Linux does
+#define ADC_START       0x80000001  // To the read pointer register of Linux
 
 /* For the debugger */
 volatile int adc_updates;               // LCD intervals
@@ -1080,12 +1080,12 @@ void TestPulses()
     }
 }
 
-/* Front panel with the real ADC: monitor and menus (F1 = low band, F2 = high band). Run control
+/* Front panel with the real ADC: monitor and menus (F1 = low band, F2 = high band). The ADC
+   is off until it is started from a menu. Run control
    first. The keys are described in ../control/src/panel.h. */
 void TestMenu()
 {
     PanelInit();
-    PanelAdc(true);
 
     for (;;)
     {

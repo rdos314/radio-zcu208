@@ -19,7 +19,8 @@
  * of the menu, and "Start ADC" and "Stop ADC" for both bands.
  */
 
-/* Reads the settings from the EEPROM and uses them */
+/* Stops the ADC, reads the settings from the EEPROM and uses them. The ADC is off until it
+   is started from a menu or with PanelAdc. */
 void PanelInit(void);
 
 /* Call this often from the main loop */
