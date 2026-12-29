@@ -11,6 +11,7 @@
 #include "math.h"
 #include "memory.h"
 #include "../control/src/monitor.h"
+#include "../control/src/panel.h"
 
 /* In ../control/src/lcd.c */
 bool LcdPresent(void);
@@ -871,6 +872,13 @@ volatile int adc_updates;               // LCD intervals
 volatile int adc_no_samples[2];         // Intervals without samples, should not go up
 volatile int adc_signals[2];            // Intervals with a signal
 
+static void StartSamples()
+{
+    // The samples also go to the buffer of Linux at 0x74000000, which nobody reads here.
+    // It gets full, but the monitor does not depend on it.
+    XGpio_WriteReg(XPAR_GPIO_LINUX_PTR_BASEADDR, XGPIO_DATA2_OFFSET, ADC_START);
+}
+
 void TestAdc()
 {
     struct monitor_result res[2];
@@ -878,9 +886,7 @@ void TestAdc()
 
     ConfigDetector();
 
-    // The samples also go to the buffer of Linux at 0x74000000, which nobody reads here.
-    // It gets full, but the monitor does not depend on it.
-    XGpio_WriteReg(XPAR_GPIO_LINUX_PTR_BASEADDR, XGPIO_DATA2_OFFSET, ADC_START);
+    StartSamples();
 
     LcdClear(true, true);
 
@@ -901,6 +907,100 @@ void TestAdc()
         }
 
         usleep(1000);
+    }
+}
+
+/*****************************************************************************/
+/* Delay PCB with the real ADC: turns the direction in steps of 10 degrees and */
+/* compares it with the measured one. Run control first. The LCD of the tested */
+/* band shows the monitor and the other one the comparison.                   */
+/*****************************************************************************/
+#define DIR_BAND        MONITOR_LOW // Band that the delay PCB is connected to
+#define DIR_STEPS       36
+#define DIR_MAX_ERROR   10.0        // Degrees
+
+/* For the debugger */
+volatile double dir_angle[DIR_STEPS];   // Measured direction, last turn
+volatile double dir_error[DIR_STEPS];   // Measured - set, -180 to 180
+volatile int dir_ok;                    // Error up to DIR_MAX_ERROR
+volatile int dir_wrong;                 // Larger error
+volatile int dir_missing;               // No signal
+
+static void ShowDir(int set, const struct monitor_result *res, double error)
+{
+    int lcd = DIR_BAND == MONITOR_LOW ? 1 : 0;
+    char text[24];
+
+    snprintf(text, sizeof(text), "Set%4d\x7F", set);
+    LcdWriteLarge(lcd, 0, text);
+    usleep(5000);
+
+    if (res->signal)
+        snprintf(text, sizeof(text), "Got%4d\x7F", (int)(res->angle + 0.5) % 360);
+    else
+        strcpy(text, "Got ---\x7F");
+    LcdWriteLarge(lcd, 1, text);
+    usleep(5000);
+
+    if (res->signal)
+        snprintf(text, sizeof(text), "Error %6.1f\x7F", error);
+    else
+        strcpy(text, "No signal");
+    ShowPanelRow(lcd, 4, text);
+
+    snprintf(text, sizeof(text), "OK %d BAD %d", dir_ok, dir_wrong + dir_missing);
+    ShowPanelRow(lcd, 5, text);
+}
+
+void TestDir()
+{
+    struct monitor_result res[2];
+    double error;
+    int updates;
+    int i;
+
+    ConfigDetector();
+    StartSamples();
+    LcdClear(true, true);
+
+    for (;;)
+    {
+        for (i = 0; i < DIR_STEPS; i++)
+        {
+            SetSimAngle((double)i * 10.0, DIR_BAND == MONITOR_LOW ? LOW_DIST : HIGH_DIST);
+
+            // The first interval also has signals from the last direction
+            updates = 0;
+            while (updates < 2)
+            {
+                if (MonitorUpdate(res))
+                    updates++;
+                usleep(1000);
+            }
+            memcpy(lcd_result, res, sizeof(res));
+
+            error = 0.0;
+            if (res[DIR_BAND].signal)
+            {
+                error = res[DIR_BAND].angle - (double)i * 10.0;
+                if (error > 180.0)
+                    error -= 360.0;
+                if (error < -180.0)
+                    error += 360.0;
+
+                dir_angle[i] = res[DIR_BAND].angle;
+                dir_error[i] = error;
+
+                if (fabs(error) <= DIR_MAX_ERROR)
+                    dir_ok++;
+                else
+                    dir_wrong++;
+            }
+            else
+                dir_missing++;
+
+            ShowDir(i * 10, &res[DIR_BAND], error);
+        }
     }
 }
 
@@ -980,9 +1080,25 @@ void TestPulses()
     }
 }
 
+/* Front panel with the real ADC: monitor and menus (F1 = low band, F2 = high band). Run control
+   first. The keys are described in ../control/src/panel.h. */
+void TestMenu()
+{
+    PanelInit();
+    PanelAdc(true);
+
+    for (;;)
+    {
+        PanelUpdate();
+        usleep(1000);
+    }
+}
+
 int main()
 {
-    TestAdc();
+    TestMenu();
+//    TestDir();
+//    TestAdc();
 //    TestPanel();
 //    TestLcd();
 

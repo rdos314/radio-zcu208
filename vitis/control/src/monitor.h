@@ -30,4 +30,11 @@ void MonitorRead(struct monitor_result res[2]);
    true if there were new results; they are copied to res unless it is NULL. */
 bool MonitorUpdate(struct monitor_result res[2]);
 
+/* Clear both LCDs and show the next results in full, after the PIC has lost the text */
+void MonitorReset(void);
+
+/* False: the LCD of the band is used for something else and is left alone. True: clear it
+   and show the monitor again. */
+void MonitorShow(int band, bool show);
+
 #endif

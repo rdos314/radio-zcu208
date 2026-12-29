@@ -39,6 +39,9 @@
 #error "SPI_DIAG and STANDALONE_TEST both use the LCDs"
 #endif
 
+// OFFLINE on the LCDs when the FPGA does not answer. Needs the reply line and the LCDs.
+#define LINK_WATCH (!STANDALONE_TEST && !SPI_DIAG && !SPI_ONE_WAY)
+
 // LCD R/W is tied to GND: writes are paced by a fixed worst-case busy delay (LCD_BUSY_US).
 
 /*
@@ -181,8 +184,13 @@ static volatile uint8_t key_tail = 0;   // written by ISR
 // Set at boot, cleared when the FPGA reads ADDR_PIC_STATUS (tells it to resend state)
 static volatile bool pic_reset_pending = true;
 
-// Idle MISO level: "read my status" (key pending or restarted)
-#define attention() (key_available() || pic_reset_pending)
+// Link watch: set by the ISR on each status read, and by main() for each valid write
+static volatile bool link_seen = false;
+// Asks for a status read to see if the FPGA is there; cleared by the status read
+static volatile bool link_ping = false;
+
+// Idle MISO level: "read my status" (key pending, restarted or link check)
+#define attention() (key_available() || pic_reset_pending || link_ping)
 #define MISO_IDLE_LEVEL (SPI_ONE_WAY ? 1 : ((attention() ? 1 : 0) ^ SPI_DOUT_INVERTED))
 
 // --- RAM-cached EEPROM configuration: main() writes (with GIE off), ISR reads ---
@@ -326,6 +334,8 @@ static void spi_byte_isr(void)
                 tx = (uint8_t)((pic_reset_pending ? PIC_STATUS_RESET : 0) |
                                (key_available() ? PIC_STATUS_KEY : 0));
                 pic_reset_pending = false;
+                link_ping = false;
+                link_seen = true;
             }
             else if (addr >= ADDR_EEPROM_START)
             {
@@ -897,6 +907,85 @@ static void realtime_write(uint8_t ch, uint8_t vu_err, uint8_t dir)
     meter_write(ch ? LED_VU_HIGH : LED_VU_LOW, vu);
 }
 
+// =====================================================================================
+// Link watch: OFFLINE on the LCDs and all FPGA LEDs off when the FPGA is gone
+// =====================================================================================
+#if LINK_WATCH
+#define LINK_PING_TICKS     200     // 1 s without a valid frame: ask the FPGA for a status read
+#define LINK_OFFLINE_TICKS  300     // 1.5 s: no answer, the FPGA is off, not loaded or unplugged
+
+static bool link_online = true;
+
+// Called for every valid frame, before its data is used
+static void link_up(void)
+{
+    link_seen = true;
+    if (!link_online)
+    {
+        link_online = true;
+        lcd_clear(0);
+        lcd_clear(1);
+    }
+}
+
+static void link_down(void)
+{
+    link_online  = false;
+    fpga_op_leds = 0;
+    realtime_write(0, 0, 0);
+    realtime_write(1, 0, 0);
+    for (uint8_t id = 0; id < 2; id++)
+    {
+        lcd_clear(id);
+        lcd_set_row(id, 2, LCD_MODE_LARGE, false, "OFFLINE", 7);
+    }
+    pic_reset_pending = true; // The FPGA must send everything again when it is back
+}
+
+// Every 5 ms. spi_lcd reads the PIC status by itself when the attention level (MISO while
+// CS is high) rises, so a quiet FPGA also answers. The level goes low for one tick first,
+// because it may already be high (a key that nobody has read). Repeated while offline.
+static void link_watch_task(void)
+{
+    static uint16_t ticks = 0;
+    bool idle;
+
+    if (link_seen)
+    {
+        link_up();
+        link_seen = false;
+        ticks = 0;
+        return;
+    }
+
+    ticks++;
+    idle = (CS_PIN == 1 && SSP1CON1bits.SSPEN == 0);
+    if (ticks == LINK_PING_TICKS)
+    {
+        if (idle)
+        {
+            MISO_LAT = (0 ^ SPI_DOUT_INVERTED);
+        }
+    }
+    else if (ticks == LINK_PING_TICKS + 1)
+    {
+        link_ping = true;
+        if (idle)
+        {
+            MISO_LAT = MISO_IDLE_LEVEL;
+        }
+    }
+    else if (ticks >= LINK_OFFLINE_TICKS)
+    {
+        ticks = 0;
+        if (link_online)
+        {
+            link_down();
+        }
+    }
+}
+#endif
+
 static void spi_frame_process(const spi_frame_t *f)
 {
     uint8_t addr = f->cmd & 0x7F;
@@ -958,6 +1047,12 @@ static void spi_frame_process(const spi_frame_t *f)
     }
     else if (addr >= ADDR_LCD0_SMALL_NORM_START)
     {
+#if LINK_WATCH
+        if (addr <= ADDR_LCD1_LARGE_END)
+        {
+            link_up();
+        }
+#endif
         // LCD text rows. Small: 0x10-0x2D (bit 5 = LCD, bit 3 = inverted, bits 2:0 = row)
         //                Large: 0x30-0x3A (bit 3 = LCD, bits 2:0 = row)
         uint8_t row = addr & 0x07;
@@ -982,15 +1077,24 @@ static void spi_frame_process(const spi_frame_t *f)
     {
         if (f->len == REALTIME_FRAME_LEN)
         {
+#if LINK_WATCH
+            link_up();
+#endif
             realtime_write(addr & 0x01, d0, f->data[1]);
         }
     }
     else if (addr == ADDR_GENERIC_LEDS)
     {
+#if LINK_WATCH
+        link_up();
+#endif
         fpga_op_leds = d0 & STATE_FPGA_MASK;
     }
     else if (addr == ADDR_LCD_CLEAR)
     {
+#if LINK_WATCH
+        link_up();
+#endif
         if (d0 & 0x01) lcd_clear(0);
         if (d0 & 0x02) lcd_clear(1);
     }
@@ -1116,6 +1220,9 @@ static void slow_tick_task(void)
     static uint8_t heartbeat_cnt = 0;
 
     keypad_scan_task();
+#if LINK_WATCH
+    link_watch_task();
+#endif
 
 #if STANDALONE_TEST
     // VU scan, both bands in step: one LED at a time, bit 0 (LSB latch) .. bit 15 (MSB latch), moving on

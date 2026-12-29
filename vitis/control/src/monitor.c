@@ -39,6 +39,7 @@ bool LcdPicRestarted(void);
 
 static char shown[2][ROWS][17];     // Text on the LCDs
 static uint8_t last_count[2];
+static bool hidden[2];              // The LCD is used for something else
 
 static uint32_t ReadWord(int band, int word)
 {
@@ -121,6 +122,25 @@ static void FormatResult(const struct monitor_result *res, char text[ROWS][17])
     snprintf(text[3], 17, "Level %5.1f dBFS", res->level);
 }
 
+void MonitorReset(void)
+{
+    LcdClear(true, true);
+    memset(shown, 0, sizeof(shown));
+    last_count[0] = 0;
+    last_count[1] = 0;
+}
+
+void MonitorShow(int band, bool show)
+{
+    hidden[band] = !show;
+    if (show)
+    {
+        LcdClear(band == 0, band == 1);
+        memset(shown[band], 0, sizeof(shown[band]));
+        last_count[band] = 0;
+    }
+}
+
 bool MonitorUpdate(struct monitor_result res[2])
 {
     struct monitor_result now[2];
@@ -129,14 +149,10 @@ bool MonitorUpdate(struct monitor_result res[2])
     int band;
     int row;
 
-    // The PIC has lost the text: clear the displays and write all rows again
-    if (LcdPicRestarted())
-    {
-        LcdClear(true, true);
-        memset(shown, 0, sizeof(shown));
-        last_count[0] = 0;
-        last_count[1] = 0;
-    }
+    // The PIC has lost the text: clear the displays and write all rows again. Whoever uses
+    // a hidden LCD must check this, because it also has to write its text again.
+    if (!hidden[0] && !hidden[1] && LcdPicRestarted())
+        MonitorReset();
 
     MonitorRead(now);
 
@@ -147,6 +163,9 @@ bool MonitorUpdate(struct monitor_result res[2])
 
         last_count[band] = now[band].count;
         updated = true;
+        if (hidden[band])
+            continue;
+
         FormatResult(&now[band], text);
 
         for (row = 0; row < ROWS; row++)
