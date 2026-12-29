@@ -14,6 +14,13 @@
 
 /* In ../control/src/lcd.c */
 bool LcdPresent(void);
+void LcdWriteSmall(int lcd, int row, bool inverted, const char *text);
+void LcdWriteLarge(int lcd, int row, const char *text);
+void LcdClear(bool lcd0, bool lcd1);
+uint8_t LcdGetKey(void);
+bool LcdPicRestarted(void);
+bool LcdEepromRead(int index, uint32_t *val);
+bool LcdEepromWrite(int index, uint32_t val);
 
 
 #define PI              3.1415926535897932384626433832795028841971693993751
@@ -661,6 +668,183 @@ void TestLcd()
     }
 }
 
+/*****************************************************************************/
+/* Keypad and EEPROM test of the front panel. LCD 0 shows the keys and LCD 1  */
+/* the EEPROM test. Uses EEPROM DWORD 63 and restores it at the end.          */
+/*****************************************************************************/
+#define TEST_DWORD      63
+
+struct key_test_t
+{
+    uint8_t code;
+    char mark;          // In the list of keys that are left
+    const char *name;
+};
+
+/* Same codes as keymap_lut in pic/debug.c */
+static const struct key_test_t key_tests[] =
+{
+    { '0', '0', "0" }, { '1', '1', "1" }, { '2', '2', "2" }, { '3', '3', "3" },
+    { '4', '4', "4" }, { '5', '5', "5" }, { '6', '6', "6" }, { '7', '7', "7" },
+    { '8', '8', "8" }, { '9', '9', "9" }, { '.', '.', "." },
+    { 0x81, 'U', "UP" }, { 0x82, 'D', "DOWN" }, { 0x84, 'L', "LEFT" }, { 0x83, 'R', "RIGHT" },
+    { 0x08, 'X', "DEL" }, { 0x1B, 'E', "ESC" }, { 0x0D, 'N', "END" },
+    { 0x91, 'A', "F1" }, { 0x92, 'B', "F2" },
+};
+
+#define KEY_COUNT       ((int)(sizeof(key_tests) / sizeof(key_tests[0])))
+
+/* For the debugger */
+volatile int key_hits[KEY_COUNT];       // Presses of each key
+volatile int key_unknown;               // Codes that no key has
+volatile uint8_t key_last;              // Last code
+volatile int eeprom_ok;                 // Write and read back: right
+volatile int eeprom_bad;                // and wrong
+volatile int eeprom_saved;              // After a PIC restart: 1 = right, -1 = wrong, 0 = not done
+volatile bool eeprom_restored;          // The old value is back
+
+void ShowPanelRow(int lcd, int row, const char *text)
+{
+    LcdWriteSmall(lcd, row, false, text);
+    usleep(5000);       // Room in the receive FIFO of the PIC
+}
+
+void ShowKeys()
+{
+    char left[KEY_COUNT + 1];
+    char text[24];
+    const char *name = "-";
+    int count = 0;
+    int i;
+
+    for (i = 0; i < KEY_COUNT; i++)
+    {
+        if (key_tests[i].code == key_last)
+            name = key_tests[i].name;
+        if (key_hits[i] == 0)
+            left[count++] = key_tests[i].mark;
+    }
+    left[count] = 0;
+
+    LcdWriteLarge(0, 0, name);
+    usleep(5000);
+    snprintf(text, sizeof(text), "Code %02X", key_last);
+    ShowPanelRow(0, 2, text);
+    ShowPanelRow(0, 3, count ? "Keys left:" : "All keys OK");
+    snprintf(text, sizeof(text), "%.16s", left);
+    ShowPanelRow(0, 4, text);
+    if (count > 16)
+        ShowPanelRow(0, 5, left + 16);
+    else
+    {
+        snprintf(text, sizeof(text), "Unknown %d", key_unknown);
+        ShowPanelRow(0, 5, key_unknown ? text : "");
+    }
+}
+
+void ShowEeprom()
+{
+    char text[24];
+
+    ShowPanelRow(1, 0, "EEPROM test");
+    snprintf(text, sizeof(text), "OK %d BAD %d", eeprom_ok, eeprom_bad);
+    ShowPanelRow(1, 1, text);
+
+    if (eeprom_bad)
+        ShowPanelRow(1, 2, "Write/read fails");
+    else if (eeprom_saved == 0)
+        ShowPanelRow(1, 2, "Restart the PIC");
+    else
+        ShowPanelRow(1, 2, eeprom_saved > 0 ? "Saved OK" : "NOT SAVED");
+
+    if (eeprom_restored)
+        ShowPanelRow(1, 3, "Restored");
+    else
+        ShowPanelRow(1, 3, eeprom_saved ? "NOT RESTORED" : "");
+}
+
+void TestPanel()
+{
+    static const uint32_t patterns[] = { 0x00000000, 0xFFFFFFFF, 0xA55A3CC3, 0x01020304 };
+    uint32_t old = 0;
+    uint32_t val;
+    uint8_t key;
+    bool wait_restart = false;
+    int i;
+
+    LcdPicRestarted();      // Ignore a restart before the test
+    LcdClear(true, true);
+
+    // The PIC answers reads from its RAM, so this tests the link and the CRC. Without
+    // the old value nothing is written, because it could not be restored.
+    if (LcdEepromRead(TEST_DWORD, &old))
+    {
+        for (i = 0; i < (int)(sizeof(patterns) / sizeof(patterns[0])); i++)
+        {
+            if (LcdEepromWrite(TEST_DWORD, patterns[i]))
+                eeprom_ok++;
+            else
+                eeprom_bad++;
+        }
+
+        // Only a restart of the PIC shows if a value is really in the EEPROM. The
+        // inverse of the old value can't be there from before.
+        if (LcdEepromWrite(TEST_DWORD, ~old))
+            eeprom_ok++;
+        else
+            eeprom_bad++;
+
+        usleep(100000);     // The PIC needs ~4 ms per byte
+
+        if (eeprom_bad)
+            eeprom_restored = LcdEepromWrite(TEST_DWORD, old);
+        else
+            wait_restart = true;
+    }
+    else
+        eeprom_bad++;
+
+    ShowEeprom();
+    ShowKeys();
+
+    for (;;)
+    {
+        if (LcdPicRestarted())
+        {
+            usleep(100000);
+
+            if (wait_restart)
+            {
+                wait_restart = false;
+                eeprom_saved = (LcdEepromRead(TEST_DWORD, &val) && val == ~old) ? 1 : -1;
+                eeprom_restored = LcdEepromWrite(TEST_DWORD, old);
+            }
+
+            // The PIC has lost the text
+            ShowEeprom();
+            ShowKeys();
+        }
+
+        key = LcdGetKey();
+        if (key)
+        {
+            key_last = key;
+            for (i = 0; i < KEY_COUNT; i++)
+                if (key_tests[i].code == key)
+                    break;
+
+            if (i < KEY_COUNT)
+                key_hits[i]++;
+            else
+                key_unknown++;
+
+            ShowKeys();
+        }
+
+        usleep(10000);
+    }
+}
+
 /* Turns the direction of the delay line simulator (sim_spi PCB) */
 void TestSimDir()
 {
@@ -739,7 +923,8 @@ void TestPulses()
 
 int main()
 {
-    TestLcd();
+    TestPanel();
+//    TestLcd();
 
     return 0;
 }
