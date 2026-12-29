@@ -22,14 +22,14 @@
 
 // Set to 1 to debug the SPI link from the PIC side: the LCDs show once per second what
 // arrives on the SPI pins (see spi_diag_task). LCD text from the FPGA is ignored.
-#define SPI_DIAG 1
+#define SPI_DIAG 0
 
 // Polarity of the SPI signals at the PIC pins: 1 = inverted, because the A and B wires of
 // that RS-485 pair are swapped between the boards. SPI_DIAG shows which ones are.
 #define SPI_CS_INVERTED   1
 #define SPI_CLK_INVERTED  1
 #define SPI_DIN_INVERTED  1     // FPGA -> PIC (MOSI, RC5)
-#define SPI_DOUT_INVERTED 1     // PIC -> FPGA (MISO, RC4)
+#define SPI_DOUT_INVERTED 0     // PIC -> FPGA (MISO, RC4)
 
 // Set to 1 to keep the reply line (RC4) at a constant level. The FPGA can write, but gets no
 // replies: no keypad, EEPROM reads, device ID or PIC restart detection.

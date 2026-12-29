@@ -4,7 +4,7 @@
  * (CONFIG_LCD_MS). The low band uses LCD 0 and the high band LCD 1:
  *
  *   189.045            Frequency in MHz (large font), one decimal below 2 us
- *   237 deg            Direction (large font)
+ *   237°               Direction (large font)
  *   Length   1.25 us   or "Continuous" if it lasted the whole interval
  *   Level -23.4 dBFS   Highest envelope, 0 dBFS = 32767
  *
@@ -17,6 +17,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "monitor.h"
+
+#define DEGREE  "\x7F"     // Degree sign in the fonts of the PIC (pic/font.h)
 
 /* lcd.c */
 void LcdWriteSmall(int lcd, int row, bool inverted, const char *text);
@@ -87,7 +89,7 @@ static void FormatResult(const struct monitor_result *res, char text[ROWS][17])
     if (!res->signal)
     {
         strcpy(text[0], "---.---");
-        strcpy(text[1], "--- deg");
+        strcpy(text[1], "---" DEGREE);
         strcpy(text[2], res->samples ? "No signal" : "No samples");
         strcpy(text[3], "");
         return;
@@ -102,7 +104,7 @@ static void FormatResult(const struct monitor_result *res, char text[ROWS][17])
     deg = (int)(res->angle + 0.5);
     if (deg >= 360)
         deg -= 360;
-    snprintf(text[1], 17, "%3d deg", deg);
+    snprintf(text[1], 17, "%3d" DEGREE, deg);
 
     if (res->continuous)
         strcpy(text[2], "Continuous");
