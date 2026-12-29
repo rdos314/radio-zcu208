@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Module Name: spi_lcd
-// Description: SPI master for the PIC16F18875 front panel controller (pic/debug.c).
+// Description: SPI master for the PIC16F18877 front panel controller (pic/debug.c).
 //              Frame sources sharing the bus:
 //              - Two internal FIFOs, written with low_wr / high_wr: real-time LEDs
 //                of one band, sent as one 3-byte frame: cmd 0x02 (low) or 0x03

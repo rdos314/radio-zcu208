@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include "font.h"
 
-// Configuration Bits for PIC16F18875-I/PT (32 MHz HFINTOSC, 5V)
+// Configuration Bits for PIC16F18877-I/PT (32 MHz HFINTOSC, 5V)
 #pragma config FEXTOSC = OFF
 #pragma config RSTOSC = HFINT32    // 32 MHz internal oscillator (8 MIPS = 125 ns/inst)
 #pragma config CLKOUTEN = OFF
@@ -18,7 +18,26 @@
 
 // Set to 0 for production: the test step draws demo screens and consumes keypad
 // presses locally, so the FPGA never sees them.
-#define STANDALONE_TEST 1
+#define STANDALONE_TEST 0
+
+// Set to 1 to debug the SPI link from the PIC side: the LCDs show once per second what
+// arrives on the SPI pins (see spi_diag_task). LCD text from the FPGA is ignored.
+#define SPI_DIAG 1
+
+// Polarity of the SPI signals at the PIC pins: 1 = inverted, because the A and B wires of
+// that RS-485 pair are swapped between the boards. SPI_DIAG shows which ones are.
+#define SPI_CS_INVERTED   1
+#define SPI_CLK_INVERTED  1
+#define SPI_DIN_INVERTED  1     // FPGA -> PIC (MOSI, RC5)
+#define SPI_DOUT_INVERTED 1     // PIC -> FPGA (MISO, RC4)
+
+// Set to 1 to keep the reply line (RC4) at a constant level. The FPGA can write, but gets no
+// replies: no keypad, EEPROM reads, device ID or PIC restart detection.
+#define SPI_ONE_WAY 0
+
+#if SPI_DIAG && STANDALONE_TEST
+#error "SPI_DIAG and STANDALONE_TEST both use the LCDs"
+#endif
 
 // LCD R/W is tied to GND: writes are paced by a fixed worst-case busy delay (LCD_BUSY_US).
 
@@ -36,7 +55,9 @@
 // =====================================================================================
 // Pin Definitions
 // =====================================================================================
-#define CS_PIN          PORTCbits.RC2
+#define CS_PIN          (PORTCbits.RC2 ^ SPI_CS_INVERTED)     // 0 = selected
+#define SPI_DIN_XOR     (SPI_DIN_INVERTED ? 0xFF : 0x00)
+#define SPI_DOUT_XOR    (SPI_DOUT_INVERTED ? 0xFF : 0x00)
 #define MISO_LAT        LATCbits.LATC4
 
 #define LATCH_DATA_LAT  LATD           // RD0-RD7: Shared 8-bit bus (LED latches + both LCDs)
@@ -162,6 +183,7 @@ static volatile bool pic_reset_pending = true;
 
 // Idle MISO level: "read my status" (key pending or restarted)
 #define attention() (key_available() || pic_reset_pending)
+#define MISO_IDLE_LEVEL (SPI_ONE_WAY ? 1 : ((attention() ? 1 : 0) ^ SPI_DOUT_INVERTED))
 
 // --- RAM-cached EEPROM configuration: main() writes (with GIE off), ISR reads ---
 static volatile uint8_t config_ram[TOTAL_CONFIG_BYTES];
@@ -220,6 +242,18 @@ static uint8_t lcd_inv_mask[2]    = {0, 0};
 // SPI client (interrupt context)
 // =====================================================================================
 
+#if SPI_DIAG
+static volatile uint16_t diag_cs_cnt;       // CS falling edges
+static volatile uint16_t diag_byte_cnt;     // Bytes received
+// Frames as decoded by main(), by type
+static uint16_t diag_led_cnt;               // Status LEDs (0x06), since the start
+static uint16_t diag_lcd_cnt;               // LCD clear and text, since the start
+static uint16_t diag_bad_cnt;               // Anything else, since the start
+static char diag_spi_row[] = "SPI             ";    // Last frame that was not LCD text
+static char diag_lcd_row[] = "TXT             ";    // Last LCD text: command and characters
+static const char hex_digits[] = "0123456789ABCDEF";
+#endif
+
 static inline void spi_fifo_push_isr(uint8_t b)
 {
     uint8_t next = (uint8_t)((spi_fifo_wr + 1) & SPI_FIFO_MASK);
@@ -250,20 +284,27 @@ static inline void spi_frame_begin_isr(void)
     spi_cmd      = 0;
     SSP1CON1bits.SSPOV = 0;
     SSP1CON1bits.WCOL  = 0;
-    SSP1BUF = 0x00;
+    SSP1BUF = SPI_DOUT_XOR;
     SSP1CON1bits.SSPEN = 1; // Hands RC4 (MISO) to MSSP1 SDO1
     PIR3bits.SSP1IF = 0;
     PIE3bits.SSP1IE = 1;
     spi_activity = true;
+#if SPI_DIAG
+    diag_cs_cnt++;
+#endif
 }
 
 // One byte received: answer reads now, queue writes for main()
 static void spi_byte_isr(void)
 {
     PIR3bits.SSP1IF = 0;
-    uint8_t rx = SSP1BUF;
+    uint8_t rx = SSP1BUF ^ SPI_DIN_XOR;
     uint8_t n  = spi_byte_idx;
     uint8_t tx = 0x00;
+
+#if SPI_DIAG
+    diag_byte_cnt++;
+#endif
 
     if (n == 0)
     {
@@ -328,7 +369,7 @@ static void spi_byte_isr(void)
     {
         spi_byte_idx = (uint8_t)(n + 1);
     }
-    SSP1BUF = tx;
+    SSP1BUF = tx ^ SPI_DOUT_XOR;
 }
 
 // CS rising: release MISO and hand a completed write frame to main()
@@ -341,7 +382,7 @@ static inline void spi_frame_end_isr(void)
     }
     PIE3bits.SSP1IE = 0;
     SSP1CON1bits.SSPEN = 0; // Returns RC4 (MISO) to GPIO LATC4
-    MISO_LAT = attention() ? 1 : 0;
+    MISO_LAT = MISO_IDLE_LEVEL;
 
     if (spi_byte_idx != 0 && !(spi_cmd & CMD_READ_BIT) && !spi_frame_overflow)
     {
@@ -443,7 +484,7 @@ static void lcd_write(uint8_t lcd_id, uint8_t ctrl, uint8_t data)
 }
 
 // =====================================================================================
-// EEPROM-backed configuration (PIC16F18875 256-byte data EEPROM at 0x7000)
+// EEPROM-backed configuration (PIC16F18877 256-byte data EEPROM at 0x7000)
 // =====================================================================================
 
 static uint8_t eeprom_read_byte(uint8_t addr)
@@ -866,6 +907,46 @@ static void spi_frame_process(const spi_frame_t *f)
         return;
     }
 
+#if SPI_DIAG
+    if (addr == ADDR_LCD_CLEAR || (addr >= ADDR_LCD0_SMALL_NORM_START && addr < ADDR_EEPROM_START))
+    {
+        diag_lcd_cnt++;
+        if (addr != ADDR_LCD_CLEAR)
+        {
+            diag_lcd_row[4] = hex_digits[addr >> 4];
+            diag_lcd_row[5] = hex_digits[addr & 0x0F];
+            for (uint8_t i = 0; i < 9; i++)
+            {
+                diag_lcd_row[7 + i] = (i < f->len) ? (char)f->data[i] : ' ';
+            }
+        }
+        return; // The LCDs show the diagnostics
+    }
+
+    if (addr == ADDR_GENERIC_LEDS)
+    {
+        diag_led_cnt++;
+    }
+    else if (addr != ADDR_REALTIME_CH0 && addr != ADDR_REALTIME_CH1)
+    {
+        diag_bad_cnt++;
+    }
+    diag_spi_row[4] = hex_digits[addr >> 4];
+    diag_spi_row[5] = hex_digits[addr & 0x0F];
+    diag_spi_row[7] = hex_digits[d0 >> 4];
+    diag_spi_row[8] = hex_digits[d0 & 0x0F];
+    if (f->len > 1)
+    {
+        diag_spi_row[10] = hex_digits[f->data[1] >> 4];
+        diag_spi_row[11] = hex_digits[f->data[1] & 0x0F];
+    }
+    else
+    {
+        diag_spi_row[10] = ' ';
+        diag_spi_row[11] = ' ';
+    }
+#endif
+
     if (addr >= ADDR_EEPROM_START)
     {
         // Exact length and a matching CRC: noise on the link must not change the config
@@ -966,7 +1047,7 @@ static void key_push(uint8_t keycode)
     // While idle, MISO doubles as an attention flag for the FPGA
     if (CS_PIN == 1 && SSP1CON1bits.SSPEN == 0)
     {
-        MISO_LAT = attention() ? 1 : 0;
+        MISO_LAT = MISO_IDLE_LEVEL;
     }
 }
 
@@ -1140,6 +1221,232 @@ static void run_standalone_test_step(void)
 #endif
 
 // =====================================================================================
+// SPI link diagnostics
+// =====================================================================================
+#if SPI_DIAG
+static uint16_t timer1_read(void);
+
+static void diag_number(char *dst, uint16_t val)
+{
+    for (uint8_t i = 5; i != 0; i--)
+    {
+        dst[i - 1] = (char)('0' + (uint8_t)(val % 10U));
+        val /= 10U;
+    }
+}
+
+static void diag_pin(uint8_t slot, const char *name, uint8_t mask, uint8_t high, uint8_t low)
+{
+    char buf[16];
+    const char *state = !(high & mask) ? "STUCK LOW" : !(low & mask) ? "STUCK HI " : "TOGGLING ";
+
+    for (uint8_t i = 0; i < 7; i++)
+    {
+        buf[i] = name[i];
+    }
+    for (uint8_t i = 0; i < 9; i++)
+    {
+        buf[7 + i] = state[i];
+    }
+    lcd_set_row(0, slot, LCD_MODE_SMALL, false, buf, 16);
+}
+
+// Shows on LCD 1:
+//   PIN           First three bytes of a frame, decoded from samples of the pins (every
+//                 ~2 us) with the polarity settings, without MSSP1
+//   SPI           The last frame received with MSSP1, except LCD text. Both should be
+//                 02 or 03 and two bytes, or sometimes 06 and one.
+//   PULSE         Longest data pulse on the DIN pin in ~2 ms, in us, and after how many
+//                 clocks of its frame it started (-- = between frames). A command 02 gives
+//                 10 us after 6 clocks, 03 gives 20 us after 6. Delayed data has the same
+//                 width but starts later; much shorter pulses are disturbances.
+//   LED/BAD       Status LED frames, and frames with an unknown command, since the start
+//   LCD           LCD frames since the start
+//   TXT           The last LCD text: command and the first characters
+// Sampling the pins keeps interrupts off for ~2 ms, which can cut a frame and count it as BAD.
+// It stops after DIAG_SAMPLES seconds: PIN and PULSE then keep their last values, and BAD
+// only counts real errors.
+#define DIAG_SAMPLES 10
+static uint8_t diag_buf[4][256];
+
+static void diag_sample(void)
+{
+    INTCONbits.GIE = 0;
+    for (uint8_t bank = 0; bank < 4; bank++)
+    {
+        uint8_t *p = diag_buf[bank];
+        uint8_t  i = 0;
+        do
+        {
+            *p++ = PORTC;
+        } while (++i != 0);
+    }
+    INTCONbits.GIE = 1;
+}
+
+static void diag_capture(void)
+{
+    static uint8_t samples = 0;
+    char pulse_row[] = "PULSE   0us @-- ";
+    uint8_t  width = 0;         // Current data pulse, in samples
+    uint8_t  width_max = 0;
+    uint8_t  frame_clks = 0;    // Clocks since the last CS falling edge
+    uint8_t  start_clks = 0;    // At the start of the current pulse; 0xFF = CS high
+    uint8_t  max_clks = 0xFF;
+    uint16_t us;
+    char led_row[]  = "LED/BAD         ";
+    char lcd_row[]  = "LCD       00000 ";
+    char data_row[] = "PIN             ";
+    uint16_t clks = 0;
+    uint8_t  shift = 0;
+    uint8_t  prev;
+    uint8_t  state = 0;     // 0 = before the frame, 1 = in it, 2 = after it
+    uint8_t  invert = (uint8_t)((SPI_CS_INVERTED ? 0x04 : 0) | (SPI_CLK_INVERTED ? 0x08 : 0) |
+                                (SPI_DIN_INVERTED ? 0x20 : 0));
+
+    if (samples < DIAG_SAMPLES)
+    {
+        samples++;
+        diag_sample();
+    }
+    prev = diag_buf[0][0] ^ invert;
+    for (uint8_t bank = 0; bank < 4; bank++)
+    {
+        uint8_t i = 0;
+        do
+        {
+            uint8_t s = diag_buf[bank][i];
+
+            s ^= invert;
+
+            if (!(s & 0x04) && (prev & 0x04))
+            {
+                frame_clks = 0;
+            }
+            else if ((s & 0x08) && !(prev & 0x08))
+            {
+                frame_clks++;
+            }
+            if (s & 0x20)
+            {
+                if (width == 0)
+                {
+                    start_clks = (s & 0x04) ? 0xFF : frame_clks;
+                }
+                if (width != 0xFF)
+                {
+                    width++;
+                }
+                if (width > width_max)
+                {
+                    width_max = width;
+                    max_clks  = start_clks;
+                }
+            }
+            else
+            {
+                width = 0;
+            }
+
+            if (state == 0 && !(s & 0x04) && (prev & 0x04))
+            {
+                state = 1;
+            }
+            else if (state == 1 && (s & 0x04))
+            {
+                state = 2;
+            }
+            if (state == 1 && (s & 0x08) && !(prev & 0x08))
+            {
+                shift = (uint8_t)((shift << 1) | ((s & 0x20) ? 1 : 0));
+                clks++;
+                if ((clks & 0x07) == 0 && clks <= 24)
+                {
+                    uint8_t pos = (uint8_t)(4 + 3 * ((uint8_t)(clks >> 3) - 1));
+                    data_row[pos]     = hex_digits[shift >> 4];
+                    data_row[pos + 1] = hex_digits[shift & 0x0F];
+                }
+            }
+            prev = s;
+        } while (++i != 0);
+    }
+
+    us = (uint16_t)(((uint16_t)width_max * 15U) >> 3);  // 15 instructions of 125 ns per sample
+    pulse_row[6] = (char)('0' + (uint8_t)(us / 100U));
+    pulse_row[7] = (char)('0' + (uint8_t)((us / 10U) % 10U));
+    pulse_row[8] = (char)('0' + (uint8_t)(us % 10U));
+    pulse_row[9]  = 'u';
+    pulse_row[10] = 's';
+    if (max_clks != 0xFF)
+    {
+        pulse_row[13] = (char)('0' + max_clks / 10U);
+        pulse_row[14] = (char)('0' + max_clks % 10U);
+    }
+    diag_number(&led_row[8], diag_led_cnt);
+    led_row[13] = (diag_bad_cnt != 0) ? '!' : ' ';
+    led_row[14] = hex_digits[(diag_bad_cnt >> 4) & 0x0F];
+    led_row[15] = hex_digits[diag_bad_cnt & 0x0F];
+    diag_number(&lcd_row[10], diag_lcd_cnt);
+
+    lcd_set_row(1, 0, LCD_MODE_SMALL, false, data_row, 16);
+    lcd_set_row(1, 1, LCD_MODE_SMALL, false, diag_spi_row, 16);
+    lcd_set_row(1, 2, LCD_MODE_SMALL, false, pulse_row, 16);
+    lcd_set_row(1, 3, LCD_MODE_SMALL, false, led_row, 16);
+    lcd_set_row(1, 4, LCD_MODE_SMALL, false, lcd_row, 16);
+    lcd_set_row(1, 5, LCD_MODE_SMALL, false, diag_lcd_row, 16);
+}
+
+// Called on every main loop pass. Once per second it shows, for the last second:
+//   LCD 0: CS falling edges, bytes received, and the levels seen on the CS, CLK and DIN
+//          pins (with their pin numbers on U3)
+//   LCD 1: the frames, see diag_capture
+static void spi_diag_task(bool tick)
+{
+    static uint8_t high = 0;
+    static uint8_t low = 0;
+    static uint8_t ticks = 0;
+    char cs_row[]   = "CS/s      00000 ";
+    char byte_row[] = "BYTES/s   00000 ";
+    uint16_t cs_cnt;
+    uint16_t byte_cnt;
+    uint8_t port;
+
+    for (uint8_t i = 0; i < 4; i++)
+    {
+        port = PORTC;
+        high |= port;
+        low  |= (uint8_t)~port;
+    }
+
+    if (!tick || ++ticks < 200) // 200 * 5 ms
+    {
+        return;
+    }
+    ticks = 0;
+
+    INTCONbits.GIE = 0;
+    cs_cnt        = diag_cs_cnt;
+    byte_cnt      = diag_byte_cnt;
+    diag_cs_cnt   = 0;
+    diag_byte_cnt = 0;
+    INTCONbits.GIE = 1;
+
+    lcd_set_row(0, 0, LCD_MODE_SMALL, true, "SPI PINS        ", 16);
+    diag_number(&cs_row[10], cs_cnt);
+    lcd_set_row(0, 1, LCD_MODE_SMALL, false, cs_row, 16);
+    diag_number(&byte_row[10], byte_cnt);
+    lcd_set_row(0, 2, LCD_MODE_SMALL, false, byte_row, 16);
+    diag_pin(3, "CS  36 ", 0x04, high, low);
+    diag_pin(4, "CLK 37 ", 0x08, high, low);
+    diag_pin(5, "DIN 43 ", 0x20, high, low);
+    high = 0;
+    low  = 0;
+
+    diag_capture();
+}
+#endif
+
+// =====================================================================================
 // Initialization
 // =====================================================================================
 
@@ -1188,7 +1495,8 @@ static void hardware_init(void)
 
     // PORTC: RC2=CS (in), RC3=SCK (in), RC4=MISO (out), RC5=MOSI (in)
     //        RC0, RC1, RC6, RC7 = keypad cols 0..3 (inputs w/ pull-ups)
-    LATC  = 0x00;
+    // MISO starts at "no attention", so the FPGA sees it rise at the end of the initialization
+    LATC  = (SPI_ONE_WAY || SPI_DOUT_INVERTED) ? 0x10 : 0x00;
     TRISC = 0xEF;
     WPUC  = 0xC3;
 
@@ -1214,14 +1522,16 @@ static void hardware_init(void)
     SSP1CLKPPS = 0x13; // RC3 -> SCK1
     SSP1DATPPS = 0x15; // RC5 -> SDI1 (MOSI)
     SSP1SSPPS  = 0x12; // RC2 -> SS1 (CS)
-    RC4PPS     = 0x15; // SDO1 (MISO) -> RC4
+    RC4PPS     = SPI_ONE_WAY ? 0x00 : 0x15; // LATC4 or SDO1 (MISO) -> RC4
     PPSLOCK = 0x55;
     PPSLOCK = 0xAA;
     PPSLOCKbits.PPSLOCKED = 1;
 
     // MSSP1: SPI Mode 0 client with SS enabled (SSPEN starts 0)
     SSP1STAT = 0x40;
-    SSP1CON1 = 0x04;
+    // The SS input of MSSP1 is active low. With an inverted CS it is not used (mode 5); the
+    // ISR enables MSSP1 only during a frame, which also resets its bit counter.
+    SSP1CON1 = (SPI_CS_INVERTED ? 0x05 : 0x04) | (SPI_CLK_INVERTED ? 0x10 : 0x00); // CKP
 
     // Timer2: 16.0 us period (62.5 kHz tick for the LED PWM, polled in main)
     T2CLKCON = 0x01; // Fosc/4 = 8 MHz
@@ -1238,7 +1548,7 @@ static void hardware_init(void)
 
     ks0108_init_both();
     config_load_from_eeprom();
-    MISO_LAT = attention() ? 1 : 0;
+    MISO_LAT = MISO_IDLE_LEVEL;
 
     // IOC on RC2 (CS) both edges; enable interrupts last
     IOCCPbits.IOCCP2 = 1;
@@ -1283,6 +1593,9 @@ void main(void)
         // 5 ms tick from Timer1. After a long pass (e.g. composing an LCD page) it catches
         // up by one tick per pass; if far behind (>= 4 ticks) it resynchronizes instead.
         uint16_t elapsed = (uint16_t)(timer1_read() - slow_tick_last);
+#if SPI_DIAG
+        spi_diag_task(elapsed >= SLOW_TICK_US);
+#endif
         if (elapsed >= SLOW_TICK_US)
         {
             if (elapsed >= 4 * SLOW_TICK_US)

@@ -15936,7 +15936,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PIC16F18875-IPT"
+		(property "Value" "PIC16F18877-IPT"
 			(at 292.9733 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)

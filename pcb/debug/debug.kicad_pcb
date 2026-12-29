@@ -28904,7 +28904,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "PIC16F18875-IPT"
+		(property "Value" "PIC16F18877-IPT"
 			(at 0 -7.35 0)
 			(layer "B.Fab")
 			(uuid "93c3551a-e493-42d9-97a6-677f8bc9c3b8")

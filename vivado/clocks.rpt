@@ -1,0 +1,270 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
+| Date              : Mon Dec 28 19:57:40 2026
+| Host              : Ubuntu running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_clocks -file clocks.rpt
+| Design            : ps_wrapper
+| Device            : xczu48dr-fsvg1517
+| Speed File        : -2  PRODUCTION 1.32 01-31-2021
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                                                                                                Period(ns)  Waveform(ns)    Attributes  Sources
+RFADC0_CLK                                                                                           32.000      {0.000 16.000}  P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/rx0_u_adc/INTERNAL_FBRC_DIV1_MUX}
+RFADC1_CLK                                                                                           32.000      {0.000 16.000}  P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/rx1_u_adc/INTERNAL_FBRC_DIV1_MUX}
+RFADC2_CLK                                                                                           32.000      {0.000 16.000}  P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/rx2_u_adc/INTERNAL_FBRC_DIV1_MUX}
+RFADC3_CLK                                                                                           32.000      {0.000 16.000}  P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/rx3_u_adc/INTERNAL_FBRC_DIV1_MUX}
+RFDAC0_CLK                                                                                           10.000      {0.000 5.000}   P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/tx0_u_dac/INTERNAL_FBRC_MUX}
+RFDAC1_CLK                                                                                           10.000      {0.000 5.000}   P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/tx1_u_dac/INTERNAL_FBRC_MUX}
+RFDAC2_CLK                                                                                           4.000       {0.000 2.000}   P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/tx2_u_dac/INTERNAL_FBRC_MUX}
+RFDAC3_CLK                                                                                           10.000      {0.000 5.000}   P           {ps_i/usp_rf_data_converter_0/inst/ps_usp_rf_data_converter_0_0_rf_wrapper_i/tx3_u_dac/INTERNAL_FBRC_MUX}
+clk_pl_0                                                                                             10.000      {0.000 5.000}   P           {ps_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]}
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK  50.000      {0.000 25.000}  P           {dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK}
+default_sysclk_c0_300mhz_clk_p                                                                       3.334       {0.000 1.667}   P           {default_sysclk_c0_300mhz_clk_p}
+pl_clk                                                                                               8.000       {0.000 4.000}   P           {pl_clk_p}
+clk_out1_clk_wiz_adc                                                                                 2.000       {0.000 1.000}   P,G,A       {ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0}
+clk_out1_clk_wiz_adc_1                                                                               2.000       {0.000 1.000}   P,G,A       {ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0}
+clk_out1_clk_wiz_adc_2                                                                               2.000       {0.000 1.000}   P,G,A       {ps_i/mts_0/inst/clk_wiz_comp_i/inst/plle4_adv_inst/CLKOUT0}
+clk_out1_clk_wiz_adc_3                                                                               2.000       {0.000 1.000}   P,G,A       {ps_i/mts_0/inst/clk_wiz_freq_i/inst/plle4_adv_inst/CLKOUT0}
+clk_out1_clk_wiz_deci                                                                                2.000       {0.000 1.000}   P,G,A       {ps_i/mts_0/inst/clk_wiz_deci_i/inst/plle4_adv_inst/CLKOUT0}
+clk_out2_clk_wiz_adc                                                                                 2.000       {1.000 2.000}   P,G,A,I     {ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0B}
+clk_out2_clk_wiz_adc_1                                                                               2.000       {1.000 2.000}   P,G,A,I     {ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0B}
+clk_out2_clk_wiz_adc_2                                                                               2.000       {1.000 2.000}   P,G,A,I     {ps_i/mts_0/inst/clk_wiz_comp_i/inst/plle4_adv_inst/CLKOUT0B}
+clk_out2_clk_wiz_adc_3                                                                               2.000       {1.000 2.000}   P,G,A,I     {ps_i/mts_0/inst/clk_wiz_freq_i/inst/plle4_adv_inst/CLKOUT0B}
+mmcm_clkout0                                                                                         3.001       {0.000 1.500}   P,G,A       {ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKOUT0}
+mmcm_clkout5                                                                                         12.002      {0.000 6.001}   P,G,A       {ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKOUT5}
+mmcm_clkout6                                                                                         6.001       {0.000 3.001}   P,G,A       {ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKOUT6}
+pll_clk[0]                                                                                           0.375       {0.000 0.188}   P,G,A       {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[0].gen_plle4.PLLE4_BASE_INST_OTHER/CLKOUTPHY}
+pll_clk[0]_DIV                                                                                       3.001       {0.000 1.500}   P,G,A       {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q}
+pll_clk[1]                                                                                           0.375       {0.000 0.188}   P,G,A       {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[1].gen_plle4.PLLE4_BASE_INST_OTHER/CLKOUTPHY}
+pll_clk[1]_DIV                                                                                       3.001       {0.000 1.500}   P,G,A       {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[4].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[4].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q}
+stat_clk_0_raw                                                                                       2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT0}
+stat_clk_0_raw_1                                                                                     2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT0}
+stat_clk_1_raw                                                                                       2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT1}
+stat_clk_1_raw_1                                                                                     2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT1}
+stat_clk_2_raw                                                                                       2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT2}
+stat_clk_2_raw_1                                                                                     2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT2}
+stat_clk_3_raw                                                                                       2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT3}
+stat_clk_3_raw_1                                                                                     2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT3}
+stat_clk_4_raw                                                                                       2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT4}
+stat_clk_4_raw_1                                                                                     2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT4}
+stat_clk_5_raw                                                                                       2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT5}
+stat_clk_5_raw_1                                                                                     2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT5}
+stat_clk_6_raw                                                                                       2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT6}
+stat_clk_6_raw_1                                                                                     2.500       {0.000 1.250}   P,G,A       {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT6}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : clk_out1_clk_wiz_adc
+Master Source       : ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0}
+
+Generated Clock     : clk_out1_clk_wiz_adc_1
+Master Source       : ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0}
+
+Generated Clock     : clk_out1_clk_wiz_adc_2
+Master Source       : ps_i/mts_0/inst/clk_wiz_comp_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_comp_i/inst/plle4_adv_inst/CLKOUT0}
+
+Generated Clock     : clk_out1_clk_wiz_adc_3
+Master Source       : ps_i/mts_0/inst/clk_wiz_freq_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_freq_i/inst/plle4_adv_inst/CLKOUT0}
+
+Generated Clock     : clk_out1_clk_wiz_deci
+Master Source       : ps_i/mts_0/inst/clk_wiz_deci_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_deci_i/inst/plle4_adv_inst/CLKOUT0}
+
+Generated Clock     : clk_out2_clk_wiz_adc
+Master Source       : ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0B}
+
+Generated Clock     : clk_out2_clk_wiz_adc_1
+Master Source       : ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0B}
+
+Generated Clock     : clk_out2_clk_wiz_adc_2
+Master Source       : ps_i/mts_0/inst/clk_wiz_comp_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_comp_i/inst/plle4_adv_inst/CLKOUT0B}
+
+Generated Clock     : clk_out2_clk_wiz_adc_3
+Master Source       : ps_i/mts_0/inst/clk_wiz_freq_i/inst/plle4_adv_inst/CLKIN
+Master Clock        : pl_clk
+Multiply By         : 4
+Generated Sources   : {ps_i/mts_0/inst/clk_wiz_freq_i/inst/plle4_adv_inst/CLKOUT0B}
+
+Generated Clock     : mmcm_clkout0
+Master Source       : ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKIN1
+Master Clock        : default_sysclk_c0_300mhz_clk_p
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -0.167 -0.333}
+Generated Sources   : {ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKOUT0}
+
+Generated Clock     : mmcm_clkout5
+Master Source       : ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKIN1
+Master Clock        : default_sysclk_c0_300mhz_clk_p
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 4.334 8.668}
+Generated Sources   : {ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKOUT5}
+
+Generated Clock     : mmcm_clkout6
+Master Source       : ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKIN1
+Master Clock        : default_sysclk_c0_300mhz_clk_p
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 1.334 2.667}
+Generated Sources   : {ps_i/ddr4_0/inst/u_ddr4_infrastructure/gen_mmcme4.u_mmcme_adv_inst/CLKOUT6}
+
+Generated Clock     : pll_clk[0]
+Master Source       : ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[0].gen_plle4.PLLE4_BASE_INST_OTHER/CLKIN
+Master Clock        : mmcm_clkout0
+Multiply By         : 8
+Generated Sources   : {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[0].gen_plle4.PLLE4_BASE_INST_OTHER/CLKOUTPHY}
+
+Generated Clock     : pll_clk[0]_DIV
+Master Source       : ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[0].gen_plle4.PLLE4_BASE_INST_OTHER/CLKOUTPHY
+Master Clock        : pll_clk[0]
+Divide By           : 8
+Generated Sources   : {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[0].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[1].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[2].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[3].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q}
+
+Generated Clock     : pll_clk[1]
+Master Source       : ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[1].gen_plle4.PLLE4_BASE_INST_OTHER/CLKIN
+Master Clock        : mmcm_clkout0
+Multiply By         : 8
+Generated Sources   : {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[1].gen_plle4.PLLE4_BASE_INST_OTHER/CLKOUTPHY}
+
+Generated Clock     : pll_clk[1]_DIV
+Master Source       : ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[1].gen_plle4.PLLE4_BASE_INST_OTHER/CLKOUTPHY
+Master Clock        : pll_clk[1]
+Divide By           : 8
+Generated Sources   : {ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[4].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[4].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[5].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[6].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[0].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/RX_DIV4_CLK_Q ps_i/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/generate_block1.u_ddr_xiphy/byte_num[7].xiphy_byte_wrapper.u_xiphy_byte_wrapper/I_CONTROL[1].GEN_I_CONTROL.u_xiphy_control/xiphy_control/TX_DIV4_CLK_Q}
+
+Generated Clock     : stat_clk_0_raw
+Master Source       : ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT0}
+
+Generated Clock     : stat_clk_0_raw_1
+Master Source       : ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT0}
+
+Generated Clock     : stat_clk_1_raw
+Master Source       : ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT1}
+
+Generated Clock     : stat_clk_1_raw_1
+Master Source       : ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT1}
+
+Generated Clock     : stat_clk_2_raw
+Master Source       : ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT2}
+
+Generated Clock     : stat_clk_2_raw_1
+Master Source       : ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT2}
+
+Generated Clock     : stat_clk_3_raw
+Master Source       : ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT3}
+
+Generated Clock     : stat_clk_3_raw_1
+Master Source       : ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT3}
+
+Generated Clock     : stat_clk_4_raw
+Master Source       : ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT4}
+
+Generated Clock     : stat_clk_4_raw_1
+Master Source       : ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT4}
+
+Generated Clock     : stat_clk_5_raw
+Master Source       : ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT5}
+
+Generated Clock     : stat_clk_5_raw_1
+Master Source       : ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT5}
+
+Generated Clock     : stat_clk_6_raw
+Master Source       : ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_high/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT6}
+
+Generated Clock     : stat_clk_6_raw_1
+Master Source       : ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKIN1
+Master Clock        : clk_pl_0
+Multiply By         : 4
+Generated Sources   : {ps_i/comp_ana_low/inst/clk_wiz_stat_i/inst/mmcme4_adv_inst/CLKOUT6}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+

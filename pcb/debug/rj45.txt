@@ -1,18 +1,18 @@
 1 to 1 CLK-A Red/white
 2 to 2 CLK-B Red
-3 to 5 IN-A  Green/white
-4 to 3 OUT-A Blue
-5 to 4 OUT-B Blue/white
-6 to 6 IN-B  Green
+3 to 3 OUT-A Green/white
+4 to 5 IN-A  Blue
+5 to 6 IN-B  Blue/white
+6 to 4 OUT-B Green
 7 to 7 CS-A  Brown/white
 8 to 8 CS-B  Brown
 
 Mappings:
 1 CLK-A Red/white
 2 CLK-B Red
-3 OUT-A Blue
-4 OUT-B Blue/white
-5 IN-A  Green/white
-6 IN-B  Green
+3 OUT-A Green/white
+4 OUT-B Green
+5 IN-A  Blue
+6 IN-B  Blue/white
 7 CS-A  Brown/white
 8 CS-B  Brown

@@ -12,6 +12,9 @@
 #include "memory.h"
 #include "../control/src/monitor.h"
 
+/* In ../control/src/lcd.c */
+bool LcdPresent(void);
+
 
 #define PI              3.1415926535897932384626433832795028841971693993751
 #define DEG2RAD         (PI / 180.0)
@@ -567,6 +570,8 @@ struct monitor_result lcd_result[2];                // Last result
 volatile int lcd_ok[LCD_TESTS][2];                  // Results with the right values
 volatile int lcd_wrong[LCD_TESTS][2];               // Results with wrong values
 volatile int lcd_missing[LCD_TESTS][2];             // Results without a signal
+volatile int lcd_present_ok;                        // Device ID replies from the PIC: right
+volatile int lcd_present_bad;                       // and wrong (no reply or wrong polarity)
 
 /* A weaker signal from another direction, and then the test signal */
 void LoadLcdTest(const struct lcd_test_t *test)
@@ -616,6 +621,12 @@ void TestLcd()
         {
             test = &lcd_tests[lcd_test];
             updates = 0;
+
+            // Tests the reply line, PIC -> FPGA
+            if (LcdPresent())
+                lcd_present_ok++;
+            else
+                lcd_present_bad++;
 
             // Repeat the signals, so there are some in every interval
             while (updates < TEST_SECONDS * 1000 / LCD_MS)
