@@ -1080,6 +1080,71 @@ void TestPulses()
     }
 }
 
+/* Finds out why text on the LCDs is wrong. A marked row moves down and up on both LCDs, like in
+   the menu, with 5 ms between the rows on LCD 0 (as the menu has) and 50 ms on LCD 1. In
+   between, the link is tested with EEPROM reads, which have a CRC (LCD text has none). Row 5
+   shows the number of bad reads / all reads. Nothing is written to the EEPROM. */
+bool LcdLinkOk(int index);
+
+volatile uint32_t link_reads;
+volatile uint32_t link_bad;
+
+void TestLink()
+{
+    char text[24];
+    int pos = 0;
+    int step = 1;
+    int old;
+    int lcd;
+    int row;
+    int i;
+
+    LcdClear(true, true);
+    usleep(200000);
+
+    for (lcd = 0; lcd < 2; lcd++)
+    {
+        for (row = 0; row < 5; row++)
+        {
+            snprintf(text, sizeof(text), "Row %d ABCDEFGHIJ", row);
+            LcdWriteSmall(lcd, row, row == 0, text);
+            usleep(50000);
+        }
+    }
+
+    for (;;)
+    {
+        for (i = 0; i < 100; i++)
+        {
+            link_reads++;
+            if (!LcdLinkOk(i % 64))
+                link_bad++;
+        }
+
+        old = pos;
+        if (pos + step < 0 || pos + step > 4)
+            step = -step;
+        pos += step;
+
+        for (lcd = 0; lcd < 2; lcd++)
+        {
+            // Top row first, like the menu
+            for (row = 0; row < 5; row++)
+            {
+                if (row != old && row != pos)
+                    continue;
+                snprintf(text, sizeof(text), "Row %d ABCDEFGHIJ", row);
+                LcdWriteSmall(lcd, row, row == pos, text);
+                usleep(lcd ? 50000 : 5000);
+            }
+            snprintf(text, sizeof(text), "%u/%u", (unsigned)link_bad, (unsigned)link_reads);
+            LcdWriteSmall(lcd, 5, false, text);
+            usleep(50000);
+        }
+        usleep(300000);
+    }
+}
+
 /* Front panel with the real ADC: monitor and menus (F1 = low band, F2 = high band). The ADC
    is off until it is started from a menu. Run control
    first. The keys are described in ../control/src/panel.h. */
@@ -1096,7 +1161,8 @@ void TestMenu()
 
 int main()
 {
-    TestMenu();
+    TestLink();
+//    TestMenu();
 //    TestDir();
 //    TestAdc();
 //    TestPanel();

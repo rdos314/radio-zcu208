@@ -182,6 +182,15 @@ static uint8_t EepromCrc(int index, const uint8_t *data)
     }
 }
 
+/* For tests: one EEPROM read without retries; false if the CRC is wrong */
+bool LcdLinkOk(int index)
+{
+    uint8_t data[5];
+
+    PicRead(PIC_EEPROM + index, data, 5);
+    return EepromCrc(index, data) == data[4];
+}
+
 /* Reads one DWORD; false if no reply with a valid CRC after the retries */
 bool LcdEepromRead(int index, uint32_t *val)
 {
