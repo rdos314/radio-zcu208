@@ -763,6 +763,19 @@ void ShowEeprom()
         ShowPanelRow(1, 3, eeprom_saved ? "NOT RESTORED" : "");
 }
 
+/* Waits until the PIC has answered for 200 ms. While the front panel has no power the reply
+   line floats, which can look like a restart. */
+void WaitPanel()
+{
+    int count = 0;
+
+    while (count < 10)
+    {
+        usleep(20000);
+        count = LcdPresent() ? count + 1 : 0;
+    }
+}
+
 void TestPanel()
 {
     static const uint32_t patterns[] = { 0x00000000, 0xFFFFFFFF, 0xA55A3CC3, 0x01020304 };
@@ -811,7 +824,8 @@ void TestPanel()
     {
         if (LcdPicRestarted())
         {
-            usleep(100000);
+            WaitPanel();
+            LcdPicRestarted();  // The real restart, if the first one was the power going off
 
             if (wait_restart)
             {
