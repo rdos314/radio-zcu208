@@ -21,10 +21,13 @@
 #define DEGREE  "\x7F"     // Degree sign in the fonts of the PIC (pic/font.h)
 
 /* lcd.c */
-void LcdWriteSmall(int lcd, int row, bool inverted, const char *text);
-void LcdWriteLarge(int lcd, int row, const char *text);
-void LcdClear(bool lcd0, bool lcd1);
 bool LcdPicRestarted(void);
+
+/* lcdqueue.c */
+void LcdQueueSmall(int lcd, int row, bool inverted, const char *text);
+void LcdQueueLarge(int lcd, int row, const char *text);
+void LcdQueueClear(bool lcd0, bool lcd1);
+void LcdTask(void);
 
 /* mon_lcd.v: axi_in */
 #define MON_LATCH           0x8000
@@ -124,7 +127,7 @@ static void FormatResult(const struct monitor_result *res, char text[ROWS][17])
 
 void MonitorReset(void)
 {
-    LcdClear(true, true);
+    LcdQueueClear(true, true);
     memset(shown, 0, sizeof(shown));
     last_count[0] = 0;
     last_count[1] = 0;
@@ -135,7 +138,7 @@ void MonitorShow(int band, bool show)
     hidden[band] = !show;
     if (show)
     {
-        LcdClear(band == 0, band == 1);
+        LcdQueueClear(band == 0, band == 1);
         memset(shown[band], 0, sizeof(shown[band]));
         last_count[band] = 0;
     }
@@ -175,11 +178,13 @@ bool MonitorUpdate(struct monitor_result res[2])
 
             strcpy(shown[band][row], text[row]);
             if (row < 2)
-                LcdWriteLarge(band, row, text[row]);
+                LcdQueueLarge(band, row, text[row]);
             else
-                LcdWriteSmall(band, row + 2, false, text[row]);
+                LcdQueueSmall(band, row + 2, false, text[row]);
         }
     }
+
+    LcdTask();
 
     if (updated && res)
         memcpy(res, now, sizeof(now));

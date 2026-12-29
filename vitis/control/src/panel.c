@@ -4,7 +4,6 @@
 #include "xil_io.h"
 #include "xgpio_l.h"
 #include "xparameters.h"
-#include "sleep.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,10 +14,16 @@
 
 /* lcd.c */
 bool LcdPresent(void);
-void LcdWriteSmall(int lcd, int row, bool inverted, const char *text);
-void LcdClear(bool lcd0, bool lcd1);
 uint8_t LcdGetKey(void);
 bool LcdPicRestarted(void);
+
+/* lcdqueue.c. MonitorUpdate calls LcdTask. */
+void LcdQueueSmall(int lcd, int row, bool inverted, const char *text);
+void LcdQueueLarge(int lcd, int row, const char *text);
+void LcdQueueClear(bool lcd0, bool lcd1);
+void LcdQueueFirst(int lcd);
+void LcdTask(void);
+bool LcdWorking(void);
 
 /* Commands in the read pointer register of axi_dma.v. Linux writes its read position there,
    without bit 31, which does not start or stop the ADC. */
@@ -44,9 +49,6 @@ bool LcdPicRestarted(void);
 #define LINE_COUNT      (LINE_DEFAULTS + 1)
 
 #define MENU_ROWS       4           // LCD rows 1 to 4; row 0 = title, row 5 = range or message
-/* The PIC needs about 40 ms to draw a row. Rows that arrive while it draws are damaged; the
-   cause is not known yet (see TestLink in adctest). */
-#define ROW_US          50000
 
 #define EDIT_SIZE       7
 #define RETRY_COUNT     1000        // Calls between the attempts to read the EEPROM
@@ -63,6 +65,11 @@ static bool editing = false;
 static bool edit_new = false;       // The first digit replaces the old value
 static char edit[EDIT_SIZE + 1];
 static const char *message = "";
+
+static const char *adc_error = NULL;    // Set if the ADC does not work
+static bool gain_error[2];
+static bool gain_seen[2];               // ESC has removed the error from the LCD
+static int gain_read[2][3];
 
 static char shown[2][6][18];        // Text on the LCDs, first character '1' if inverted
 
@@ -112,8 +119,7 @@ static void ShowRow(int lcd, int row, bool inverted, const char *text)
         return;
 
     strcpy(shown[lcd][row], line);
-    LcdWriteSmall(lcd, row, inverted, line + 1);
-    usleep(ROW_US);
+    LcdQueueSmall(lcd, row, inverted, line + 1);
 }
 
 static void ShowMenu(void)
@@ -168,16 +174,63 @@ static void ShowMenu(void)
         ShowRow(lcd, 5, false, "");
 }
 
+static void ShowGainError(int band)
+{
+    char text[40];
+
+    LcdQueueClear(band == 0, band == 1);
+    LcdQueueLarge(band, 0, "GAIN ERR");
+    snprintf(text, sizeof(text), "Set %d dB, read:", SettingsGet(band, SETTING_GAIN));
+    LcdQueueSmall(band, 2, false, text);
+    snprintf(text, sizeof(text), "%d %d %d", gain_read[band][0], gain_read[band][1], gain_read[band][2]);
+    LcdQueueSmall(band, 3, false, text);
+    LcdQueueSmall(band, 5, false, "ESC = continue");
+}
+
+/* Shows the monitor or the gain error on an LCD without a menu */
+static void ShowLcd(int band)
+{
+    if (gain_error[band] && !gain_seen[band])
+    {
+        MonitorShow(band, false);
+        ShowGainError(band);
+    }
+    else
+        MonitorShow(band, true);
+}
+
+/* Uses the settings, and checks the gain */
+static void Apply(void)
+{
+    bool old;
+    int band;
+
+    SettingsApply();
+
+    for (band = 0; band < 2; band++)
+    {
+        old = gain_error[band];
+        gain_error[band] = !SettingsGainOk(band, gain_read[band]);
+        if (!gain_error[band])
+            gain_seen[band] = false;
+        if (gain_error[band] != old && !(menu_open && menu_band == band))
+            ShowLcd(band);
+    }
+}
+
 /* Opens the menu on the LCD of a band; the other LCD shows the monitor */
 static void OpenMenu(int band)
 {
-    if (menu_open)
-        MonitorShow(1 - band, true);
+    bool other = menu_open;
+
     menu_open = true;
     menu_band = band;
+    if (other)
+        ShowLcd(1 - band);
     editing = false;
     MonitorShow(band, false);
-    LcdClear(band == 0, band == 1);
+    LcdQueueClear(band == 0, band == 1);
+    LcdQueueFirst(band);
     memset(shown, 0, sizeof(shown));
     ShowMenu();
 }
@@ -186,7 +239,8 @@ static void CloseMenu(void)
 {
     menu_open = false;
     editing = false;
-    MonitorShow(menu_band, true);
+    LcdQueueFirst(-1);
+    ShowLcd(menu_band);
 }
 
 static void EditKey(uint8_t key)
@@ -231,7 +285,11 @@ static void EditKey(uint8_t key)
         case KEY_END:
             if (ParseValue(id, edit, &value) && SettingsSet(menu_band, id, value))
             {
-                SettingsApply();
+                if (id == SETTING_GAIN)
+                    gain_seen[menu_band] = false;
+                Apply();
+                if (id == SETTING_GAIN && gain_error[menu_band])
+                    message = "GAIN FAILED";
                 editing = false;
             }
             else
@@ -261,8 +319,9 @@ static void RunLine(void)
 
         case LINE_DEFAULTS:
             SettingsDefaults(menu_band);
-            SettingsApply();
-            message = "Defaults set";
+            gain_seen[menu_band] = false;
+            Apply();
+            message = gain_error[menu_band] ? "GAIN FAILED" : "Defaults set";
             break;
 
         default:
@@ -325,6 +384,22 @@ static void HandleKey(uint8_t key)
         if (menu_open)
             ShowMenu();
     }
+    else if (key == KEY_ESC)
+    {
+        for (band = 0; band < 2; band++)
+        {
+            if (gain_error[band] && !gain_seen[band])
+            {
+                gain_seen[band] = true;
+                ShowLcd(band);
+            }
+        }
+    }
+}
+
+bool PanelWorking(void)
+{
+    return LcdWorking();
 }
 
 void PanelAdc(bool on)
@@ -339,7 +414,7 @@ static void LoadSettings(void)
     if (LcdPresent() && SettingsLoad())
     {
         loaded = true;
-        SettingsApply();
+        Apply();
     }
 }
 
@@ -347,23 +422,58 @@ void PanelInit(void)
 {
     PanelAdc(false);    // It may still be running from before a restart of the R5
 
+    adc_error = NULL;
+    gain_seen[0] = false;
+    gain_seen[1] = false;
+    menu_open = false;
+    editing = false;
+
     loaded = false;
     SettingsDefaults(0);
     SettingsDefaults(1);
     LoadSettings();
     if (!loaded)
-        SettingsApply();
+        Apply();
 
-    menu_open = false;
-    editing = false;
     LcdPicRestarted();
-    MonitorShow(0, true);
-    MonitorShow(1, true);
+    ShowLcd(0);
+    ShowLcd(1);
+}
+
+static void ShowAdcError(void)
+{
+    int lcd;
+
+    LcdQueueClear(true, true);
+    for (lcd = 0; lcd < 2; lcd++)
+    {
+        LcdQueueLarge(lcd, 0, "ADC");
+        LcdQueueLarge(lcd, 1, "FAILED");
+        LcdQueueSmall(lcd, 5, false, adc_error);
+    }
+}
+
+void PanelAdcFailed(const char *text)
+{
+    PanelAdc(false);
+    adc_error = text;
+    ShowAdcError();
 }
 
 void PanelUpdate(void)
 {
     uint8_t key;
+    int band;
+
+    if (adc_error)
+    {
+        // The front panel can be started later
+        if (LcdPicRestarted())
+            ShowAdcError();
+        LcdGetKey();
+        LcdTask();
+        return;
+    }
 
     if (!loaded && ++retry >= RETRY_COUNT)
     {
@@ -377,15 +487,21 @@ void PanelUpdate(void)
     if (LcdPicRestarted())
     {
         MonitorReset();
-        if (menu_open)
+        for (band = 0; band < 2; band++)
         {
-            memset(shown, 0, sizeof(shown));
-            ShowMenu();
+            if (menu_open && menu_band == band)
+            {
+                memset(shown, 0, sizeof(shown));
+                ShowMenu();
+            }
+            else if (gain_error[band] && !gain_seen[band])
+                ShowGainError(band);
         }
     }
 
+    // Without the front panel, the line can have anything
     key = LcdGetKey();
-    if (key)
+    if (key && LcdWorking())
         HandleKey(key);
 
     MonitorUpdate(NULL);

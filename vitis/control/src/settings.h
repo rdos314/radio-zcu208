@@ -48,6 +48,9 @@ void SettingsDefaults(int band);
 /* Writes all settings to the FPGA and the amplifiers */
 void SettingsApply(void);
 
+/* Reads the gain back from the three amplifiers of a band; false if one of them is wrong */
+bool SettingsGainOk(int band, int read[3]);
+
 /* Reads the EEPROM. Settings that are not programmed or not valid get the default. False,
    and no change, if the front panel does not answer. */
 bool SettingsLoad(void);

@@ -33,6 +33,10 @@ set(USER_COMPILE_SOURCES
 "../control.c"
 "gain.c"
 "lcd.c"
+"lcdqueue.c"
+"monitor.c"
+"panel.c"
+"settings.c"
 )
 
 # -----------------------------------------

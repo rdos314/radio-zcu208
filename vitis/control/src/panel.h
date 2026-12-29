@@ -17,14 +17,24 @@
  * and RIGHT decrease and increase it. A new value is used at once, but it is only kept
  * after a restart if it is saved with "Save". "Save" and "Set defaults" are for the band
  * of the menu, and "Start ADC" and "Stop ADC" for both bands.
+ *
+ * If the gain of a band cannot be set, its LCD shows this instead of the monitor until ESC
+ * is pressed.
  */
 
 /* Stops the ADC, reads the settings from the EEPROM and uses them. The ADC is off until it
    is started from a menu or with PanelAdc. */
 void PanelInit(void);
 
+/* Shows on both LCDs that the ADC does not work, instead of the monitor and the menus.
+   Use this instead of PanelInit. Text: up to 16 characters. */
+void PanelAdcFailed(const char *text);
+
 /* Call this often from the main loop */
 void PanelUpdate(void);
+
+/* True if the front panel answers. It takes about 3 s to see that it has stopped. */
+bool PanelWorking(void);
 
 /* Starts or stops the samples from the ADC */
 void PanelAdc(bool on);

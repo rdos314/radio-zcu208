@@ -33,7 +33,10 @@ bool LcdEepromWrite(int index, uint32_t val);
 
 /* In the application */
 void SetGain(int band, int val);
+int GetGain(int band, int device);
 
+/* The defaults of "Max phase" and "Periods" depend on the length of the detection filters
+   (fir_doa_*): shorter filters let the phase change faster and extend the pulses less */
 const struct setting_info setting_info[SETTING_COUNT] =
 {
     /* name        unit   dec common   min             max               default */
@@ -234,4 +237,18 @@ void SettingsApply(void)
 
         SetGain(band, current[band][SETTING_GAIN]);
     }
+}
+
+bool SettingsGainOk(int band, int read[3])
+{
+    bool ok = true;
+    int i;
+
+    for (i = 0; i < 3; i++)
+    {
+        read[i] = GetGain(band, i);
+        if (read[i] != current[band][SETTING_GAIN])
+            ok = false;
+    }
+    return ok;
 }

@@ -348,6 +348,20 @@ static void XRFClk_MUX_SPI_SDO_GPIOPin(u8 ChipId)
 	Xil_Out32(XRFClk_GpioMuxBaseAddress, ChipId);
 }
 
+/* Waits for the bus, but not forever: the front panel shows if the ADC setup fails */
+static bool XRFClk_I2CWaitIdle(void)
+{
+	int i;
+
+	for (i = 0; i < 1000; i++)
+	{
+		if (!XIicPs_BusIsBusy(&Iic1))
+			return true;
+		usleep(100);
+	}
+	return false;
+}
+
 /****************************************************************************/
 /**
 *
@@ -373,8 +387,8 @@ static bool XRFClk_I2CRdData_sub(u8 Addr, u8 *Val, u8 Len)
 	if (Status != XST_SUCCESS)
 		return false;
 
-	while (XIicPs_BusIsBusy(&Iic1))
-		;
+	if (!XRFClk_I2CWaitIdle())
+		return false;
 			
 	usleep(I2C_SLEEP_US);
 	return true;
@@ -405,8 +419,8 @@ static bool XRFClk_I2CWrData_sub(u8 Addr, u8 *Val, u8 Len)
 	if (Status != XST_SUCCESS)
 		return false;
 
-	while (XIicPs_BusIsBusy(&Iic1))
-		;
+	if (!XRFClk_I2CWaitIdle())
+		return false;
 
 	usleep(I2C_SLEEP_US);
 	return true;
