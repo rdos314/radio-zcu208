@@ -859,6 +859,51 @@ void TestPanel()
     }
 }
 
+/*****************************************************************************/
+/* Real ADC: starts the samples and shows the strongest signal of each band on  */
+/* the LCDs. Run control first, it sets up the clocks, the converters and the  */
+/* gain. The samples go on until the FPGA is reset.                           */
+/*****************************************************************************/
+#define ADC_START       0x80000001  // To the read pointer register, like Linux does
+
+/* For the debugger */
+volatile int adc_updates;               // LCD intervals
+volatile int adc_no_samples[2];         // Intervals without samples, should not go up
+volatile int adc_signals[2];            // Intervals with a signal
+
+void TestAdc()
+{
+    struct monitor_result res[2];
+    int band;
+
+    ConfigDetector();
+
+    // The samples also go to the buffer of Linux at 0x74000000, which nobody reads here.
+    // It gets full, but the monitor does not depend on it.
+    XGpio_WriteReg(XPAR_GPIO_LINUX_PTR_BASEADDR, XGPIO_DATA2_OFFSET, ADC_START);
+
+    LcdClear(true, true);
+
+    for (;;)
+    {
+        if (MonitorUpdate(res))
+        {
+            memcpy(lcd_result, res, sizeof(res));
+            adc_updates++;
+
+            for (band = 0; band < 2; band++)
+            {
+                if (!res[band].samples)
+                    adc_no_samples[band]++;
+                if (res[band].signal)
+                    adc_signals[band]++;
+            }
+        }
+
+        usleep(1000);
+    }
+}
+
 /* Turns the direction of the delay line simulator (sim_spi PCB) */
 void TestSimDir()
 {
@@ -937,7 +982,8 @@ void TestPulses()
 
 int main()
 {
-    TestPanel();
+    TestAdc();
+//    TestPanel();
 //    TestLcd();
 
     return 0;
