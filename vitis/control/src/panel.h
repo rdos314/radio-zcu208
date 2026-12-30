@@ -18,13 +18,18 @@
  * after a restart if it is saved with "Save". "Save" and "Set defaults" are for the band
  * of the menu, and "Start ADC" and "Stop ADC" for both bands.
  *
- * "Delay test" tests the direction with the delay PCB connected to the band of the menu. It
- * turns the direction 10 degrees at a time and compares it with the measured one. The ADC
- * must be on.
+ * "Direction sim" controls the delay PCB, which is connected to the other band than the one of
+ * the menu: use the menu of the high band to test the low band. The LCD of the band under
+ * test goes on with the monitor (frequency, length and direction). The direction turns 10
+ * degrees at a time, using the antenna distance of the band under test, and is compared with
+ * the measured one. The ADC must be on.
  *
  *   END           Pauses and continues
  *   LEFT, RIGHT   Pauses, and turns the direction
  *   ESC           Back to the menu
+ *
+ * "DAC band" selects the band whose composite signal (the sum of the three antennas) is on
+ * the DAC, for an oscilloscope: 0 = low, 1 = high. It is the same setting in both menus.
  *
  * If the gain of a band cannot be set, its LCD shows this instead of the monitor until ESC
  * is pressed.

@@ -22,6 +22,7 @@ enum setting_id
     SETTING_LED_US,         // Interval of the LEDs, us
     SETTING_LCD_MS,         // Interval of the LCDs, ms, common for both bands
     SETTING_GAIN,           // dB
+    SETTING_DAC_BAND,       // Composite signal on the DAC: 0 = low band, 1 = high band, common
     SETTING_COUNT
 };
 

@@ -18,7 +18,7 @@
 #define HIGH_CENTER     189.0
 
 #define CMD_CONFIG      5
-#define CONFIG_COUNT    13
+#define CONFIG_COUNT    14
 
 struct bram_config_t
 {
@@ -51,6 +51,7 @@ const struct setting_info setting_info[SETTING_COUNT] =
     { "LED time",  "us",  0, false, {   500,  500 }, { 65535, 65535 }, { 1000, 1000 } },
     { "LCD time",  "ms",  0, true,  {    10,   10 }, { 65535, 65535 }, {  500,  500 } },
     { "Gain",      "dB",  0, false, {    -6,   -6 }, {    26,    26 }, {    0,    0 } },
+    { "DAC band",  "1=high", 0, true, {   0,    0 }, {     1,     1 }, {    0,    0 } },
 };
 
 static int current[2][SETTING_COUNT];
@@ -209,6 +210,7 @@ static void CalcConfig(int band, int32_t config[CONFIG_COUNT])
     config[10] = set[SETTING_ANT_ERROR];
     config[11] = set[SETTING_LED_US];
     config[12] = set[SETTING_LCD_MS];
+    config[13] = set[SETTING_DAC_BAND];
 }
 
 void SettingsApply(void)

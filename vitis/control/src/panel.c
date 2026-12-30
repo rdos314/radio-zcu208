@@ -56,7 +56,7 @@ bool LcdWorking(void);
 #define EDIT_SIZE       7
 #define RETRY_COUNT     1000        // Calls between the attempts to read the EEPROM
 
-/* Delay test */
+/* Direction simulation */
 #define DELAY_STEP      10          // Degrees
 #define DELAY_RESULTS   2           // The first one may have signals from the last direction
 #define DELAY_MAX_ERROR 10.0        // Degrees
@@ -75,7 +75,8 @@ static bool edit_new = false;       // The first digit replaces the old value
 static char edit[EDIT_SIZE + 1];
 static const char *message = "";
 
-static bool delay_open = false;         // The delay test is on the LCD of the menu
+static bool delay_open = false;         // The LCD of the menu controls the direction
+static int delay_band;                  // Band under test, the one without the menu
 static bool delay_auto;                 // Turns by itself
 static int delay_set;                   // Degrees
 static int delay_wait;                  // Results left until the direction is valid
@@ -178,7 +179,7 @@ static void ShowMenu(void)
         else if (line == LINE_DEFAULTS)
             strcpy(text, "Set defaults");
         else if (line == LINE_DELAY)
-            strcpy(text, "Delay test");
+            strcpy(text, "Direction sim");
         else
         {
             id = line - LINE_SETTINGS;
@@ -249,7 +250,7 @@ static void Apply(void)
     }
 }
 
-/* Error: what row 4 shows; angle < 0 = no direction */
+/* Error: what row 4 shows after the band under test; angle < 0 = no direction */
 static void ShowDelay(double angle, const char *error)
 {
     char text[40];
@@ -263,7 +264,8 @@ static void ShowDelay(double angle, const char *error)
         strcpy(text, "Got ---" DEGREE);
     ShowLarge(menu_band, 1, text);
 
-    ShowRow(menu_band, 4, false, error);
+    snprintf(text, sizeof(text), "%s %s", delay_band ? "HIGH" : "LOW", error);
+    ShowRow(menu_band, 4, false, text);
 
     snprintf(text, sizeof(text), delay_auto ? "OK %d BAD %d" : "PAUSED %d/%d", delay_ok, delay_bad);
     ShowRow(menu_band, 5, false, text);
@@ -272,7 +274,7 @@ static void ShowDelay(double angle, const char *error)
 static bool SetDelay(void)
 {
     delay_wait = DELAY_RESULTS;
-    return SimDirSet(delay_set, (double)SettingsGet(menu_band, SETTING_ANT_DIST) / 100.0);
+    return SimDirSet(delay_set, (double)SettingsGet(delay_band, SETTING_ANT_DIST) / 100.0);
 }
 
 static void ClearMenuLcd(void)
@@ -283,6 +285,7 @@ static void ClearMenuLcd(void)
 
 static void OpenDelay(void)
 {
+    delay_band = 1 - menu_band;
     delay_set = 0;
     delay_auto = true;
     delay_ok = 0;
@@ -290,7 +293,7 @@ static void OpenDelay(void)
 
     if (!SetDelay())
     {
-        message = "Ant dist > 280";
+        message = delay_band ? "HIGH dist > 280" : "LOW dist > 280";
         return;
     }
 
@@ -347,7 +350,7 @@ static void UpdateDelay(const struct monitor_result *res)
     if (!res->samples)
     {
         delay_wait = DELAY_RESULTS;
-        ShowDelay(-1.0, adc_on ? "No samples" : "ADC is off");
+        ShowDelay(-1.0, adc_on ? "no samples" : "ADC is off");
         return;
     }
 
@@ -360,12 +363,12 @@ static void UpdateDelay(const struct monitor_result *res)
     if (res->signal)
     {
         error = remainder(res->angle - (double)delay_set, 360.0);
-        snprintf(text, sizeof(text), "Error %6.1f" DEGREE, error);
+        snprintf(text, sizeof(text), "err %6.1f" DEGREE, error);
     }
     else
     {
         error = 360.0;
-        strcpy(text, "No signal");
+        strcpy(text, "no signal");
     }
 
     if (delay_auto)
@@ -686,5 +689,5 @@ void PanelUpdate(void)
         HandleKey(key);
 
     if (MonitorUpdate(res) && delay_open)
-        UpdateDelay(&res[menu_band]);
+        UpdateDelay(&res[delay_band]);
 }
