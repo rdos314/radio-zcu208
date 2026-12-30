@@ -1151,8 +1151,8 @@ void TestMenu()
 
 int main()
 {
-    TestLink();
-//    TestMenu();
+//    TestLink();
+    TestMenu();
 //    TestDir();
 //    TestAdc();
 //    TestPanel();
