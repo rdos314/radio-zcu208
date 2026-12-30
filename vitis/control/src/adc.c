@@ -117,7 +117,7 @@ bool StartAdc()
     /* Initialize ADC MTS Settings */
     XRFdc_MultiConverter_Init(&ADC_Sync_Config, 0, 0, XRFDC_TILE_ID0);
  
-	ADC_Sync_Config.Tiles = 0x77;	/* Sync ADC tiles 0, 1, 2, 4, 5 and 6 */
+	ADC_Sync_Config.Tiles = 0x0F;	/* Sync ADC tiles 0 to 3 (tile 3 is W of the high band) */
     status = XRFdc_MultiConverter_Sync(&RFdcInst, XRFDC_ADC_TILE, &ADC_Sync_Config);
 					
     if (status != XRFDC_MTS_OK)
