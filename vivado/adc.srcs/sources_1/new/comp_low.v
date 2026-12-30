@@ -40,7 +40,6 @@ module comp_low(
 
     input wire clk,
     input wire reset,
-    output reg [63:0] comp,
     
     output reg active,
     output reg [63:0] re,
@@ -332,15 +331,6 @@ generate
 			raw_run <= 0;
 		end
 	end
-
-
-    always @(posedge clk) 
-    begin
-        if (fir_run)
-            comp <= fir_in;
-        else
-            comp <= 0;
-    end
 
 
     always @(posedge clk) 

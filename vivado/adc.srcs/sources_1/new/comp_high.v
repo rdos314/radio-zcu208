@@ -41,7 +41,6 @@ module comp_high(
     input wire clk,
     input wire reset,
     
-    output reg [63:0] comp,         // To the DAC, 0 when there are no samples
     output reg active,
     output reg [63:0] re,
     output reg [63:0] im,
@@ -490,14 +489,6 @@ generate
         deci_valid <= deci_active;
         fir_run <= deci_valid;
         fir_in <= {limit(deci_3), limit(deci_2), limit(deci_1), limit(deci_0)};
-    end
-
-    always @(posedge clk) 
-	begin
-        if (fir_run)
-            comp <= fir_in;
-        else
-            comp <= 0;
     end
 
     always @(posedge clk) 

@@ -14,8 +14,6 @@ module ps_wrapper
    (GPIO_0_tri_o,
     adc1_clk_clk_n,
     adc1_clk_clk_p,
-    dac2_clk_clk_n,
-    dac2_clk_clk_p,
     ddr4_sdram_c0_act_n,
     ddr4_sdram_c0_adr,
     ddr4_sdram_c0_ba,
@@ -62,14 +60,10 @@ module ps_wrapper
     vin2_23_v_n,
     vin2_23_v_p,
     vin3_01_v_n,
-    vin3_01_v_p,
-    vout20_v_n,
-    vout20_v_p);
+    vin3_01_v_p);
   output [1:0]GPIO_0_tri_o;
   input adc1_clk_clk_n;
   input adc1_clk_clk_p;
-  input dac2_clk_clk_n;
-  input dac2_clk_clk_p;
   output ddr4_sdram_c0_act_n;
   output [16:0]ddr4_sdram_c0_adr;
   output [1:0]ddr4_sdram_c0_ba;
@@ -117,14 +111,10 @@ module ps_wrapper
   input vin2_23_v_p;
   input vin3_01_v_n;
   input vin3_01_v_p;
-  output vout20_v_n;
-  output vout20_v_p;
 
   wire [1:0]GPIO_0_tri_o;
   wire adc1_clk_clk_n;
   wire adc1_clk_clk_p;
-  wire dac2_clk_clk_n;
-  wire dac2_clk_clk_p;
   wire ddr4_sdram_c0_act_n;
   wire [16:0]ddr4_sdram_c0_adr;
   wire [1:0]ddr4_sdram_c0_ba;
@@ -172,15 +162,11 @@ module ps_wrapper
   wire vin2_23_v_p;
   wire vin3_01_v_n;
   wire vin3_01_v_p;
-  wire vout20_v_n;
-  wire vout20_v_p;
 
   ps ps_i
        (.GPIO_0_tri_o(GPIO_0_tri_o),
         .adc1_clk_clk_n(adc1_clk_clk_n),
         .adc1_clk_clk_p(adc1_clk_clk_p),
-        .dac2_clk_clk_n(dac2_clk_clk_n),
-        .dac2_clk_clk_p(dac2_clk_clk_p),
         .ddr4_sdram_c0_act_n(ddr4_sdram_c0_act_n),
         .ddr4_sdram_c0_adr(ddr4_sdram_c0_adr),
         .ddr4_sdram_c0_ba(ddr4_sdram_c0_ba),
@@ -227,7 +213,5 @@ module ps_wrapper
         .vin2_23_v_n(vin2_23_v_n),
         .vin2_23_v_p(vin2_23_v_p),
         .vin3_01_v_n(vin3_01_v_n),
-        .vin3_01_v_p(vin3_01_v_p),
-        .vout20_v_n(vout20_v_n),
-        .vout20_v_p(vout20_v_p));
+        .vin3_01_v_p(vin3_01_v_p));
 endmodule

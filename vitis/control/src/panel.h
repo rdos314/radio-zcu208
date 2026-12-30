@@ -28,9 +28,6 @@
  *   LEFT, RIGHT   Pauses, and turns the direction
  *   ESC           Back to the menu
  *
- * "DAC band" selects the band whose composite signal (the sum of the three antennas) is on
- * the DAC, for an oscilloscope: 0 = low, 1 = high. It is the same setting in both menus.
- *
  * If the gain of a band cannot be set, its LCD shows this instead of the monitor until ESC
  * is pressed.
  */
