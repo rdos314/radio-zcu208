@@ -1,12 +1,12 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"0.589814",
-   "Default View_TopLeft":"5617,3128",
+   "Default View_TopLeft":"-292,1231",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
-preplace port led_8bits -pg 1 -lvl 20 -x 11290 -y 3290 -defaultsOSRD
-preplace port GPIO_0 -pg 1 -lvl 20 -x 11290 -y 3150 -defaultsOSRD
+preplace port led_8bits -pg 1 -lvl 20 -x 11380 -y 3290 -defaultsOSRD
+preplace port GPIO_0 -pg 1 -lvl 20 -x 11380 -y 3150 -defaultsOSRD
 preplace port vin0_01 -pg 1 -lvl 0 -x -50 -y 2460 -defaultsOSRD
 preplace port vin0_23 -pg 1 -lvl 0 -x -50 -y 2480 -defaultsOSRD
 preplace port vin1_01 -pg 1 -lvl 0 -x -50 -y 2500 -defaultsOSRD
@@ -18,34 +18,30 @@ preplace port adc1_clk -pg 1 -lvl 0 -x -50 -y 2440 -defaultsOSRD
 preplace port adc0_clk -pg 1 -lvl 0 -x -50 -y 20 -defaultsOSRD
 preplace port adc2_clk -pg 1 -lvl 0 -x -50 -y 40 -defaultsOSRD
 preplace port adc3_clk -pg 1 -lvl 0 -x -50 -y 60 -defaultsOSRD
-preplace port ddr4_sdram_c0 -pg 1 -lvl 20 -x 11290 -y 1990 -defaultsOSRD
+preplace port ddr4_sdram_c0 -pg 1 -lvl 20 -x 11380 -y 1990 -defaultsOSRD
 preplace port default_sysclk_c0_300mhz -pg 1 -lvl 0 -x -50 -y 2020 -defaultsOSRD
-preplace port dac0_clk -pg 1 -lvl 0 -x -50 -y 2420 -defaultsOSRD
-preplace port vout00 -pg 1 -lvl 20 -x 11290 -y 2750 -defaultsOSRD
-preplace port dac2_clk -pg 1 -lvl 0 -x -50 -y 2400 -defaultsOSRD
-preplace port vout20 -pg 1 -lvl 20 -x 11290 -y 2730 -defaultsOSRD
 preplace port port-id_pl_clk_p -pg 1 -lvl 0 -x -50 -y 2200 -defaultsOSRD
 preplace port port-id_pl_clk_n -pg 1 -lvl 0 -x -50 -y 2180 -defaultsOSRD
 preplace port port-id_pl_sysref_p -pg 1 -lvl 0 -x -50 -y 2340 -defaultsOSRD
 preplace port port-id_pl_sysref_n -pg 1 -lvl 0 -x -50 -y 2320 -defaultsOSRD
 preplace port port-id_reset -pg 1 -lvl 0 -x -50 -y 2040 -defaultsOSRD
 preplace port port-id_rf_in -pg 1 -lvl 0 -x -50 -y 3760 -defaultsOSRD
-preplace port port-id_rf_clk -pg 1 -lvl 20 -x 11290 -y 3070 -defaultsOSRD
-preplace port port-id_rf_out -pg 1 -lvl 20 -x 11290 -y 3090 -defaultsOSRD
-preplace port port-id_sim_clk -pg 1 -lvl 20 -x 11290 -y 3040 -defaultsOSRD
-preplace port port-id_sim_out -pg 1 -lvl 20 -x 11290 -y 2990 -defaultsOSRD
-preplace port port-id_sim_cs -pg 1 -lvl 20 -x 11290 -y 2970 -defaultsOSRD
+preplace port port-id_rf_clk -pg 1 -lvl 20 -x 11380 -y 3070 -defaultsOSRD
+preplace port port-id_rf_out -pg 1 -lvl 20 -x 11380 -y 3090 -defaultsOSRD
+preplace port port-id_sim_clk -pg 1 -lvl 20 -x 11380 -y 3040 -defaultsOSRD
+preplace port port-id_sim_out -pg 1 -lvl 20 -x 11380 -y 2990 -defaultsOSRD
+preplace port port-id_sim_cs -pg 1 -lvl 20 -x 11380 -y 2970 -defaultsOSRD
 preplace port port-id_mon_in -pg 1 -lvl 0 -x -50 -y 3470 -defaultsOSRD
-preplace port port-id_mon_clk -pg 1 -lvl 20 -x 11290 -y 3420 -defaultsOSRD
-preplace port port-id_mon_out -pg 1 -lvl 20 -x 11290 -y 3440 -defaultsOSRD
-preplace port port-id_mon_cs -pg 1 -lvl 20 -x 11290 -y 3460 -defaultsOSRD
-preplace portBus rf_sel -pg 1 -lvl 20 -x 11290 -y 3010 -defaultsOSRD
+preplace port port-id_mon_clk -pg 1 -lvl 20 -x 11380 -y 3420 -defaultsOSRD
+preplace port port-id_mon_out -pg 1 -lvl 20 -x 11380 -y 3440 -defaultsOSRD
+preplace port port-id_mon_cs -pg 1 -lvl 20 -x 11380 -y 3460 -defaultsOSRD
+preplace portBus rf_sel -pg 1 -lvl 20 -x 11380 -y 3010 -defaultsOSRD
 preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 10 -x 5890 -y 1870 -defaultsOSRD
 preplace inst r5_timer -pg 1 -lvl 13 -x 7550 -y 3080 -defaultsOSRD
-preplace inst gpio_led -pg 1 -lvl 19 -x 11080 -y 3290 -defaultsOSRD
-preplace inst axi_smc -pg 1 -lvl 12 -x 6870 -y 2150 -defaultsOSRD
+preplace inst gpio_led -pg 1 -lvl 19 -x 11170 -y 3290 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 12 -x 6910 -y 2150 -defaultsOSRD
 preplace inst rst_ps8_0_99M -pg 1 -lvl 1 -x 220 -y 1130 -defaultsOSRD
-preplace inst clk104_mux -pg 1 -lvl 19 -x 11080 -y 3150 -defaultsOSRD
+preplace inst clk104_mux -pg 1 -lvl 19 -x 11170 -y 3150 -defaultsOSRD
 preplace inst usp_rf_data_converter_0 -pg 1 -lvl 13 -x 7550 -y 2620 -defaultsOSRD
 preplace inst mts_0 -pg 1 -lvl 4 -x 1940 -y 1140 -defaultsOSRD
 preplace inst pl_clk_util_ds_buf -pg 1 -lvl 3 -x 1220 -y 2180 -defaultsOSRD
@@ -61,21 +57,21 @@ preplace inst ana_high -pg 1 -lvl 14 -x 8300 -y 580 -defaultsOSRD
 preplace inst ana_low -pg 1 -lvl 14 -x 8300 -y 1040 -defaultsOSRD
 preplace inst comp_low -pg 1 -lvl 15 -x 9020 -y 1680 -defaultsOSRD
 preplace inst comp_high -pg 1 -lvl 15 -x 9020 -y 1090 -defaultsOSRD
-preplace inst comp_ana_low -pg 1 -lvl 16 -x 9670 -y 1660 -defaultsOSRD -resize 280 336
-preplace inst comp_ana_high -pg 1 -lvl 16 -x 9670 -y 1140 -defaultsOSRD
-preplace inst ddr4_0 -pg 1 -lvl 19 -x 11080 -y 2050 -defaultsOSRD
-preplace inst smartconnect_0 -pg 1 -lvl 18 -x 10700 -y 1910 -defaultsOSRD
-preplace inst proc_sys_reset_0 -pg 1 -lvl 19 -x 11080 -y 2460 -defaultsOSRD
-preplace inst axi_int_0 -pg 1 -lvl 17 -x 10310 -y 1690 -defaultsOSRD
+preplace inst comp_ana_low -pg 1 -lvl 16 -x 9750 -y 1660 -defaultsOSRD -resize 280 336
+preplace inst comp_ana_high -pg 1 -lvl 16 -x 9750 -y 1140 -defaultsOSRD
+preplace inst ddr4_0 -pg 1 -lvl 19 -x 11170 -y 2050 -defaultsOSRD
+preplace inst smartconnect_0 -pg 1 -lvl 18 -x 10790 -y 1910 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 19 -x 11170 -y 2460 -defaultsOSRD
+preplace inst axi_int_0 -pg 1 -lvl 17 -x 10420 -y 1690 -defaultsOSRD
 preplace inst axi_datamover_0 -pg 1 -lvl 7 -x 3750 -y 1760 -defaultsOSRD
 preplace inst axi_smc_1 -pg 1 -lvl 8 -x 4460 -y 1760 -defaultsOSRD
 preplace inst axi_dma_1 -pg 1 -lvl 5 -x 2760 -y 1630 -defaultsOSRD
 preplace inst aw_cache -pg 1 -lvl 7 -x 3750 -y 1460 -defaultsOSRD
 preplace inst aw_prot -pg 1 -lvl 7 -x 3750 -y 1560 -defaultsOSRD
 preplace inst gpio_linux_ptr -pg 1 -lvl 13 -x 7550 -y 1800 -defaultsOSRD
-preplace inst axi_smc_2 -pg 1 -lvl 12 -x 6870 -y 1820 -defaultsOSRD
+preplace inst axi_smc_2 -pg 1 -lvl 12 -x 6910 -y 1820 -defaultsOSRD
 preplace inst axis_dwidth_converter_0 -pg 1 -lvl 6 -x 3220 -y 1900 -defaultsOSRD
-preplace inst rst_ps_333M -pg 1 -lvl 19 -x 11080 -y 2250 -defaultsOSRD
+preplace inst rst_ps_333M -pg 1 -lvl 19 -x 11170 -y 2250 -defaultsOSRD
 preplace inst spi_gain_0 -pg 1 -lvl 11 -x 6470 -y 2990 -defaultsOSRD
 preplace inst axi_rf_gain -pg 1 -lvl 10 -x 5890 -y 2830 -defaultsOSRD
 preplace inst axi_sim_dir -pg 1 -lvl 10 -x 5890 -y 2990 -defaultsOSRD
@@ -84,26 +80,26 @@ preplace inst axi_lcd -pg 1 -lvl 10 -x 5890 -y 3380 -defaultsOSRD -resize 246 13
 preplace inst spi_lcd_0 -pg 1 -lvl 11 -x 6470 -y 3430 -defaultsOSRD
 preplace inst mon_rtdata_low -pg 1 -lvl 9 -x 5060 -y 3770 -defaultsOSRD
 preplace inst mon_rtdata_high -pg 1 -lvl 10 -x 5890 -y 3750 -defaultsOSRD
-preplace inst mon_lcd_0 -pg 1 -lvl 17 -x 10310 -y 1170 -defaultsOSRD
+preplace inst mon_lcd_0 -pg 1 -lvl 17 -x 10420 -y 1170 -defaultsOSRD
 preplace inst axi_mon_lcd -pg 1 -lvl 13 -x 7550 -y 1540 -defaultsOSRD
-preplace netloc adc_control_0_address 1 2 12 850 110 NJ 110 NJ 110 NJ 110 NJ 110 NJ 110 NJ 110 N 110 NJ 110 N 110 NJ 110 7900J
+preplace netloc adc_control_0_address 1 2 12 850 110 NJ 110 NJ 110 NJ 110 NJ 110 NJ 110 NJ 110 N 110 NJ 110 N 110 NJ 110 7970J
 preplace netloc adc_control_0_bram_adr_out 1 2 12 830 80 NJ 80 NJ 80 NJ 80 NJ 80 NJ 80 NJ 80 N 80 NJ 80 N 80 NJ 80 NJ
-preplace netloc adc_control_0_config_adr 1 2 15 860 750 NJ 750 NJ 750 NJ 750 NJ 750 NJ 750 4770J 1220 5420 1140 NJ 1140 N 1140 7080J 1130 8110 810 NJ 810 9320 820 10130
-preplace netloc adc_control_0_config_data 1 2 15 870J 760 NJ 760 NJ 760 NJ 760 NJ 760 NJ 760 4710J 1400 5300 1420 NJ 1420 6660 1410 7220J 1210 8080 1310 8680J 1320 9350 1850 10080
-preplace netloc adc_control_0_config_high_wr 1 2 14 NJ 790 1410J 770 NJ 770 NJ 770 NJ 770 NJ 770 NJ 770 5370 710 NJ 710 N 710 NJ 710 8130 800 NJ 800 9430
-preplace netloc adc_control_0_config_low_wr 1 2 15 830J 780 NJ 780 NJ 780 NJ 780 NJ 780 NJ 780 4730J 1170 5300 1150 NJ 1150 N 1150 7090J 1140 8070 1430 NJ 1430 9230 1860 10070
-preplace netloc adc_control_0_data_out 1 2 12 870J 600 NJ 600 NJ 600 NJ 600 NJ 600 NJ 600 NJ 600 N 600 NJ 600 6650 370 NJ 370 7840
-preplace netloc adc_control_0_sim_active 1 1 4 460 970 1000J 800 NJ 800 2120
-preplace netloc adc_control_0_sim_channel 1 2 1 920 890n
-preplace netloc adc_control_0_sim_data 1 2 1 900 910n
-preplace netloc adc_control_0_sim_high_wr 1 2 1 940 870n
-preplace netloc adc_control_0_sim_low_wr 1 2 1 930 850n
-preplace netloc adc_control_0_sim_start 1 2 2 850J 770 1390
-preplace netloc adc_control_0_wr_en 1 2 12 860J 590 NJ 590 NJ 590 NJ 590 NJ 590 NJ 590 NJ 590 N 590 NJ 590 6640 360 NJ 360 7860
+preplace netloc adc_control_0_config_adr 1 2 15 830 760 NJ 760 NJ 760 NJ 760 NJ 760 NJ 760 4770J 1170 5400 1130 NJ 1130 N 1130 NJ 1130 8110 810 NJ 810 9430 820 10240
+preplace netloc adc_control_0_config_data 1 2 15 850J 810 NJ 810 NJ 810 NJ 810 NJ 810 NJ 810 4720J 1680 5300 1680 NJ 1680 N 1680 NJ 1680 8010 1490 8710J 1390 9440 1850 10190
+preplace netloc adc_control_0_config_high_wr 1 2 14 NJ 790 1410J 770 NJ 770 NJ 770 NJ 770 NJ 770 NJ 770 5350 710 NJ 710 N 710 NJ 710 8130 800 NJ 800 9440
+preplace netloc adc_control_0_config_low_wr 1 2 15 860J 780 NJ 780 NJ 780 NJ 780 NJ 780 NJ 780 4760J 1180 5280 1140 NJ 1140 N 1140 NJ 1140 8100 1330 NJ 1330 9330 1860 10180
+preplace netloc adc_control_0_data_out 1 2 12 1000J 600 NJ 600 NJ 600 NJ 600 NJ 600 NJ 600 NJ 600 N 600 NJ 600 6650 370 NJ 370 7870
+preplace netloc adc_control_0_sim_active 1 1 4 460 970 1050J 820 NJ 820 2120
+preplace netloc adc_control_0_sim_channel 1 2 1 900 890n
+preplace netloc adc_control_0_sim_data 1 2 1 880 910n
+preplace netloc adc_control_0_sim_high_wr 1 2 1 920 870n
+preplace netloc adc_control_0_sim_low_wr 1 2 1 910 850n
+preplace netloc adc_control_0_sim_start 1 2 2 1000J 770 1390
+preplace netloc adc_control_0_wr_en 1 2 12 860J 590 NJ 590 NJ 590 NJ 590 NJ 590 NJ 590 NJ 590 N 590 NJ 590 6640 360 NJ 360 7880
 preplace netloc ana_high_angle 1 14 1 8810 590n
-preplace netloc ana_high_comp_wr 1 9 6 5490 1240 N 1240 N 1240 N 1240 8040 1260 8500
+preplace netloc ana_high_comp_wr 1 9 6 5480 1250 N 1250 N 1250 7090 1240 7990 1260 8530
 preplace netloc ana_high_doa_error 1 14 1 8790 610n
-preplace netloc ana_high_doa_fail 1 9 6 5510 1250 NJ 1250 NJ 1250 NJ 1250 8030J 1270 8490
+preplace netloc ana_high_doa_fail 1 9 6 5500 1260 NJ 1260 NJ 1260 7100J 1250 7980J 1270 8500
 preplace netloc ana_high_freq 1 14 1 8820 570n
 preplace netloc ana_high_sample 1 14 1 8840 530n
 preplace netloc ana_high_sample_E 1 14 1 8770 650n
@@ -111,97 +107,99 @@ preplace netloc ana_high_sample_N 1 14 1 8780 630n
 preplace netloc ana_high_sample_W 1 14 1 8760 670n
 preplace netloc ana_high_size 1 14 1 8830 550n
 preplace netloc ana_low_angle 1 14 1 8690 1050n
-preplace netloc ana_low_comp_wr 1 8 7 4850 1690 N 1690 N 1690 N 1690 N 1690 8130 1560 8470
+preplace netloc ana_low_comp_wr 1 8 7 4840 1690 N 1690 N 1690 N 1690 N 1690 8130 1560 8520
 preplace netloc ana_low_doa_error 1 14 1 8670 1070n
-preplace netloc ana_low_doa_fail 1 8 7 4810 1260 NJ 1260 NJ 1260 NJ 1260 NJ 1260 8010J 1280 8480
-preplace netloc ana_low_freq 1 14 1 8720 1030n
+preplace netloc ana_low_doa_fail 1 8 7 4810 1270 NJ 1270 NJ 1270 NJ 1270 7110J 1260 7960J 1280 8470
+preplace netloc ana_low_freq 1 14 1 8700 1030n
 preplace netloc ana_low_sample 1 14 1 8750 990n
-preplace netloc ana_low_sample_E 1 14 1 8640 1110n
+preplace netloc ana_low_sample_E 1 14 1 8620 1110n
 preplace netloc ana_low_sample_N 1 14 1 8650 1090n
-preplace netloc ana_low_sample_W 1 14 1 8620 1130n
-preplace netloc ana_low_size 1 14 1 8740 1010n
-preplace netloc axi_bram_ctrl_0_bram_addr_a 1 1 13 460 120 NJ 120 NJ 120 NJ 120 NJ 120 NJ 120 NJ 120 NJ 120 N 120 NJ 120 N 120 NJ 120 7760
-preplace netloc axi_bram_ctrl_0_bram_clk_a 1 13 1 7770 100n
-preplace netloc axi_bram_ctrl_0_bram_en_a 1 13 1 7800 160n
-preplace netloc axi_bram_ctrl_0_bram_we_a 1 13 1 7830 180n
-preplace netloc axi_bram_ctrl_0_bram_wrdata_a 1 13 1 7780 120n
-preplace netloc axi_bram_douta 1 13 1 7790 140n
-preplace netloc axi_bram_doutb 1 1 13 450 610 NJ 610 NJ 610 NJ 610 NJ 610 NJ 610 NJ 610 NJ 610 N 610 NJ 610 6660 380 NJ 380 7880J
+preplace netloc ana_low_sample_W 1 14 1 8600 1130n
+preplace netloc ana_low_size 1 14 1 8730 1010n
+preplace netloc axi_bram_ctrl_0_bram_addr_a 1 1 13 460 120 NJ 120 NJ 120 NJ 120 NJ 120 NJ 120 NJ 120 NJ 120 N 120 NJ 120 N 120 NJ 120 7780
+preplace netloc axi_bram_ctrl_0_bram_clk_a 1 13 1 7790 100n
+preplace netloc axi_bram_ctrl_0_bram_en_a 1 13 1 7820 160n
+preplace netloc axi_bram_ctrl_0_bram_we_a 1 13 1 7860 180n
+preplace netloc axi_bram_ctrl_0_bram_wrdata_a 1 13 1 7800 120n
+preplace netloc axi_bram_douta 1 13 1 7810 140n
+preplace netloc axi_bram_doutb 1 1 13 450 610 NJ 610 NJ 610 NJ 610 NJ 610 NJ 610 NJ 610 NJ 610 N 610 NJ 610 6660 380 NJ 380 7930J
 preplace netloc axi_dma_1_adc_start 1 3 3 1750 1770 NJ 1770 2950
 preplace netloc axi_dma_1_adc_stop 1 3 3 1760 1760 NJ 1760 2940
-preplace netloc axi_dma_1_irq 1 5 5 2950 1630 3470J 1950 4260J 1920 NJ 1920 N
-preplace netloc axi_dma_1_linux_wr_ptr 1 5 9 2940J 1190 NJ 1190 NJ 1190 4720J 1180 5310 1160 NJ 1160 N 1160 7100J 1150 7760
-preplace netloc axi_dma_1_rd_ptr 1 5 12 NJ 1640 3500J 1400 4030J 1630 NJ 1630 5350 1640 6290J 1870 6670 1930 NJ 1930 NJ 1930 NJ 1930 NJ 1930 10120
-preplace netloc axi_int_0_high_full 1 15 3 9470 810 NJ 810 10540
-preplace netloc axi_int_0_high_rd 1 15 3 9460 800 NJ 800 10530
-preplace netloc axi_int_0_low_full 1 15 3 9440 790 NJ 790 10510
-preplace netloc axi_int_0_low_rd 1 15 3 9460 1920 NJ 1920 10500
-preplace netloc axi_int_0_wr_ptr 1 4 14 2560 1260 NJ 1260 NJ 1260 NJ 1260 4800J 1270 N 1270 NJ 1270 N 1270 NJ 1270 7970J 1290 8510J 770 NJ 770 NJ 770 10550
-preplace netloc axi_lcd_gpio_io_o 1 10 1 6260 3340n
+preplace netloc axi_dma_1_irq 1 5 5 3110 1770 3360J 1930 NJ 1930 NJ 1930 5420
+preplace netloc axi_dma_1_linux_wr_ptr 1 5 9 3100J 1270 NJ 1270 NJ 1270 4790J 1280 N 1280 NJ 1280 N 1280 7120J 1270 7780
+preplace netloc axi_dma_1_rd_ptr 1 5 12 2960J 1780 3330J 1970 NJ 1970 NJ 1970 5260 1980 6200J 1920 N 1920 NJ 1920 NJ 1920 8490J 790 NJ 790 10200
+preplace netloc axi_int_0_high_full 1 15 3 9540 780 NJ 780 10640
+preplace netloc axi_int_0_high_rd 1 15 3 9560 810 NJ 810 10630
+preplace netloc axi_int_0_low_full 1 15 3 9530 830 NJ 830 10620
+preplace netloc axi_int_0_low_rd 1 15 3 9560 1900 NJ 1900 10600
+preplace netloc axi_int_0_wr_ptr 1 4 14 2560 1260 NJ 1260 NJ 1260 4050J 1290 NJ 1290 N 1290 NJ 1290 N 1290 7130J 1280 7950J 1290 8540J 840 NJ 840 NJ 840 10610
+preplace netloc axi_lcd_gpio_io_o 1 10 1 6240 3340n
+preplace netloc axi_mon_lcd_gpio_io_o 1 13 4 NJ 1530 8830J 1420 NJ 1420 10070
 preplace netloc axi_rf_gain_gpio_io_o 1 10 1 6230 2820n
 preplace netloc axi_sim_dir_gpio_io_o 1 9 2 5580 3260 6210
-preplace netloc comp_ana_high_axi_data 1 16 1 10010 1090n
-preplace netloc comp_ana_high_axi_empty 1 15 3 9480 1910 NJ 1910 10490
-preplace netloc comp_ana_high_axi_pending 1 16 1 10050 1050n
-preplace netloc comp_ana_high_axi_timestamp 1 16 1 10020 1070n
-preplace netloc comp_ana_high_axi_wr 1 16 1 9880 1030n
-preplace netloc comp_ana_high_mon_active 1 9 8 5560 1430 NJ 1430 6670J 1420 7260J 1360 NJ 1360 NJ 1360 9310J 1400 9910
-preplace netloc comp_ana_high_mon_angle 1 9 8 5530 1280 NJ 1280 NJ 1280 NJ 1280 7960J 1350 NJ 1350 9300J 1420 9860
-preplace netloc comp_ana_high_mon_env_0 1 9 8 5520 1220 NJ 1220 NJ 1220 NJ 1220 7990J 1370 NJ 1370 9240J 1890 9900
-preplace netloc comp_ana_high_mon_env_1 1 9 8 5500 1200 NJ 1200 NJ 1200 7150J 1190 8000J 1390 NJ 1390 9290J 1440 9930
-preplace netloc comp_ana_high_mon_env_2 1 9 8 5540 1300 NJ 1300 NJ 1300 NJ 1300 7940J 1400 NJ 1400 9280J 1450 9890
-preplace netloc comp_ana_high_mon_env_3 1 9 8 5550 1310 NJ 1310 NJ 1310 NJ 1310 7930J 1410 NJ 1410 9260J 1460 9920
-preplace netloc comp_ana_high_mon_pulse 1 9 8 5570 1440 NJ 1440 6680J 1430 NJ 1430 7910J 1450 NJ 1450 9250J 1470 9940
-preplace netloc comp_ana_low_axi_data 1 16 1 9910 1610n
-preplace netloc comp_ana_low_axi_empty 1 15 3 9450 880 NJ 880 10480
-preplace netloc comp_ana_low_axi_pending 1 16 1 9990 1570n
-preplace netloc comp_ana_low_axi_timestamp 1 16 1 9970 1590n
-preplace netloc comp_ana_low_axi_wr 1 16 1 10000 1550n
-preplace netloc comp_ana_low_mon_active 1 8 9 4830 1320 NJ 1320 NJ 1320 NJ 1320 NJ 1320 NJ 1320 8520J 830 NJ 830 9960
-preplace netloc comp_ana_low_mon_angle 1 8 9 4890 1720 NJ 1720 6270J 1860 6690J 1910 7260J 1920 NJ 1920 8490J 1950 NJ 1950 10100
-preplace netloc comp_ana_low_mon_env_0 1 8 9 4840 1370 NJ 1370 6290J 1360 NJ 1360 7250J 1370 7920J 1460 8570J 1440 9220J 1870 10030
-preplace netloc comp_ana_low_mon_env_1 1 8 9 4820 1660 NJ 1660 NJ 1660 NJ 1660 NJ 1660 NJ 1660 8550J 840 NJ 840 9980
-preplace netloc comp_ana_low_mon_env_2 1 8 9 4880 1710 NJ 1710 NJ 1710 NJ 1710 NJ 1710 NJ 1710 8590J 1940 NJ 1940 10060
-preplace netloc comp_ana_low_mon_env_3 1 8 9 4860 1670 NJ 1670 NJ 1670 NJ 1670 NJ 1670 NJ 1670 8520J 1960 NJ 1960 10090
-preplace netloc comp_ana_low_mon_pulse 1 8 9 4870 1380 NJ 1380 NJ 1380 NJ 1380 NJ 1380 NJ 1380 8530J 850 NJ 850 9950
-preplace netloc comp_high_active 1 15 1 9430 1010n
-preplace netloc comp_high_angle 1 15 1 9360 1150n
-preplace netloc comp_high_burst 1 15 1 9400 1070n
-preplace netloc comp_high_doa_error 1 15 1 9240 1170n
-preplace netloc comp_high_freq 1 15 1 9370 1130n
-preplace netloc comp_high_im 1 15 1 9410 1050n
-preplace netloc comp_high_re 1 15 1 9420 1030n
-preplace netloc comp_high_sample 1 15 1 9390 1090n
-preplace netloc comp_high_size 1 15 1 9380 1110n
-preplace netloc comp_low_active 1 12 4 7340 1940 N 1940 8580 1460 9210
-preplace netloc comp_low_angle 1 15 1 9360 1686n
-preplace netloc comp_low_burst 1 15 1 9290 1634n
-preplace netloc comp_low_comp 1 12 4 7350 2250 NJ 2250 NJ 2250 9200
-preplace netloc comp_low_doa_error 1 15 1 9420 1699n
-preplace netloc comp_low_freq 1 15 1 9300 1673n
-preplace netloc comp_low_im 1 15 1 9270 1621n
-preplace netloc comp_low_re 1 15 1 9250 1608n
-preplace netloc comp_low_sample 1 15 1 9310 1647n
-preplace netloc comp_low_size 1 15 1 9210 1660n
-preplace netloc ddr4_0_c0_ddr4_ui_clk 1 3 17 1740 1620 2450 1900 3080 1980 3440 1970 4250 1890 N 1890 5480 1760 N 1760 6730 1740 7310 1910 NJ 1910 8560J 1380 9400 1880 10110 1870 10530 1800 10900 2350 11260
-preplace netloc ddr4_0_c0_init_calib_complete 1 16 4 10140 2360 NJ 2360 NJ 2360 11270
-preplace netloc deci_high_freq_E 1 3 10 1420 660 NJ 660 NJ 660 NJ 660 NJ 660 NJ 660 5340 650 NJ 650 6700 530 NJ
-preplace netloc deci_high_freq_N 1 3 10 1400 640 NJ 640 NJ 640 NJ 640 NJ 640 NJ 640 N 640 NJ 640 6680 510 NJ
-preplace netloc deci_high_freq_W 1 3 10 1430 680 NJ 680 NJ 680 NJ 680 NJ 680 NJ 680 N 680 NJ 680 6710 550 NJ
-preplace netloc deci_high_freq_wr 1 3 10 1380 620 NJ 620 NJ 620 NJ 620 NJ 620 NJ 620 N 620 NJ 620 6670 490 NJ
-preplace netloc deci_high_raw_E 1 3 12 1470 1450 2510J 1380 NJ 1380 NJ 1380 4060J 1410 NJ 1410 5430 1450 NJ 1450 6700 1440 7330J 1450 7870J 1490 8730J
-preplace netloc deci_high_raw_N 1 3 12 1450 1490 NJ 1490 NJ 1490 3330J 1200 NJ 1200 4740J 1190 5320 1170 NJ 1170 N 1170 7120J 1160 7980J 1420 8660J
-preplace netloc deci_high_raw_W 1 3 12 1440 1500 2480J 1210 NJ 1210 NJ 1210 NJ 1210 4750J 1200 5330 1180 NJ 1180 N 1180 7130J 1170 7950J 1470 8710J
-preplace netloc deci_high_raw_wr 1 3 12 1500 1460 2500J 1280 NJ 1280 NJ 1280 4110J 1330 NJ 1330 N 1330 NJ 1330 N 1330 NJ 1330 NJ 1330 8630J
-preplace netloc deci_low_freq_E 1 3 10 1480 820 NJ 820 NJ 820 NJ 820 NJ 820 NJ 820 N 820 NJ 820 6700 880 7350J
-preplace netloc deci_low_freq_N 1 3 10 1460 790 NJ 790 NJ 790 NJ 790 NJ 790 NJ 790 N 790 NJ 790 6720 870 NJ
-preplace netloc deci_low_freq_W 1 3 10 1530 830 NJ 830 NJ 830 NJ 830 NJ 830 NJ 830 N 830 NJ 830 6660 890 7340J
-preplace netloc deci_low_freq_wr 1 3 10 1490 840 NJ 840 NJ 840 NJ 840 NJ 840 NJ 840 N 840 NJ 840 6640 900 7010J
-preplace netloc deci_low_raw_E 1 3 12 1410J 1800 NJ 1800 NJ 1800 3330J 1930 4060J 1650 4760J 1680 N 1680 NJ 1680 N 1680 NJ 1680 7850J 1750 8600
-preplace netloc deci_low_raw_N 1 3 12 1550 1520 2540J 1500 NJ 1500 3480J 1960 4270J 1930 4800J 1810 5410 1750 NJ 1750 6700 1950 NJ 1950 NJ 1950 8480J
-preplace netloc deci_low_raw_W 1 3 12 1380 1750 2140J 1810 NJ 1810 3450J 1980 NJ 1980 NJ 1980 5400 1730 6240J 1880 6650 1970 NJ 1970 8130J 1800 NJ
-preplace netloc deci_low_raw_wr 1 3 12 1470 1740 2150J 1780 NJ 1780 3460J 1940 3990J 1660 4650J 1700 N 1700 6250J 1890 6640 1980 NJ 1980 8080J 1740 NJ
-preplace netloc deci_low_sim_active 1 3 1 1520 1210n
+preplace netloc comp_ana_high_axi_data 1 16 1 10090 1090n
+preplace netloc comp_ana_high_axi_empty 1 15 3 9510 1910 NJ 1910 10590
+preplace netloc comp_ana_high_axi_pending 1 16 1 10140 1050n
+preplace netloc comp_ana_high_axi_timestamp 1 16 1 10110 1070n
+preplace netloc comp_ana_high_axi_wr 1 16 1 9960 1030n
+preplace netloc comp_ana_high_mon_active 1 9 8 5510 1170 NJ 1170 NJ 1170 7070J 1180 7970J 1340 NJ 1340 9420J 1400 10010
+preplace netloc comp_ana_high_mon_angle 1 9 8 5530 1370 NJ 1370 6670J 1360 NJ 1360 7850J 1420 8680J 1430 NJ 1430 9940
+preplace netloc comp_ana_high_mon_env_0 1 9 8 5520 1310 NJ 1310 NJ 1310 7180J 1300 7880J 1440 NJ 1440 NJ 1440 9990
+preplace netloc comp_ana_high_mon_env_1 1 9 8 5550 1320 NJ 1320 NJ 1320 7190J 1310 7900J 1320 NJ 1320 9340J 1870 10000
+preplace netloc comp_ana_high_mon_env_2 1 9 8 5560 1380 NJ 1380 6680J 1370 NJ 1370 7890J 1360 NJ 1360 9410J 1410 9970
+preplace netloc comp_ana_high_mon_env_3 1 9 8 5540 1340 NJ 1340 6640J 1330 NJ 1330 7860J 1450 NJ 1450 NJ 1450 9980
+preplace netloc comp_ana_high_mon_freq 1 16 1 9950 1250n
+preplace netloc comp_ana_high_mon_pulse 1 9 8 5570 1390 NJ 1390 6690J 1380 NJ 1380 NJ 1380 NJ 1380 9350J 1460 10020
+preplace netloc comp_ana_low_axi_data 1 16 1 10050 1610n
+preplace netloc comp_ana_low_axi_empty 1 15 3 9550 870 NJ 870 10590
+preplace netloc comp_ana_low_axi_pending 1 16 1 10070 1570n
+preplace netloc comp_ana_low_axi_timestamp 1 16 1 10060 1590n
+preplace netloc comp_ana_low_axi_wr 1 16 1 10080 1550n
+preplace netloc comp_ana_low_mon_active 1 8 9 4830 1400 NJ 1400 NJ 1400 6700J 1390 7200J 1320 7890J 1300 8550J 850 NJ 850 10040
+preplace netloc comp_ana_low_mon_angle 1 8 9 4850 1630 NJ 1630 6300J 1930 NJ 1930 NJ 1930 NJ 1930 8510J 1920 NJ 1920 10160
+preplace netloc comp_ana_low_mon_env_0 1 8 9 4860 1640 NJ 1640 6290J 1910 NJ 1910 7300J 1900 NJ 1900 8520J 1930 NJ 1930 10120
+preplace netloc comp_ana_low_mon_env_1 1 8 9 4880 1700 NJ 1700 NJ 1700 NJ 1700 NJ 1700 NJ 1700 8530J 1940 NJ 1940 10150
+preplace netloc comp_ana_low_mon_env_2 1 8 9 4870 1650 NJ 1650 NJ 1650 NJ 1650 NJ 1650 NJ 1650 8540J 1950 NJ 1950 10170
+preplace netloc comp_ana_low_mon_env_3 1 8 9 4890 1710 NJ 1710 6280J 1940 NJ 1940 NJ 1940 NJ 1940 8470J 1970 NJ 1970 10210
+preplace netloc comp_ana_low_mon_freq 1 16 1 10130 1110n
+preplace netloc comp_ana_low_mon_pulse 1 8 9 4820 1420 NJ 1420 NJ 1420 6720J 1410 7230J 1400 NJ 1400 8570J 860 NJ 860 10030
+preplace netloc comp_high_active 1 15 1 9520 1010n
+preplace netloc comp_high_angle 1 15 1 9280 1150n
+preplace netloc comp_high_burst 1 15 1 9490 1070n
+preplace netloc comp_high_doa_error 1 15 1 9270 1170n
+preplace netloc comp_high_freq 1 15 1 9320 1130n
+preplace netloc comp_high_im 1 15 1 9500 1050n
+preplace netloc comp_high_re 1 15 1 9510 1030n
+preplace netloc comp_high_sample 1 15 1 9480 1090n
+preplace netloc comp_high_size 1 15 1 9470 1110n
+preplace netloc comp_low_active 1 15 1 9200 1595n
+preplace netloc comp_low_angle 1 15 1 9240 1686n
+preplace netloc comp_low_burst 1 15 1 9350 1634n
+preplace netloc comp_low_doa_error 1 15 1 9380 1699n
+preplace netloc comp_low_freq 1 15 1 9370 1673n
+preplace netloc comp_low_im 1 15 1 9220 1621n
+preplace netloc comp_low_re 1 15 1 9210 1608n
+preplace netloc comp_low_sample 1 15 1 9230 1647n
+preplace netloc comp_low_size 1 15 1 9360 1660n
+preplace netloc ddr4_0_c0_ddr4_ui_clk 1 3 17 1740 1490 2450 1490 3090 1790 3540 1920 4230 1890 N 1890 5460 1750 N 1750 6770 1740 7310 1910 NJ 1910 8550J 1410 9390 1880 10230 1880 10630 1800 10990 2350 11350
+preplace netloc ddr4_0_c0_init_calib_complete 1 16 4 10250 2360 NJ 2360 NJ 2360 11360
+preplace netloc deci_high_freq_E 1 3 10 1420 670 NJ 670 NJ 670 NJ 670 NJ 670 NJ 670 5230 660 NJ 660 6690 530 NJ
+preplace netloc deci_high_freq_N 1 3 10 1400 650 NJ 650 NJ 650 NJ 650 NJ 650 NJ 650 N 650 NJ 650 6680 510 NJ
+preplace netloc deci_high_freq_W 1 3 10 1430 690 NJ 690 NJ 690 NJ 690 NJ 690 NJ 690 5230 680 NJ 680 6700 550 NJ
+preplace netloc deci_high_freq_wr 1 3 10 1380 630 NJ 630 NJ 630 NJ 630 NJ 630 NJ 630 N 630 NJ 630 6670 490 NJ
+preplace netloc deci_high_raw_E 1 3 12 1440 1800 NJ 1800 NJ 1800 3340J 1950 4260J 1650 4730J 1660 N 1660 NJ 1660 N 1660 NJ 1660 NJ 1660 8510J
+preplace netloc deci_high_raw_N 1 3 12 1470 1450 2510J 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 5290 1440 NJ 1440 6740 1430 7240J 1410 NJ 1410 8480J
+preplace netloc deci_high_raw_W 1 3 12 1450 1460 2500J 1380 NJ 1380 NJ 1380 NJ 1380 NJ 1380 5300 1450 NJ 1450 6750 1440 NJ 1440 7850J 1460 8660J
+preplace netloc deci_high_raw_wr 1 3 12 1460 1470 2490J 1370 NJ 1370 NJ 1370 NJ 1370 NJ 1370 5320 1460 NJ 1460 6760 1450 7280J 1430 NJ 1430 8610J
+preplace netloc deci_low_freq_E 1 3 10 1530 830 NJ 830 NJ 830 NJ 830 NJ 830 NJ 830 N 830 NJ 830 6660 890 NJ
+preplace netloc deci_low_freq_N 1 3 10 1490 790 NJ 790 NJ 790 NJ 790 NJ 790 NJ 790 N 790 NJ 790 6710 870 NJ
+preplace netloc deci_low_freq_W 1 3 10 1520 800 NJ 800 NJ 800 NJ 800 NJ 800 NJ 800 N 800 NJ 800 6690 880 7340J
+preplace netloc deci_low_freq_wr 1 3 10 1510 840 NJ 840 NJ 840 NJ 840 NJ 840 NJ 840 N 840 NJ 840 6640 900 7100J
+preplace netloc deci_low_raw_E 1 3 12 1550J 1510 2530J 1500 NJ 1500 3370J 1960 NJ 1960 4790J 1810 5420 1760 NJ 1760 6720 1950 NJ 1950 8110J 1790 8840
+preplace netloc deci_low_raw_N 1 3 12 1560 1530 2460J 1190 NJ 1190 NJ 1190 NJ 1190 NJ 1190 5290 1180 NJ 1180 N 1180 7090J 1170 7930J 1760 NJ
+preplace netloc deci_low_raw_W 1 3 12 1720 1540 2480J 1200 NJ 1200 NJ 1200 NJ 1200 NJ 1200 5300 1190 NJ 1190 N 1190 NJ 1190 7870J 1800 NJ
+preplace netloc deci_low_raw_wr 1 3 12 1540 1520 2520J 1400 NJ 1400 NJ 1400 4020J 1630 4710J 1720 N 1720 6260J 1950 6670 1970 NJ 1970 8070J 1750 8840J
+preplace netloc deci_low_sim_active 1 3 1 1500 1210n
 preplace netloc freq_high_189_0_ana_wr 1 13 1 N 440
 preplace netloc freq_high_189_0_env_E 1 13 1 N 480
 preplace netloc freq_high_189_0_env_N 1 13 1 N 460
@@ -213,134 +211,129 @@ preplace netloc freq_high_189_0_phase_E 1 13 1 N 540
 preplace netloc freq_high_189_0_phase_N 1 13 1 N 520
 preplace netloc freq_high_189_0_phase_W 1 13 1 N 560
 preplace netloc freq_low_46_0_ana_wr 1 13 1 8090 800n
-preplace netloc freq_low_46_0_env_E 1 13 1 8060 840n
-preplace netloc freq_low_46_0_env_N 1 13 1 7780 820n
-preplace netloc freq_low_46_0_env_W 1 13 1 8050 860n
-preplace netloc freq_low_46_0_err_EW 1 13 1 7940 960n
-preplace netloc freq_low_46_0_err_NE 1 13 1 7950 940n
-preplace netloc freq_low_46_0_err_WN 1 13 1 7930 980n
-preplace netloc freq_low_46_0_phase_E 1 13 1 7980 900n
-preplace netloc freq_low_46_0_phase_N 1 13 1 8000 880n
-preplace netloc freq_low_46_0_phase_W 1 13 1 7760 920n
-preplace netloc gpio_linux_ptr_gpio2_io_o 1 4 10 2530 1220 NJ 1220 NJ 1220 NJ 1220 4760J 1210 5340 1190 NJ 1190 N 1190 7140J 1180 7750
-preplace netloc ilconstant_0_dout 1 7 1 4010J 1460n
-preplace netloc ilconstant_0_dout1 1 7 1 4000J 1560n
-preplace netloc mon_rtdata_high_angle 1 10 1 6290 3500n
-preplace netloc mon_rtdata_high_channel_on 1 10 1 6300 3540n
-preplace netloc mon_rtdata_high_error_level 1 10 1 6280 3480n
-preplace netloc mon_rtdata_high_meter 1 10 1 6240 3460n
-preplace netloc mon_rtdata_high_wr 1 10 1 6220 3440n
-preplace netloc mon_rtdata_low_angle 1 9 2 5450 3270 6220J
-preplace netloc mon_rtdata_low_channel_on 1 9 2 5480 3520 NJ
-preplace netloc mon_rtdata_low_error_level 1 9 2 5230 3280 6210J
-preplace netloc mon_rtdata_low_meter 1 9 2 5460 3290 6200J
-preplace netloc mon_rtdata_low_wr 1 9 2 5280 3950 6270J
-preplace netloc mts_0_ana0_clk 1 4 11 2520J 1150 NJ 1150 NJ 1150 NJ 1150 4680J 1230 5350 1210 NJ 1210 N 1210 7160J 1200 8050 1520 N
-preplace netloc mts_0_ana0_reset 1 4 10 2480J 1170 NJ 1170 NJ 1170 NJ 1170 4690J 1150 5290 1130 NJ 1130 N 1130 7070J 1120 8060
-preplace netloc mts_0_ana1_clk 1 4 11 2450J 1180 NJ 1180 NJ 1180 NJ 1180 4700J 1160 5270 1110 NJ 1110 N 1110 7050J 1100 7920 820 8800
-preplace netloc mts_0_ana1_reset 1 4 10 2140 740 NJ 740 NJ 740 NJ 740 NJ 740 N 740 NJ 740 6640 730 NJ 730 8120J
-preplace netloc mts_0_axi_reset_out 1 4 15 2440 1820 3110 1820 3540 1920 4230 1860 4790J 1800 5380 1740 N 1740 6720 1940 7330 1990 NJ 1990 NJ 1990 NJ 1990 10130 1860 10550 1810 10890J
-preplace netloc mts_0_comp0_clk 1 4 12 2210J 1310 NJ 1310 NJ 1310 NJ 1310 NJ 1310 5460 1410 NJ 1410 6650 1400 NJ 1400 7880J 1810 8500 1920 9380J
-preplace netloc mts_0_comp0_reset 1 4 11 2200J 1290 NJ 1290 NJ 1290 4080J 1440 NJ 1440 5400 1480 NJ 1480 6730 1470 7350J 1420 7860J 1820 8470
-preplace netloc mts_0_comp1_clk 1 4 12 2220J 1270 NJ 1270 NJ 1270 NJ 1270 4780J 1280 5480 1350 NJ 1350 N 1350 7210J 1230 8020J 1300 8840 1310 9230
-preplace netloc mts_0_comp1_reset 1 4 11 NJ 1300 NJ 1300 NJ 1300 NJ 1300 NJ 1300 5470 1400 NJ 1400 6640 1390 NJ 1390 7900J 1500 8770
-preplace netloc mts_0_comp_ana0_clk 1 4 13 NJ 1320 NJ 1320 NJ 1320 4090J 1420 4780J 1420 5230 1460 NJ 1460 6710 1450 7340J 1440 NJ 1440 8540J 870 9340 870 10100
-preplace netloc mts_0_comp_ana0_reset 1 4 12 NJ 1340 NJ 1340 NJ 1340 4050J 1640 NJ 1640 5340 1650 NJ 1650 N 1650 NJ 1650 NJ 1650 8610J 1910 9430
-preplace netloc mts_0_comp_ana1_clk 1 4 13 2220J 1370 NJ 1370 3350J 1350 4070J 1430 NJ 1430 5330 1470 NJ 1470 6720 1460 7270J 1410 7890J 1480 8800J 1340 9430 1410 9990
-preplace netloc mts_0_comp_ana1_reset 1 4 12 2150J 1400 NJ 1400 3340J 1330 4100J 1340 NJ 1340 N 1340 NJ 1340 N 1340 NJ 1340 NJ 1340 8680J 1330 9240
-preplace netloc mts_0_deci_adc_active 1 2 3 1020 1930 NJ 1930 2130
-preplace netloc mts_0_deci_clk 1 2 13 1010 810 NJ 810 2180 980 NJ 980 NJ 980 NJ 980 NJ 980 N 980 NJ 980 6680 940 7280 1700 NJ 1700 8820
-preplace netloc mts_0_deci_resetn 1 2 11 950 1910 NJ 1910 2190 1230 NJ 1230 NJ 1230 NJ 1230 4650J 1240 5360 1230 NJ 1230 N 1230 7200
+preplace netloc freq_low_46_0_env_E 1 13 1 8080 840n
+preplace netloc freq_low_46_0_env_N 1 13 1 7800 820n
+preplace netloc freq_low_46_0_env_W 1 13 1 8070 860n
+preplace netloc freq_low_46_0_err_EW 1 13 1 8030 960n
+preplace netloc freq_low_46_0_err_NE 1 13 1 8040 940n
+preplace netloc freq_low_46_0_err_WN 1 13 1 8020 980n
+preplace netloc freq_low_46_0_phase_E 1 13 1 8050 900n
+preplace netloc freq_low_46_0_phase_N 1 13 1 8060 880n
+preplace netloc freq_low_46_0_phase_W 1 13 1 7780 920n
+preplace netloc gpio_linux_ptr_gpio2_io_o 1 4 10 2540 1210 NJ 1210 NJ 1210 NJ 1210 NJ 1210 5310 1200 NJ 1200 N 1200 NJ 1200 7790
+preplace netloc ilconstant_0_dout 1 7 1 4000J 1460n
+preplace netloc ilconstant_0_dout1 1 7 1 3990J 1560n
+preplace netloc mon_lcd_0_axi_out 1 13 5 NJ 1570 8630J 770 NJ 770 NJ 770 10650
+preplace netloc mon_rtdata_high_angle 1 10 1 6280 3500n
+preplace netloc mon_rtdata_high_channel_on 1 10 1 6290 3540n
+preplace netloc mon_rtdata_high_error_level 1 10 1 6270 3480n
+preplace netloc mon_rtdata_high_meter 1 10 1 6230 3460n
+preplace netloc mon_rtdata_high_wr 1 10 1 6210 3440n
+preplace netloc mon_rtdata_low_angle 1 9 2 5440 3270 6220J
+preplace netloc mon_rtdata_low_channel_on 1 9 2 5460 3520 NJ
+preplace netloc mon_rtdata_low_error_level 1 9 2 5260 3280 6210J
+preplace netloc mon_rtdata_low_meter 1 9 2 5450 3290 6200J
+preplace netloc mon_rtdata_low_wr 1 9 2 5230 3950 6250J
+preplace netloc mts_0_ana0_clk 1 4 11 2460J 1170 NJ 1170 NJ 1170 NJ 1170 4750J 1220 5320 1210 NJ 1210 N 1210 NJ 1210 8090 1520 N
+preplace netloc mts_0_ana0_reset 1 4 10 2180J 1180 NJ 1180 NJ 1180 NJ 1180 4740J 1160 5270 1120 NJ 1120 N 1120 NJ 1120 8070
+preplace netloc mts_0_ana1_clk 1 4 11 2230J 1220 NJ 1220 NJ 1220 NJ 1220 4740J 1230 5360 1220 NJ 1220 N 1220 NJ 1220 8000 820 8800
+preplace netloc mts_0_ana1_reset 1 4 10 2140 750 NJ 750 NJ 750 NJ 750 NJ 750 N 750 NJ 750 6640 730 NJ 730 8120J
+preplace netloc mts_0_axi_reset_out 1 4 15 2440 1820 3110 1820 3530 1940 4270 1860 4780J 1800 5410 1740 N 1740 6750 1900 7280 1890 NJ 1890 8500J 1980 NJ 1980 10240 1860 10640 1810 10980J
+preplace netloc mts_0_comp0_clk 1 4 12 2230J 1280 NJ 1280 NJ 1280 4040J 1430 NJ 1430 5230 1480 NJ 1480 6770 1630 7310J 1670 NJ 1670 8580 1910 9480J
+preplace netloc mts_0_comp0_reset 1 4 11 2210J 1290 NJ 1290 NJ 1290 4030J 1660 4650J 1670 N 1670 6270J 1960 6640 1980 NJ 1980 8120J 1880 8840
+preplace netloc mts_0_comp1_clk 1 4 12 2180J 1340 NJ 1340 NJ 1340 NJ 1340 NJ 1340 5390 1360 NJ 1360 6660 1350 NJ 1350 7910J 1310 8800 1310 9260
+preplace netloc mts_0_comp1_reset 1 4 11 2140J 1350 NJ 1350 NJ 1350 NJ 1350 NJ 1350 5380 1410 NJ 1410 6710 1400 7210J 1390 NJ 1390 8640
+preplace netloc mts_0_comp_ana0_clk 1 4 13 NJ 1320 NJ 1320 3400J 1310 NJ 1310 4800J 1240 5370 1230 NJ 1230 N 1230 NJ 1230 7940J 1370 NJ 1370 9460 880 10210
+preplace netloc mts_0_comp_ana0_reset 1 4 12 2150J 1310 NJ 1310 3390J 1320 NJ 1320 NJ 1320 5370 1470 NJ 1470 6770 1460 7310J 1450 7830J 1470 8740J 1460 9250
+preplace netloc mts_0_comp_ana1_clk 1 4 13 NJ 1360 NJ 1360 NJ 1360 NJ 1360 NJ 1360 5280 1430 NJ 1430 6730 1420 NJ 1420 7840J 1480 8720J 1400 9400 1470 10100
+preplace netloc mts_0_comp_ana1_reset 1 4 12 2450J 1330 NJ 1330 NJ 1330 NJ 1330 NJ 1330 5430 1350 NJ 1350 6650 1340 NJ 1340 7920J 1350 NJ 1350 9350
+preplace netloc mts_0_deci_adc_active 1 2 3 1020 1920 NJ 1920 2130
+preplace netloc mts_0_deci_clk 1 2 13 1040 1910 NJ 1910 2220 1160 NJ 1160 NJ 1160 NJ 1160 4730J 1150 5260 1100 NJ 1100 N 1100 7320 1710 NJ 1710 8840
+preplace netloc mts_0_deci_resetn 1 2 11 1050 1900 NJ 1900 2200 1230 NJ 1230 NJ 1230 NJ 1230 4730J 1250 5390 1240 NJ 1240 N 1240 7070
 preplace netloc mts_0_deci_sim_active 1 3 1 1550 1220n
-preplace netloc mts_0_deci_sim_start 1 2 3 1050 1900 NJ 1900 2120
-preplace netloc mts_0_freq0_clk 1 4 10 2170J 970 NJ 970 NJ 970 NJ 970 NJ 970 N 970 NJ 970 6640 930 7220 740 8100J
-preplace netloc mts_0_freq0_reset 1 4 9 2180 990 NJ 990 NJ 990 NJ 990 NJ 990 N 990 NJ 990 6720 950 NJ
-preplace netloc mts_0_freq1_clk 1 4 10 2160 730 NJ 730 NJ 730 NJ 730 NJ 730 5250 700 NJ 700 N 700 7010 680 7760J
-preplace netloc mts_0_freq1_reset 1 4 9 2150 720 NJ 720 NJ 720 NJ 720 NJ 720 5230 690 NJ 690 6720 590 NJ
-preplace netloc mts_0_mig_adc_active 1 4 1 2460 920n
-preplace netloc mts_0_user_sysref_adc 1 4 9 2530 1140 NJ 1140 NJ 1140 4120J 1130 NJ 1130 5230 1100 NJ 1100 N 1100 7020J
+preplace netloc mts_0_deci_sim_start 1 2 3 1060 1500 NJ 1500 2120
+preplace netloc mts_0_freq0_clk 1 4 10 2190J 1100 NJ 1100 NJ 1100 NJ 1100 NJ 1100 5230 1070 NJ 1070 6640 940 7080 740 8100J
+preplace netloc mts_0_freq0_reset 1 4 9 2170 1110 NJ 1110 NJ 1110 NJ 1110 NJ 1110 5240 1080 NJ 1080 6710 950 NJ
+preplace netloc mts_0_freq1_clk 1 4 10 2160 740 NJ 740 NJ 740 NJ 740 NJ 740 5250 700 NJ 700 N 700 7080 680 7780J
+preplace netloc mts_0_freq1_reset 1 4 9 2150 730 NJ 730 NJ 730 NJ 730 NJ 730 5240 690 NJ 690 6710 590 NJ
+preplace netloc mts_0_mig_adc_active 1 4 1 2250 920n
+preplace netloc mts_0_user_sysref_adc 1 4 9 2480 1150 NJ 1150 NJ 1150 NJ 1150 4660J 1140 5250 1090 NJ 1090 N 1090 7290J
 preplace netloc pl_clk_n_1 1 0 3 NJ 2180 NJ 2180 NJ
 preplace netloc pl_clk_p_1 1 0 3 NJ 2200 NJ 2200 NJ
 preplace netloc pl_sysref_n_1 1 0 3 NJ 2320 NJ 2320 NJ
 preplace netloc pl_sysref_p_1 1 0 3 NJ 2340 NJ 2340 NJ
-preplace netloc reset_1 1 0 19 NJ 2040 NJ 2040 820J 2050 NJ 2050 NJ 2050 NJ 2050 NJ 2050 NJ 2050 NJ 2050 N 2050 NJ 2050 6710 2000 7190J 2010 NJ 2010 NJ 2010 NJ 2010 NJ 2010 NJ 2010 10860
+preplace netloc reset_1 1 0 19 NJ 2040 NJ 2040 820J 2050 NJ 2050 NJ 2050 NJ 2050 NJ 2050 NJ 2050 NJ 2050 N 2050 NJ 2050 6750 2000 NJ 2000 NJ 2000 NJ 2000 NJ 2000 NJ 2000 10610J 2010 10950
 preplace netloc rst_ps8_0_99M_mb_reset 1 1 3 N 1090 NJ 1090 NJ
-preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 1 18 440 1170 890 1920 NJ 1920 2520J 1250 NJ 1250 NJ 1250 NJ 1250 NJ 1250 5390 2420 6300 2420 6690 2340 7170 3240 NJ 3240 NJ 3240 NJ 3240 NJ 3240 NJ 3240 10900
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 1 18 440 1170 870 1980 NJ 1980 NJ 1980 NJ 1980 NJ 1980 NJ 1980 NJ 1980 5250 2410 6300 2410 6710 2340 7220 3240 NJ 3240 NJ 3240 NJ 3240 NJ 3240 NJ 3240 10990
 preplace netloc spi_gain_0_axi_out 1 10 2 N 2860 6640
-preplace netloc spi_gain_0_spi_clk 1 11 9 NJ 2980 7090J 3190 7810J 3050 NJ 3050 NJ 3050 NJ 3050 NJ 3050 NJ 3050 11270J
-preplace netloc spi_gain_0_spi_out 1 11 9 NJ 3000 7050J 3230 8130J 3070 NJ 3070 NJ 3070 NJ 3070 NJ 3070 NJ 3070 11260J
-preplace netloc spi_gain_0_spi_sel 1 11 9 NJ 3020 7070J 3200 7750J 3010 NJ 3010 NJ 3010 NJ 3010 NJ 3010 NJ 3010 NJ
-preplace netloc spi_in_0_1 1 0 11 -30J 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 5430 3080 6230J
-preplace netloc spi_in_0_2 1 0 11 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 5280 3510 6200J
-preplace netloc spi_lcd_0_axi_out 1 10 2 6250J 3240 6640
+preplace netloc spi_gain_0_spi_clk 1 11 9 NJ 2980 7140J 3190 7830J 3050 NJ 3050 NJ 3050 NJ 3050 NJ 3050 NJ 3050 11360J
+preplace netloc spi_gain_0_spi_out 1 11 9 NJ 3000 7100J 3230 8120J 3070 NJ 3070 NJ 3070 NJ 3070 NJ 3070 NJ 3070 11350J
+preplace netloc spi_gain_0_spi_sel 1 11 9 NJ 3020 7120J 3200 7760J 3010 NJ 3010 NJ 3010 NJ 3010 NJ 3010 NJ 3010 NJ
+preplace netloc spi_in_0_1 1 0 11 -20J 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 5420 3080 6230J
+preplace netloc spi_in_0_2 1 0 11 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 NJ 3470 5230 3510 6200J
+preplace netloc spi_lcd_0_axi_out 1 10 2 6230J 3240 6640
 preplace netloc spi_lcd_0_spi_clk 1 11 9 NJ 3420 NJ 3420 NJ 3420 NJ 3420 NJ 3420 NJ 3420 NJ 3420 NJ 3420 NJ
 preplace netloc spi_lcd_0_spi_cs 1 11 9 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ 3460 NJ
 preplace netloc spi_lcd_0_spi_out 1 11 9 NJ 3440 NJ 3440 NJ 3440 NJ 3440 NJ 3440 NJ 3440 NJ 3440 NJ 3440 NJ
 preplace netloc spi_sim_dir_0_axi_out 1 10 1 6200 3020n
-preplace netloc spi_sim_dir_0_spi_clk 1 10 10 NJ 3160 NJ 3160 7030J 3210 8050J 3060 NJ 3060 NJ 3060 NJ 3060 NJ 3060 NJ 3060 11260J
-preplace netloc spi_sim_dir_0_spi_cs 1 10 10 6220J 2900 6670J 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ
-preplace netloc spi_sim_dir_0_spi_out 1 10 10 NJ 3180 NJ 3180 7020J 3220 7920J 2990 NJ 2990 NJ 2990 NJ 2990 NJ 2990 NJ 2990 NJ
-preplace netloc usp_rf_data_converter_0_m00_axis_tdata 1 2 12 1030 2030 NJ 2030 NJ 2030 NJ 2030 NJ 2030 NJ 2030 NJ 2030 N 2030 NJ 2030 6730 2010 7180J 2020 7750
-preplace netloc usp_rf_data_converter_0_m00_axis_tvalid 1 2 12 980 2410 NJ 2410 NJ 2410 NJ 2410 NJ 2410 NJ 2410 NJ 2410 5290 2400 NJ 2400 6640 2320 7300J 2270 7760
-preplace netloc usp_rf_data_converter_0_m02_axis_tdata 1 2 12 970 2420 NJ 2420 NJ 2420 NJ 2420 NJ 2420 NJ 2420 NJ 2420 5320 2410 NJ 2410 6720 2330 7310J 2280 7780
-preplace netloc usp_rf_data_converter_0_m02_axis_tvalid 1 2 12 1040 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 N 2730 NJ 2730 6730 2920 7010J 2940 7940
-preplace netloc usp_rf_data_converter_0_m10_axis_tdata 1 2 12 1010 2740 NJ 2740 NJ 2740 NJ 2740 NJ 2740 NJ 2740 NJ 2740 N 2740 NJ 2740 6710 2930 NJ 2930 7760
-preplace netloc usp_rf_data_converter_0_m10_axis_tvalid 1 2 12 1060 2460 NJ 2460 NJ 2460 NJ 2460 NJ 2460 NJ 2460 NJ 2460 5310 2480 NJ 2480 N 2480 7320J 2290 7790
-preplace netloc usp_rf_data_converter_0_m20_axis_tdata 1 2 12 990 2400 NJ 2400 NJ 2400 NJ 2400 NJ 2400 NJ 2400 NJ 2400 5230 2300 NJ 2300 N 2300 NJ 2300 7800
-preplace netloc usp_rf_data_converter_0_m20_axis_tvalid 1 2 12 960 2430 NJ 2430 NJ 2430 NJ 2430 NJ 2430 NJ 2430 NJ 2430 N 2430 NJ 2430 6730 2350 7330J 2310 7810
-preplace netloc usp_rf_data_converter_0_m22_axis_tdata 1 2 12 1000 2040 NJ 2040 NJ 2040 NJ 2040 NJ 2040 NJ 2040 NJ 2040 N 2040 NJ 2040 6640 2290 7290J 2260 7820
-preplace netloc usp_rf_data_converter_0_m22_axis_tvalid 1 2 12 1030 1500 1390J 1510 2470J 1160 NJ 1160 NJ 1160 NJ 1160 4650J 1140 5280 1120 NJ 1120 N 1120 7060J 1110 7770
-preplace netloc usp_rf_data_converter_0_m30_axis_tdata 1 2 12 1050 1100 1510J 1480 2540J 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 N 1390 6300J 1370 N 1370 7230J 1350 7830
-preplace netloc usp_rf_data_converter_0_m30_axis_tvalid 1 2 12 1040 1080 1540J 1470 2450J 1240 NJ 1240 NJ 1240 4120J 1290 NJ 1290 N 1290 NJ 1290 N 1290 NJ 1290 7840
-preplace netloc util_ds_buf_0_IBUF_OUT 1 3 1 1560 1050n
+preplace netloc spi_sim_dir_0_spi_clk 1 10 10 NJ 3160 NJ 3160 7080J 3210 8050J 3060 NJ 3060 NJ 3060 NJ 3060 NJ 3060 NJ 3060 11350J
+preplace netloc spi_sim_dir_0_spi_cs 1 10 10 6220J 2900 6660J 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ 2970 NJ
+preplace netloc spi_sim_dir_0_spi_out 1 10 10 NJ 3180 NJ 3180 7060J 3220 7930J 2990 NJ 2990 NJ 2990 NJ 2990 NJ 2990 NJ 2990 NJ
+preplace netloc usp_rf_data_converter_0_m00_axis_tdata 1 2 12 1010 2030 NJ 2030 NJ 2030 NJ 2030 NJ 2030 NJ 2030 NJ 2030 N 2030 NJ 2030 6770 2010 NJ 2010 7760
+preplace netloc usp_rf_data_converter_0_m00_axis_tvalid 1 2 12 1000 2410 1390J 2390 NJ 2390 NJ 2390 NJ 2390 NJ 2390 NJ 2390 N 2390 NJ 2390 6640 2320 7330J 2270 7770
+preplace netloc usp_rf_data_converter_0_m02_axis_tdata 1 2 12 940 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 N 2730 NJ 2730 6770 2890 7060J 2910 7770
+preplace netloc usp_rf_data_converter_0_m02_axis_tvalid 1 2 12 920 2740 NJ 2740 NJ 2740 NJ 2740 NJ 2740 NJ 2740 NJ 2740 N 2740 NJ 2740 6730 2900 NJ 2900 7760
+preplace netloc usp_rf_data_converter_0_m10_axis_tdata 1 2 12 970 2420 NJ 2420 NJ 2420 NJ 2420 NJ 2420 NJ 2420 NJ 2420 N 2420 NJ 2420 6760 2350 7360J 2330 7790
+preplace netloc usp_rf_data_converter_0_m10_axis_tvalid 1 2 12 1030 2400 NJ 2400 NJ 2400 NJ 2400 NJ 2400 NJ 2400 NJ 2400 N 2400 NJ 2400 6750 2330 7340J 2280 7750
+preplace netloc usp_rf_data_converter_0_m20_axis_tdata 1 2 12 950 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 N 2450 NJ 2450 N 2450 7240J 2340 7780
+preplace netloc usp_rf_data_converter_0_m20_axis_tvalid 1 2 12 960 2430 NJ 2430 NJ 2430 NJ 2430 NJ 2430 NJ 2430 NJ 2430 N 2430 NJ 2430 6770 2360 7350J 2310 7730
+preplace netloc usp_rf_data_converter_0_m22_axis_tdata 1 2 12 930 2460 NJ 2460 NJ 2460 NJ 2460 NJ 2460 NJ 2460 NJ 2460 N 2460 NJ 2460 N 2460 7370J 2320 7800
+preplace netloc usp_rf_data_converter_0_m22_axis_tvalid 1 2 12 990 2040 NJ 2040 NJ 2040 NJ 2040 NJ 2040 NJ 2040 NJ 2040 N 2040 NJ 2040 6650 2290 NJ 2290 7740
+preplace netloc usp_rf_data_converter_0_m30_axis_tdata 1 2 12 980 2100 NJ 2100 NJ 2100 NJ 2100 NJ 2100 NJ 2100 NJ 2100 N 2100 NJ 2100 6640 2300 NJ 2300 7810
+preplace netloc usp_rf_data_converter_0_m30_axis_tvalid 1 2 12 1060 1100 1480J 1480 2470J 1250 NJ 1250 NJ 1250 NJ 1250 4650J 1260 5460 1300 NJ 1300 N 1300 7170J 1290 7820
+preplace netloc util_ds_buf_0_IBUF_OUT 1 3 1 1710 1050n
 preplace netloc util_ds_buf_0_IBUF_OUT1 1 3 1 1730 1070n
-preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 19 40 1030 430 1030 910 1070 1720 1440 2490J 1360 NJ 1360 3370J 1370 4020J 1940 4670 1970 5470 1980 6240 2150 6660 2310 7240 720 7900 360 NJ 360 9330 780 10140J 1450 NJ 1450 10870
-preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 11 40 1940 NJ 1940 NJ 1940 1740J 1790 NJ 1790 2970J 1770 3490J 1360 NJ 1360 NJ 1360 N 1360 6200
-preplace netloc axi_mon_lcd_gpio_io_o 1 13 4 NJ 1530 8810J 1420 9270J 1430 10000
-preplace netloc mon_lcd_0_axi_out 1 13 5 NJ 1570 8700J 860 NJ 860 NJ 860 10490
-preplace netloc comp_ana_low_mon_freq 1 16 1 10040 1110n
-preplace netloc comp_ana_high_mon_freq 1 16 1 9870 1250n
-preplace netloc adc1_clk_1 1 0 13 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 N 2440 NJ 2440 6730 2450 NJ
-preplace netloc axi_datamover_0_M_AXIS_MM2S 1 4 4 2570 1120 NJ 1120 NJ 1120 3980
-preplace netloc axi_datamover_0_M_AXIS_MM2S_STS 1 4 4 2550 1110 NJ 1110 NJ 1110 3970
-preplace netloc axi_datamover_0_M_AXIS_S2MM_STS 1 4 4 2580 1130 NJ 1130 NJ 1130 3960
-preplace netloc axi_datamover_0_M_AXI_MM2S 1 7 11 4040J 1620 NJ 1620 5380 1630 6300J 1850 6710 1900 NJ 1900 NJ 1900 NJ 1900 NJ 1900 NJ 1900 10520
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 19 40 1030 430 1030 890 1080 1700 1440 2240J 1240 NJ 1240 NJ 1240 NJ 1240 4700 1830 5430 1730 6250 2150 6670 2310 7260 720 7980 360 NJ 360 9450 800 10250J 1450 NJ 1450 10960
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 11 40 1930 NJ 1930 NJ 1930 1740J 1810 NJ 1810 NJ 1810 3350J 1300 NJ 1300 NJ 1300 5450 1330 6200
+preplace netloc adc1_clk_1 1 0 13 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 NJ 2440 N 2440 NJ 2440 N 2440 7250J
+preplace netloc axi_datamover_0_M_AXIS_MM2S 1 4 4 2570 1130 NJ 1130 NJ 1130 3980
+preplace netloc axi_datamover_0_M_AXIS_MM2S_STS 1 4 4 2550 1120 NJ 1120 NJ 1120 3970
+preplace netloc axi_datamover_0_M_AXIS_S2MM_STS 1 4 4 2580 1140 NJ 1140 NJ 1140 3960
+preplace netloc axi_datamover_0_M_AXI_MM2S 1 7 11 4010J 1620 NJ 1620 N 1620 NJ 1620 6640 1640 NJ 1640 NJ 1640 8590J 1900 9500J 1890 NJ 1890 10620
 preplace netloc axi_datamover_0_M_AXI_S2MM 1 7 1 N 1720
-preplace netloc axi_dma_1_M_AXI_cmd 1 5 2 NJ 1560 3520
-preplace netloc axi_dma_1_M_AXI_out 1 5 1 2960 1580n
-preplace netloc axi_dma_1_M_AXI_out_cmd 1 5 2 NJ 1600 3510
+preplace netloc axi_dma_1_M_AXI_cmd 1 5 2 NJ 1560 3400
+preplace netloc axi_dma_1_M_AXI_out 1 5 1 2970 1580n
+preplace netloc axi_dma_1_M_AXI_out_cmd 1 5 2 NJ 1600 3390
 preplace netloc axi_gpio_0_GPIO 1 19 1 NJ 3290
-preplace netloc axi_int_0_M_AXI 1 17 1 10560 1620n
+preplace netloc axi_int_0_M_AXI 1 17 1 10650 1620n
 preplace netloc axi_smc_1_M00_AXI 1 8 2 4650 1820 N
-preplace netloc axi_smc_2_M00_AXI 1 12 1 7320 1780n
-preplace netloc axi_smc_M00_AXI 1 12 7 7150 2230 NJ 2230 NJ 2230 NJ 2230 NJ 2230 NJ 2230 10850J
-preplace netloc axi_smc_M01_AXI 1 12 1 7120 2090n
-preplace netloc axi_smc_M02_AXI 1 12 7 7140 2240 NJ 2240 NJ 2240 NJ 2240 NJ 2240 NJ 2240 10840J
-preplace netloc axi_smc_M03_AXI 1 12 1 7130 2130n
-preplace netloc axi_smc_M04_AXI 1 12 1 7110 220n
-preplace netloc axi_smc_M05_AXI 1 9 4 5580 1090 NJ 1090 NJ 1090 7010
-preplace netloc axi_smc_M06_AXI 1 9 4 5450 1080 NJ 1080 NJ 1080 7030
-preplace netloc axi_smc_M07_AXI 1 9 4 5440 1070 NJ 1070 NJ 1070 7040
-preplace netloc axis_dwidth_converter_0_M_AXIS 1 6 1 3530 1660n
+preplace netloc axi_smc_2_M00_AXI 1 12 1 7270 1780n
+preplace netloc axi_smc_M00_AXI 1 12 7 7280 2250 NJ 2250 NJ 2250 NJ 2250 NJ 2250 NJ 2250 10940J
+preplace netloc axi_smc_M01_AXI 1 12 1 7190 2090n
+preplace netloc axi_smc_M02_AXI 1 12 7 7240 2260 NJ 2260 NJ 2260 NJ 2260 NJ 2260 NJ 2260 10930J
+preplace netloc axi_smc_M03_AXI 1 12 1 7230 2130n
+preplace netloc axi_smc_M04_AXI 1 12 1 7160 220n
+preplace netloc axi_smc_M05_AXI 1 9 4 5580 1110 NJ 1110 NJ 1110 7050
+preplace netloc axi_smc_M06_AXI 1 9 4 5470 1150 NJ 1150 NJ 1150 7060
+preplace netloc axi_smc_M07_AXI 1 9 4 5490 1160 NJ 1160 NJ 1160 7080
+preplace netloc axi_smc_M08_AXI 1 12 1 7340 1520n
+preplace netloc axis_dwidth_converter_0_M_AXIS 1 6 1 3380 1660n
 preplace netloc clk104_mux_GPIO 1 19 1 NJ 3150
-preplace netloc dac2_clk_1 1 0 13 -30J 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 NJ 2450 5350 2470 NJ 2470 NJ 2470 NJ
 preplace netloc ddr4_0_C0_DDR4 1 19 1 NJ 1990
-preplace netloc default_sysclk_c0_300mhz_1 1 0 19 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 N 2020 NJ 2020 6690 1990 7260J 2000 NJ 2000 NJ 2000 NJ 2000 NJ 2000 10510J 2020 NJ
-preplace netloc smartconnect_0_M00_AXI 1 18 1 10880 1910n
-preplace netloc sysref_in_1 1 0 13 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 N 2580 NJ 2580 6640 2610 NJ
-preplace netloc usp_rf_data_converter_0_vout20 1 13 7 8130J 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 NJ 2730 NJ
-preplace netloc vin0_01_1 1 0 13 NJ 2460 NJ 2460 820J 2470 NJ 2470 NJ 2470 NJ 2470 NJ 2470 NJ 2470 NJ 2470 5290 2490 NJ 2490 N 2490 NJ
-preplace netloc vin0_23_1 1 0 13 NJ 2480 NJ 2480 NJ 2480 NJ 2480 NJ 2480 NJ 2480 NJ 2480 NJ 2480 NJ 2480 5280 2500 NJ 2500 6730 2510 NJ
-preplace netloc vin1_01_1 1 0 13 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 5230 2510 NJ 2510 6710 2530 NJ
-preplace netloc vin2_01_1 1 0 13 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 N 2520 NJ 2520 6680 2550 NJ
-preplace netloc vin2_23_1 1 0 13 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 N 2540 NJ 2540 6660 2570 NJ
-preplace netloc vin3_01_1 1 0 13 NJ 2560 NJ 2560 NJ 2560 NJ 2560 NJ 2560 NJ 2560 NJ 2560 NJ 2560 NJ 2560 N 2560 NJ 2560 6650 2590 NJ
-preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 10 8 NJ 1830 6680 1960 NJ 1960 NJ 1960 8470J 1970 NJ 1970 NJ 1970 10540
-preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_LPD 1 10 2 6220 1840 6660
+preplace netloc default_sysclk_c0_300mhz_1 1 0 19 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 NJ 2020 N 2020 NJ 2020 6710 1990 NJ 1990 NJ 1990 NJ 1990 NJ 1990 NJ 1990 10650J 2020 NJ
+preplace netloc smartconnect_0_M00_AXI 1 18 1 10970 1910n
+preplace netloc sysref_in_1 1 0 13 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 NJ 2580 N 2580 NJ 2580 6770 2590 NJ
+preplace netloc vin0_01_1 1 0 13 NJ 2460 NJ 2460 820J 2470 NJ 2470 NJ 2470 NJ 2470 NJ 2470 NJ 2470 NJ 2470 N 2470 NJ 2470 N 2470 NJ
+preplace netloc vin0_23_1 1 0 13 -30J 2490 NJ 2490 NJ 2490 NJ 2490 NJ 2490 NJ 2490 NJ 2490 NJ 2490 NJ 2490 N 2490 NJ 2490 N 2490 NJ
+preplace netloc vin1_01_1 1 0 13 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 NJ 2500 N 2500 NJ 2500 6770 2510 NJ
+preplace netloc vin2_01_1 1 0 13 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 NJ 2520 N 2520 NJ 2520 6640 2530 NJ
+preplace netloc vin2_23_1 1 0 13 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 NJ 2540 N 2540 NJ 2540 6770 2550 NJ
+preplace netloc vin3_01_1 1 0 13 -20J 2480 NJ 2480 820J 2550 NJ 2550 NJ 2550 NJ 2550 NJ 2550 NJ 2550 NJ 2550 N 2550 NJ 2550 6640 2570 NJ
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 10 8 NJ 1830 6690 1960 NJ 1960 NJ 1960 NJ 1960 NJ 1960 10220J 1870 N
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_LPD 1 10 2 N 1870 6660
 preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM1_FPD 1 10 2 6210 1800 N
-preplace netloc axi_smc_M08_AXI 1 12 1 7050 1520n
-levelinfo -pg 1 -50 220 640 1220 1940 2760 3220 3750 4460 5060 5890 6470 6870 7550 8300 9020 9670 10310 10700 11080 11290
-pagesize -pg 1 -db -bbox -sgen -290 0 11450 3970
+levelinfo -pg 1 -50 220 640 1220 1940 2760 3220 3750 4460 5060 5890 6470 6910 7550 8300 9020 9750 10420 10790 11170 11380
+pagesize -pg 1 -db -bbox -sgen -290 0 11540 3970
 "
 }
 {

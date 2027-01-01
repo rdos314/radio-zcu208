@@ -159,26 +159,6 @@ module spi_lcd #(
 
     assign axi_out = {busy, attn, reset_evt, 5'b0, rx_byte};
 
-`ifndef SPI_LCD_NO_ILA
-    ila_3 ila_i (
-        .clk(clk),
-        .probe0(r5_pend),                 // [0:0]
-        .probe1(low_rd_en | high_rd_en),  // [0:0]
-        .probe2(busy),                    // [0:0]
-        .probe3(stat_req),                // [0:0]
-        .probe4(wr_left != 0),            // [0:0]
-        .probe5(spi_in_2),                // [0:0]
-        .probe6(reset_evt),               // [0:0]
-        .probe7({owner[1], state}),       // [3:0]
-        .probe8({rx_sh[6:0], tx_sh}),     // [14:0]
-        .probe9(rx_byte),                 // [7:0]
-        .probe10(attn),                   // [0:0]
-        .probe11(spi_clk),                // [0:0]
-        .probe12(spi_out),                // [0:0]
-        .probe13(spi_cs)                  // [0:0]
-    );
-`endif
-
     always @(posedge clk)
     begin
         if (resetn)

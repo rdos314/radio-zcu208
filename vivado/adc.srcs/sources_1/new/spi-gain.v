@@ -47,26 +47,6 @@ module spi_gain(
 	reg [3:0] counter;
 	reg [14:0] shift_data;
 
-	ila_2 ila_i (
-		.clk(clk),                    // input wire clk
-		.probe0(prev),                // input wire [0:0]  probe3
-		.probe1(start),               // input wire [0:0]  probe3
-		.probe2(busy),                // input wire [0:0]  probe3
-		.probe3(curr_sel),            // input wire [2:0]  probe3
-		.probe4(curr_clk),            // input wire [0:0]  probe3
-		.probe5(curr_out),            // input wire [0:0]  probe3
-		.probe6(curr_in),             // input wire [0:0]  probe3
-		.probe7(curr_rd),             // input wire [0:0]  probe3        
-		.probe8(counter),             // input wire [3:0]  probe3
-		.probe9(shift_data),          // input wire [14:0]  probe3
-		.probe10(delay),               // input wire [9:0]  probe3
-		.probe11(toggle_clk),          // input wire [0:0]  probe3
-		.probe12(spi_clk),             // input wire [0:0]  probe3
-		.probe13(spi_out),             // input wire [0:0]  probe3
-		.probe14(spi_sel),              // input wire [2:0]  probe3
-		.probe15(axi_out)               // input wire [15:0]  probe3
-	);
-
 
 generate
   begin : spi_gain
