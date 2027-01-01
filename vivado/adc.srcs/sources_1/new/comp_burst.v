@@ -363,6 +363,8 @@ module comp_burst(
     reg burst_wr;
     reg [127:0] burst_data;
 
+    reg [3:0] idle_delay;
+
     reg axi_skip;
     reg skip_wr;
 
@@ -737,15 +739,23 @@ generate
 
     always @(posedge clk) 
 	begin
-        if (p1_idle)
+        // p1_idle is still set for some clocks after the last sample has been read, until the
+        // scan starts. Wait, so that comp_ana does not give a new burst to a unit that is working.
+        if (!p1_idle | filling | !rt_data_empty | !rt_meta_empty)
         begin
-            if (filling | !rt_data_empty | !rt_meta_empty)
+            idle <= 0;
+            idle_delay <= 15;
+        end
+        else
+        begin
+            if (idle_delay)
+            begin
                 idle <= 0;
+                idle_delay <= idle_delay - 1;
+            end
             else
                 idle <= 1;
         end
-        else
-            idle <= 0;
 	end
 
     always @(posedge clk) 
