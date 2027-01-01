@@ -37,7 +37,7 @@ bool LcdEepromWrite(int index, uint32_t val);
 void SetGain(int band, int val);
 int GetGain(int band, int device);
 
-static const char *const linux_output_name[LINUX_OUTPUT_COUNT] = { "Ignore", "Stdout" };
+static const char *const linux_output_name[LINUX_OUTPUT_COUNT] = { "Ignore", "Stdout", "TCP" };
 
 /* The defaults of "Max antdiff" and "Min periods" depend on the length of the detection filters
    (fir_doa_*): shorter filters let the phase change faster and extend the pulses less */

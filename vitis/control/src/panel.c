@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "linuxapp.h"
+#include "mailbox.h"
 #include "monitor.h"
 #include "panel.h"
 #include "settings.h"
@@ -89,7 +90,7 @@ static const char *adc_error = NULL;    // Set if the ADC does not work
 static bool gain_error[2];
 static bool gain_seen[2];               // ESC has removed the error from the LCD
 static int gain_read[2][3];
-static bool linux_running = false;
+static enum linux_app linux_app = LINUX_APP_STOPPED;
 
 static char shown[2][6][18];        // Text on the LCDs, first character '1' if inverted
 
@@ -188,6 +189,15 @@ static void ShowLarge(int lcd, int row, const char *text)
     LcdQueueLarge(lcd, row, line + 1);
 }
 
+static const char *LinuxText(void)
+{
+    if (linux_app == LINUX_APP_STOPPED)
+        return "App not running";
+    if (SettingsGet(menu_band, SETTING_LINUX_OUT) != LINUX_TCP)
+        return "App is running";
+    return linux_app == LINUX_APP_CONNECTED ? "TCP connected" : "No TCP server";
+}
+
 static void ShowMenu(void)
 {
     int lcd = menu_band;
@@ -238,7 +248,7 @@ static void ShowMenu(void)
         if (setting_info[id].choices && editing)
             strcpy(text, "LEFT/RIGHT, END");
         else if (id == SETTING_LINUX_OUT)
-            strcpy(text, linux_running ? "App is running" : "App not running");
+            strcpy(text, LinuxText());
         else
         {
             FormatValue(id, setting_info[id].min[menu_band], low, sizeof(low));
@@ -694,7 +704,7 @@ void PanelUpdate(void)
     struct monitor_result res[2];
     uint8_t key;
     int band;
-    bool running;
+    enum linux_app app;
 
     if (adc_error)
     {
@@ -738,10 +748,10 @@ void PanelUpdate(void)
     if (key && LcdWorking())
         HandleKey(key);
 
-    running = LinuxAppRunning();
-    if (running != linux_running)
+    app = LinuxAppState();
+    if (app != linux_app)
     {
-        linux_running = running;
+        linux_app = app;
         if (menu_open && !delay_open)
             ShowMenu();
     }

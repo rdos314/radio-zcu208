@@ -28,6 +28,7 @@ enum linux_output
 {
     LINUX_IGNORE,
     LINUX_STDOUT,
+    LINUX_TCP,              // Sent to a server on a PC, see analyze/record.h
     LINUX_OUTPUT_COUNT
 };
 
@@ -42,7 +43,8 @@ struct mailbox
     /* Written by Linux, only if the magic number and the version are right */
     uint32_t alive;             // Changes at least twice a second while the app is running
     uint32_t used_output;       // What the app does now
-    uint32_t linux_free[254];
+    uint32_t connected;         // 1 if the server on the PC is connected
+    uint32_t linux_free[253];
 };
 
 #endif

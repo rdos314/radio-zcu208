@@ -577,6 +577,11 @@ generate
             begin
                 env_up_max_val <= 0;
                 active <= 0;
+
+                // No sample was above min_env. Otherwise the counter goes on, and the next burst
+                // does not get its start time.
+                if (done)
+                    run_env_start <= 0;
             end
         end
     end

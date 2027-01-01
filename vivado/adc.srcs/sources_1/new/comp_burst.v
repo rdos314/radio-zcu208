@@ -421,7 +421,7 @@ module comp_burst(
         .rd_clk(axi_clk),             // input wire rd_clk
         .din(rt_sample[19:0]),        // input wire [19 : 0] din
         .wr_en(rt_start),             // input wire wr_en
-        .rd_en(axi_get),              // input wire rd_en
+        .rd_en(axi_get | axi_skip),   // input wire rd_en; a skipped burst must not stay first in the queue
         .dout(axi_sample),            // output wire [19 : 0] dout
         .full(sample_full),           // output wire full
         .empty(sample_empty)          // output wire empty

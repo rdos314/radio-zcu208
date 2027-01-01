@@ -12,6 +12,10 @@ REPO_ROOT = "${THISDIR}/../../../../.."
 FILESEXTRAPATHS:prepend := "${REPO_ROOT}/analyze:${REPO_ROOT}/vitis/control/src:"
 
 SRC_URI = "file://analyse.cpp \
+           file://record.cpp \
+           file://record.h \
+           file://tcp.cpp \
+           file://tcp.h \
            file://mailbox.h \
            file://analyze.service \
           "
@@ -24,7 +28,7 @@ SYSTEMD_PACKAGES = "${PN}"
 SYSTEMD_SERVICE:${PN} = "analyze.service"
 
 do_compile() {
-    ${CXX} ${CPPFLAGS} ${CXXFLAGS} -std=c++20 ${LDFLAGS} -o analyze analyse.cpp
+    ${CXX} ${CPPFLAGS} ${CXXFLAGS} -std=c++20 ${LDFLAGS} -o analyze analyse.cpp record.cpp tcp.cpp
 }
 
 do_install() {

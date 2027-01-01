@@ -443,7 +443,7 @@ generate
     begin
         if (freq_delay == 1)
         begin
-            size_diff <= {1'b0, size} - {1'b0, min_samples};
+            size_diff <= {1'b0, header[90:80]} - {1'b0, min_samples};    // size may already belong to the next burst
             std_done <= 1;
             freq_std <= freq_std_p[34:19];
         end

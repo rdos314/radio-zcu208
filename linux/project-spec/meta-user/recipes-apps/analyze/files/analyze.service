@@ -4,6 +4,8 @@ Description=Receives the data from the FPGA
 StartLimitIntervalSec=0
 
 [Service]
+# A server on another network, which cannot be found by itself: ANALYZE_SERVER=<IP address>
+EnvironmentFile=-/etc/default/analyze
 ExecStart=/usr/bin/analyze
 Restart=always
 RestartSec=2

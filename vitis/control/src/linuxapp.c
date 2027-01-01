@@ -2,6 +2,7 @@
  * The Linux app: see linuxapp.h.
  */
 #include "xparameters.h"
+#include <stdbool.h>
 #include <stdint.h>
 #include "linuxapp.h"
 #include "mailbox.h"
@@ -18,7 +19,7 @@ void LinuxAppSetOutput(int output)
     mailbox->magic = MAILBOX_MAGIC;
 }
 
-bool LinuxAppRunning(void)
+enum linux_app LinuxAppState(void)
 {
     static bool started = false;
     static uint32_t last;
@@ -38,5 +39,7 @@ bool LinuxAppRunning(void)
     else if (left)
         left--;
 
-    return left != 0;
+    if (!left)
+        return LINUX_APP_STOPPED;
+    return mailbox->connected == 1 ? LINUX_APP_CONNECTED : LINUX_APP_RUNNING;
 }

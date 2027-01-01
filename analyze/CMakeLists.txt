@@ -8,7 +8,7 @@ endif()
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(analyze analyse.cpp)
+add_executable(analyze analyse.cpp record.cpp tcp.cpp)
 
 # mailbox.h, shared with the R5 app
 target_include_directories(analyze PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../vitis/control/src")

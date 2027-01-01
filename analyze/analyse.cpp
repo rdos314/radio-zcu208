@@ -1,143 +1,31 @@
+/*
+ * Receives the records from the FPGA. What is done with them is set on the front panel, see
+ * mailbox.h: they are ignored, written to standard output, or sent to a server on a PC.
+ */
 #include <sys/types.h>
 #include <sys/file.h>
 #include <sys/mman.h>
 #include <unistd.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <fcntl.h>
 #include <poll.h>
 #include <time.h>
 #include "mailbox.h"    // In vitis/control/src
+#include "record.h"
+#include "tcp.h"
 
 #define MAP_SIZE     0x4000000
-#define MAP_ENTRIES  (MAP_SIZE >> 5)
+#define MAP_ENTRIES  (MAP_SIZE / BLOCK_SIZE)
+
+#define BATCH_BLOCKS 8192    // Read at a time
 
 #define WAIT_MS      200     // Longest time until a new setting is used
 #define ALIVE_MS     200
 
-#define FLAG_PAD         0x40
-#define FLAG_CONTINUOUS  0x02
-
-struct AdcEntry
-{
-    short int env;
-    short int phase;
-};
-
-struct AdcHeader
-{
-    long long sample;
-    unsigned char blocks;
-    unsigned char flags;
-    short int size;
-    short int angle;
-    short int doa_error;
-    int freq;
-    short int max_env;
-    short int max_pos;
-    short int env_mean;
-    short int env_std;
-    short int phase_std;
-    short int freq_std;
-};
-
-// False if the position is not at the start of a block
-static bool valid(volatile struct AdcHeader *header)
-{
-    if (header->flags & FLAG_PAD)
-        return true;
-
-    if (header->freq < 40000)
-        return false;
-
-    if (header->freq > 195000)
-        return false;
-
-    if (header->freq > 50000 && header->freq < 185000)
-        return false;
-
-    return true;
-}
-
-static void print_one(volatile struct AdcHeader *header)
-{
-    volatile struct AdcEntry *entry;
-    int i;
-    double angle;
-    double perc;
-    long long s2;
-    int part;
-    int s;
-    int ns;
-    int ms;
-    int us;
-
-    if (header->flags & FLAG_PAD)
-    {
-        printf("  pad: %d\n", header->blocks);
-        return;
-    }
-
-    printf("{\n");
-
-    s2 = header->sample / 2;
-    part = (int)(s2 % 1000000000);
-    s = (int)(s2 / 1000000000);
-    ms = part / 1000000;
-    us = (part % 1000000) / 1000;
-    ns = part % 1000;
-    printf("  sample: %d.%03d %03d %03d\n", s, ms, us, ns);
-
-    angle = 180.0 / 32768.0 * (double)header->angle;
-    printf("  angle: %2.1f\n", angle);
-
-    perc = 0.1 * (double)header->doa_error;
-    printf("  doa_error: %2.1f%%\n", perc);
-
-    printf("  freq: %d\n", header->freq);
-    printf("  freq_std: %d\n", header->freq_std);
-    printf("  phase_std: %d\n", header->phase_std);
-    printf("  max_pos: %d\n", header->max_pos);
-    printf("  max_env: %d\n", header->max_env);
-    printf("  env_mean: %d\n", header->env_mean);
-    printf("  env_std: %d\n", header->env_std);
-    printf("  size: %d\n", header->size);
-    printf("  continuous: %s\n", (header->flags & FLAG_CONTINUOUS) ? "true" : "false");
-
-    // Continuous signals, and pulses when the FPGA buffers are full, have no samples
-    if (header->blocks == 0)
-    {
-        printf("}\n\n");
-        return;
-    }
-
-    entry = (volatile struct AdcEntry *)(header+1);
-    printf("  env: [");
-    for (i = 0; i < header->size; i++)
-    {
-        if (i != header->size - 1)
-            printf("%d, ", entry->env);
-        else
-            printf("%d", entry->env);
-        entry += 1;
-    }
-    printf("]\n");
-
-    entry = (volatile struct AdcEntry *)(header+1);
-    printf("  phase: [");
-    for (i = 0; i < header->size; i++)
-    {
-        angle = 180.0 / 32768.0 * (double)entry->phase;
-        if (i != header->size - 1)
-            printf("%2.1f, ", angle);
-        else
-            printf("%2.1f", angle);
-        entry += 1;
-    }
-    printf("]\n");
-
-    printf("}\n\n");
-}
+/* The DMA buffer is slow to read, as it is not cached, so the records are copied here */
+alignas(64) static char batch[BATCH_BLOCKS * BLOCK_SIZE];
 
 // What to do with the data, from the front panel. Ignored until the R5 has set it.
 static uint32_t get_output(volatile struct mailbox *mbox)
@@ -163,24 +51,88 @@ static void set_alive(volatile struct mailbox *mbox, uint32_t output)
     {
         last = now;
         mbox->used_output = output;
+        mbox->connected = tcp_connected();
         mbox->alive = mbox->alive + 1;
+    }
+}
+
+// Copies complete records to batch, without the pad records, and moves the position past
+// them. Returns the number of bytes. Invalid data moves it to the write position, which is
+// always at the start of a record.
+static size_t read_batch(const char *data_buf, int write_pos, int *pos)
+{
+    const struct AdcHeader *header;
+    int count = write_pos - *pos;
+    int from = 0;
+    int to = 0;
+    int size;
+
+    if (count < 0)
+        count = MAP_ENTRIES - *pos;     // No record continues at the start of the buffer
+    if (count > BATCH_BLOCKS)
+        count = BATCH_BLOCKS;
+
+    memcpy(batch, data_buf + (size_t)*pos * BLOCK_SIZE, (size_t)count * BLOCK_SIZE);
+
+    while (from < count)
+    {
+        header = (const struct AdcHeader *)(batch + from * BLOCK_SIZE);
+        size = header->blocks + 1;
+
+        if (!record_valid(header) || (from == 0 && size > count))
+        {
+            fprintf(stderr, "Invalid data at pos %d\n", *pos + from);
+            *pos = write_pos;
+            return (size_t)to * BLOCK_SIZE;
+        }
+
+        if (from + size > count)
+            break;
+
+        if (!(header->flags & FLAG_PAD))
+        {
+            if (to != from)
+                memmove(batch + to * BLOCK_SIZE, header, (size_t)size * BLOCK_SIZE);
+            to += size;
+        }
+        from += size;
+    }
+
+    *pos = (*pos + from) % MAP_ENTRIES;
+    return (size_t)to * BLOCK_SIZE;
+}
+
+static void print_batch(volatile struct mailbox *mbox, size_t size)
+{
+    const struct AdcHeader *header;
+    size_t at = 0;
+
+    // This can take long, so the setting is checked for each record
+    while (at < size && get_output(mbox) == LINUX_STDOUT)
+    {
+        header = (const struct AdcHeader *)(batch + at);
+        record_print(header);
+        at += (size_t)(header->blocks + 1) * BLOCK_SIZE;
+        set_alive(mbox, LINUX_STDOUT);
     }
 }
 
 int main()
 {
     int fd;
-    struct pollfd fds[1];
+    struct pollfd fds[2];
     void *data_map;
     void *regs_map;
     void *mbox_map;
-    char *data_buf;
+    const char *data_buf;
     int *regs;
     volatile struct mailbox *mbox;
     uint32_t output;
     uint32_t old_output = LINUX_IGNORE;
     int pos;
-    volatile struct AdcHeader *header;
+    int write_pos;
+    size_t send_pos = 0;
+    size_t send_size = 0;
     volatile int* write_ptr_reg; // Input from PL
     volatile int* read_ptr_reg; // Output to PL
     char dummy;
@@ -208,12 +160,9 @@ int main()
         return 1;
     }
 
-    data_buf = (char *)data_map;
+    data_buf = (const char *)data_map;
     regs = (int *)regs_map;
     mbox = (volatile struct mailbox *)mbox_map;
-
-    fds[0].fd = fd;
-    fds[0].events = POLLIN; // Wait for "read" readiness (set in driver mask)
 
     // AXI GPIO Offsets: Channel 1 is 0x0, Channel 2 is 0x8
     write_ptr_reg = &regs[0];
@@ -232,10 +181,35 @@ int main()
             fprintf(stderr, "Output: %u\n", output);
             old_output = output;
         }
+
+        if (output == LINUX_TCP)
+            tcp_update();
+        else
+            tcp_close();
         set_alive(mbox, output);
 
+        // The rest of the last batch. A new connection starts with a new batch.
+        if (!tcp_connected())
+            send_size = 0;
+        if (send_size)
+        {
+            send_pos += tcp_send(batch + send_pos, send_size - send_pos);
+            if (send_pos == send_size)
+                send_size = 0;
+            else
+            {
+                // The PC is behind. The data is kept in the DMA buffer, and when it is full
+                // the FPGA does not send more.
+                if (tcp_connected())
+                    tcp_wait_send(WAIT_MS);
+                continue;
+            }
+        }
+
+        write_pos = *write_ptr_reg;
+
         // 1. If we are lagging, process immediately without polling
-        if (pos == *write_ptr_reg)
+        if (pos == write_pos)
         {
             // Standard output is not always a terminal
             fflush(stdout);
@@ -245,27 +219,27 @@ int main()
 
             // Double check after arming to avoid a race condition
             if (pos == *write_ptr_reg)
-                poll(fds, 1, WAIT_MS);
+            {
+                fds[0].fd = fd;
+                fds[0].events = POLLIN; // Wait for "read" readiness (set in driver mask)
+                fds[1].fd = tcp_fd(&fds[1].events);     // Not used if it is -1
+                poll(fds, 2, WAIT_MS);
+            }
 
             // Check the pointer again; there may be no data while the ADC is stopped
             continue;
         }
 
-        header = (volatile struct AdcHeader *)(data_buf + ((size_t)pos << 5));
-
-        if (valid(header))
+        if (output == LINUX_STDOUT)
+            print_batch(mbox, read_batch(data_buf, write_pos, &pos));
+        else if (tcp_connected())
         {
-            // The data is always read, so that it is new when the output is turned on
-            if (output == LINUX_STDOUT)
-                print_one(header);
-
-            pos = (pos + header->blocks + 1) % MAP_ENTRIES;
+            send_pos = 0;
+            send_size = read_batch(data_buf, write_pos, &pos);
         }
         else
-        {
-            fprintf(stderr, "Invalid data at pos %d\n", pos);
-            pos = *write_ptr_reg;
-        }
+            pos = write_pos;    // Ignored, so that the data is new when the output is turned on
+
         *read_ptr_reg = pos;
     }
 }
