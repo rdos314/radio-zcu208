@@ -167,7 +167,7 @@ module doa_calc(
   
   reg [5:0] run;
   wire [39:0] err_pm;  
-  reg [9:0] err_diff;
+  reg [10:0] err_diff;
 
 //  reg check_err;
 //  reg check_ok;
@@ -528,14 +528,14 @@ generate
     always @(posedge clk) 
 	begin
 	   if (run[4])
-            err_diff <= doa_error - max_antenna_err; 
+            err_diff <= {1'b0, doa_error} - {1'b0, max_antenna_err}; 
     end
 
     always @(posedge clk) 
 	begin
 	   if (run[5])
        begin
-            if (err_diff[9]) 
+            if (err_diff[10]) 
             begin
                 done <= 1;
                 phase_error <= 0;

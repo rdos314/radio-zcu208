@@ -47,7 +47,7 @@ const struct setting_info setting_info[SETTING_COUNT] =
     { "Periods",   "",    1, false, {     1,    1 }, {    50,    50 }, {    6,   10 } },
     { "Shadow",    "deg", 0, false, {     0,    0 }, {    90,    90 }, {   15,   15 } },
     { "Ant dist",  "cm",  0, false, {    20,   20 }, {   500,   500 }, {  200,   50 } },
-    { "Ant error", "",    0, false, {     0,    0 }, {  1023,  1023 }, {   50,  100 } },
+    { "Ant error", "",    0, false, {     0,    0 }, {  1023,  1023 }, {   70,  170 } },
     { "LED time",  "us",  0, false, {   500,  500 }, { 65535, 65535 }, { 1000, 1000 } },
     { "LCD time",  "ms",  0, true,  {    10,   10 }, { 65535, 65535 }, {  500,  500 } },
     { "Gain",      "dB",  0, false, {    -6,   -6 }, {    26,    26 }, {    0,    0 } },
@@ -205,7 +205,7 @@ static void CalcConfig(int band, int32_t config[CONFIG_COUNT])
     config[6] = (int32_t)((1.0 - cos((double)set[SETTING_SHADOW] * PI / 180.0)) * (1 << 19) + 0.5);
     config[7] = (int32_t)(DistSamples(dist, 1) / 3.0 * (1 << 12) + 0.5);
     config[8] = (int32_t)(DistSamples(dist, DECIMATE) * (1 << 16) + 0.5);
-    config[9] = (int32_t)(SPEED_OF_LIGHT / FS * (double)DECIMATE / 1000.0 / 2.0 / dist * (1 << 4) + 0.5);
+    config[9] = (int32_t)(1000.0 * SPEED_OF_LIGHT / (center * 1000.0 * 1000.0) / dist + 0.5);  // Cycles to 0.1 % of dist
     config[10] = set[SETTING_ANT_ERROR];
     config[11] = set[SETTING_LED_US];
     config[12] = set[SETTING_LCD_MS];
