@@ -35,7 +35,7 @@ bool LcdEepromWrite(int index, uint32_t val);
 void SetGain(int band, int val);
 int GetGain(int band, int device);
 
-/* The defaults of "Max phase" and "Periods" depend on the length of the detection filters
+/* The defaults of "Max antdiff" and "Min periods" depend on the length of the detection filters
    (fir_doa_*): shorter filters let the phase change faster and extend the pulses less */
 const struct setting_info setting_info[SETTING_COUNT] =
 {
@@ -43,8 +43,8 @@ const struct setting_info setting_info[SETTING_COUNT] =
     { "Min level", "",    0, false, {     1,    1 }, { 32767, 32767 }, {  100,  100 } },
     { "Min freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  420, 1850 } },
     { "Max freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  500, 1950 } },
-    { "Max phase", "MHz", 2, false, {     1,    1 }, {   195,   195 }, {  143,  191 } },
-    { "Periods",   "",    1, false, {     1,    1 }, {    50,    50 }, {    6,   10 } },
+    { "Max antdiff", "MHz", 2, false, {     1,    1 }, {   195,   195 }, {  143,  191 } },
+    { "Min periods", "",    1, false, {     1,    1 }, {    50,    50 }, {    6,   10 } },
     { "Shadow",    "deg", 0, false, {     0,    0 }, {    90,    90 }, {   15,   15 } },
     { "Ant dist",  "cm",  0, false, {    20,   20 }, {   500,   500 }, {  200,   50 } },
     { "Ant error", "",    0, false, {     0,    0 }, {  1023,  1023 }, {   70,  170 } },

@@ -204,7 +204,9 @@ static void ShowMenu(void)
                 snprintf(value, sizeof(value), "%s_", edit);
             else
                 FormatValue(id, SettingsGet(menu_band, id), value, sizeof(value));
-            snprintf(text, sizeof(text), "%-9s%7s", setting_info[id].name, value);
+            // 16 characters, with at least one space before the value
+            snprintf(text, sizeof(text), "%-*.*s%s", 16 - (int)strlen(value), 15 - (int)strlen(value),
+                     setting_info[id].name, value);
         }
         ShowRow(lcd, row + 1, selected, text);
     }

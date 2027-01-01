@@ -27,7 +27,7 @@ enum setting_id
 
 struct setting_info
 {
-    const char *name;       // Up to 9 characters
+    const char *name;       // Up to 11 characters, cut if the value is long
     const char *unit;
     int decimals;           // 0 to 2
     bool common;            // Same value for both bands
