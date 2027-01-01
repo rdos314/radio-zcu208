@@ -10067,11 +10067,11 @@
           "usp_rf_data_converter_0/m1_axis_aclk",
           "usp_rf_data_converter_0/m2_axis_aclk",
           "usp_rf_data_converter_0/m3_axis_aclk",
-          "deci_low/clk",
           "freq_low_46_0/fifo_clk",
           "freq_high_189_0/fifo_clk",
           "comp_high/raw_fifo_clk",
           "comp_low/raw_fifo_clk",
+          "deci_low/clk",
           "deci_high/clk"
         ]
       },
@@ -10184,7 +10184,6 @@
           "clk104_mux/s_axi_aresetn",
           "usp_rf_data_converter_0/s_axi_aresetn",
           "axi_bram_ctrl_0/s_axi_aresetn",
-          "deci_low/sim_resetn",
           "adc_control_0/resetn",
           "axi_rf_gain/s_axi_aresetn",
           "axi_sim_dir/s_axi_aresetn",
@@ -10193,6 +10192,7 @@
           "axi_mon_lcd/s_axi_aresetn",
           "spi_lcd_0/resetn",
           "spi_gain_0/resetn",
+          "deci_low/sim_resetn",
           "deci_high/sim_resetn"
         ]
       },
@@ -10376,7 +10376,6 @@
           "usp_rf_data_converter_0/s_axi_aclk",
           "axi_bram_ctrl_0/s_axi_aclk",
           "axi_bram/clkb",
-          "deci_low/sim_clk",
           "proc_sys_reset_0/slowest_sync_clk",
           "adc_control_0/clk",
           "axi_rf_gain/s_axi_aclk",
@@ -10396,6 +10395,7 @@
           "mon_lcd_0/clk",
           "spi_lcd_0/clk",
           "spi_gain_0/clk",
+          "deci_low/sim_clk",
           "deci_high/sim_clk"
         ]
       },

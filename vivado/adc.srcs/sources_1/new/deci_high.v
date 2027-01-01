@@ -208,37 +208,6 @@ fifo_sim fifo_sim_W_i (
   .empty(sim_empty_W)       // output wire empty
 );
 
-	ila_1 ila_i (
-		.clk(clk),                    // input wire clk
-		.probe0(ready_N),             // input wire [0:0]  probe3
-		.probe1(N0),           // input wire [15:0]  probe3
-		.probe2(N1),           // input wire [15:0]  probe3
-		.probe3(N2),           // input wire [15:0]  probe3
-		.probe4(N3),           // input wire [15:0]  probe3
-		.probe5(N4),           // input wire [15:0]  probe3
-		.probe6(N5),           // input wire [15:0]  probe3
-		.probe7(N6),           // input wire [15:0]  probe3
-		.probe8(N7),           // input wire [15:0]  probe3
-		.probe9(ready_E),             // input wire [0:0]  probe3
-		.probe10(E0),           // input wire [15:0]  probe3
-		.probe11(E1),           // input wire [15:0]  probe3
-		.probe12(E2),           // input wire [15:0]  probe3
-		.probe13(E3),           // input wire [15:0]  probe3
-		.probe14(E4),           // input wire [15:0]  probe3
-		.probe15(E5),           // input wire [15:0]  probe3
-		.probe16(E6),           // input wire [15:0]  probe3
-		.probe17(E7),           // input wire [15:0]  probe3
-		.probe18(ready_W),             // input wire [0:0]  probe3
-		.probe19(W0),           // input wire [15:0]  probe3
-		.probe20(W1),           // input wire [15:0]  probe3
-		.probe21(W2),           // input wire [15:0]  probe3
-		.probe22(W3),           // input wire [15:0]  probe3
-		.probe23(W4),           // input wire [15:0]  probe3
-		.probe24(W5),           // input wire [15:0]  probe3
-		.probe25(W6),           // input wire [15:0]  probe3
-		.probe26(W7)           // input wire [15:0]  probe3
-	);
-
 generate
   begin : deci_high
 
