@@ -96,10 +96,23 @@ static bool IsSetting(int line)
     return line >= LINE_SETTINGS && line < LINE_SETTINGS + SETTING_COUNT;
 }
 
+/* 10 to the power of the number of decimals */
+static int Scale(int id)
+{
+    int scale = 1;
+    int i;
+
+    for (i = 0; i < setting_info[id].decimals; i++)
+        scale *= 10;
+    return scale;
+}
+
 static void FormatValue(int id, int value, char *text, int size)
 {
-    if (setting_info[id].decimals)
-        snprintf(text, size, "%d.%d", value / 10, value % 10);
+    int scale = Scale(id);
+
+    if (scale > 1)
+        snprintf(text, size, "%d.%0*d", value / scale, setting_info[id].decimals, value % scale);
     else
         snprintf(text, size, "%d", value);
 }
@@ -109,18 +122,22 @@ static bool ParseValue(int id, const char *text, int *value)
 {
     char *end;
     long val = strtol(text, &end, 10);
+    int scale = Scale(id);
 
     if (end == text)
         return false;
 
     if (setting_info[id].decimals)
     {
-        val *= 10;
+        val *= scale;
         if (*end == '.')
         {
             end++;
-            if (*end >= '0' && *end <= '9')
-                val += *end++ - '0';
+            while (scale > 1 && *end >= '0' && *end <= '9')
+            {
+                scale /= 10;
+                val += (*end++ - '0') * scale;
+            }
         }
     }
 

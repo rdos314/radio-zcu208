@@ -43,7 +43,7 @@ const struct setting_info setting_info[SETTING_COUNT] =
     { "Min level", "",    0, false, {     1,    1 }, { 32767, 32767 }, {  100,  100 } },
     { "Min freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  420, 1850 } },
     { "Max freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  500, 1950 } },
-    { "Max phase", "",    0, false, {     0,    0 }, {  4095,  4095 }, { 3000, 4000 } },
+    { "Max phase", "MHz", 2, false, {     1,    1 }, {   195,   195 }, {  143,  191 } },
     { "Periods",   "",    1, false, {     1,    1 }, {    50,    50 }, {    6,   10 } },
     { "Shadow",    "deg", 0, false, {     0,    0 }, {    90,    90 }, {   15,   15 } },
     { "Ant dist",  "cm",  0, false, {    20,   20 }, {   500,   500 }, {  200,   50 } },
@@ -199,7 +199,7 @@ static void CalcConfig(int band, int32_t config[CONFIG_COUNT])
     config[0] = set[SETTING_MIN_ENV];
     config[1] = (int32_t)((double)DECIMATE * ((double)set[SETTING_MIN_FREQ] / 10.0) / FS * (double)0x100000);
     config[2] = (int32_t)((double)DECIMATE * ((double)set[SETTING_MAX_FREQ] / 10.0) / FS * (double)0x100000);
-    config[3] = set[SETTING_MAX_DOA_DIFF];
+    config[3] = (int32_t)((double)DECIMATE * ((double)set[SETTING_MAX_DOA_DIFF] / 100.0) / FS * (double)0x100000);  // Phase change per sample, max 4095
     config[4] = (int32_t)(FS / center * ((double)set[SETTING_MIN_PERIODS] / 10.0));
     config[5] = (int32_t)(1.0 / DistSamples(dist, DECIMATE) * (1 << 28) + 0.5);
     config[6] = (int32_t)((1.0 - cos((double)set[SETTING_SHADOW] * PI / 180.0)) * (1 << 19) + 0.5);

@@ -14,7 +14,7 @@ enum setting_id
     SETTING_MIN_ENV,        // Minimum envelope
     SETTING_MIN_FREQ,       // 0.1 MHz
     SETTING_MAX_FREQ,       // 0.1 MHz
-    SETTING_MAX_DOA_DIFF,   // Maximum phase difference error
+    SETTING_MAX_DOA_DIFF,   // Maximum frequency difference between two antennas, 0.01 MHz
     SETTING_MIN_PERIODS,    // Shortest signal, 0.1 periods
     SETTING_SHADOW,         // Shadow angle, degrees
     SETTING_ANT_DIST,       // Distance between the antennas, cm
@@ -29,7 +29,7 @@ struct setting_info
 {
     const char *name;       // Up to 9 characters
     const char *unit;
-    int decimals;           // 0 or 1
+    int decimals;           // 0 to 2
     bool common;            // Same value for both bands
     int min[2];
     int max[2];
