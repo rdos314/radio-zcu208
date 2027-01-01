@@ -47,7 +47,7 @@ const struct setting_info setting_info[SETTING_COUNT] =
     { "Min periods", "",    1, false, {     1,    1 }, {    50,    50 }, {    6,   10 } },
     { "Shadow",    "deg", 0, false, {     0,    0 }, {    90,    90 }, {   15,   15 } },
     { "Ant dist",  "cm",  0, false, {    20,   20 }, {   500,   500 }, {  200,   50 } },
-    { "Ant error", "",    0, false, {     0,    0 }, {  1023,  1023 }, {   70,  170 } },
+    { "Ant error", "%",   1, false, {     0,    0 }, {   500,   500 }, {   70,  170 } },
     { "LED time",  "us",  0, false, {   500,  500 }, { 65535, 65535 }, { 1000, 1000 } },
     { "LCD time",  "ms",  0, true,  {    10,   10 }, { 65535, 65535 }, {  500,  500 } },
     { "Gain",      "dB",  0, false, {    -6,   -6 }, {    26,    26 }, {    0,    0 } },

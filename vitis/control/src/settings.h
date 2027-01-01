@@ -18,7 +18,7 @@ enum setting_id
     SETTING_MIN_PERIODS,    // Shortest signal, 0.1 periods
     SETTING_SHADOW,         // Shadow angle, degrees
     SETTING_ANT_DIST,       // Distance between the antennas, cm
-    SETTING_ANT_ERROR,      // Maximum antenna error
+    SETTING_ANT_ERROR,      // Maximum antenna error, 0.1 % of the distance
     SETTING_LED_US,         // Interval of the LEDs, us
     SETTING_LCD_MS,         // Interval of the LCDs, ms, common for both bands
     SETTING_GAIN,           // dB
