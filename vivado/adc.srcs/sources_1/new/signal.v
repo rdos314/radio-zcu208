@@ -295,7 +295,8 @@ module det_signal(
   reg start_proc;
   reg proc_signal;
   reg proc_done;
-  wire burst_end = run[2] & has_signal & sample_count_ok & (err_ov | !valid_count);
+  reg pend_proc;
+  wire burst_end = run[2] & has_signal & sample_count_ok & (!valid_count | (err_ov & !(valid_env & valid_err)));
   
   reg report_signal;
   reg valid_signal;
@@ -542,12 +543,31 @@ generate
 
     always @(posedge clk) 
 	begin
-        if (proc_done)
+        // A short burst can end while the last one is processed. It waits in pend_proc then, until
+        // report_signal is cleared too. Otherwise it is lost, or reported with the results of the last one.
+        if (reset)
+        begin
             proc_signal <= 0;
+            pend_proc <= 0;
+        end
         else
         begin
-            if (start_proc)
-                proc_signal <= 1;
+            if (proc_signal | report_signal)
+            begin
+                if (proc_done)
+                    proc_signal <= 0;
+
+                if (start_proc)
+                    pend_proc <= 1;
+            end
+            else
+            begin
+                if (start_proc | pend_proc)
+                begin
+                    proc_signal <= 1;
+                    pend_proc <= 0;
+                end
+            end
         end
     end
 
@@ -650,7 +670,6 @@ generate
 
                         div_start <= 0;
                         div_delay <= div_delay + 1;
-						accept_new_burst <= 0;
 					end
 
                 4'b0100:
@@ -671,7 +690,6 @@ generate
                     begin
                         div_lo_freq_sum <= div_lo_freq_sum + {2'b00, dsp_sum_W[23:0]};
                         div_hi_freq_sum <= div_hi_freq_sum + dsp_sum_W[47:24];
-						accept_new_burst <= 1;
                         div_start <= 0;
                         div_delay <= div_delay + 1;
                     end
@@ -710,9 +728,27 @@ generate
             div_start <= 0;
             div_counter <= 0;
             div_delay <= 0;
-			// A new burst must not start before the results of the last one are saved.
-			// A continuous signal is still valid when a burst ends at the maximum size.
-			accept_new_burst <= !(burst_end | start_proc);
+        end
+    end
+
+    // A new burst must not start before the results of the last one are saved, also when it has to
+    // wait for the one before it. A continuous signal is still valid when a burst ends at the maximum
+    // size, and a new start would overwrite the start sample.
+    always @(posedge clk) 
+	begin
+        if (burst_end | start_proc | pend_proc)
+            accept_new_burst <= 0;
+        else
+        begin
+            if (proc_signal)
+            begin
+                case (div_delay)
+                    4'b0000: accept_new_burst <= 0;
+                    4'b0101: accept_new_burst <= 1;
+                endcase
+            end
+            else
+                accept_new_burst <= 1;
         end
     end
 

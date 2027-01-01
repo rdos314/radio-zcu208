@@ -165,6 +165,12 @@ module comp_ana(
     reg ana_trig;
     wire [15:0] curr_sample = ana_out_data[15:0];
 
+    // A burst that is too late would block all the bursts after it
+    wire [15:0] ana_diff = curr_sample - raw_sample;
+    reg ana_late;
+    reg [2:0] late_count;
+    reg ana_drop;
+
     reg run;
     reg [15:0] sample;
     reg [8:0] count;
@@ -390,7 +396,7 @@ module comp_ana(
         .rd_clk(clk),                 // input wire rd_clk
         .din(ana_in_data),            // input wire [70 : 0] din
         .wr_en(ana_wr),               // input wire wr_en
-        .rd_en(ana_rd),               // input wire rd_en
+        .rd_en(ana_rd | ana_drop),    // input wire rd_en
         .dout(ana_out_data),          // output wire [70 : 0] dout
         .empty(ana_empty)             // output wire empty
     );
@@ -1054,6 +1060,20 @@ generate
         end
         else
             ana_trig <= 0;
+    end
+
+    // The start of a burst is found by comparing for equality. Discard a burst that is already in the
+    // past (for at least 8 clocks, so that the last one has left the FIFO), it would wait forever.
+    always @(posedge clk) 
+	begin
+        ana_late <= valid[0] & !ana_empty & ana_diff[15] & !ana_trig & !ana_rd & !ana_drop;
+
+        if (ana_late & !ana_drop)
+            late_count <= late_count + 1;
+        else
+            late_count <= 0;
+
+        ana_drop <= ana_late & !ana_drop & (late_count == 7);
     end
 
     always @(posedge clk) 
