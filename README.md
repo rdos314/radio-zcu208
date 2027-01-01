@@ -9,6 +9,7 @@ This repository contains the Vivado FPGA hardware design, Vitis 2025.1 Cortex-R5
 ├── vitis/            # Vitis 2025.1 platform, R5 control firmware, test utilities, and boot.bif
 ├── linux/            # PetaLinux project configuration, device tree, and rootfs (SQLite)
 ├── analyze/          # Linux analysis app
+├── server/           # Windows server that receives the records from the Linux app
 ├── pcb/              # PCBs needed for the analyzer
 ├── sim/              # RF filter analysis qith QUCS
 ├── pic/              # Microcontroller firmware for the monitor PCB
@@ -96,7 +97,7 @@ Run the Vitis staging script to copy `zynqmp_fsbl.elf`, `zynqmp_pmufw.elf`, and 
 
 ## Linux app (analyze)
 
-`analyze/` is built into the root filesystem by `build_linux.sh` and is started at boot by systemd. What it does with the data is set with **Linux out** in the menu of the front panel: `Ignore` (default) or `Stdout`. Use **Save** to keep it after a restart. When the line is selected, the last row of the LCD shows if the app is running.
+`analyze/` is built into the root filesystem by `build_linux.sh` and is started at boot by systemd. What it does with the data is set with **Linux out** in the menu of the front panel: `Ignore` (default), `Stdout` or `TCP`. Use **Save** to keep it after a restart. When the line is selected, the last row of the LCD shows if the app is running, and with `TCP` if the server is connected.
 
 Standard output of the service goes to the journal:
 ```bash
@@ -107,6 +108,24 @@ Only one copy can run at a time. Stop the service before running or debugging th
 ```bash
 sudo systemctl stop analyze
 ```
+
+### Server on the PC (TCP)
+
+Open `server/` as a project in CLion and build it with the MinGW toolchain. Start it on the PC, and select `TCP` on the front panel:
+```
+server               Shows a summary once per second
+server -p            Writes the records as text
+server -w data.bin   Also saves the records in a file
+server -r data.bin   Writes a saved file as text
+```
+
+The server announces itself on the local network and the board connects to it, so no addresses are needed. Allow the server on private networks when the Windows firewall asks. The board connects to TCP port 5208 on the PC, and the announcements use UDP port 5208. If the board is on another network, put the address of the PC in `/etc/default/analyze` on the board, and restart the service:
+```bash
+echo ANALYZE_SERVER=192.168.1.10 | sudo tee /etc/default/analyze
+sudo systemctl restart analyze
+```
+
+The data is not encrypted, and the board connects to any server that announces itself, so only use it on a trusted network. The format is described in `analyze/record.h`.
 
 The R5 and the app communicate through a mailbox in the second half of the configuration BRAM, see `vitis/control/src/mailbox.h`. The app maps it with `/dev/axidma`.
 
