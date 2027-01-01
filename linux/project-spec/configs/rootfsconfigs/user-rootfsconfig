@@ -4,6 +4,7 @@
 CONFIG_peekpoke
 CONFIG_gdbserver-service
 CONFIG_axidma
+CONFIG_analyze
 CONFIG_sqlite3
 CONFIG_sqlite3-dev
 

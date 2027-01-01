@@ -36,6 +36,11 @@ MODULE_DESCRIPTION
 
 #define DEVICE_NAME "axidma"
 
+/* Mailbox between the R5 and Linux, see vitis/control/src/mailbox.h */
+#define MAILBOX_PGOFF   2
+#define MAILBOX_PHYS    0x80001000
+#define MAILBOX_SIZE    0x1000
+
 struct ipi_data
 {
     wait_queue_head_t wait_q;
@@ -101,13 +106,20 @@ static int dev_mmap(struct file *file, struct vm_area_struct *vma)
     phys_addr_t phys;
 
     // Use offset to distinguish which buffer is being mapped
-    // offset 0 = Data Buffer, offset > 0 = Pointers Buffer
+    // offset 0 = Data Buffer, page 1 = Pointers Buffer, page 2 = Mailbox
     if (vma->vm_pgoff == 0)
     {
         if (size > priv->data_size) return -EINVAL;
         phys = priv->data_phys;
         // Write-through/Write-combine for high-speed data
         vma->vm_page_prot = pgprot_writecombine(vma->vm_page_prot);
+    }
+    else if (vma->vm_pgoff == MAILBOX_PGOFF)
+    {
+        if (size > MAILBOX_SIZE) return -EINVAL;
+        phys = MAILBOX_PHYS;
+        // The R5 writes it at any time
+        vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
     }
     else
     {

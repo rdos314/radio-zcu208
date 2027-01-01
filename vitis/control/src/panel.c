@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "linuxapp.h"
 #include "monitor.h"
 #include "panel.h"
 #include "settings.h"
@@ -88,6 +89,7 @@ static const char *adc_error = NULL;    // Set if the ADC does not work
 static bool gain_error[2];
 static bool gain_seen[2];               // ESC has removed the error from the LCD
 static int gain_read[2][3];
+static bool linux_running = false;
 
 static char shown[2][6][18];        // Text on the LCDs, first character '1' if inverted
 
@@ -111,18 +113,35 @@ static void FormatValue(int id, int value, char *text, int size)
 {
     int scale = Scale(id);
 
-    if (scale > 1)
+    if (setting_info[id].choices)
+        snprintf(text, size, "%s", setting_info[id].choices[value]);
+    else if (scale > 1)
         snprintf(text, size, "%d.%0*d", value / scale, setting_info[id].decimals, value % scale);
     else
         snprintf(text, size, "%d", value);
 }
 
-/* False if the text is not a number */
+/* False if the text is not a number, or not one of the choices */
 static bool ParseValue(int id, const char *text, int *value)
 {
+    const char *const *choices = setting_info[id].choices;
     char *end;
     long val = strtol(text, &end, 10);
     int scale = Scale(id);
+    int i;
+
+    if (choices)
+    {
+        for (i = 0; i <= setting_info[id].max[0]; i++)
+        {
+            if (strcmp(text, choices[i]) == 0)
+            {
+                *value = i;
+                return true;
+            }
+        }
+        return false;
+    }
 
     if (end == text)
         return false;
@@ -201,7 +220,7 @@ static void ShowMenu(void)
         {
             id = line - LINE_SETTINGS;
             if (selected && editing)
-                snprintf(value, sizeof(value), "%s_", edit);
+                snprintf(value, sizeof(value), setting_info[id].choices ? "%s" : "%s_", edit);
             else
                 FormatValue(id, SettingsGet(menu_band, id), value, sizeof(value));
             // 16 characters, with at least one space before the value
@@ -216,9 +235,16 @@ static void ShowMenu(void)
     else if (IsSetting(menu_line))
     {
         id = menu_line - LINE_SETTINGS;
-        FormatValue(id, setting_info[id].min[menu_band], low, sizeof(low));
-        FormatValue(id, setting_info[id].max[menu_band], high, sizeof(high));
-        snprintf(text, sizeof(text), "%s..%s %s", low, high, setting_info[id].unit);
+        if (setting_info[id].choices && editing)
+            strcpy(text, "LEFT/RIGHT, END");
+        else if (id == SETTING_LINUX_OUT)
+            strcpy(text, linux_running ? "App is running" : "App not running");
+        else
+        {
+            FormatValue(id, setting_info[id].min[menu_band], low, sizeof(low));
+            FormatValue(id, setting_info[id].max[menu_band], high, sizeof(high));
+            snprintf(text, sizeof(text), "%s..%s %s", low, high, setting_info[id].unit);
+        }
         ShowRow(lcd, 5, false, text);
     }
     else
@@ -439,6 +465,10 @@ static void EditKey(uint8_t key)
     int id = menu_line - LINE_SETTINGS;
     int len = strlen(edit);
     int value;
+
+    // A choice is only changed with LEFT and RIGHT
+    if (setting_info[id].choices && ((key >= '0' && key <= '9') || key == '.' || key == KEY_DEL))
+        return;
 
     if ((key >= '0' && key <= '9') || key == '.')
     {
@@ -664,6 +694,7 @@ void PanelUpdate(void)
     struct monitor_result res[2];
     uint8_t key;
     int band;
+    bool running;
 
     if (adc_error)
     {
@@ -706,6 +737,14 @@ void PanelUpdate(void)
     key = LcdGetKey();
     if (key && LcdWorking())
         HandleKey(key);
+
+    running = LinuxAppRunning();
+    if (running != linux_running)
+    {
+        linux_running = running;
+        if (menu_open && !delay_open)
+            ShowMenu();
+    }
 
     if (MonitorUpdate(res) && delay_open)
         UpdateDelay(&res[delay_band]);

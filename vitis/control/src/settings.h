@@ -22,6 +22,7 @@ enum setting_id
     SETTING_LED_US,         // Interval of the LEDs, us
     SETTING_LCD_MS,         // Interval of the LCDs, ms, common for both bands
     SETTING_GAIN,           // dB
+    SETTING_LINUX_OUT,      // What the Linux app does with the data, enum linux_output, common
     SETTING_COUNT
 };
 
@@ -34,6 +35,7 @@ struct setting_info
     int min[2];
     int max[2];
     int def[2];
+    const char *const *choices; // Names of the values from 0 to max, or NULL for a number
 };
 
 extern const struct setting_info setting_info[SETTING_COUNT];

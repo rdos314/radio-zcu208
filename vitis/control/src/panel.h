@@ -18,6 +18,10 @@
  * after a restart if it is saved with "Save". "Save" and "Set defaults" are for the band
  * of the menu, and "Start ADC" and "Stop ADC" for both bands.
  *
+ * "Linux out" is what the Linux app (analyze) does with the data, for both bands: "Ignore", or
+ * "Stdout" to write it to standard output. LEFT and RIGHT change it. The last row shows if
+ * the app is running.
+ *
  * "Direction sim" controls the delay PCB, which is connected to the other band than the one of
  * the menu: use the menu of the high band to test the low band. The LCD of the band under
  * test goes on with the monitor (frequency, length and direction). The direction turns 10

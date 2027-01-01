@@ -1,4 +1,8 @@
 menu "user packages " 
+config analyze  
+	 bool "analyze"
+	 help
+	
 config axidma  
 	 bool "axidma"
 	 help

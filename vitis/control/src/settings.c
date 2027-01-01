@@ -8,6 +8,8 @@
 #include "xparameters.h"
 #include <math.h>
 #include <string.h>
+#include "linuxapp.h"
+#include "mailbox.h"
 #include "settings.h"
 
 #define PI              3.1415926535897932384626433832795028841971693993751
@@ -35,22 +37,26 @@ bool LcdEepromWrite(int index, uint32_t val);
 void SetGain(int band, int val);
 int GetGain(int band, int device);
 
+static const char *const linux_output_name[LINUX_OUTPUT_COUNT] = { "Ignore", "Stdout" };
+
 /* The defaults of "Max antdiff" and "Min periods" depend on the length of the detection filters
    (fir_doa_*): shorter filters let the phase change faster and extend the pulses less */
 const struct setting_info setting_info[SETTING_COUNT] =
 {
     /* name        unit   dec common   min             max               default */
-    { "Min level", "",    0, false, {     1,    1 }, { 32767, 32767 }, {  100,  100 } },
-    { "Min freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  420, 1850 } },
-    { "Max freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  500, 1950 } },
-    { "Max antdiff", "MHz", 2, false, {     1,    1 }, {   195,   195 }, {  143,  191 } },
-    { "Min periods", "",    1, false, {     1,    1 }, {    50,    50 }, {    6,   10 } },
-    { "Shadow",    "deg", 0, false, {     0,    0 }, {    90,    90 }, {   15,   15 } },
-    { "Ant dist",  "cm",  0, false, {    20,   20 }, {   500,   500 }, {  200,   50 } },
-    { "Ant error", "%",   1, false, {     0,    0 }, {   500,   500 }, {   70,  170 } },
-    { "LED time",  "us",  0, false, {   500,  500 }, { 65535, 65535 }, { 1000, 1000 } },
-    { "LCD time",  "ms",  0, true,  {    10,   10 }, { 65535, 65535 }, {  500,  500 } },
-    { "Gain",      "dB",  0, false, {    -6,   -6 }, {    26,    26 }, {    0,    0 } },
+    { "Min level", "",    0, false, {     1,    1 }, { 32767, 32767 }, {  100,  100 }, NULL },
+    { "Min freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  420, 1850 }, NULL },
+    { "Max freq",  "MHz", 1, false, {   300, 1700 }, {   650,  2100 }, {  500, 1950 }, NULL },
+    { "Max antdiff", "MHz", 2, false, {     1,    1 }, {   195,   195 }, {  143,  191 }, NULL },
+    { "Min periods", "",    1, false, {     1,    1 }, {    50,    50 }, {    6,   10 }, NULL },
+    { "Shadow",    "deg", 0, false, {     0,    0 }, {    90,    90 }, {   15,   15 }, NULL },
+    { "Ant dist",  "cm",  0, false, {    20,   20 }, {   500,   500 }, {  200,   50 }, NULL },
+    { "Ant error", "%",   1, false, {     0,    0 }, {   500,   500 }, {   70,  170 }, NULL },
+    { "LED time",  "us",  0, false, {   500,  500 }, { 65535, 65535 }, { 1000, 1000 }, NULL },
+    { "LCD time",  "ms",  0, true,  {    10,   10 }, { 65535, 65535 }, {  500,  500 }, NULL },
+    { "Gain",      "dB",  0, false, {    -6,   -6 }, {    26,    26 }, {    0,    0 }, NULL },
+    { "Linux out", "",    0, true,  {     0,    0 }, { LINUX_OUTPUT_COUNT - 1, LINUX_OUTPUT_COUNT - 1 },
+      { LINUX_IGNORE, LINUX_IGNORE }, linux_output_name },
 };
 
 static int current[2][SETTING_COUNT];
@@ -237,6 +243,8 @@ void SettingsApply(void)
 
         SetGain(band, current[band][SETTING_GAIN]);
     }
+
+    LinuxAppSetOutput(current[0][SETTING_LINUX_OUT]);
 }
 
 bool SettingsGainOk(int band, int read[3])

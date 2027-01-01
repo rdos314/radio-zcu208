@@ -4000,6 +4000,7 @@ CONFIG_Init-manager-systemd=y
 #
 # user packages 
 #
+CONFIG_analyze=y
 CONFIG_axidma=y
 CONFIG_gdbserver-service=y
 # CONFIG_peekpoke is not set

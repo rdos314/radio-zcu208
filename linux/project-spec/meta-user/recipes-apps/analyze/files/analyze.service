@@ -1,0 +1,16 @@
+[Unit]
+Description=Receives the data from the FPGA
+# Try again for as long as needed, if /dev/axidma is not there yet
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/analyze
+Restart=always
+RestartSec=2
+# Show the output with: journalctl -u analyze -f
+StandardOutput=journal
+StandardError=journal
+LogRateLimitIntervalSec=0
+
+[Install]
+WantedBy=multi-user.target

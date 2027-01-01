@@ -59,8 +59,21 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		/* The program of the R5 (vitis/control), which starts at 0x70001000 */
+		r5@70000000 {
+			reg = <0x0 0x70000000 0x0 0x04000000>;
+			no-map;
+		};
+
 		r5_dma_reserved: dma@74000000 {
 			reg = <0x0 0x74000000 0x0 0x04000000>;
+			no-map;
+		};
+
+		/* axi_bram_ctrl_0: R5 to FPGA configuration, and the mailbox between the R5 and
+		   Linux. The hardware description has it as memory, but Linux must not use it. */
+		bram@80000000 {
+			reg = <0x0 0x80000000 0x0 0x2000>;
 			no-map;
 		};
 

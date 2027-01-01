@@ -34,6 +34,7 @@ set(USER_COMPILE_SOURCES
 "gain.c"
 "lcd.c"
 "lcdqueue.c"
+"linuxapp.c"
 "monitor.c"
 "panel.c"
 "settings.c"

@@ -89,6 +89,27 @@ Run the Vitis staging script to copy `zynqmp_fsbl.elf`, `zynqmp_pmufw.elf`, and 
   sudo ./create_sd.sh /dev/sdX
   ```
 
+* **Root filesystem update (existing SD card):** needed when the apps or kernel modules have changed, as `copy_boot.sh` only updates the BOOT partition. With the card in the Ubuntu computer:
+  ```bash
+  sudo tar -xzf linux/images/linux/rootfs.tar.gz -C /media/$USER/rootfs && sync
+  ```
+
+## Linux app (analyze)
+
+`analyze/` is built into the root filesystem by `build_linux.sh` and is started at boot by systemd. What it does with the data is set with **Linux out** in the menu of the front panel: `Ignore` (default) or `Stdout`. Use **Save** to keep it after a restart. When the line is selected, the last row of the LCD shows if the app is running.
+
+Standard output of the service goes to the journal:
+```bash
+journalctl -u analyze -f
+```
+
+Only one copy can run at a time. Stop the service before running or debugging the app from CLion:
+```bash
+sudo systemctl stop analyze
+```
+
+The R5 and the app communicate through a mailbox in the second half of the configuration BRAM, see `vitis/control/src/mailbox.h`. The app maps it with `/dev/axidma`.
+
 ## GitHub Releases & Windows CLion Cross-Compilation
 
 Large binary artifacts and the cross-compilation sysroot are excluded from Git and distributed via date-stamped **GitHub Releases**:
