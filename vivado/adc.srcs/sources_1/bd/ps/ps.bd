@@ -9009,9 +9009,9 @@
           "ana_low/config_adr",
           "mon_rtdata_low/config_adr",
           "mon_rtdata_high/config_adr",
+          "mon_lcd_0/config_adr",
           "comp_ana_low/config_adr",
-          "comp_ana_high/config_adr",
-          "mon_lcd_0/config_adr"
+          "comp_ana_high/config_adr"
         ]
       },
       "adc_control_0_config_data": {
@@ -9021,9 +9021,9 @@
           "ana_low/config_data",
           "mon_rtdata_low/config_data",
           "mon_rtdata_high/config_data",
+          "mon_lcd_0/config_data",
           "comp_ana_low/config_data",
-          "comp_ana_high/config_data",
-          "mon_lcd_0/config_data"
+          "comp_ana_high/config_data"
         ]
       },
       "adc_control_0_config_high_wr": {
@@ -9039,8 +9039,8 @@
           "adc_control_0/config_low_wr",
           "ana_low/config_wr",
           "mon_rtdata_low/config_wr",
-          "comp_ana_low/config_wr",
-          "mon_lcd_0/config_wr"
+          "mon_lcd_0/config_wr",
+          "comp_ana_low/config_wr"
         ]
       },
       "adc_control_0_data_out": {
@@ -10028,9 +10028,9 @@
       "mts_0_comp_ana0_clk": {
         "ports": [
           "mts_0/comp_ana0_clk",
-          "comp_ana_low/clk",
           "mon_lcd_0/low_clk",
-          "mon_rtdata_low/sample_clk"
+          "mon_rtdata_low/sample_clk",
+          "comp_ana_low/clk"
         ]
       },
       "mts_0_comp_ana0_reset": {
@@ -10042,9 +10042,9 @@
       "mts_0_comp_ana1_clk": {
         "ports": [
           "mts_0/comp_ana1_clk",
-          "comp_ana_high/clk",
           "mon_lcd_0/high_clk",
-          "mon_rtdata_high/sample_clk"
+          "mon_rtdata_high/sample_clk",
+          "comp_ana_high/clk"
         ]
       },
       "mts_0_comp_ana1_reset": {
@@ -10069,10 +10069,10 @@
           "usp_rf_data_converter_0/m3_axis_aclk",
           "freq_low_46_0/fifo_clk",
           "freq_high_189_0/fifo_clk",
-          "comp_high/raw_fifo_clk",
-          "comp_low/raw_fifo_clk",
           "deci_low/clk",
-          "deci_high/clk"
+          "deci_high/clk",
+          "comp_high/raw_fifo_clk",
+          "comp_low/raw_fifo_clk"
         ]
       },
       "mts_0_deci_resetn": {
@@ -10387,16 +10387,16 @@
           "ana_low/config_clk",
           "mon_rtdata_low/clk",
           "mon_rtdata_high/clk",
-          "comp_ana_low/config_clk",
-          "comp_ana_low/pl_clk",
-          "comp_ana_high/config_clk",
-          "comp_ana_high/pl_clk",
           "axi_mon_lcd/s_axi_aclk",
           "mon_lcd_0/clk",
           "spi_lcd_0/clk",
           "spi_gain_0/clk",
           "deci_low/sim_clk",
-          "deci_high/sim_clk"
+          "deci_high/sim_clk",
+          "comp_ana_low/config_clk",
+          "comp_ana_low/pl_clk",
+          "comp_ana_high/config_clk",
+          "comp_ana_high/pl_clk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {
