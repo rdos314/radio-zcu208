@@ -504,7 +504,7 @@ module comp_burst(
         .phase_1(p2_phase_1),
         .phase_2(p2_phase_2),
         .phase_3(p2_phase_3),
-        .allowed(p4_idle),
+        .allowed(p4_idle & p5_idle),   // comp_axi has one header, wait until the last burst has been sent
         .idle(p3_idle),
         .active(p3_wr),
         .pos(p3_pos),

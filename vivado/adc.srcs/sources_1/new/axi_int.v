@@ -229,6 +229,7 @@ module axi_int(
     
     wire [255:0] mig_data;
     wire mig_full;
+    reg mig_wait;
     wire mig_empty;
     
 	reg [63:0] hdr_sample;
@@ -269,6 +270,7 @@ module axi_int(
 	    .WRITE_DATA_WIDTH(256),
 	    .READ_DATA_WIDTH(256),
 	    .READ_MODE("fwft"),
+	    .PROG_FULL_THRESH(16320),
 	    .FIFO_READ_LATENCY(1)
 	)
 	fifo_low_i(
@@ -278,7 +280,7 @@ module axi_int(
 	    .din(u_low_in_data),
 	    .rd_en(u_rd[0]),
 	    .dout(u_low_out_data),
-	    .full(u_low_full),
+	    .prog_full(u_low_full),         // Before it is full, so that pend_blocks cannot wrap
 	    .empty(u_low_empty)
 	);
 	
@@ -288,6 +290,7 @@ module axi_int(
 	    .WRITE_DATA_WIDTH(256),
 	    .READ_DATA_WIDTH(256),
 	    .READ_MODE("fwft"),
+	    .PROG_FULL_THRESH(16320),
 	    .FIFO_READ_LATENCY(1)
 	)
 	fifo_high_i(
@@ -297,7 +300,7 @@ module axi_int(
 	    .din(u_high_in_data),
 	    .rd_en(u_rd[1]),
 	    .dout(u_high_out_data),
-	    .full(u_high_full),
+	    .prog_full(u_high_full),        // Before it is full, so that pend_blocks cannot wrap
 	    .empty(u_high_empty)
 	);
 	
@@ -307,6 +310,7 @@ module axi_int(
 	    .WRITE_DATA_WIDTH(256),
 	    .READ_DATA_WIDTH(256),
 	    .READ_MODE("fwft"),
+	    .PROG_FULL_THRESH(16000),       // Leaves room for the largest block
 	    .FIFO_READ_LATENCY(1)
 	)
 	fifo_i(
@@ -316,7 +320,7 @@ module axi_int(
 	    .din(mix_data),
 	    .rd_en(rd),
 	    .dout(mig_data),
-	    .full(mig_full),
+	    .prog_full(mig_full),
 	    .empty(mig_empty)
 	);
 
@@ -604,7 +608,8 @@ generate
     		    if (pend_blocks[state_ind][7:0] == 0)
 		            diff_blocks[8] <= 1;
 		        else
-    		        diff_blocks <= pend_blocks[state_ind][8:0] - {1'b0, state_blocks[state_ind]};
+    		        // The header is one word too: pend_blocks - state_blocks - 1
+    		        diff_blocks <= pend_blocks[state_ind][8:0] + {1'b1, ~state_blocks[state_ind]};
 		    end
   		    else
   		        diff_blocks[8] <= 0;
@@ -645,7 +650,7 @@ generate
 
 	                0:
         	        begin
-                        if (diff_blocks[8] == 0)
+                        if (!diff_blocks[8] & !mig_wait)
                         begin
                             mix_blocks <= state_blocks[state_ind];
                             mix_ind <= state_ind;
@@ -671,6 +676,12 @@ generate
     always @(posedge clk) 
 	begin
 	    mix_active <= mix_active_1;
+	end
+
+    // Words that are lost here would make all the blocks after them unreadable
+    always @(posedge clk) 
+	begin
+	    mig_wait <= mig_full;
 	end
                    	                       
     always @(posedge clk) 

@@ -490,7 +490,8 @@ generate
     
     always @(posedge clk) 
     begin
-        if (std_ok & !read_back & !wr & !mem_wr & !index)
+        // filling: the samples of this burst have arrived. Never restart while the last one is being sent.
+        if (std_ok & filling & !active & !read_back & !wr & !mem_wr & !index)
         begin
             if (header_only)
                 header[71:64] <= 0;
