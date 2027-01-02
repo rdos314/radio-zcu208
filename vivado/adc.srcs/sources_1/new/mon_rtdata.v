@@ -223,6 +223,12 @@ module mon_rtdata #(
     reg [15:0] s2_env_23 = 0;
     reg [7:0]  s2_dir = 0;
 
+    reg        c_pulse = 0;        // Pairs compared, the selection takes one more clock
+    reg        c_sel_23 = 0;
+    reg [15:0] c_env_01 = 0;
+    reg [15:0] c_env_23 = 0;
+    reg [7:0]  c_dir = 0;
+
     reg        s3_pulse = 0;       // Highest of the four
     reg [15:0] s3_env = 0;
     reg [7:0]  s3_dir = 0;
@@ -258,9 +264,15 @@ module mon_rtdata #(
         s2_env_23 <= (s1_env_3 > s1_env_2) ? s1_env_3 : s1_env_2;
         s2_dir    <= s1_dir;
 
-        s3_pulse  <= s2_pulse;
-        s3_env    <= (s2_env_23 > s2_env_01) ? s2_env_23 : s2_env_01;
-        s3_dir    <= s2_dir;
+        c_pulse   <= s2_pulse;
+        c_sel_23  <= (s2_env_23 > s2_env_01);
+        c_env_01  <= s2_env_01;
+        c_env_23  <= s2_env_23;
+        c_dir     <= s2_dir;
+
+        s3_pulse  <= c_pulse;
+        s3_env    <= c_sel_23 ? c_env_23 : c_env_01;
+        s3_dir    <= c_dir;
     end
 
     always @(posedge sample_clk)
