@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date              : Mon Dec 28 19:57:09 2026
+| Date              : Sat Jan  2 11:56:30 2027
 | Host              : Ubuntu running 64-bit Ubuntu 22.04.5 LTS
-| Command           : report_timing -setup -slack_lesser_than 0 -max_paths 50 -nworst 1 -file failing.rpt
+| Command           : report_timing -setup -slack_lesser_than 0 -max_paths 50 -nworst 1 -file /media/ubuntu/large/radio-zcu208/vivado/failing.rpt
 | Design            : ps_wrapper
 | Device            : xczu48dr-fsvg1517
 | Speed File        : -2  PRODUCTION 1.32 01-31-2021
@@ -13,30 +13,30 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanc
 
 Timing Report
 
-Slack (VIOLATED) :        -0.034ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
+Slack (VIOLATED) :        -0.023ns  (required time - arrival time)
+  Source:                 ps_i/mon_rtdata_low/inst/s2_env_01_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc_1  {rise@0.000ns fall@1.000ns period=2.000ns})
+  Destination:            ps_i/mon_rtdata_low/inst/s3_env_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc_1  {rise@0.000ns fall@1.000ns period=2.000ns})
+  Path Group:             clk_out1_clk_wiz_adc_1
   Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.965ns  (logic 0.780ns (39.690%)  route 1.185ns (60.310%))
-  Logic Levels:           7  (CARRY8=3 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.161ns = ( 7.161 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.812ns
-    Clock Pessimism Removal (CPR):    0.614ns
+  Requirement:            2.000ns  (clk_out1_clk_wiz_adc_1 rise@2.000ns - clk_out1_clk_wiz_adc_1 rise@0.000ns)
+  Data Path Delay:        1.953ns  (logic 0.376ns (19.253%)  route 1.577ns (80.747%))
+  Logic Levels:           3  (CARRY8=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.038ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.690ns = ( 7.690 - 2.000 ) 
+    Source Clock Delay      (SCD):    6.263ns
+    Clock Pessimism Removal (CPR):    0.535ns
   Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Discrete Jitter          (DJ):    0.091ns
     Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.913ns (routing 0.854ns, distribution 1.059ns)
-  Clock Net Delay (Destination): 1.743ns (routing 0.777ns, distribution 0.966ns)
+  Clock Net Delay (Source):      2.439ns (routing 1.021ns, distribution 1.418ns)
+  Clock Net Delay (Destination): 2.309ns (routing 0.929ns, distribution 1.380ns)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
+                         (clock clk_out1_clk_wiz_adc_1 rise edge)
                                                       0.000     0.000 r  
     B8                                                0.000     0.000 r  pl_clk_p (IN)
                          net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
@@ -45,46 +45,34 @@ Slack (VIOLATED) :        -0.034ns  (required time - arrival time)
                          net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
     B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
                                                       0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
+                         net (fo=1, routed)           1.249     2.486    ps_i/mts_0/inst/pl_clk
     BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.913     5.812    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
+                                                      0.028     2.514 r  ps_i/mts_0/inst/buf_ana_clk_i/O
+                         net (fo=5, routed)           0.978     3.492    ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/clk_in1
+    PLL_X0Y6             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
+                                                      0.033     3.525 r  ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.271     3.796    ps_i/mts_0/inst/comp_ana0_raw_clk
+    BUFGCE_X0Y85         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     3.824 r  ps_i/mts_0/inst/buf_comp_ana_clk_0/O
+    X2Y2 (CLOCK_ROOT)    net (fo=14917, routed)       2.439     6.263    ps_i/mon_rtdata_low/inst/sample_clk
+    SLICE_X96Y163        FDRE                                         r  ps_i/mon_rtdata_low/inst/s2_env_01_reg[8]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X38Y293        FDRE (Prop_GFF_SLICEL_C_Q)
-                                                      0.079     5.891 r  <hidden>
-                         net (fo=7, routed)           0.657     6.548    <hidden>
-    SLICE_X36Y292        LUT4 (Prop_B6LUT_SLICEL_I0_O)
-                                                      0.090     6.638 r  <hidden>
-                         net (fo=3, routed)           0.168     6.806    <hidden>
-    SLICE_X34Y292        LUT6 (Prop_C6LUT_SLICEM_I1_O)
-                                                      0.145     6.951 r  <hidden>
-                         net (fo=2, routed)           0.105     7.056    <hidden>
-    SLICE_X34Y292        LUT5 (Prop_E6LUT_SLICEM_I0_O)
-                                                      0.124     7.180 r  <hidden>
-                         net (fo=1, routed)           0.165     7.345    <hidden>
-    SLICE_X37Y292        LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.053     7.398 r  <hidden>
-                         net (fo=1, routed)           0.013     7.411    <hidden>
-    SLICE_X37Y292        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
-                                                      0.192     7.603 r  <hidden>
-                         net (fo=1, routed)           0.026     7.629    <hidden>
-    SLICE_X37Y293        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
-                                                      0.015     7.644 r  <hidden>
-                         net (fo=1, routed)           0.026     7.670    <hidden>
-    SLICE_X37Y294        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
-                                                      0.082     7.752 r  <hidden>
-                         net (fo=1, routed)           0.025     7.777    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
+    SLICE_X96Y163        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     6.339 r  ps_i/mon_rtdata_low/inst/s2_env_01_reg[8]/Q
+                         net (fo=3, routed)           0.909     7.248    ps_i/mon_rtdata_low/inst/s2_env_01[8]
+    SLICE_X80Y170        LUT4 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.051     7.299 r  ps_i/mon_rtdata_low/inst/s3_env2_carry_i_12/O
+                         net (fo=1, routed)           0.007     7.306    ps_i/mon_rtdata_low/inst/s3_env2_carry_i_12_n_0
+    SLICE_X80Y170        CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.160     7.466 r  ps_i/mon_rtdata_low/inst/s3_env2_carry/CO[7]
+                         net (fo=15, routed)          0.612     8.078    ps_i/mon_rtdata_low/inst/s3_env2
+    SLICE_X81Y188        LUT3 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.089     8.167 r  ps_i/mon_rtdata_low/inst/s3_env[12]_i_1/O
+                         net (fo=1, routed)           0.049     8.216    ps_i/mon_rtdata_low/inst/s3_env[12]_i_1_n_0
+    SLICE_X81Y188        FDRE                                         r  ps_i/mon_rtdata_low/inst/s3_env_reg[12]/D
   -------------------------------------------------------------------    -------------------
 
-                         (clock clk_out1_clk_wiz_adc rise edge)
+                         (clock clk_out1_clk_wiz_adc_1 rise edge)
                                                       2.000     2.000 r  
     B8                                                0.000     2.000 r  pl_clk_p (IN)
                          net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
@@ -93,51 +81,51 @@ Slack (VIOLATED) :        -0.034ns  (required time - arrival time)
                          net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
     B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
                                                       0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
+                         net (fo=1, routed)           0.918     3.808    ps_i/mts_0/inst/pl_clk
     BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.743     7.161    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.614     7.775    
-                         clock uncertainty           -0.057     7.718    
-    SLICE_X37Y294        FDRE (Setup_DFF2_SLICEM_C_D)
-                                                      0.025     7.743    <hidden>
+                                                      0.024     3.832 r  ps_i/mts_0/inst/buf_ana_clk_i/O
+                         net (fo=5, routed)           0.862     4.694    ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/clk_in1
+    PLL_X0Y6             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
+                                                      0.430     5.124 r  ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.233     5.357    ps_i/mts_0/inst/comp_ana0_raw_clk
+    BUFGCE_X0Y85         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     5.381 r  ps_i/mts_0/inst/buf_comp_ana_clk_0/O
+    X2Y2 (CLOCK_ROOT)    net (fo=14917, routed)       2.309     7.690    ps_i/mon_rtdata_low/inst/sample_clk
+    SLICE_X81Y188        FDRE                                         r  ps_i/mon_rtdata_low/inst/s3_env_reg[12]/C
+                         clock pessimism              0.535     8.225    
+                         clock uncertainty           -0.057     8.167    
+    SLICE_X81Y188        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     8.192    ps_i/mon_rtdata_low/inst/s3_env_reg[12]
   -------------------------------------------------------------------
-                         required time                          7.743    
-                         arrival time                          -7.777    
+                         required time                          8.192    
+                         arrival time                          -8.216    
   -------------------------------------------------------------------
-                         slack                                 -0.034    
+                         slack                                 -0.023    
 
-Slack (VIOLATED) :        -0.033ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
+Slack (VIOLATED) :        -0.022ns  (required time - arrival time)
+  Source:                 ps_i/mon_rtdata_low/inst/s2_env_01_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc_1  {rise@0.000ns fall@1.000ns period=2.000ns})
+  Destination:            ps_i/mon_rtdata_low/inst/s3_env_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc_1  {rise@0.000ns fall@1.000ns period=2.000ns})
+  Path Group:             clk_out1_clk_wiz_adc_1
   Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.959ns  (logic 0.634ns (32.359%)  route 1.325ns (67.642%))
-  Logic Levels:           6  (CARRY8=3 LUT4=1 LUT6=2)
-  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.107ns = ( 7.107 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.811ns
-    Clock Pessimism Removal (CPR):    0.663ns
+  Requirement:            2.000ns  (clk_out1_clk_wiz_adc_1 rise@2.000ns - clk_out1_clk_wiz_adc_1 rise@0.000ns)
+  Data Path Delay:        1.876ns  (logic 0.376ns (20.045%)  route 1.500ns (79.955%))
+  Logic Levels:           3  (CARRY8=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.114ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.533ns = ( 7.533 - 2.000 ) 
+    Source Clock Delay      (SCD):    6.263ns
+    Clock Pessimism Removal (CPR):    0.616ns
   Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Discrete Jitter          (DJ):    0.091ns
     Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.912ns (routing 0.854ns, distribution 1.058ns)
-  Clock Net Delay (Destination): 1.689ns (routing 0.777ns, distribution 0.912ns)
+  Clock Net Delay (Source):      2.439ns (routing 1.021ns, distribution 1.418ns)
+  Clock Net Delay (Destination): 2.152ns (routing 0.929ns, distribution 1.223ns)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
+                         (clock clk_out1_clk_wiz_adc_1 rise edge)
                                                       0.000     0.000 r  
     B8                                                0.000     0.000 r  pl_clk_p (IN)
                          net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
@@ -146,43 +134,34 @@ Slack (VIOLATED) :        -0.033ns  (required time - arrival time)
                          net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
     B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
                                                       0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
+                         net (fo=1, routed)           1.249     2.486    ps_i/mts_0/inst/pl_clk
     BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.912     5.811    <hidden>
-    SLICE_X38Y292        FDRE                                         r  <hidden>
+                                                      0.028     2.514 r  ps_i/mts_0/inst/buf_ana_clk_i/O
+                         net (fo=5, routed)           0.978     3.492    ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/clk_in1
+    PLL_X0Y6             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
+                                                      0.033     3.525 r  ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.271     3.796    ps_i/mts_0/inst/comp_ana0_raw_clk
+    BUFGCE_X0Y85         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     3.824 r  ps_i/mts_0/inst/buf_comp_ana_clk_0/O
+    X2Y2 (CLOCK_ROOT)    net (fo=14917, routed)       2.439     6.263    ps_i/mon_rtdata_low/inst/sample_clk
+    SLICE_X96Y163        FDRE                                         r  ps_i/mon_rtdata_low/inst/s2_env_01_reg[8]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X38Y292        FDRE (Prop_HFF2_SLICEL_C_Q)
-                                                      0.080     5.891 r  <hidden>
-                         net (fo=144, routed)         0.624     6.515    <hidden>
-    SLICE_X37Y294        LUT4 (Prop_H6LUT_SLICEM_I3_O)
-                                                      0.090     6.605 r  <hidden>
-                         net (fo=3, routed)           0.475     7.080    <hidden>
-    SLICE_X38Y294        LUT6 (Prop_F6LUT_SLICEL_I3_O)
-                                                      0.089     7.169 r  <hidden>
-                         net (fo=2, routed)           0.138     7.307    <hidden>
-    SLICE_X38Y292        LUT6 (Prop_C6LUT_SLICEL_I5_O)
-                                                      0.123     7.430 r  <hidden>
-                         net (fo=1, routed)           0.010     7.440    <hidden>
-    SLICE_X38Y292        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
-                                                      0.155     7.595 r  <hidden>
-                         net (fo=1, routed)           0.026     7.621    <hidden>
-    SLICE_X38Y293        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
-                                                      0.015     7.636 r  <hidden>
-                         net (fo=1, routed)           0.026     7.662    <hidden>
-    SLICE_X38Y294        CARRY8 (Prop_CARRY8_SLICEL_CI_O[3])
-                                                      0.082     7.744 r  <hidden>
-                         net (fo=1, routed)           0.026     7.770    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
+    SLICE_X96Y163        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     6.339 r  ps_i/mon_rtdata_low/inst/s2_env_01_reg[8]/Q
+                         net (fo=3, routed)           0.909     7.248    ps_i/mon_rtdata_low/inst/s2_env_01[8]
+    SLICE_X80Y170        LUT4 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.051     7.299 r  ps_i/mon_rtdata_low/inst/s3_env2_carry_i_12/O
+                         net (fo=1, routed)           0.007     7.306    ps_i/mon_rtdata_low/inst/s3_env2_carry_i_12_n_0
+    SLICE_X80Y170        CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.160     7.466 r  ps_i/mon_rtdata_low/inst/s3_env2_carry/CO[7]
+                         net (fo=15, routed)          0.535     8.001    ps_i/mon_rtdata_low/inst/s3_env2
+    SLICE_X81Y176        LUT3 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.089     8.090 r  ps_i/mon_rtdata_low/inst/s3_env[10]_i_1/O
+                         net (fo=1, routed)           0.049     8.139    ps_i/mon_rtdata_low/inst/s3_env[10]_i_1_n_0
+    SLICE_X81Y176        FDRE                                         r  ps_i/mon_rtdata_low/inst/s3_env_reg[10]/D
   -------------------------------------------------------------------    -------------------
 
-                         (clock clk_out1_clk_wiz_adc rise edge)
+                         (clock clk_out1_clk_wiz_adc_1 rise edge)
                                                       2.000     2.000 r  
     B8                                                0.000     2.000 r  pl_clk_p (IN)
                          net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
@@ -191,1202 +170,26 @@ Slack (VIOLATED) :        -0.033ns  (required time - arrival time)
                          net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
     B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
                                                       0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
+                         net (fo=1, routed)           0.918     3.808    ps_i/mts_0/inst/pl_clk
     BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.689     7.107    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.663     7.769    
-                         clock uncertainty           -0.057     7.712    
-    SLICE_X38Y294        FDRE (Setup_DFF_SLICEL_C_D)
-                                                      0.025     7.737    <hidden>
+                                                      0.024     3.832 r  ps_i/mts_0/inst/buf_ana_clk_i/O
+                         net (fo=5, routed)           0.862     4.694    ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/clk_in1
+    PLL_X0Y6             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
+                                                      0.430     5.124 r  ps_i/mts_0/inst/clk_wiz_comp_ana_i/inst/plle4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.233     5.357    ps_i/mts_0/inst/comp_ana0_raw_clk
+    BUFGCE_X0Y85         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     5.381 r  ps_i/mts_0/inst/buf_comp_ana_clk_0/O
+    X2Y2 (CLOCK_ROOT)    net (fo=14917, routed)       2.152     7.533    ps_i/mon_rtdata_low/inst/sample_clk
+    SLICE_X81Y176        FDRE                                         r  ps_i/mon_rtdata_low/inst/s3_env_reg[10]/C
+                         clock pessimism              0.616     8.149    
+                         clock uncertainty           -0.057     8.092    
+    SLICE_X81Y176        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     8.117    ps_i/mon_rtdata_low/inst/s3_env_reg[10]
   -------------------------------------------------------------------
-                         required time                          7.737    
-                         arrival time                          -7.770    
+                         required time                          8.117    
+                         arrival time                          -8.139    
   -------------------------------------------------------------------
-                         slack                                 -0.033    
-
-Slack (VIOLATED) :        -0.028ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.959ns  (logic 0.774ns (39.505%)  route 1.185ns (60.495%))
-  Logic Levels:           7  (CARRY8=3 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.161ns = ( 7.161 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.812ns
-    Clock Pessimism Removal (CPR):    0.614ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.913ns (routing 0.854ns, distribution 1.059ns)
-  Clock Net Delay (Destination): 1.743ns (routing 0.777ns, distribution 0.966ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.913     5.812    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y293        FDRE (Prop_GFF_SLICEL_C_Q)
-                                                      0.079     5.891 r  <hidden>
-                         net (fo=7, routed)           0.657     6.548    <hidden>
-    SLICE_X36Y292        LUT4 (Prop_B6LUT_SLICEL_I0_O)
-                                                      0.090     6.638 r  <hidden>
-                         net (fo=3, routed)           0.168     6.806    <hidden>
-    SLICE_X34Y292        LUT6 (Prop_C6LUT_SLICEM_I1_O)
-                                                      0.145     6.951 r  <hidden>
-                         net (fo=2, routed)           0.105     7.056    <hidden>
-    SLICE_X34Y292        LUT5 (Prop_E6LUT_SLICEM_I0_O)
-                                                      0.124     7.180 r  <hidden>
-                         net (fo=1, routed)           0.165     7.345    <hidden>
-    SLICE_X37Y292        LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.053     7.398 r  <hidden>
-                         net (fo=1, routed)           0.013     7.411    <hidden>
-    SLICE_X37Y292        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
-                                                      0.192     7.603 r  <hidden>
-                         net (fo=1, routed)           0.026     7.629    <hidden>
-    SLICE_X37Y293        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
-                                                      0.015     7.644 r  <hidden>
-                         net (fo=1, routed)           0.026     7.670    <hidden>
-    SLICE_X37Y294        CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
-                                                      0.076     7.746 r  <hidden>
-                         net (fo=1, routed)           0.025     7.771    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.743     7.161    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.614     7.775    
-                         clock uncertainty           -0.057     7.718    
-    SLICE_X37Y294        FDRE (Setup_BFF_SLICEM_C_D)
-                                                      0.025     7.743    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.743    
-                         arrival time                          -7.771    
-  -------------------------------------------------------------------
-                         slack                                 -0.028    
-
-Slack (VIOLATED) :        -0.026ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.952ns  (logic 0.628ns (32.167%)  route 1.324ns (67.833%))
-  Logic Levels:           6  (CARRY8=3 LUT4=1 LUT6=2)
-  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.107ns = ( 7.107 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.811ns
-    Clock Pessimism Removal (CPR):    0.663ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.912ns (routing 0.854ns, distribution 1.058ns)
-  Clock Net Delay (Destination): 1.689ns (routing 0.777ns, distribution 0.912ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.912     5.811    <hidden>
-    SLICE_X38Y292        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y292        FDRE (Prop_HFF2_SLICEL_C_Q)
-                                                      0.080     5.891 r  <hidden>
-                         net (fo=144, routed)         0.624     6.515    <hidden>
-    SLICE_X37Y294        LUT4 (Prop_H6LUT_SLICEM_I3_O)
-                                                      0.090     6.605 r  <hidden>
-                         net (fo=3, routed)           0.475     7.080    <hidden>
-    SLICE_X38Y294        LUT6 (Prop_F6LUT_SLICEL_I3_O)
-                                                      0.089     7.169 r  <hidden>
-                         net (fo=2, routed)           0.138     7.307    <hidden>
-    SLICE_X38Y292        LUT6 (Prop_C6LUT_SLICEL_I5_O)
-                                                      0.123     7.430 r  <hidden>
-                         net (fo=1, routed)           0.010     7.440    <hidden>
-    SLICE_X38Y292        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
-                                                      0.155     7.595 r  <hidden>
-                         net (fo=1, routed)           0.026     7.621    <hidden>
-    SLICE_X38Y293        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
-                                                      0.015     7.636 r  <hidden>
-                         net (fo=1, routed)           0.026     7.662    <hidden>
-    SLICE_X38Y294        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
-                                                      0.076     7.738 r  <hidden>
-                         net (fo=1, routed)           0.025     7.763    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.689     7.107    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.663     7.769    
-                         clock uncertainty           -0.057     7.712    
-    SLICE_X38Y294        FDRE (Setup_BFF_SLICEL_C_D)
-                                                      0.025     7.737    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.737    
-                         arrival time                          -7.763    
-  -------------------------------------------------------------------
-                         slack                                 -0.026    
-
-Slack (VIOLATED) :        -0.025ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.958ns  (logic 0.799ns (40.802%)  route 1.159ns (59.198%))
-  Logic Levels:           6  (CARRY8=2 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.164ns = ( 7.164 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.812ns
-    Clock Pessimism Removal (CPR):    0.614ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.913ns (routing 0.854ns, distribution 1.059ns)
-  Clock Net Delay (Destination): 1.746ns (routing 0.777ns, distribution 0.969ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.913     5.812    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y293        FDRE (Prop_GFF_SLICEL_C_Q)
-                                                      0.079     5.891 r  <hidden>
-                         net (fo=7, routed)           0.657     6.548    <hidden>
-    SLICE_X36Y292        LUT4 (Prop_B6LUT_SLICEL_I0_O)
-                                                      0.090     6.638 r  <hidden>
-                         net (fo=3, routed)           0.168     6.806    <hidden>
-    SLICE_X34Y292        LUT6 (Prop_C6LUT_SLICEM_I1_O)
-                                                      0.145     6.951 r  <hidden>
-                         net (fo=2, routed)           0.105     7.056    <hidden>
-    SLICE_X34Y292        LUT5 (Prop_E6LUT_SLICEM_I0_O)
-                                                      0.124     7.180 r  <hidden>
-                         net (fo=1, routed)           0.165     7.345    <hidden>
-    SLICE_X37Y292        LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.053     7.398 r  <hidden>
-                         net (fo=1, routed)           0.013     7.411    <hidden>
-    SLICE_X37Y292        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
-                                                      0.192     7.603 r  <hidden>
-                         net (fo=1, routed)           0.026     7.629    <hidden>
-    SLICE_X37Y293        CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
-                                                      0.116     7.745 r  <hidden>
-                         net (fo=1, routed)           0.025     7.770    <hidden>
-    SLICE_X37Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.746     7.164    <hidden>
-    SLICE_X37Y293        FDRE                                         r  <hidden>
-                         clock pessimism              0.614     7.778    
-                         clock uncertainty           -0.057     7.720    
-    SLICE_X37Y293        FDRE (Setup_FFF_SLICEM_C_D)
-                                                      0.025     7.745    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.745    
-                         arrival time                          -7.770    
-  -------------------------------------------------------------------
-                         slack                                 -0.025    
-
-Slack (VIOLATED) :        -0.025ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.958ns  (logic 0.799ns (40.802%)  route 1.159ns (59.198%))
-  Logic Levels:           6  (CARRY8=2 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.164ns = ( 7.164 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.812ns
-    Clock Pessimism Removal (CPR):    0.614ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.913ns (routing 0.854ns, distribution 1.059ns)
-  Clock Net Delay (Destination): 1.746ns (routing 0.777ns, distribution 0.969ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.913     5.812    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y293        FDRE (Prop_GFF_SLICEL_C_Q)
-                                                      0.079     5.891 r  <hidden>
-                         net (fo=7, routed)           0.657     6.548    <hidden>
-    SLICE_X36Y292        LUT4 (Prop_B6LUT_SLICEL_I0_O)
-                                                      0.090     6.638 r  <hidden>
-                         net (fo=3, routed)           0.168     6.806    <hidden>
-    SLICE_X34Y292        LUT6 (Prop_C6LUT_SLICEM_I1_O)
-                                                      0.145     6.951 r  <hidden>
-                         net (fo=2, routed)           0.105     7.056    <hidden>
-    SLICE_X34Y292        LUT5 (Prop_E6LUT_SLICEM_I0_O)
-                                                      0.124     7.180 r  <hidden>
-                         net (fo=1, routed)           0.165     7.345    <hidden>
-    SLICE_X37Y292        LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.053     7.398 r  <hidden>
-                         net (fo=1, routed)           0.013     7.411    <hidden>
-    SLICE_X37Y292        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
-                                                      0.192     7.603 r  <hidden>
-                         net (fo=1, routed)           0.026     7.629    <hidden>
-    SLICE_X37Y293        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
-                                                      0.116     7.745 r  <hidden>
-                         net (fo=1, routed)           0.025     7.770    <hidden>
-    SLICE_X37Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.746     7.164    <hidden>
-    SLICE_X37Y293        FDRE                                         r  <hidden>
-                         clock pessimism              0.614     7.778    
-                         clock uncertainty           -0.057     7.720    
-    SLICE_X37Y293        FDRE (Setup_HFF2_SLICEM_C_D)
-                                                      0.025     7.745    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.745    
-                         arrival time                          -7.770    
-  -------------------------------------------------------------------
-                         slack                                 -0.025    
-
-Slack (VIOLATED) :        -0.021ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.952ns  (logic 0.653ns (33.448%)  route 1.299ns (66.552%))
-  Logic Levels:           5  (CARRY8=2 LUT4=1 LUT6=2)
-  Clock Path Skew:        -0.036ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.113ns = ( 7.113 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.811ns
-    Clock Pessimism Removal (CPR):    0.662ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.912ns (routing 0.854ns, distribution 1.058ns)
-  Clock Net Delay (Destination): 1.695ns (routing 0.777ns, distribution 0.918ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.912     5.811    <hidden>
-    SLICE_X38Y292        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y292        FDRE (Prop_HFF2_SLICEL_C_Q)
-                                                      0.080     5.891 r  <hidden>
-                         net (fo=144, routed)         0.624     6.515    <hidden>
-    SLICE_X37Y294        LUT4 (Prop_H6LUT_SLICEM_I3_O)
-                                                      0.090     6.605 r  <hidden>
-                         net (fo=3, routed)           0.475     7.080    <hidden>
-    SLICE_X38Y294        LUT6 (Prop_F6LUT_SLICEL_I3_O)
-                                                      0.089     7.169 r  <hidden>
-                         net (fo=2, routed)           0.138     7.307    <hidden>
-    SLICE_X38Y292        LUT6 (Prop_C6LUT_SLICEL_I5_O)
-                                                      0.123     7.430 r  <hidden>
-                         net (fo=1, routed)           0.010     7.440    <hidden>
-    SLICE_X38Y292        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
-                                                      0.155     7.595 r  <hidden>
-                         net (fo=1, routed)           0.026     7.621    <hidden>
-    SLICE_X38Y293        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
-                                                      0.116     7.737 r  <hidden>
-                         net (fo=1, routed)           0.026     7.763    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.695     7.113    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-                         clock pessimism              0.662     7.775    
-                         clock uncertainty           -0.057     7.717    
-    SLICE_X38Y293        FDRE (Setup_HFF_SLICEL_C_D)
-                                                      0.025     7.742    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.742    
-                         arrival time                          -7.763    
-  -------------------------------------------------------------------
-                         slack                                 -0.021    
-
-Slack (VIOLATED) :        -0.020ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.951ns  (logic 0.765ns (39.206%)  route 1.186ns (60.794%))
-  Logic Levels:           7  (CARRY8=3 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.161ns = ( 7.161 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.812ns
-    Clock Pessimism Removal (CPR):    0.614ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.913ns (routing 0.854ns, distribution 1.059ns)
-  Clock Net Delay (Destination): 1.743ns (routing 0.777ns, distribution 0.966ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.913     5.812    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y293        FDRE (Prop_GFF_SLICEL_C_Q)
-                                                      0.079     5.891 r  <hidden>
-                         net (fo=7, routed)           0.657     6.548    <hidden>
-    SLICE_X36Y292        LUT4 (Prop_B6LUT_SLICEL_I0_O)
-                                                      0.090     6.638 r  <hidden>
-                         net (fo=3, routed)           0.168     6.806    <hidden>
-    SLICE_X34Y292        LUT6 (Prop_C6LUT_SLICEM_I1_O)
-                                                      0.145     6.951 r  <hidden>
-                         net (fo=2, routed)           0.105     7.056    <hidden>
-    SLICE_X34Y292        LUT5 (Prop_E6LUT_SLICEM_I0_O)
-                                                      0.124     7.180 r  <hidden>
-                         net (fo=1, routed)           0.165     7.345    <hidden>
-    SLICE_X37Y292        LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.053     7.398 r  <hidden>
-                         net (fo=1, routed)           0.013     7.411    <hidden>
-    SLICE_X37Y292        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
-                                                      0.192     7.603 r  <hidden>
-                         net (fo=1, routed)           0.026     7.629    <hidden>
-    SLICE_X37Y293        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
-                                                      0.015     7.644 r  <hidden>
-                         net (fo=1, routed)           0.026     7.670    <hidden>
-    SLICE_X37Y294        CARRY8 (Prop_CARRY8_SLICEM_CI_O[2])
-                                                      0.067     7.737 r  <hidden>
-                         net (fo=1, routed)           0.026     7.763    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.743     7.161    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.614     7.775    
-                         clock uncertainty           -0.057     7.718    
-    SLICE_X37Y294        FDRE (Setup_CFF_SLICEM_C_D)
-                                                      0.025     7.743    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.743    
-                         arrival time                          -7.763    
-  -------------------------------------------------------------------
-                         slack                                 -0.020    
-
-Slack (VIOLATED) :        -0.020ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.951ns  (logic 0.653ns (33.465%)  route 1.298ns (66.535%))
-  Logic Levels:           5  (CARRY8=2 LUT4=1 LUT6=2)
-  Clock Path Skew:        -0.036ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.113ns = ( 7.113 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.811ns
-    Clock Pessimism Removal (CPR):    0.662ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.912ns (routing 0.854ns, distribution 1.058ns)
-  Clock Net Delay (Destination): 1.695ns (routing 0.777ns, distribution 0.918ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.912     5.811    <hidden>
-    SLICE_X38Y292        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y292        FDRE (Prop_HFF2_SLICEL_C_Q)
-                                                      0.080     5.891 r  <hidden>
-                         net (fo=144, routed)         0.624     6.515    <hidden>
-    SLICE_X37Y294        LUT4 (Prop_H6LUT_SLICEM_I3_O)
-                                                      0.090     6.605 r  <hidden>
-                         net (fo=3, routed)           0.475     7.080    <hidden>
-    SLICE_X38Y294        LUT6 (Prop_F6LUT_SLICEL_I3_O)
-                                                      0.089     7.169 r  <hidden>
-                         net (fo=2, routed)           0.138     7.307    <hidden>
-    SLICE_X38Y292        LUT6 (Prop_C6LUT_SLICEL_I5_O)
-                                                      0.123     7.430 r  <hidden>
-                         net (fo=1, routed)           0.010     7.440    <hidden>
-    SLICE_X38Y292        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
-                                                      0.155     7.595 r  <hidden>
-                         net (fo=1, routed)           0.026     7.621    <hidden>
-    SLICE_X38Y293        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
-                                                      0.116     7.737 r  <hidden>
-                         net (fo=1, routed)           0.025     7.762    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.695     7.113    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-                         clock pessimism              0.662     7.775    
-                         clock uncertainty           -0.057     7.717    
-    SLICE_X38Y293        FDRE (Setup_FFF_SLICEL_C_D)
-                                                      0.025     7.742    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.742    
-                         arrival time                          -7.762    
-  -------------------------------------------------------------------
-                         slack                                 -0.020    
-
-Slack (VIOLATED) :        -0.018ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.944ns  (logic 0.619ns (31.837%)  route 1.325ns (68.163%))
-  Logic Levels:           6  (CARRY8=3 LUT4=1 LUT6=2)
-  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.107ns = ( 7.107 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.811ns
-    Clock Pessimism Removal (CPR):    0.663ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.912ns (routing 0.854ns, distribution 1.058ns)
-  Clock Net Delay (Destination): 1.689ns (routing 0.777ns, distribution 0.912ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.912     5.811    <hidden>
-    SLICE_X38Y292        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y292        FDRE (Prop_HFF2_SLICEL_C_Q)
-                                                      0.080     5.891 r  <hidden>
-                         net (fo=144, routed)         0.624     6.515    <hidden>
-    SLICE_X37Y294        LUT4 (Prop_H6LUT_SLICEM_I3_O)
-                                                      0.090     6.605 r  <hidden>
-                         net (fo=3, routed)           0.475     7.080    <hidden>
-    SLICE_X38Y294        LUT6 (Prop_F6LUT_SLICEL_I3_O)
-                                                      0.089     7.169 r  <hidden>
-                         net (fo=2, routed)           0.138     7.307    <hidden>
-    SLICE_X38Y292        LUT6 (Prop_C6LUT_SLICEL_I5_O)
-                                                      0.123     7.430 r  <hidden>
-                         net (fo=1, routed)           0.010     7.440    <hidden>
-    SLICE_X38Y292        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
-                                                      0.155     7.595 r  <hidden>
-                         net (fo=1, routed)           0.026     7.621    <hidden>
-    SLICE_X38Y293        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
-                                                      0.015     7.636 r  <hidden>
-                         net (fo=1, routed)           0.026     7.662    <hidden>
-    SLICE_X38Y294        CARRY8 (Prop_CARRY8_SLICEL_CI_O[2])
-                                                      0.067     7.729 r  <hidden>
-                         net (fo=1, routed)           0.026     7.755    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.689     7.107    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.663     7.769    
-                         clock uncertainty           -0.057     7.712    
-    SLICE_X38Y294        FDRE (Setup_CFF_SLICEL_C_D)
-                                                      0.025     7.737    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.737    
-                         arrival time                          -7.755    
-  -------------------------------------------------------------------
-                         slack                                 -0.018    
-
-Slack (VIOLATED) :        -0.013ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.946ns  (logic 0.786ns (40.386%)  route 1.160ns (59.614%))
-  Logic Levels:           6  (CARRY8=2 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.164ns = ( 7.164 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.812ns
-    Clock Pessimism Removal (CPR):    0.614ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.913ns (routing 0.854ns, distribution 1.059ns)
-  Clock Net Delay (Destination): 1.746ns (routing 0.777ns, distribution 0.969ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.913     5.812    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y293        FDRE (Prop_GFF_SLICEL_C_Q)
-                                                      0.079     5.891 r  <hidden>
-                         net (fo=7, routed)           0.657     6.548    <hidden>
-    SLICE_X36Y292        LUT4 (Prop_B6LUT_SLICEL_I0_O)
-                                                      0.090     6.638 r  <hidden>
-                         net (fo=3, routed)           0.168     6.806    <hidden>
-    SLICE_X34Y292        LUT6 (Prop_C6LUT_SLICEM_I1_O)
-                                                      0.145     6.951 r  <hidden>
-                         net (fo=2, routed)           0.105     7.056    <hidden>
-    SLICE_X34Y292        LUT5 (Prop_E6LUT_SLICEM_I0_O)
-                                                      0.124     7.180 r  <hidden>
-                         net (fo=1, routed)           0.165     7.345    <hidden>
-    SLICE_X37Y292        LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.053     7.398 r  <hidden>
-                         net (fo=1, routed)           0.013     7.411    <hidden>
-    SLICE_X37Y292        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
-                                                      0.192     7.603 r  <hidden>
-                         net (fo=1, routed)           0.026     7.629    <hidden>
-    SLICE_X37Y293        CARRY8 (Prop_CARRY8_SLICEM_CI_O[6])
-                                                      0.103     7.732 r  <hidden>
-                         net (fo=1, routed)           0.026     7.758    <hidden>
-    SLICE_X37Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.746     7.164    <hidden>
-    SLICE_X37Y293        FDRE                                         r  <hidden>
-                         clock pessimism              0.614     7.778    
-                         clock uncertainty           -0.057     7.720    
-    SLICE_X37Y293        FDRE (Setup_GFF_SLICEM_C_D)
-                                                      0.025     7.745    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.745    
-                         arrival time                          -7.758    
-  -------------------------------------------------------------------
-                         slack                                 -0.013    
-
-Slack (VIOLATED) :        -0.008ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.939ns  (logic 0.754ns (38.881%)  route 1.185ns (61.119%))
-  Logic Levels:           7  (CARRY8=3 LUT3=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.161ns = ( 7.161 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.812ns
-    Clock Pessimism Removal (CPR):    0.614ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.913ns (routing 0.854ns, distribution 1.059ns)
-  Clock Net Delay (Destination): 1.743ns (routing 0.777ns, distribution 0.966ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.913     5.812    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y293        FDRE (Prop_GFF_SLICEL_C_Q)
-                                                      0.079     5.891 r  <hidden>
-                         net (fo=7, routed)           0.657     6.548    <hidden>
-    SLICE_X36Y292        LUT4 (Prop_B6LUT_SLICEL_I0_O)
-                                                      0.090     6.638 r  <hidden>
-                         net (fo=3, routed)           0.168     6.806    <hidden>
-    SLICE_X34Y292        LUT6 (Prop_C6LUT_SLICEM_I1_O)
-                                                      0.145     6.951 r  <hidden>
-                         net (fo=2, routed)           0.105     7.056    <hidden>
-    SLICE_X34Y292        LUT5 (Prop_E6LUT_SLICEM_I0_O)
-                                                      0.124     7.180 r  <hidden>
-                         net (fo=1, routed)           0.165     7.345    <hidden>
-    SLICE_X37Y292        LUT3 (Prop_A6LUT_SLICEM_I0_O)
-                                                      0.053     7.398 r  <hidden>
-                         net (fo=1, routed)           0.013     7.411    <hidden>
-    SLICE_X37Y292        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
-                                                      0.192     7.603 r  <hidden>
-                         net (fo=1, routed)           0.026     7.629    <hidden>
-    SLICE_X37Y293        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
-                                                      0.015     7.644 r  <hidden>
-                         net (fo=1, routed)           0.026     7.670    <hidden>
-    SLICE_X37Y294        CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
-                                                      0.056     7.726 r  <hidden>
-                         net (fo=1, routed)           0.025     7.751    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.743     7.161    <hidden>
-    SLICE_X37Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.614     7.775    
-                         clock uncertainty           -0.057     7.718    
-    SLICE_X37Y294        FDRE (Setup_AFF_SLICEM_C_D)
-                                                      0.025     7.743    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.743    
-                         arrival time                          -7.751    
-  -------------------------------------------------------------------
-                         slack                                 -0.008    
-
-Slack (VIOLATED) :        -0.008ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.939ns  (logic 0.640ns (33.002%)  route 1.299ns (66.998%))
-  Logic Levels:           5  (CARRY8=2 LUT4=1 LUT6=2)
-  Clock Path Skew:        -0.036ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.113ns = ( 7.113 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.811ns
-    Clock Pessimism Removal (CPR):    0.662ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.912ns (routing 0.854ns, distribution 1.058ns)
-  Clock Net Delay (Destination): 1.695ns (routing 0.777ns, distribution 0.918ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.912     5.811    <hidden>
-    SLICE_X38Y292        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y292        FDRE (Prop_HFF2_SLICEL_C_Q)
-                                                      0.080     5.891 r  <hidden>
-                         net (fo=144, routed)         0.624     6.515    <hidden>
-    SLICE_X37Y294        LUT4 (Prop_H6LUT_SLICEM_I3_O)
-                                                      0.090     6.605 r  <hidden>
-                         net (fo=3, routed)           0.475     7.080    <hidden>
-    SLICE_X38Y294        LUT6 (Prop_F6LUT_SLICEL_I3_O)
-                                                      0.089     7.169 r  <hidden>
-                         net (fo=2, routed)           0.138     7.307    <hidden>
-    SLICE_X38Y292        LUT6 (Prop_C6LUT_SLICEL_I5_O)
-                                                      0.123     7.430 r  <hidden>
-                         net (fo=1, routed)           0.010     7.440    <hidden>
-    SLICE_X38Y292        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
-                                                      0.155     7.595 r  <hidden>
-                         net (fo=1, routed)           0.026     7.621    <hidden>
-    SLICE_X38Y293        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
-                                                      0.103     7.724 r  <hidden>
-                         net (fo=1, routed)           0.026     7.750    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.695     7.113    <hidden>
-    SLICE_X38Y293        FDRE                                         r  <hidden>
-                         clock pessimism              0.662     7.775    
-                         clock uncertainty           -0.057     7.717    
-    SLICE_X38Y293        FDRE (Setup_GFF_SLICEL_C_D)
-                                                      0.025     7.742    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.742    
-                         arrival time                          -7.750    
-  -------------------------------------------------------------------
-                         slack                                 -0.008    
-
-Slack (VIOLATED) :        -0.006ns  (required time - arrival time)
-  Source:                 <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            <hidden>
-                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_adc  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Path Group:             clk_out1_clk_wiz_adc
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (clk_out1_clk_wiz_adc rise@2.000ns - clk_out1_clk_wiz_adc rise@0.000ns)
-  Data Path Delay:        1.932ns  (logic 0.608ns (31.465%)  route 1.324ns (68.535%))
-  Logic Levels:           6  (CARRY8=3 LUT4=1 LUT6=2)
-  Clock Path Skew:        -0.041ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    5.107ns = ( 7.107 - 2.000 ) 
-    Source Clock Delay      (SCD):    5.811ns
-    Clock Pessimism Removal (CPR):    0.663ns
-  Clock Uncertainty:      0.057ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.091ns
-    Phase Error              (PE):    0.000ns
-  Clock Net Delay (Source):      1.912ns (routing 0.854ns, distribution 1.058ns)
-  Clock Net Delay (Destination): 1.689ns (routing 0.777ns, distribution 0.912ns)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      0.000     0.000 r  
-    B8                                                0.000     0.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     0.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      1.192     1.192 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.045     1.237    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     1.237 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           1.285     2.522    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     2.550 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           1.017     3.567    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.033     3.600 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.271     3.871    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.028     3.899 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.912     5.811    <hidden>
-    SLICE_X38Y292        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-    SLICE_X38Y292        FDRE (Prop_HFF2_SLICEL_C_Q)
-                                                      0.080     5.891 r  <hidden>
-                         net (fo=144, routed)         0.624     6.515    <hidden>
-    SLICE_X37Y294        LUT4 (Prop_H6LUT_SLICEM_I3_O)
-                                                      0.090     6.605 r  <hidden>
-                         net (fo=3, routed)           0.475     7.080    <hidden>
-    SLICE_X38Y294        LUT6 (Prop_F6LUT_SLICEL_I3_O)
-                                                      0.089     7.169 r  <hidden>
-                         net (fo=2, routed)           0.138     7.307    <hidden>
-    SLICE_X38Y292        LUT6 (Prop_C6LUT_SLICEL_I5_O)
-                                                      0.123     7.430 r  <hidden>
-                         net (fo=1, routed)           0.010     7.440    <hidden>
-    SLICE_X38Y292        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
-                                                      0.155     7.595 r  <hidden>
-                         net (fo=1, routed)           0.026     7.621    <hidden>
-    SLICE_X38Y293        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
-                                                      0.015     7.636 r  <hidden>
-                         net (fo=1, routed)           0.026     7.662    <hidden>
-    SLICE_X38Y294        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
-                                                      0.056     7.718 r  <hidden>
-                         net (fo=1, routed)           0.025     7.743    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_out1_clk_wiz_adc rise edge)
-                                                      2.000     2.000 r  
-    B8                                                0.000     2.000 r  pl_clk_p (IN)
-                         net (fo=0)                   0.000     2.000    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/I
-    HDIOBDIFFINBUF_X0Y18 DIFFINBUF (Prop_DIFFINBUF_HDIOBDIFFINBUF_DIFF_IN_P_O)
-                                                      0.856     2.856 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/DIFFINBUF_INST/O
-                         net (fo=1, routed)           0.034     2.890    ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/OUT
-    B8                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
-                                                      0.000     2.890 r  ps_i/pl_clk_util_ds_buf/U0/USE_IBUFDS.GEN_IBUFDS[0].IBUFDS_I/IBUFCTRL_INST/O
-                         net (fo=1, routed)           0.920     3.810    ps_i/mts_0/inst/pl_clk
-    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     3.834 r  ps_i/mts_0/inst/buf_ana_clk_i/O
-                         net (fo=5, routed)           0.897     4.731    ps_i/mts_0/inst/clk_wiz_ana_i/inst/clk_in1
-    PLL_X0Y9             PLLE4_ADV (Prop_PLL_CLKIN_CLKOUT0)
-                                                      0.430     5.161 r  ps_i/mts_0/inst/clk_wiz_ana_i/inst/plle4_adv_inst/CLKOUT0
-                         net (fo=1, routed)           0.233     5.394    ps_i/mts_0/inst/ana0_raw_clk
-    BUFGCE_X0Y114        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
-                                                      0.024     5.418 r  ps_i/mts_0/inst/buf_ana_clk_0/O
-    X2Y5 (CLOCK_ROOT)    net (fo=32715, routed)       1.689     7.107    <hidden>
-    SLICE_X38Y294        FDRE                                         r  <hidden>
-                         clock pessimism              0.663     7.769    
-                         clock uncertainty           -0.057     7.712    
-    SLICE_X38Y294        FDRE (Setup_AFF_SLICEL_C_D)
-                                                      0.025     7.737    <hidden>
-  -------------------------------------------------------------------
-                         required time                          7.737    
-                         arrival time                          -7.743    
-  -------------------------------------------------------------------
-                         slack                                 -0.006    
+                         slack                                 -0.022    
 
 
 
